@@ -1,4 +1,5 @@
 #include "io/FilePath.h"
+#include "game.hpp"
 
 #include <algorithm>
 #include <filesystem>
@@ -523,6 +524,8 @@ std::string NormalizePath(const char* path) {
 }
 
 std::string ResolvePath(const char* path) {
+    const auto resource = reht2::game::installed(path);
+    if (!resource.empty()) return resource;
     return Resolve(path).mPath;
 }
 
@@ -550,6 +553,11 @@ void InvalidateCache() {
 }
 
 FILE* OpenFile(const char* path, const char* mode) {
+    // Read through the selected installation. Writes always resolve in the profile.
+    if (!IsWriteMode(mode)) {
+        const auto resource = reht2::game::installed(path);
+        if (!resource.empty()) return fopen(resource.c_str(), mode);
+    }
 #ifdef KING_TEST_HARNESS
     if (IsWriteMode(mode)) {
         const std::string output = harness::MapOutputFile(path);
@@ -593,7 +601,7 @@ bool FileExists(const char* path) {
 }
 
 bool RemoveFile(const char* path) {
-    const bool ok = remove(ResolvePath(path).c_str()) == 0;
+    const bool ok = remove(Resolve(path).mPath.c_str()) == 0;
     if (ok) {
         InvalidateCache();
     }
@@ -601,8 +609,8 @@ bool RemoveFile(const char* path) {
 }
 
 bool RenameFile(const char* from, const char* to) {
-    const std::string source = ResolvePath(from);
-    const std::string target = ResolvePath(to);
+    const std::string source = Resolve(from).mPath;
+    const std::string target = Resolve(to).mPath;
 #ifdef _WIN32
     const bool ok = MoveFileExA(source.c_str(), target.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH) != 0;
 #else
@@ -615,7 +623,7 @@ bool RenameFile(const char* from, const char* to) {
 }
 
 bool MakeDirectory(const char* path) {
-    const std::string resolved = ResolvePath(path);
+    const std::string resolved = Resolve(path).mPath;
 #ifdef _WIN32
     const bool ok = _mkdir(resolved.c_str()) == 0;
 #else
@@ -628,7 +636,7 @@ bool MakeDirectory(const char* path) {
 }
 
 void ClearReadOnly(const char* path) {
-    const std::string resolved = ResolvePath(path);
+    const std::string resolved = Resolve(path).mPath;
 #ifdef _WIN32
     SetFileAttributesA(resolved.c_str(), FILE_ATTRIBUTE_ARCHIVE);
 #else
@@ -639,6 +647,8 @@ void ClearReadOnly(const char* path) {
 
 std::vector<FileEntry> ListFiles(const char* directory, const char* wildcard) {
     std::vector<FileEntry> out;
+    const auto resource = reht2::game::installed(directory);
+    if (!resource.empty()) directory = resource.c_str();
     if (!CaseMode()) {
 #ifdef _WIN32
         std::string pattern = directory && *directory ? NormalizePath(directory) : std::string();

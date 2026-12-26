@@ -97,7 +97,8 @@ public:
     int mShowFps {};          // [RENDER] fps - счётчик кадров в углу экрана
 
     // 0x4E1EB0 - конфиг [ENV]/[RENDER]
-    explicit GameApp(const char* configFile);
+    GameApp() = default;
+    void ReadConfig(const char* configFile);
     // 0x5E2920 - инициализация приложения перед циклом сообщений: командная
     // строка, окно и видеорежим, StartGame, menu.fon. Возврат 1.
     int Init();
@@ -186,7 +187,6 @@ public:
 
 private:
     // 0x5E30D0 - путь к конфигу и чтение [ENV]/[RENDER]
-    void ReadConfig(const char* configFile);
     // 0x5E3B40 - главное окно, видеорежим, корневой экран
     void FirstInit();
     // Снимок, заказанный MakeScreenshot: после всего HUD, который рисуется вслед за вводом

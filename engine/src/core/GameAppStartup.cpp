@@ -106,12 +106,6 @@ static int GameAppExitCleanup() {
     return gPrevCleanupGameApp();
 }
 
-// 0x4E1EB0
-GameApp::GameApp(const char* configFile) {
-    platform::EnterDataDirectory();
-    ReadConfig(configFile);
-}
-
 // 0x5E30D0. Конфиг всегда берётся из текущего каталога
 void GameApp::ReadConfig(const char* configFile) {
     gPrevCleanupGameApp  = gExitCleanupCallback;
@@ -498,12 +492,13 @@ void ShutdownSubsystems() {
 
 int GameMain(const char* commandLine) {
     GameApp* const app = &gGameApp;
+    // The launcher selects the resource set and writable profile before reading any game file.
+    platform::EnterDataDirectory();
+    app->ReadConfig("truck.ini");
     app->mCmdLine      = commandLine;
     app->mExePath      = platform::ExecutablePath();
 
     DebugLog("%s %s", kProductName, kGameVersion);
-    // Ключи оригинала из truck.ini прочитаны при статической инициализации; настройки
-    // Enhanced - здесь, когда каталог данных уже выбран на всех платформах
     LoadSettings();
     // Steam требует инициализации до создания устройства рендера, иначе не работает оверлей
     steam::Init();

@@ -15,8 +15,7 @@ namespace platform {
 
 // Настройки процесса до создания первого окна
 void PrepareProcess();
-// Каталог данных игры становится текущим; зовётся до чтения truck.ini
-// конструктором gGameApp
+// Подготовка платформы до чтения truck.ini после выбора набора.
 void EnterDataDirectory();
 // Полный путь исполняемого файла
 const char* ExecutablePath();

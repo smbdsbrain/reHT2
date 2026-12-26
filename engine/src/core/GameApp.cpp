@@ -71,7 +71,7 @@
 #include <cstring>
 
 // 0x696770 - объект приложения
-GameApp gGameApp("truck.ini");
+GameApp gGameApp;
 
 TheGame* gTheGameInstance = nullptr; // 0x6974E4
 

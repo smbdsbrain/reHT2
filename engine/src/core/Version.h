@@ -9,7 +9,7 @@
 // Те же числа строкой: компилятор ресурсов не склеивает строки из макросов
 #define KING_VERSION_STRING "0.1.0"
 
-#define KING_PRODUCT_NAME "King of the Road: Enhanced"
+#define KING_PRODUCT_NAME "reHT2 - King of the Road: Enhanced"
 
 #ifndef RC_INVOKED
 #include "core/common.h"

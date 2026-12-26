@@ -11,7 +11,7 @@ void MappedFile::Open(const char* fileName, int32 size) {
     }
     mSize = size;
     mPos  = 0;
-    mMapping.CreateReadWrite(FilePath::ResolvePath(fileName).c_str(), static_cast<size_t>(size));
+    mMapping.CreateReadWrite(FilePath::NormalizePath(fileName).c_str(), static_cast<size_t>(size));
     FilePath::InvalidateCache();
     mMappedData = static_cast<char*>(mMapping.Data());
     if (mMappedData) {
