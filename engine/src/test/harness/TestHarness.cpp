@@ -356,7 +356,18 @@ void TestHarness::LogState() {
     }
     uint64 hash    = harness::kFnvBasis;
     uint32 players = 0;
+    const bool tracePlayers = getenv("REHT2_TRACE_PLAYERS") != nullptr;
     for (AI_Player& player : gPlayersPool) {
+        // Optional local trace for cross-platform comparisons. Keep the upstream state hash unchanged.
+        if (tracePlayers) {
+            const auto& p = player.mPositionCoords;
+            const auto& cab = player.mCabPos;
+            const auto& at = player.mVrAt;
+            const auto position = harness::Fnv1a(&player.mPosition, sizeof(player.mPosition), harness::kFnvBasis);
+            fprintf(mLog, "actor %u %u %016llx %.17g %.17g %.17g %.17g %.17g %.17g %.17g %.17g %.17g %.17g %.17g\n",
+                    mFrame - mGameStart, players, static_cast<unsigned long long>(position), player.mMoney,
+                    p.x, p.y, p.z, cab.x, cab.y, cab.z, at.x, at.y, at.z, player.mSpeed);
+        }
         hash = harness::Fnv1a(&player.mMoney, sizeof(player.mMoney), hash);
         hash = harness::Fnv1a(&player.mPositionCoords, sizeof(player.mPositionCoords), hash);
         hash = harness::Fnv1a(&player.mCabPos, sizeof(player.mCabPos), hash);

@@ -94,7 +94,7 @@ def test(exe, work, options):
         print("OK", selected)
         results[edition] = dict(maps=selected["maps"])
         if options.drive:
-            results[edition].update(drive(exe, root, edition, work, options.drive))
+            results[edition].update(drive(exe, root, edition, work, options.drive, options.trace_dir))
         subprocess.run([sys.executable, ROOT / "tools/import_game.py", edition,
                         "--verify", "--out", root / edition], check=True)
     if options.evidence:
@@ -108,17 +108,18 @@ def test(exe, work, options):
         (options.evidence / target).write_bytes(text.encode("ascii"))
 
 
-def drive(exe, root, edition, work, api):
+def drive(exe, root, edition, work, api, trace_dir):
     script = work / "drive.txt"
     script.write_text(DRIVE, encoding="ascii")
     settings = json.loads((HARNESS / "settings.json").read_text(encoding="utf8"))
     settings["graphics"]["display"].update(width=800, height=600)
     config = work / "settings.json"
     config.write_text(json.dumps(settings), encoding="utf8")
+    trace = ["--env", "REHT2_TRACE_PLAYERS=1"] if trace_dir else []
     subprocess.run([sys.executable, HARNESS / "run.py", "--name", edition, "--script", script,
                     "--exe", exe, "--game-dir", root, "--set-id", edition, "--runs-dir", work,
                     "--settings", config, "--api", api, "--env", "SDL_AUDIO_DRIVER=dummy",
-                    "--timeout", "240"], check=True)
+                    "--timeout", "240", *trace], check=True)
     log = (work / edition / "harness.log").read_text(encoding="utf8", errors="replace")
     states = re.findall(r"^state (\d+) players (\d+) rand \w+ hash (\w+)$", log, re.M)
     check("gameframes 80 " in log and [int(s[0]) for s in states] == list(range(81)), "incomplete drive")
@@ -126,6 +127,12 @@ def drive(exe, root, edition, work, api):
     check(len(list((work / edition).glob("*.png"))) == 4, "missing frames")
     profiles = list((work / edition / "profiles").glob("*/*.pl1"))
     check(len(profiles) == 1 and profiles[0].stat().st_size > 0, "missing isolated driver profile")
+    if trace_dir:
+        trace_dir.mkdir(exist_ok=True, parents=True)
+        with (trace_dir / (edition + "-" + api + ".log")).open("x", encoding="utf8") as out:
+            for line in log.splitlines():
+                if line.startswith(("actor ", "state ")):
+                    print(line, file=out)
     print("OK", edition, api, "states", len(states), "last", states[-1])
     return dict(frames=len(states)-1, players=int(states[-1][1]), state=states[-1][2])
 
@@ -135,6 +142,7 @@ if __name__ == "__main__":
     parser.add_argument("exe", type=Path)
     parser.add_argument("--originals", type=Path)
     parser.add_argument("--evidence", type=Path, help="каталог для обезличенной сводки")
+    parser.add_argument("--trace-dir", type=Path, help="новые локальные журналы участников для сравнения ОС")
     parser.add_argument("--graphics", action="store_true", help="проверить рейс с контекстом GLES2")
     parser.add_argument("--emulator", nargs=argparse.REMAINDER, default=[])
     parser.add_argument("--edition", action="append", default=[], choices=("steam", "gog", "cd"))
@@ -142,5 +150,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.drive and not args.edition:
         parser.error("--drive requires --edition")
+    if args.trace_dir and not args.drive:
+        parser.error("--trace-dir requires --drive")
     with tempfile.TemporaryDirectory(prefix="reHT2-") as directory:
         test(args.exe.resolve(), Path(directory), args)
