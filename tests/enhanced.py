@@ -37,7 +37,7 @@ def check(value, context):
 
 def test(exe, work, options):
     def run(*args, fail=None):
-        proc = subprocess.run([exe, *args], cwd=work, capture_output=True, timeout=30)
+        proc = subprocess.run([*options.emulator, exe, *args], cwd=work, capture_output=True, timeout=90)
         if fail is None:
             check(proc.returncode == 0, (args, proc.returncode, proc.stderr[-500:]))
         else:
@@ -50,6 +50,13 @@ def test(exe, work, options):
     check(b"harbor\t1.0\tbase" in listing and b"parcel\t1\tharbor@1.0" in listing, listing)
     demo = json.loads(run("--sets", sets, "--set", "harbor", "--headless"))
     check(demo["job"]["phase"] == "paid" and demo["job"]["received"] == 204, "delivery")
+    if options.graphics:
+        image = work / "harbor.bmp"
+        window = json.loads(run("--sets", sets, "--set", "harbor", "--capture", image))
+        check(window["job"] == demo["job"] and window["ticks"] == demo["ticks"], "different delivery")
+        check(window["graphics"].startswith("OpenGL ES") and window["frames"] > 1, "inactive renderer")
+        check(image.stat().st_size > 1024 and image.read_bytes()[:2] == b"BM", "capture")
+        print("OK", window["graphics"], window["frames"], "frames")
     run("--sets", sets, "--set", "harbor", "--overlay", "parcel", "--check-set", "--set-settings", cfg)
     layer = json.loads(run("--sets", sets, "--set-settings", cfg, "--headless"))
     check(layer["resources"]["overlays"] == ["parcel@1"] and layer["job"]["phase"] == "paid", "overlay")
@@ -101,6 +108,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("exe", type=Path)
     parser.add_argument("--originals", type=Path)
+    parser.add_argument("--graphics", action="store_true", help="проверить рейс с контекстом GLES2")
+    parser.add_argument("--emulator", nargs=argparse.REMAINDER, default=[])
     parser.add_argument("--edition", action="append", default=[], choices=("steam", "gog", "cd"))
     parser.add_argument("--drive", choices=("d3d11", "gl"), help="нужна сборка KING_TEST_HARNESS=ON")
     args = parser.parse_args()

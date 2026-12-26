@@ -773,7 +773,7 @@ int execute(const std::vector<std::string>& args,bool revisit) {
             return 0;
         } else throw std::invalid_argument("unknown trip argument");
     }
-#ifndef REHT2_GLES2
+#if !defined(REHT2_GLES2) && !defined(REHT2_SDL3)
     opts.headless = true;
 #endif
     adapters::Registry registry;
@@ -828,6 +828,10 @@ int execute(const std::vector<std::string>& args,bool revisit) {
     const auto provider=assets::drive_provider(*source,opts.resources);
     opts.provider=provider.get();
     auto catalog=provider->catalog();
+#ifdef REHT2_SDL3
+    // The full game handles installed editions. This front end drives native contracts.
+    if (!opts.contract() && !opts.headless) throw std::invalid_argument("use reht2 for an installed game or --headless for simulation");
+#endif
     if (opts.resources && !opts.contract()) {
         assets::Fingerprint key;
         key.word(catalog.dataset_id);
@@ -1012,7 +1016,7 @@ int execute(const std::vector<std::string>& args,bool revisit) {
             if (done) break;
         }
     }
-#ifdef REHT2_GLES2
+#if defined(REHT2_GLES2) || defined(REHT2_SDL3)
     else window(run);
 #endif
     if (run.sky) opts.weather.finish(opts.data,run.edition,*run.sky,run.sky_cursor);

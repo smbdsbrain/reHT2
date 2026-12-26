@@ -1,8 +1,13 @@
 #include <reht2/adapters/gles2.hpp>
 #include <reht2/presentation/headlights.hpp>
 
+#ifdef REHT2_SDL3
+#include <SDL3/SDL_video.h>
+#include <SDL3/SDL_opengles2.h>
+#else
 #include <SDL_video.h>
 #include <SDL_opengles2.h>
+#endif
 
 #include <algorithm>
 #include <cstddef>
