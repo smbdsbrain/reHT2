@@ -13,6 +13,31 @@ def check(ok, message):
         raise AssertionError(message)
 
 
+def transfer(program, root, runner, read, write):
+    """Write on A, advance on B, then compare and finish on C."""
+    command = [*runner, program, "--headless", "--sets", root, "--set", "harbor"]
+    if write:
+        check(len(read) <= 1 and not write.exists(), "use one input and a new output file")
+        command += ["--ticks", "400" if read else "700", "--run-save", write]
+    if len(read) > 1:
+        reference = read[0].read_bytes()
+        for path in read[1:]:
+            check(reference == path.read_bytes(), ("different journals", path))
+    for source in read or [None]:
+        cmd = command + (["--run-load", source] if source else [])
+        result = json.loads(subprocess.check_output(cmd, timeout=90))
+        job = result["job"]
+        if source:
+            check(result["resumed"] == (700 if write else 1100), "resume tick")
+        if write:
+            check(write.is_file() and job["phase"] == "driving" and
+                  job["tick"] == (1100 if read else 700), "new checkpoint")
+        else:
+            check(job["phase"] == "paid" and job["tick"] == 2267 and
+                  job["balance_micro"] == 3239174780, "paid after transfer")
+        print(job["tick"], job["phase"], job["balance_micro"])
+
+
 def verify(program, root, runner):
     with tempfile.TemporaryDirectory(prefix="reht2-set-") as tmp:
         cwd = Path(tmp)
@@ -106,7 +131,12 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("program", type=Path)
     p.add_argument("root", type=Path)
+    p.add_argument("--read", nargs="+", type=Path, default=[], help="input RHTU journals to compare and resume")
+    p.add_argument("--write", type=Path, help="new checkpoint at tick 700 or 1100")
     p.add_argument("--runner", nargs=argparse.REMAINDER, default=[])
     args = p.parse_args()
-    for data in verify(args.program.resolve(), args.root.resolve(), args.runner):
-        print(data["resources"], data["job"]["tick"], data["job"]["balance_micro"])
+    if args.read or args.write:
+        transfer(args.program.resolve(), args.root.resolve(), args.runner, args.read, args.write)
+    else:
+        for data in verify(args.program.resolve(), args.root.resolve(), args.runner):
+            print(data["resources"], data["job"]["tick"], data["job"]["balance_micro"])
