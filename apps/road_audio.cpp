@@ -177,6 +177,16 @@ void Run::audio_step(const model::TripInput& input) {
         ++pulses;
         force_peak=std::max(force_peak,unsigned(std::abs(pulse.force)));
     }
+    const auto motion=float(std::min(1.,std::abs(s.drive.speed_m_s)/12.));
+    vibration.slip=frame.spinning || frame.locked ? 1.f : 0.f;
+    vibration.off_road=(frame.measured ? frame.loose : s.surface>1) ? motion*.5f : 0.f;
+    vibration.roughness=0;
+    for (unsigned i=0;i<2;++i) {
+        const auto& wheel=s.wheels[i];
+        if (wheel.contact && before.wheels[i].contact)
+            vibration.roughness=std::max(vibration.roughness,
+                float(std::min(1.,std::abs(wheel.height-before.wheels[i].height)*10.)));
+    }
     if (!audible) return;
     frame.horn=equipment.horn(spec.mass_kg,s.horn,!cabin);
     if (movie && !movie->ready()) film_audio(frame,input);

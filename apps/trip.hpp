@@ -20,6 +20,7 @@
 #include <reht2/session/career_tape.hpp>
 #include <reht2/sim/roadside.hpp>
 #include <reht2/presentation/soundscape.hpp>
+#include <reht2/presentation/rumble.hpp>
 #include <reht2/ports/store.hpp>
 
 #include <filesystem>
@@ -285,6 +286,7 @@ struct Run {
         return options.visual_report || options.settings.display.extended() || (!options.headless && !options.lite);
     }
     reht2::presentation::RoadDisplay renderer{};
+    reht2::presentation::Vibration vibration{};
     reht2::presentation::Upload upload{};
     unsigned mirror_count=0,reflections=0;
     std::size_t rear_meshes=0;

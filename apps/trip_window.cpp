@@ -112,12 +112,25 @@ public:
         reset();
     }
     void stop() {
+        motors_={};
         if (motor_) SDL_HapticStopAll(motor_);
 #if SDL_VERSION_ATLEAST(2,0,9)
         if (pad_ && !motor_) SDL_GameControllerRumble(pad_,0,0,0);
 #endif
     }
     void feedback(const Run& run) {
+#if SDL_VERSION_ATLEAST(2,0,9)
+        if (pad_ && !motor_ && focused) {
+            const auto now=double(SDL_GetPerformanceCounter())*1000./double(SDL_GetPerformanceFrequency());
+            const auto gain=float(run.console.level(presentation::Channel::feedback))*.01f;
+            if (run.pulses!=last_ && run.pulse.ticks && gain>0)
+                motors_.impact(now,float(run.pulse.force)*.001f/gain,double(run.pulse.ticks)/model::hz);
+            last_=run.pulses;
+            if (auto v=motors_.update(now,run.vibration,gain))
+                SDL_GameControllerRumble(pad_,Uint16(v->low*65535),Uint16(v->high*65535),v->hold_ms);
+            return;
+        }
+#endif
         if (!focused || run.pulses==last_) return;
         last_=run.pulses;
         if (!run.pulse.ticks || !run.pulse.force) return;
@@ -136,12 +149,6 @@ public:
             else if (SDL_HapticUpdateEffect(motor_,effect_,&push)<0) return;
             if (effect_>=0) SDL_HapticRunEffect(motor_,effect_,1);
         }
-#if SDL_VERSION_ATLEAST(2,0,9)
-        else if (pad_) {
-            const auto peak=Uint16(std::abs(force)*65);
-            SDL_GameControllerRumble(pad_,force>0 ? peak : 0,force<0 ? peak : 0,ms);
-        }
-#endif
     }
     void reset() { stop(); arrows_=initial_; input_.focus(false); input_.focus(focused); }
 
@@ -171,7 +178,7 @@ public:
             pad.combined=SDL_GameControllerGetAxis(pad_,SDL_CONTROLLER_AXIS_RIGHTY);
             pad.reverse=SDL_GameControllerGetButton(pad_,SDL_CONTROLLER_BUTTON_B)!=0;
             pad.horn=SDL_GameControllerGetButton(pad_,SDL_CONTROLLER_BUTTON_A)!=0;
-            input_.controller(true,mapping_.read(pad,speed));
+            input_.controller(true,mapping_.gamepad(pad,speed));
         } else if (wheel_ && SDL_JoystickGetAttached(wheel_)) {
             session::Pad pad;
             pad.steering=SDL_JoystickGetAxis(wheel_,0);
@@ -214,6 +221,9 @@ private:
             else if (joy) SDL_JoystickClose(joy);
 #endif
         }
+#if SDL_VERSION_ATLEAST(2,0,18)
+        if (pad_ && SDL_GameControllerHasRumble(pad_)) return;
+#endif
         if (stick() && SDL_JoystickIsHaptic(stick())==1) {
             motor_=SDL_HapticOpenFromJoystick(stick());
             if (motor_ && !(SDL_HapticQuery(motor_)&SDL_HAPTIC_CONSTANT)) {
@@ -222,6 +232,7 @@ private:
             }
         }
     }
+    presentation::GamepadRumble motors_;
     bool rumble_=false;
     SDL_Haptic* motor_=nullptr;
     SDL_Joystick* wheel_=nullptr;

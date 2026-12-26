@@ -20,6 +20,7 @@ struct Mapping {
     Axis gas{-1,0,32767,0},brake{-1,0,32767,0},combined{-32768,0,32767,1000};
     bool single=false;
     model::TripInput read(Pad,double speed) const noexcept;
+    model::TripInput gamepad(Pad,double speed) const noexcept;
 };
 struct ArrowState {
     bool left=false,right=false,up=false,down=false,ctrl=false;
