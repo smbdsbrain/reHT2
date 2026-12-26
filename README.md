@@ -4,7 +4,49 @@
 
 [Матрица совместимости](https://smbdsbrain.github.io/reHT2/) · [Как помочь](CONTRIBUTING.md) · [План разработки](ROADMAP.md) · [WTFPL v2](LICENSE)
 
-## Что уже работает
+## Благодарность King of the Road: Enhanced
+
+**Спасибо Алексею Воронову (Voron295) и всем участникам [king_enhanced](https://github.com/Voron295/king_enhanced)** за восстановление игровой логики, развитие рендера, звука, управления и сети, документацию и инструменты тестирования. Благодаря их работе в reHT2 можно собирать и запускать полную игру из исходников. Основой полной сборки служит [их код](engine/) на ревизии [022f5929](https://github.com/Voron295/king_enhanced/tree/022f5929e473c33fcf4ccad50962f81fdac476bd).
+
+Восстановленный код и данные игры принадлежат Fulqrum Publishing. Условия нового кода Enhanced и его зависимостей приведены в [описании авторов](engine/README.md#лицензия), [MIT](engine/LICENSE) и [перечне сторонних компонентов](engine/THIRD_PARTY.md). WTFPL относится к собственному коду reHT2.
+
+## Полная игра
+
+Цель `reht2` собирает физику, транспорт, дорожную сеть, ИИ, экономику, меню и сетевой режим Enhanced вместе с выбором ресурсов reHT2. В дереве исходников уже есть SDL3, FreeType, ENet, шейдеры и другие необходимые компоненты. Второй репозиторий и установленная программа Enhanced для сборки не нужны. Для запуска полной игры понадобятся собственные данные. Для импорта используйте Python 3.9+. Если у вас остался сокращённый импорт без `kmjin.ini`, выберите новую папку назначения.
+
+### Windows x64
+
+```powershell
+python tools/import_game.py steam "путь к установке Steam" --out .local/full/steam
+cmake --preset enhanced-x64
+cmake --build --preset enhanced-x64 --parallel 8
+.\build\Windows\enhanced-x64\Release\reht2.exe --sets .local/full --set steam
+```
+
+Для x86 замените `enhanced-x64` на `enhanced-x86`. Нужны CMake 3.21+, Visual Studio 2022 с компонентами C++ и Windows SDK. Проверьте собранную программу через `ctest --preset enhanced-x64 --output-on-failure`.
+
+Чтобы при запуске выбрать игру или независимый рейс, откройте настройки. В следующий раз опустите `--choose-set`, чтобы использовать сохранённый выбор.
+
+```powershell
+.\build\Windows\enhanced-x64\Release\reht2.exe --sets sets --sets .local/full --choose-set --set-settings .local/active.cfg
+```
+
+### Linux
+
+```sh
+python3 tools/import_game.py gog "путь к установке GOG" --out .local/full/gog
+cmake --preset enhanced
+cmake --build --preset enhanced --parallel 8
+./build/Linux/enhanced/reht2 --sets .local/full --set gog
+```
+
+Для оконного режима в Linux нужны системные библиотеки разработки для SDL3 и OpenGL. [Инструкция по сборке и проверке](docs/ENHANCED.md) описывает параметры запуска, профили и границы режимов. Для демонстрационного рейса, ARM и минимальной сборки без графического устройства см. [быстрый старт](#быстрый-старт).
+
+### Как различать режимы
+
+При выборе Steam, GOG или CD программа `reht2` запускает игровую логику Enhanced с отдельным профилем. Для Steam и GOG проверены выход из меню на дорогу и управление. Запуск полной игры с русского CD 8.0 ещё не проверен. Набор `harbor` и режим `--headless` используют переносимую симуляцию reHT2. Сохранения этих двух режимов различаются. Для автоматического рейса без оригинала в той же сборке выполните `reht2 --sets sets --set harbor --pilot`, указав путь к программе.
+
+## Что уже работает в переносимой симуляции
 
 **Свободная поездка** доступна на Windows и Linux. В меню можно выбрать машину, настроить управление и погоду.
 
@@ -94,4 +136,4 @@ python tools/play.py steam --career --tables TABLES --from-save SAVE.pl1
 
 [Сообщить о расхождении](https://github.com/smbdsbrain/reHT2/issues/new?template=observation.md) · [Подключение данных](docs/PUBLISHING.md) · [Справочник команд](docs/GUIDE.md) · [Архитектура](ARCHITECTURE.md) · [Происхождение материалов](PROVENANCE.md)
 
-Собственный код reHT2 распространяется по [WTFPL v2](LICENSE). Для [перенесённых компонентов king_enhanced](docs/ENHANCED.md) сохранены [условия MIT](packaging/NOTICE.txt). Данные оригинальной игры в поставку не входят.
+Собственный код reHT2 распространяется по [WTFPL v2](LICENSE). Для [адаптаций в переносимом профиле](docs/ENHANCED.md) сохранены [условия MIT](packaging/NOTICE.txt). У полной сборки остаются [отдельные условия](engine/README.md#лицензия). Данные оригинальной игры в поставку не входят.
