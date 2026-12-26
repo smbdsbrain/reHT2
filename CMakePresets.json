@@ -169,9 +169,12 @@
     }
   ],
   "testPresets": [
-    { "name": "enhanced", "configurePreset": "enhanced", "configuration": "Release" },
-    { "name": "enhanced-x64", "configurePreset": "enhanced-x64", "configuration": "Release" },
-    { "name": "enhanced-x86", "configurePreset": "enhanced-x86", "configuration": "Release" },
+    { "name": "enhanced", "configurePreset": "enhanced", "configuration": "Release",
+      "filter": { "include": { "name": "^enhanced[.]" } }, "execution": { "noTestsAction": "error" } },
+    { "name": "enhanced-x64", "inherits": "enhanced", "configurePreset": "enhanced-x64" },
+    { "name": "enhanced-x86", "inherits": "enhanced", "configurePreset": "enhanced-x86" },
+    { "name": "enhanced-armhf", "inherits": "enhanced", "configurePreset": "enhanced-armhf" },
+    { "name": "enhanced-arm64", "inherits": "enhanced", "configurePreset": "enhanced-arm64" },
     { "name": "gles", "configurePreset": "gles", "inherits": "headless" },
     { "name": "gles-x86", "configurePreset": "gles-x86", "inherits": "headless" },
     { "name": "gles-x64", "configurePreset": "gles-x64", "inherits": "headless" },
