@@ -156,7 +156,11 @@ def run(args):
     failure = None
     code = None
     with open(os.path.join(out, 'stderr.txt'), 'wb') as err:
-        proc = subprocess.Popen([exe], cwd=game, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=err)
+        command = [exe]
+        if args.set_id:
+            command += ['--sets', game, '--set', args.set_id, '--profile', os.path.join(out, 'profiles')]
+        proc = subprocess.Popen(command, cwd=out if args.set_id else game, env=env,
+                                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=err)
         try:
             code = proc.wait(timeout=args.timeout)
         except subprocess.TimeoutExpired:
@@ -206,6 +210,7 @@ def make_parser():
     p.add_argument('--timeout', default=300, type=int, help='секунд на прогон')
     p.add_argument('--exe', default=DEFAULT_EXE)
     p.add_argument('--game-dir', default=DEFAULT_GAME)
+    p.add_argument('--set-id', help='выбор reHT2 по ID, --game-dir указывает на корень наборов')
     p.add_argument('--ini', default=DEFAULT_INI, help='truck.ini, от которого строится ini прогона; по умолчанию - зафиксированный tools/harness/truck.ini, чтобы эталон не зависел от настроек игры')
     p.add_argument('--settings', default=DEFAULT_SETTINGS, help='settings.json, от которого строятся настройки прогона; по умолчанию - зафиксированный tools/harness/settings.json')
     p.add_argument('--dev', help='папка с файлами config/dev/*.json прогона (headlights.json, weather.json, shadows.json и т.п.); без неё - умолчания игры')

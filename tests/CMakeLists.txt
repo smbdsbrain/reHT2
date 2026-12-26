@@ -4,6 +4,14 @@ function(reht2_test name)
     add_test(NAME ${name} COMMAND test_${name})
 endfunction()
 
+if(REHT2_ENHANCED)
+    find_package(Python3 COMPONENTS Interpreter QUIET)
+    if(Python3_Interpreter_FOUND)
+        add_test(NAME enhanced.selection COMMAND "${Python3_EXECUTABLE}"
+            "${CMAKE_CURRENT_SOURCE_DIR}/enhanced.py" "$<TARGET_FILE:reht2>")
+    endif()
+endif()
+
 reht2_test(reader reht2_base)
 reht2_test(memory reht2_memory)
 reht2_test(session reht2_session reht2_memory)

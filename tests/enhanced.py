@@ -1,0 +1,110 @@
+"""Проверка общей точки входа. Прогоны с данными игрока включаются явно."""
+import argparse
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+HARNESS = ROOT / "engine/tools/harness"
+DRIVE = """20 key Escape
+40 key Escape
+60 key Escape
+80 key Escape
+100 key Escape
+120 key Escape
+140 key Escape
+160 key Escape
+190 shot menu
+200 key Return
+250 shot start
+260 click 400 140
+g5 shot world
+g10 keydown Up
+g64 keyup Up
+g70 shot driving
+g80 quit
+16000 quit
+"""
+
+
+def check(value, context):
+    if not value:
+        raise RuntimeError(context)
+
+
+def test(exe, work, options):
+    def run(*args, fail=None):
+        proc = subprocess.run([exe, *args], cwd=work, capture_output=True, timeout=30)
+        if fail is None:
+            check(proc.returncode == 0, (args, proc.returncode, proc.stderr[-500:]))
+        else:
+            check(proc.returncode != 0 and fail in proc.stderr, (args, proc.stderr))
+        return proc.stdout
+
+    sets = ROOT / "sets"
+    cfg = work / "choice.cfg"
+    listing = run("--sets", sets, "--list-sets")
+    check(b"harbor\t1.0\tbase" in listing and b"parcel\t1\tharbor@1.0" in listing, listing)
+    demo = json.loads(run("--sets", sets, "--set", "harbor", "--headless"))
+    check(demo["job"]["phase"] == "paid" and demo["job"]["received"] == 204, "delivery")
+    run("--sets", sets, "--set", "harbor", "--overlay", "parcel", "--check-set", "--set-settings", cfg)
+    layer = json.loads(run("--sets", sets, "--set-settings", cfg, "--headless"))
+    check(layer["resources"]["overlays"] == ["parcel@1"] and layer["job"]["phase"] == "paid", "overlay")
+    run("--sets", sets, "--overlay", "parcel", "--check-set", fail=b"missing base")
+    broken = work / "missing/steam"
+    broken.mkdir(parents=True)
+    (broken / "set.tsv").write_text("reht2-set\t1\nengine\t1\nid\tsteam\nversion\t1\nprovider\tsteam\n", encoding="utf8")
+    run("--sets", broken.parent, "--set", "steam", "--check-set", "--profile", work / "profiles", fail=b"missing")
+    print("OK harbor, parcel, settings, missing inputs")
+
+    if options.edition:
+        check(options.originals, "--edition requires --originals DIR")
+    for edition in options.edition:
+        root = options.originals.resolve()
+        profile = work / "profiles"
+        request = ["--sets", sets, "--sets", root, "--profile", profile, "--set-settings", cfg, "--check-set"]
+        selected = json.loads(run(*request, "--set", edition))
+        check(selected["set"] == edition + "@1" and selected["maps"] > 0, selected)
+        check(selected == json.loads(run(*request)), "saved selection")
+        check(len(list(profile.glob(edition + "@1-*/kmjin.ini"))) == 1, "profile")
+        run("--sets", root, "--profile", root / edition, "--set", edition, "--check-set", fail=b"profile inside")
+        print("OK", selected)
+        if options.drive:
+            drive(exe, root, edition, work, options.drive)
+        subprocess.run([sys.executable, ROOT / "tools/import_game.py", edition,
+                        "--verify", "--out", root / edition], check=True)
+
+
+def drive(exe, root, edition, work, api):
+    script = work / "drive.txt"
+    script.write_text(DRIVE, encoding="ascii")
+    settings = json.loads((HARNESS / "settings.json").read_text(encoding="utf8"))
+    settings["graphics"]["display"].update(width=800, height=600)
+    config = work / "settings.json"
+    config.write_text(json.dumps(settings), encoding="utf8")
+    subprocess.run([sys.executable, HARNESS / "run.py", "--name", edition, "--script", script,
+                    "--exe", exe, "--game-dir", root, "--set-id", edition, "--runs-dir", work,
+                    "--settings", config, "--api", api, "--env", "SDL_AUDIO_DRIVER=dummy",
+                    "--timeout", "240"], check=True)
+    log = (work / edition / "harness.log").read_text(encoding="utf8", errors="replace")
+    states = re.findall(r"^state (\d+) players (\d+) rand \w+ hash (\w+)$", log, re.M)
+    check("gameframes 80 " in log and [int(s[0]) for s in states] == list(range(81)), "incomplete drive")
+    check(all(int(s[1]) > 1 for s in states) and len({s[2] for s in states}) > 1, "empty world")
+    check(len(list((work / edition).glob("*.png"))) == 4, "missing frames")
+    print("OK", edition, api, "states", len(states), "last", states[-1])
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("exe", type=Path)
+    parser.add_argument("--originals", type=Path)
+    parser.add_argument("--edition", action="append", default=[], choices=("steam", "gog", "cd"))
+    parser.add_argument("--drive", choices=("d3d11", "gl"), help="нужна сборка KING_TEST_HARNESS=ON")
+    args = parser.parse_args()
+    if args.drive and not args.edition:
+        parser.error("--drive requires --edition")
+    with tempfile.TemporaryDirectory(prefix="reHT2-") as directory:
+        test(args.exe.resolve(), Path(directory), args)
