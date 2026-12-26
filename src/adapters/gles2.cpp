@@ -2,6 +2,10 @@
 #include <reht2/presentation/headlights.hpp>
 
 #ifdef REHT2_SDL3
+// Use the Khronos headers shipped with SDL3, including in cross sysroots without GLES development files.
+#ifndef SDL_USE_BUILTIN_OPENGL_DEFINITIONS
+#define SDL_USE_BUILTIN_OPENGL_DEFINITIONS 1
+#endif
 #include <SDL3/SDL_video.h>
 #include <SDL3/SDL_opengles2.h>
 #else
