@@ -20,9 +20,10 @@ def verify(program, root, runner):
         for name in ("harbor", "parcel"):
             shutil.copytree(root / name, packs / name)
 
-        def run(*options, error=""):
+        def run(*options, error="", answers=None):
             proc = subprocess.run([*runner, program, "--headless", "--sets", "packs", *options],
-                                  cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60)
+                                  cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60,
+                                  input=answers)
             info = proc.stderr.decode("utf8", errors="replace")
             if error:
                 check(proc.returncode in (1, 2) and error in info, (options, proc.returncode, info))
@@ -30,6 +31,8 @@ def verify(program, root, runner):
             check(proc.returncode == 0, (options, proc.returncode, info))
             if "--list-sets" in options:
                 return proc.stdout.decode().splitlines()
+            if answers is not None and not proc.stdout:
+                return None
             return json.loads(proc.stdout)
 
         check(run("--list-sets") == ["harbor\t1.0\tbase", "parcel\t1\tharbor@1.0"], "registry")
@@ -51,6 +54,14 @@ def verify(program, root, runner):
         new = run(*patch, *config)
         check(new["job"]["received"] == 850 and new["job"]["credit_micro"] != job["credit_micro"], new)
         run(*config, "--run-load", "leg.rhtu", error="incompatible journey journal")
+        # A cancelled or invalid dialog must not replace the previous settings.
+        dialog = ("--choose-set", *config, "--ticks", "80")
+        check(run(*dialog, answers=b"1\n0\n") is None, "cancel")
+        run(*dialog, answers=b"9\n", error="invalid resource choice")
+        check(run(*config, "--ticks", "80")["resources"] == new["resources"], "modified on cancel")
+        check(run(*dialog, answers=b"1\n1\n")["resources"] == first["resources"], "select base")
+        check(run(*config, "--ticks", "80")["resources"] == first["resources"], "selection persistence")
+        check(run(*dialog, answers=b"1\n2\n")["resources"] == new["resources"], "select overlay")
         run(*base, "--set-settings", "packs/parcel/config", "--ticks", "2", error="output_inside_installation")
         menu = run(*base, "--menu-input", "WAIT,ENTER,ENTER", "--menu", "--ticks", "90")
         check(menu["speed"] > 0, menu)

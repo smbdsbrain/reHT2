@@ -1,6 +1,7 @@
 #include "projector.hpp"
 #include "view.hpp"
 #include "station.hpp"
+#include "selection.hpp"
 
 #include <reht2/adapters/directory.hpp>
 #include <reht2/adapters/sets.hpp>
@@ -477,7 +478,7 @@ int execute(const std::vector<std::string>& args,bool revisit) {
     std::vector<fs::path> roots;
     adapters::Selection choice;
     fs::path settings;
-    bool list=false;
+    bool list=false, choose=false;
     for (std::size_t i = 1; i < args.size(); ++i) {
         const auto& arg = args[i];
         auto next = [&]() -> const std::string& {
@@ -499,6 +500,7 @@ int execute(const std::vector<std::string>& args,bool revisit) {
         else if (arg=="--overlay") choice.overlays.push_back(next());
         else if (arg=="--set-settings") settings=fs::u8path(next());
         else if (arg=="--list-sets") list=true;
+        else if (arg=="--choose-set") choose=true;
         else if (arg=="--world") opts.world=true;
         else if (arg=="--menu") opts.menu=true;
         else if (arg=="--fonts") opts.fonts=true;
@@ -732,7 +734,8 @@ int execute(const std::vector<std::string>& args,bool revisit) {
         else if (arg == "--help") {
             std::cout << "reht2_trip --data ROOT [--headless | --check-graphics] [--route drive|shuttle|wall|drop]\n"
                          "reht2_trip --sets DIR [--sets DIR ...] --list-sets | --set ID [--overlay ID ...] [--set-settings FILE]\n"
-                         "  Use --set-settings FILE without --set to reopen the previous selection.\n"
+                         "  --choose-set [--set-settings FILE] opens resource settings.\n"
+                         "  Use --set-settings FILE alone to reopen the previous selection.\n"
                          "  --menu --career GATE --tables DIR --supply FILE [--run-save FILE] opens a playable career.\n"
                          "  [--sound-profile RHTA] [--sound-at TICK command] [--track PCM.wav ...] [--audio-panel]\n"
                          "  Ctrl+F6 sound, Ctrl+F7 previous, Ctrl+F8 play/pause, Ctrl+F9 next. Keys master/engine/skid/player/force=N (0..100).\n"
@@ -773,9 +776,11 @@ int execute(const std::vector<std::string>& args,bool revisit) {
 #endif
     adapters::Registry registry;
     adapters::Mounted mounted;
-    const bool remember=!settings.empty() && !choice.id.empty();
-    if (list || !roots.empty() || !choice.id.empty() || !settings.empty() || !choice.overlays.empty()) {
+    const bool remember=!settings.empty() && (!choice.id.empty() || choose);
+    if (list || choose || !roots.empty() || !choice.id.empty() || !settings.empty() || !choice.overlays.empty()) {
         if (!opts.data.empty()) throw std::invalid_argument("choose --data or --sets");
+        if (choose && (list || !choice.id.empty() || !choice.overlays.empty()))
+            throw std::invalid_argument("choose --choose-set or an explicit selection");
         if (roots.empty()) roots.emplace_back("sets");
         registry=adapters::discover(roots);
         for (const auto& issue:registry.problems) std::cerr << "Resource set: " << issue << '\n';
@@ -785,6 +790,11 @@ int execute(const std::vector<std::string>& args,bool revisit) {
                 std::cout << m.id << '\t' << m.version << '\t' << (m.base.empty() ? "base" : m.base) << '\n';
             }
             return registry.problems.empty() ? 0 : 1;
+        }
+        if (choose && !(revisit && remember)) {
+            const auto selected=choose_set(registry,opts.headless);
+            if (!selected) return 0;
+            choice=*selected;
         }
         if (choice.id.empty()) {
             if (settings.empty() || !choice.overlays.empty()) throw std::invalid_argument("select a base with --set ID");
