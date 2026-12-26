@@ -1,5 +1,6 @@
 #include "check.hpp"
 #include <reht2/adapters/sets.hpp>
+#include <reht2/assets/provider.hpp>
 #include <chrono>
 #include <fstream>
 #include <stdexcept>
@@ -22,7 +23,26 @@ template<class F> void reject(F f,const std::string& reason) {
     CHECK(false);
 }
 }
-int main() {
+int main(int argc,char** argv) {
+    if (argc==2) {
+        const auto registry=adapters::discover({fs::u8path(argv[1])});
+        auto base=adapters::mount(registry,{"harbor",{}});
+        auto provider=assets::drive_provider(*base.store,&base.resources);
+        const auto catalog=provider->catalog();
+        CHECK(catalog.vehicles.size()==1 && catalog.vehicles[0].mass_kg==2400);
+        const auto* job=provider->contract();
+        CHECK(job && job->road.length()==240000 && job->road.receiver->destination=="CAPE");
+        CHECK(provider->ui.font && provider->ui.font->valid());
+        CHECK(!std::get<model::RoadBank>(provider->sounds())[0].pcm.empty());
+        auto stream=provider->stream(catalog);
+        auto frame=std::get<assets::WorldFrame>(stream->load("Spit",{}));
+        CHECK(frame.road->cells.front().name=="Spit" && frame.triangles>100);
+        auto patch=adapters::mount(registry,{"harbor",{"parcel"}});
+        CHECK(assets::drive_provider(*patch.store,&patch.resources)->contract()->product.unit_kg==10);
+        base.resources.contents["vehicles"]="bad";
+        reject([&]{(void)assets::drive_provider(*base.store,&base.resources);},"field_count");
+        return 0;
+    }
     Temp tmp;
     const auto root=tmp.path/"sets";
     const auto first=root/"unrelated-name";

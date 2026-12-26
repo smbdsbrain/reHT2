@@ -52,12 +52,13 @@ target_link_libraries(reht2_model INTERFACE reht2_base)
 add_library(reht2_formats STATIC src/formats/ini.cpp src/formats/font.cpp src/formats/tech.cpp src/formats/way.cpp src/formats/supply.cpp src/formats/goods.cpp src/formats/variants.cpp src/formats/dealers.cpp
     src/formats/wheels.cpp src/formats/b3d.cpp src/formats/res.cpp src/formats/overlay.cpp src/formats/texture.cpp src/formats/wave.cpp src/formats/messages.cpp src/formats/station.cpp)
 target_link_libraries(reht2_formats PUBLIC reht2_base)
+target_sources(reht2_formats PRIVATE src/formats/rows.cpp)
 
 add_library(reht2_assets STATIC src/assets/weather.cpp src/assets/variants.cpp src/assets/dealers.cpp src/assets/parking.cpp src/assets/roadside.cpp src/assets/goods.cpp src/assets/catalog.cpp src/assets/connectivity.cpp src/assets/itinerary.cpp
     src/assets/wheels.cpp src/assets/circuit.cpp src/assets/sport.cpp src/assets/station.cpp src/assets/oil.cpp src/assets/warehouse.cpp src/assets/fences.cpp src/assets/roadworks.cpp src/assets/map.cpp
     src/assets/mesh.cpp src/assets/scene.cpp src/assets/atlas.cpp src/assets/terrain.cpp src/assets/roam.cpp src/assets/trail.cpp src/assets/passage.cpp src/assets/sound.cpp)
 target_link_libraries(reht2_assets PUBLIC reht2_formats reht2_model reht2_ports)
-target_sources(reht2_assets PRIVATE src/assets/resource_set.cpp)
+target_sources(reht2_assets PRIVATE src/assets/resource_set.cpp src/assets/provider.cpp src/assets/native.cpp)
 
 add_library(reht2_presentation STATIC src/presentation/view.cpp src/presentation/display.cpp src/presentation/mixer.cpp src/presentation/soundscape.cpp src/presentation/deck.cpp
     src/presentation/truck.cpp src/presentation/truck_card.cpp src/presentation/road_hud.cpp src/presentation/chart.cpp src/presentation/hud.cpp src/presentation/map.cpp src/presentation/pager.cpp)
@@ -106,6 +107,16 @@ if(REHT2_GLES2)
 endif()
 if(REHT2_PACKAGE)
     include(cmake/Package.cmake)
+else()
+    install(TARGETS reht2_trip RUNTIME DESTINATION bin COMPONENT Engine)
+    install(FILES LICENSE DESTINATION . COMPONENT Engine)
+endif()
+if(EXISTS "${PROJECT_SOURCE_DIR}/sets/harbor/set.tsv")
+    install(FILES sets/LICENSE DESTINATION sets COMPONENT Demo EXCLUDE_FROM_ALL)
+    foreach(file IN ITEMS boxes dash freight motor palette road run set text truck type)
+        install(FILES sets/harbor/${file}.tsv DESTINATION sets/harbor COMPONENT Demo EXCLUDE_FROM_ALL)
+    endforeach()
+    install(FILES sets/parcel/set.tsv sets/parcel/parcels.tsv DESTINATION sets/parcel COMPONENT Demo EXCLUDE_FROM_ALL)
 endif()
 
 cmake_language(DEFER CALL include cmake/CheckCore.cmake)

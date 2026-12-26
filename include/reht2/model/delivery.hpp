@@ -39,6 +39,7 @@ struct ReceivingArea {
     double half_x = 0, half_y = 0, half_z = 2;
     std::uint32_t store = 0;
     std::uint64_t map_key = 0;
+    std::string destination{}; // Explicit named dock, independent of numbered warehouse codes.
 };
 
 struct Itinerary {

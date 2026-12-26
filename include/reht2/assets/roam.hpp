@@ -21,7 +21,14 @@ base::Result<model::Trail> trail(const Catalog&,const std::string& from,const st
 base::Result<model::RoadChart> chart(const Catalog&);
 std::string event_key(unsigned);
 Selection appearance(const model::TripState&,unsigned level,unsigned minimum);
-class WorldStream {
+class WorldSource {
+public:
+    virtual ~WorldSource()=default;
+    virtual base::Result<WorldFrame> load(const std::string& room,WorldOptions)=0;
+    virtual std::size_t reads() const noexcept=0;
+    virtual std::size_t drops() const noexcept=0;
+};
+class WorldStream final : public WorldSource {
     struct Module {
         Library book;
         Package pack;
@@ -38,8 +45,8 @@ class WorldStream {
 public:
     // The catalog and store must outlive the stream. Room addresses stay stable.
     WorldStream(const ports::IReadStore&,const Catalog&);
-    base::Result<WorldFrame> load(const std::string& room,WorldOptions);
-    std::size_t reads() const noexcept { return reads_; }
-    std::size_t drops() const noexcept { return drops_; }
+    base::Result<WorldFrame> load(const std::string& room,WorldOptions) override;
+    std::size_t reads() const noexcept override { return reads_; }
+    std::size_t drops() const noexcept override { return drops_; }
 };
 } // namespace reht2::assets

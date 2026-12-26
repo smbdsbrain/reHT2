@@ -62,7 +62,12 @@ std::string player_line(const PlayerCommand& c) {
 
 base::Result<Delivery> Delivery::create(Order order, Itinerary road, VehicleSpec vehicle,Start start_mode) {
     auto error = [](const char* reason) { return base::Diagnostic{"courier-v1",0,"order",reason}; };
-    if (order.from==order.to || !depot(order.from) || !depot(order.to) ||
+    const bool named=road.receiver && !road.receiver->destination.empty();
+    const auto valid_stop=[named](const std::string& key) {
+        return named ? !key.empty() && key.size()<=48 &&
+            key.find_first_not_of("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_-")==key.npos : depot(key);
+    };
+    if (order.from==order.to || !valid_stop(order.from) || !valid_stop(order.to) ||
         order.from!=road.from || order.to!=road.to || order.closed!=road.closed ||
         order.closed.size()>64 || order.closed.find_first_not_of("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_")!=order.closed.npos)
         return error("invalid_order");
@@ -87,10 +92,14 @@ base::Result<Delivery> Delivery::create(Order order, Itinerary road, VehicleSpec
     const double priced_m = bill && bill->contract_mm ? bill->contract_mm/1000. :
                             road.metres!=0 ? road.metres : road.length()/1000.;
     if (bill) {
-        std::uint32_t id=0;
-        for (char digit:order.to) id=id*10+static_cast<unsigned>(digit-'0');
-        if (!road.receiver || id%100 || road.receiver->store!=id)
-            return error("wrong_receiver");
+        if (!road.receiver) return error("wrong_receiver");
+        if (named) {
+            if (road.receiver->destination!=order.to || road.receiver->store) return error("wrong_receiver");
+        } else {
+            std::uint32_t id=0;
+            for (char digit:order.to) id=id*10+static_cast<unsigned>(digit-'0');
+            if (id%100 || road.receiver->store!=id) return error("wrong_receiver");
+        }
         const auto& area=*road.receiver;
         if (!(area.half_x>0 && area.half_x<=100 && area.half_y>0 && area.half_y<=100 &&
               area.half_z>0 && area.half_z<=10 && std::abs(area.c*area.c+area.s*area.s-1)<.00001))
