@@ -26,3 +26,5 @@ coverage/evidence/radar-*.json text eol=lf
 coverage/evidence/condition-*.json text eol=lf
 coverage/evidence/source-*.json text eol=lf
 coverage/evidence/travel-*.json text eol=lf
+# Preserve upstream bytes and generated shader stamps on every platform.
+engine/** -text
