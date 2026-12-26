@@ -71,6 +71,19 @@
       }
     },
     {
+      "name": "headless-arm64",
+      "inherits": "headless",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      },
+      "toolchainFile": "${sourceDir}/cmake/toolchains/linux-arm64.cmake",
+      "cacheVariables": {
+        "REHT2_EXPECT_POINTER_SIZE": "8"
+      }
+    },
+    {
       "name": "gles",
       "inherits": "headless",
       "cacheVariables": { "REHT2_GLES2": "ON" }
@@ -138,6 +151,11 @@
       "name": "headless-armhf",
       "configurePreset": "headless-armhf",
       "configuration": "Release"
+    },
+    {
+      "name": "headless-arm64",
+      "configurePreset": "headless-arm64",
+      "configuration": "Release"
     }
   ],
   "testPresets": [
@@ -182,6 +200,12 @@
     {
       "name": "headless-armhf",
       "configurePreset": "headless-armhf",
+      "configuration": "Release",
+      "inherits": "headless"
+    },
+    {
+      "name": "headless-arm64",
+      "configurePreset": "headless-arm64",
       "configuration": "Release",
       "inherits": "headless"
     }

@@ -32,6 +32,7 @@ jobs:
           - { os: ubuntu-24.04, preset: headless-debug }
           - { os: ubuntu-24.04, preset: headless-sanitize }
           - { os: ubuntu-24.04, preset: headless-armhf }
+          - { os: ubuntu-24.04, preset: headless-arm64 }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,6 +42,11 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends g++-arm-linux-gnueabihf qemu-user-static
+      - name: Install AArch64 compiler and emulator
+        if: matrix.preset == 'headless-arm64'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends g++-aarch64-linux-gnu qemu-user-static
       - name: Configure
         run: cmake --preset ${{ matrix.preset }}
       - name: Compile
@@ -63,6 +69,9 @@ jobs:
       - name: Record synthetic replay on emulated ARM
         if: matrix.preset == 'headless-armhf'
         run: python3 tests/drive_traces.py record build/Linux/headless-armhf/reht2_replay build/trace --runner qemu-arm-static -L /usr/arm-linux-gnueabihf
+      - name: Record synthetic replay on emulated ARM64
+        if: matrix.preset == 'headless-arm64'
+        run: python3 tests/drive_traces.py record build/Linux/headless-arm64/reht2_replay build/trace --runner qemu-aarch64-static -L /usr/aarch64-linux-gnu
       - uses: actions/upload-artifact@v4
         if: matrix.preset != 'headless-debug' && matrix.preset != 'headless-sanitize'
         with:
@@ -125,4 +134,4 @@ jobs:
         run: >-
           python3 tests/drive_traces.py compare
           traces/trace-headless traces/trace-headless-x86
-          traces/trace-headless-x64 traces/trace-headless-armhf
+          traces/trace-headless-x64 traces/trace-headless-armhf traces/trace-headless-arm64

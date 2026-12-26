@@ -1,0 +1,10 @@
+set(CMAKE_SYSTEM_NAME Linux)
+set(CMAKE_SYSTEM_PROCESSOR aarch64)
+set(CMAKE_CXX_COMPILER aarch64-linux-gnu-g++)
+
+if(NOT CMAKE_CROSSCOMPILING_EMULATOR)
+    find_program(REHT2_QEMU_ARM64 NAMES qemu-aarch64 qemu-aarch64-static)
+    if(REHT2_QEMU_ARM64)
+        set(CMAKE_CROSSCOMPILING_EMULATOR "${REHT2_QEMU_ARM64};-L;/usr/aarch64-linux-gnu")
+    endif()
+endif()
