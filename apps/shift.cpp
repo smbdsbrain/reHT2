@@ -94,8 +94,8 @@ void Journey::setup(const ports::IReadStore& source,const Options& opts,const st
     book.reset();
     book_key=0;
     if (config.stations && !sites) sites=delivery_io::load_stations(source,catalog,config.prices,config.stock);
-    inputs={catalog.dataset_id,edition,0,delivery_io::table_key(goods)};
-    diary.start(checked(assets::road_survey(catalog)));
+    inputs={catalog.dataset_id,edition,0,opts.contract() ? edition : delivery_io::table_key(goods)};
+    diary.start(opts.contract() ? opts.contract()->survey : checked(assets::road_survey(catalog)));
     chart.reset();
     if (!config.map_load.empty()) {
         const auto bytes=adapters::read_file(config.map_load,session::map_save_limit);

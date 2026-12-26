@@ -788,7 +788,9 @@ void window(Run& run) {
         }
         const auto& s = run.session.state();
         if (!run.frames || (s.events & model::crossed) || s.drive.tick%120 == 1) {
-            const auto title = std::string("reHT2   /   ") + (run.world ? run.world->history.back() : s.region ? "BF00" : "BE09") +
+            const auto& caption=opts.provider->ui.title;
+            const auto title = std::string("reHT2   /   ") + (caption.empty() ? "" : caption+"   /   ") +
+                (run.world ? run.world->history.back() : s.region ? "BF00" : "BE09") +
                 (opts.replay ? "     Replay    " : opts.bound_keys() ? "     F1 / Controls    " : "     Arrows / WASD    Ctrl+Up kickdown    H horn    ") +
                 "V camera    Ctrl+F6 audio    R reset    Esc exit";
             SDL_SetWindowTitle(win.native(),title.c_str());

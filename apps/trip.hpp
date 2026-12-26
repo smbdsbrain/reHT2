@@ -2,7 +2,7 @@
 
 #include "weather.hpp"
 #include "trip_diary.hpp"
-#include <reht2/assets/roam.hpp>
+#include <reht2/assets/provider.hpp>
 #include <reht2/sim/roam.hpp>
 #include <reht2/presentation/chart.hpp>
 #include <reht2/presentation/hud.hpp>
@@ -72,6 +72,9 @@ struct Freight : Leg {
 };
 
 struct Options {
+    const reht2::assets::DriveProvider* provider=nullptr;
+    const reht2::assets::ResourceSet* resources=nullptr;
+    const reht2::assets::Contract* contract() const { return provider ? provider->contract() : nullptr; }
     Freight freight{};
     bool menu=false,fonts=false,visual_report=false;
     std::optional<bool> english,euro;
@@ -162,6 +165,7 @@ struct Career {
                 std::int64_t amount=0,unsigned retained=0);
 };
 struct Journey {
+    const reht2::assets::DriveProvider* provider=nullptr;
     RoadDiary diary;
     std::unique_ptr<Career> career;
     std::optional<reht2::session::CareerTape> archive;
@@ -257,7 +261,7 @@ struct Journey {
     void compose(reht2::model::Scene&);
     void display(reht2::presentation::TruckFrame&,const reht2::model::Scene&,float aspect);
     void report_job(std::ostream&) const;
-    std::unique_ptr<reht2::assets::WorldStream> stream;
+    std::unique_ptr<reht2::assets::WorldSource> stream;
     reht2::assets::WorldFrame frame;
     reht2::assets::WorldOptions profile;
     reht2::model::Trail path;

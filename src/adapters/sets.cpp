@@ -9,6 +9,17 @@
 namespace reht2::adapters {
 namespace fs=std::filesystem;
 namespace {
+// A native course is decoded exclusively from its declared categories.
+// Fail on even an optional legacy lookup after mounting, including in menus.
+class ClosedStore final : public ports::IReadStore {
+public:
+    const ports::ResourceIndex& index() const noexcept override { return empty_; }
+    std::unique_ptr<ports::IByteSource> open(std::string_view path) const override {
+        throw base::Diagnostic{std::string(path),0,"native","undeclared_lookup"};
+    }
+private:
+    ports::ResourceIndex empty_;
+};
 std::unique_ptr<ports::IReadStore> open(const Installation& entry) {
     auto store=open_directory(entry.root);
     if (const auto* d=std::get_if<base::Diagnostic>(&store)) throw *d;
@@ -67,6 +78,7 @@ Mounted mount(const Registry& r,const Selection& s) {
         overlays.push_back({overlay.manifest,*stores.back()});
     }
     result.resources=assets::resolve({entry.manifest,*result.store},overlays);
+    if (result.resources.independent()) result.store=std::make_unique<ClosedStore>();
     return result;
 }
 

@@ -27,6 +27,7 @@ int main(int argc,char** argv) {
     if (argc==2) {
         const auto registry=adapters::discover({fs::u8path(argv[1])});
         auto base=adapters::mount(registry,{"harbor",{}});
+        reject([&]{(void)base.store->open("unknown");},"undeclared_lookup");
         auto provider=assets::drive_provider(*base.store,&base.resources);
         const auto catalog=provider->catalog();
         CHECK(catalog.vehicles.size()==1 && catalog.vehicles[0].mass_kg==2400);

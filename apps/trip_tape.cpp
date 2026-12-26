@@ -207,7 +207,7 @@ void Run::load_career() {
     restored=0;
     if (cfg.resume.empty()) return;
     if (mark.start!=tape_start || mark.pickup>cfg.bays.size() || (mark.aim && !c.gate(mark.aim)))
-        throw std::invalid_argument("incompatible career journal");
+        throw std::invalid_argument("incompatible career journal or resource set");
     std::size_t next=0;
     w.reading_archive=restoring=true;
     c.automatic=false;
@@ -284,7 +284,7 @@ void Run::start_tape() {
     auto bytes=adapters::read_file(cfg.resume,session::TripTape::limit);
     tape=session::TripTape::read({bytes.data(),bytes.size()});
     if (!tape || tape->start()!=tape_start || tape->ticks()>world->job->deadline() ||
-        tape->visited()>world->stops.size()) throw std::invalid_argument("incompatible journey journal");
+        tape->visited()>world->stops.size()) throw std::invalid_argument("incompatible journey journal or resource set");
     std::size_t key=0,sw=0;
     const auto& cmds=tape->commands();
     const auto& devices=tape->switches();

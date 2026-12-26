@@ -21,8 +21,9 @@ using namespace model;
 void Journey::prepare(const ports::IReadStore& source,const Options& opts,bool onward) {
     const auto& config=opts.freight;
     const auto slot=*opts.vehicle;
-    const auto data=adapters::read_file(config.goods,formats::goods_limit);
-    const auto edition=checked(assets::edition_key(source));
+    const auto* local=opts.contract();
+    const auto data=local ? std::vector<std::uint8_t>{} : adapters::read_file(config.goods,formats::goods_limit);
+    const auto edition=local ? local->road.edition : checked(assets::edition_key(source));
     if (!onward) setup(source,opts,data,edition);
     else ++leg;
     if (career) return;
@@ -31,10 +32,11 @@ void Journey::prepare(const ports::IReadStore& source,const Options& opts,bool o
     o.from=contract.pickup;
     o.to=contract.destination;
     o.seed=config.seed+static_cast<unsigned>(leg);
-    const auto list=checked(assets::load_goods(config.goods.u8string(),{data.data(),data.size()}));
+    const auto list=local ? std::vector<Product>{local->product} :
+        checked(assets::load_goods(config.goods.u8string(),{data.data(),data.size()}));
     const auto product=std::find_if(list.begin(),list.end(),[&](const auto& p){return p.key==contract.product;});
     if (product==list.end()) throw std::invalid_argument("unknown product");
-    const auto cash=shift ? static_cast<std::uint64_t>(shift->cash()) : config.opening;
+    const auto cash=shift ? static_cast<std::uint64_t>(shift->cash()) : local ? local->opening : config.opening;
     o.bill=Waybill{product->key,slot,0,1000000000,cash,0,0,*product};
     job=make_job(source,opts,*product,o,slot,shift ? &shift->company() : nullptr,true,false);
     if (shift && !shift->open(*job)) throw std::runtime_error("incompatible next contract");
@@ -51,8 +53,11 @@ std::unique_ptr<session::Delivery> Journey::make_job(const ports::IReadStore& so
         const Product& product,Order o,unsigned slot,const session::Employment* company,bool first,bool empty,Trail* staged,const Itinerary* original,const sim::Train* tow,bool roadside) {
     const auto& config=opts.freight;
     const auto edition=inputs.edition;
-    auto course=original ? *original : checked(assets::plan(catalog,o,edition));
-    if (first) {
+    const auto* local=opts.contract();
+    auto course=original ? *original : local ? local->road : checked(assets::plan(catalog,o,edition));
+    if (local) {
+        enter(course.legs.front().room);
+    } else if (first) {
         const auto depots=career ? career->depots : checked(assets::depot_map(source,catalog));
         if (!sim::connect_depots(course,depots)) throw std::invalid_argument("unreachable loading or receiving gate");
         enter(course.legs.front().room);
@@ -109,7 +114,7 @@ std::unique_ptr<session::Delivery> Journey::make_job(const ports::IReadStore& so
         for (const auto& link:network->links) rooms.push_back(link.room);
     }
     std::vector<SpeedCamera> cameras;
-    auto walls=checked(assets::route_fences(source,catalog,route,config.radars ? &cameras : nullptr,rooms,
+    auto walls=local ? std::vector<Fence>{} : checked(assets::route_fences(source,catalog,route,config.radars ? &cameras : nullptr,rooms,
                                             network ? &network->signals : nullptr,network ? &network->water : nullptr));
     if (!game.enable_race(std::move(walls),std::move(grid),dispatch,company ? company->consecutive_wins() : 0))
         throw std::runtime_error("invalid rival grid");
@@ -165,13 +170,17 @@ bool Journey::fit(const ports::IReadStore& source,Actor& actor,unsigned slot,
     const auto level=assets::fleet_level(metres,actor.level);
     const auto paint=variant && *variant<fleet.size() && fleet[*variant].slot==slot ? fleet[*variant].color : 0u;
     if (actor.level==level && actor.paint==paint) return false;
-    if (!exteriors) exteriors=std::make_unique<Exteriors>(source);
     assets::Selection pick;
     pick.root=v.key;
     pick.live_lights=true;
     pick.level=level;
     pick.paint=paint;
-    actor.model=checked(assets::bake(exteriors->body,pick));
+    if (provider->contract()) {
+        actor.model=provider->vehicle(v,2,pick).exterior;
+    } else {
+        if (!exteriors) exteriors=std::make_unique<Exteriors>(source);
+        actor.model=checked(assets::bake(exteriors->body,pick));
+    }
     actor.rig={};
     actor.rig.radius=v.wheel_radius_m;
     actor.level=level;
@@ -218,7 +227,7 @@ bool Journey::load_drivers(const ports::IReadStore& source) {
         }
         if (fit(source,at->actor,c.slot,c.variant,std::hypot(c.cab.x-s.cab.x,c.cab.y-s.cab.y))) changed=true;
     }
-    if (helicopter.model.scene.meshes.empty() && job->race()->pursuit().air.flying()) {
+    if (!provider->contract() && helicopter.model.scene.meshes.empty() && job->race()->pursuit().air.flying()) {
         assets::Selection pick;
         pick.root="k50";
         helicopter.model=checked(assets::load_visual(source,"common/trucks",2,pick));

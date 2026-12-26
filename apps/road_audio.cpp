@@ -61,6 +61,8 @@ Cue voice(sim::Channel channel) {
 }
 
 void Run::start_audio() {
+    if (options.provider->music && !console.append(*options.provider->music))
+        throw std::invalid_argument("invalid resource music track");
     for (const auto& path:options.tracks) {
         model::Sample clip;
         try {

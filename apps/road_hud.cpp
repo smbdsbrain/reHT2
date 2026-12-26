@@ -167,7 +167,7 @@ bool notice(presentation::RoadHudState& s,const Journey& w) {
 } // namespace
 
 std::unique_ptr<presentation::RoadHud> road_hud(const Run& run) {
-    if (!run.world) return {};
+    if (!run.world || run.options.contract()) return {};
     try {
         auto pack=checked(assets::load_package(run.source,"common/esc16",0));
         presentation::HudSkin skin;

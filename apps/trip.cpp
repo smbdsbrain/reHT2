@@ -3,6 +3,8 @@
 #include "station.hpp"
 
 #include <reht2/adapters/directory.hpp>
+#include <reht2/adapters/sets.hpp>
+#include <reht2/assets/fingerprint.hpp>
 #include <reht2/adapters/output.hpp>
 #include <reht2/assets/catalog.hpp>
 #include <reht2/presentation/truck.hpp>
@@ -46,7 +48,7 @@ void Run::bind() {
         const auto& garage=world->accounts().garage();
         if (garage && garage->owned.slot==spec.slot) selection.paint=garage->owned.color;
     }
-    look=checked(assets::load_vehicle(source,spec.key,spec.slot,options.quality,selection));
+    look=options.provider->vehicle(spec,options.quality,selection);
     const auto& hubs=look->exterior.mounted;
     mounts=static_cast<std::size_t>(std::count(hubs.begin(),hubs.begin()+8,true));
     exterior=look->exterior.triangles;
@@ -60,7 +62,7 @@ void Run::scene(model::Scene& out,presentation::TruckRig& rig) {
         world->sheet={};
         if (world->map.view()!=presentation::MapView::hidden) {
             if (!world->chart) {
-                world->chart=checked(assets::chart(world->catalog));
+                world->chart=options.provider->chart(world->catalog);
                 world->diary.reveal(*world->chart);
             }
             world->sheet=presentation::append_chart(out,world->map,*world->chart,world->path,session.state());
@@ -344,6 +346,14 @@ void Run::report() const {
               << ",\"frames\":" << frames << ",\"batches\":" << batches << ",\"cpu_bytes\":" << cpu
               << ",\"gpu_bytes\":" << gpu << ",\"graphics\":" << std::quoted(graphics)
               << ",\"audio\":" << std::quoted(audio) << ",\"mixed_blocks\":" << mixed;
+    if (options.resources) {
+        const auto& set=*options.resources;
+        std::cout << ",\"resources\":{\"id\":" << std::quoted(set.manifest.id)
+                  << ",\"version\":" << std::quoted(set.manifest.version)
+                  << ",\"fingerprint\":\"" << std::hex << set.fingerprint << std::dec << "\",\"overlays\":[";
+        for (std::size_t i=0;i<set.overlays.size();++i) std::cout << (i?",":"") << std::quoted(set.overlays[i]);
+        std::cout << "]}";
+    }
     if (options.instruments) {
         const auto units=options.panel_units();
         const auto meter=presentation::instruments(s.drive,units.speed);
@@ -464,6 +474,10 @@ void Run::report() const {
 
 int execute(const std::vector<std::string>& args,bool revisit) {
     Options opts;
+    std::vector<fs::path> roots;
+    adapters::Selection choice;
+    fs::path settings;
+    bool list=false;
     for (std::size_t i = 1; i < args.size(); ++i) {
         const auto& arg = args[i];
         auto next = [&]() -> const std::string& {
@@ -480,7 +494,12 @@ int execute(const std::vector<std::string>& args,bool revisit) {
             return n;
         };
         auto& freight=opts.freight;
-        if (arg=="--world") opts.world=true;
+        if (arg=="--sets") roots.push_back(fs::u8path(next()));
+        else if (arg=="--set") choice.id=next();
+        else if (arg=="--overlay") choice.overlays.push_back(next());
+        else if (arg=="--set-settings") settings=fs::u8path(next());
+        else if (arg=="--list-sets") list=true;
+        else if (arg=="--world") opts.world=true;
         else if (arg=="--menu") opts.menu=true;
         else if (arg=="--fonts") opts.fonts=true;
         else if (arg=="--visual-report") opts.visual_report=true;
@@ -712,6 +731,8 @@ int execute(const std::vector<std::string>& args,bool revisit) {
         else if (arg == "--capture") { opts.capture = fs::u8path(next()); opts.test = true; }
         else if (arg == "--help") {
             std::cout << "reht2_trip --data ROOT [--headless | --check-graphics] [--route drive|shuttle|wall|drop]\n"
+                         "reht2_trip --sets DIR [--sets DIR ...] --list-sets | --set ID [--overlay ID ...] [--set-settings FILE]\n"
+                         "  Use --set-settings FILE without --set to reopen the previous selection.\n"
                          "  --menu --career GATE --tables DIR --supply FILE [--run-save FILE] opens a playable career.\n"
                          "  [--sound-profile RHTA] [--sound-at TICK command] [--track PCM.wav ...] [--audio-panel]\n"
                          "  Ctrl+F6 sound, Ctrl+F7 previous, Ctrl+F8 play/pause, Ctrl+F9 next. Keys master/engine/skid/player/force=N (0..100).\n"
@@ -750,6 +771,30 @@ int execute(const std::vector<std::string>& args,bool revisit) {
 #ifndef REHT2_GLES2
     opts.headless = true;
 #endif
+    adapters::Registry registry;
+    adapters::Mounted mounted;
+    const bool remember=!settings.empty() && !choice.id.empty();
+    if (list || !roots.empty() || !choice.id.empty() || !settings.empty() || !choice.overlays.empty()) {
+        if (!opts.data.empty()) throw std::invalid_argument("choose --data or --sets");
+        if (roots.empty()) roots.emplace_back("sets");
+        registry=adapters::discover(roots);
+        for (const auto& issue:registry.problems) std::cerr << "Resource set: " << issue << '\n';
+        if (list) {
+            for (const auto& entry:registry.installed) {
+                const auto& m=entry.second.manifest;
+                std::cout << m.id << '\t' << m.version << '\t' << (m.base.empty() ? "base" : m.base) << '\n';
+            }
+            return registry.problems.empty() ? 0 : 1;
+        }
+        if (choice.id.empty()) {
+            if (settings.empty() || !choice.overlays.empty()) throw std::invalid_argument("select a base with --set ID");
+            choice=adapters::read_selection(settings);
+        }
+        mounted=adapters::mount(registry,choice);
+        opts.data=mounted.root;
+        opts.resources=&mounted.resources;
+        if (mounted.resources.manifest.provider==assets::Provider::gog) opts.settings.gog=true;
+    }
     if (opts.restart_at && (!opts.headless || !opts.ticks || opts.restart_at>=opts.ticks || opts.trace))
         throw std::invalid_argument("--restart-at needs a later --ticks value, --headless and no trace");
     if (opts.data.empty() || (opts.headless && opts.test) || (opts.mute && opts.mix))
@@ -765,10 +810,32 @@ int execute(const std::vector<std::string>& args,bool revisit) {
         }
     }
     std::cout << std::setprecision(17);
-    const auto source = checked(adapters::open_directory(opts.data));
+    const auto source=mounted.store ? std::move(mounted.store) : checked(adapters::open_directory(opts.data));
     if (opts.freight.population && !opts.freight.gate)
         throw std::invalid_argument("--population requires --career");
-    auto catalog = checked(assets::load_catalog(*source));
+    const auto provider=assets::drive_provider(*source,opts.resources);
+    opts.provider=provider.get();
+    auto catalog=provider->catalog();
+    if (opts.resources && !opts.contract()) {
+        assets::Fingerprint key;
+        key.word(catalog.dataset_id);
+        key.word(opts.resources->fingerprint);
+        catalog.dataset_id=key.value();
+    }
+    const auto& ui=provider->ui;
+    if (!opts.english) opts.english=ui.english;
+    if (ui.mph && !opts.mph) opts.mph=*ui.mph;
+    if (ui.bonnet && !opts.bonnet) opts.bonnet=*ui.bonnet;
+    opts.font=ui.font;
+    if (opts.contract()) {
+        const auto& cfg=opts.freight;
+        if (cfg.requested || !cfg.goods.empty() || !cfg.fleet.empty() || !cfg.grip.empty() || cfg.stations ||
+            cfg.radars || !cfg.rivals.empty() || !opts.changes.empty() || opts.weather.enabled ||
+            opts.list_films || opts.film_menu || !opts.playing.empty() || !opts.recording.empty() || opts.replay)
+            throw std::invalid_argument("unsupported feature for a packaged contract");
+        opts.world=true;
+        if (!opts.vehicle) opts.vehicle=catalog.vehicles.front().slot;
+    }
     const auto key = catalog.tech_key;
     if (opts.list_films && (!opts.recording.empty() || !opts.playing.empty() || opts.menu))
         throw std::invalid_argument("conflicting film modes");
@@ -780,6 +847,14 @@ int execute(const std::vector<std::string>& args,bool revisit) {
     if (!opts.transport.empty()) throw std::invalid_argument("film transport requires --play");
     if (revisit) opts.film_menu=true;
     if (!startup(opts,catalog,*source)) return 0;
+    if (const auto* contract=opts.contract()) {
+        auto& cfg=opts.freight;
+        cfg.requested=cfg.solo=true;
+        cfg.pickup=contract->road.from;
+        cfg.destination=contract->road.to;
+        cfg.product=contract->product.key;
+        cfg.seed=contract->seed;
+    }
     if (!opts.playing.empty()) return project(opts,catalog,*source);
     if (!opts.settings.display.valid()) throw std::invalid_argument("texture memory below 2 MiB");
     if (!opts.recording.empty()) check_recording(opts);
@@ -789,7 +864,7 @@ int execute(const std::vector<std::string>& args,bool revisit) {
     const auto& job=opts.freight;
     job.validate();
     if (job.requested) {
-        if (!opts.world || job.goods.empty() || !opts.from.empty() || !opts.to.empty() || opts.pose ||
+        if (!opts.world || (!opts.contract() && job.goods.empty()) || !opts.from.empty() || !opts.to.empty() || opts.pose ||
             opts.replay || (job.solo && !job.rivals.empty())) throw std::invalid_argument("incompatible freight options");
         opts.replay=job.pilot || opts.headless || opts.test;
     } else if (job.centre_line || job.pilot || job.solo || job.cancel || !job.rivals.empty() || !job.goods.empty() ||
@@ -804,20 +879,21 @@ int execute(const std::vector<std::string>& args,bool revisit) {
         throw std::invalid_argument("visual options need --vehicle");
     const auto slot=opts.vehicle.value_or(0);
     if (slot>=catalog.vehicles.size() || catalog.vehicles[slot].trailer_type_raw)
-        throw std::invalid_argument("expected a powered TECH slot");
+        throw std::invalid_argument("expected a powered vehicle");
     auto spec = catalog.vehicles.at(slot);
     model::Passage road;
     auto spawn=session::start_for(opts.route);
     std::unique_ptr<Journey> world;
     if (opts.world) {
         world=std::make_unique<Journey>();
+        world->provider=provider.get();
         world->catalog=std::move(catalog);
         if (opts.bound_keys()) world->controls=opts.settings.bindings.help(opts.settings.manual,opts.settings.gog,job.gate!=0);
         for (unsigned i=0;i<opts.map;++i) world->map.tab();
-        world->stream=std::make_unique<assets::WorldStream>(*source,world->catalog);
+        world->stream=provider->stream(world->catalog);
         world->profile={std::min(opts.quality,2u),opts.level,opts.lite ? 1u : 2u,0,false};
         auto& path=world->path;
-        path.from=opts.from.empty() ? "room_be09" : opts.from;
+        if (!job.requested) path.from=opts.from.empty() ? "room_be09" : opts.from;
         if (job.requested) world->prepare(*source,opts);
         else if (opts.pose) path.start=*opts.pose;
         else if (!opts.from.empty() || !opts.to.empty()) path=checked(assets::trail(world->catalog,path.from,opts.to));
@@ -854,7 +930,7 @@ int execute(const std::vector<std::string>& args,bool revisit) {
         adapters::publish(opts.data,opts.preferences,{bytes.data(),bytes.size()},session::GameSettings::valid_file,session::GameSettings::extended_size);
     }
     if (!opts.mute && (opts.mix || !opts.headless)) {
-        auto sounds = assets::load_road_sounds(*source);
+        auto sounds = provider->sounds();
         if (auto* problem = std::get_if<base::Diagnostic>(&sounds)) {
             if (opts.mix) throw *problem;
             run.audio = "missing";
@@ -872,6 +948,7 @@ int execute(const std::vector<std::string>& args,bool revisit) {
         }
     }
     run.start_audio();
+    if (remember) adapters::write_selection(registry,choice,settings);
     if (!opts.recording.empty()) {
         run.movie.emplace(dataset,checked(assets::edition_key(*source)));
         run.sample_movie(true);

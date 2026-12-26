@@ -1,0 +1,94 @@
+"""Запуск из пустого каталога с переносимым набором и журналом RHTU."""
+import argparse
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import wave
+
+
+def check(ok, message):
+    if not ok:
+        raise AssertionError(message)
+
+
+def verify(program, root, runner):
+    with tempfile.TemporaryDirectory(prefix="reht2-set-") as tmp:
+        cwd = Path(tmp)
+        packs = cwd / "packs"
+        for name in ("harbor", "parcel"):
+            shutil.copytree(root / name, packs / name)
+
+        def run(*options, error=""):
+            proc = subprocess.run([*runner, program, "--headless", "--sets", "packs", *options],
+                                  cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60)
+            info = proc.stderr.decode("utf8", errors="replace")
+            if error:
+                check(proc.returncode in (1, 2) and error in info, (options, proc.returncode, info))
+                return None
+            check(proc.returncode == 0, (options, proc.returncode, info))
+            if "--list-sets" in options:
+                return proc.stdout.decode().splitlines()
+            return json.loads(proc.stdout)
+
+        check(run("--list-sets") == ["harbor\t1.0\tbase", "parcel\t1\tharbor@1.0"], "registry")
+        base = ("--set", "harbor")
+        patch = (*base, "--overlay", "parcel")
+        config = ("--set-settings", "active.cfg")
+        first = run(*base, "--map", "1", "--visual-report", "--mix")
+        job = first["job"]
+        check(job["phase"] == "paid" and job["received"] == 204 and
+              job["balance_micro"] == job["opening_micro"] + job["credit_micro"] and
+              job["credit_micro"] > 0 and job["used_ml"] > 0, job)
+        check(first["world"]["rooms"] == ["Port", "Spit"] and first["world"]["roads"] == 1
+              and first["crossings"] == 1 and first["visual"]["wheels"] == 4 and
+              first["sound"]["rates"][0] == 8000 and first["mixed_blocks"] > 0, first)
+        part = run(*base, *config, "--ticks", "700", "--run-save", "leg.rhtu")
+        check(part["job"]["phase"] == "driving" and part["speed"] > 0, part)
+        resumed = run(*config, "--run-load", "leg.rhtu")
+        check(resumed["resumed"] == 700 and job == resumed["job"], resumed)
+        new = run(*patch, *config)
+        check(new["job"]["received"] == 850 and new["job"]["credit_micro"] != job["credit_micro"], new)
+        run(*config, "--run-load", "leg.rhtu", error="incompatible journey journal")
+        run(*base, "--set-settings", "packs/parcel/config", "--ticks", "2", error="output_inside_installation")
+        menu = run(*base, "--menu-input", "WAIT,ENTER,ENTER", "--menu", "--ticks", "90")
+        check(menu["speed"] > 0, menu)
+        # A third party can rename every file and choose its own stops and body.
+        other = packs / "island"
+        (packs / "harbor").rename(other)
+        name = other / "set.tsv"
+        manifest = name.read_text().replace("harbor", "island").replace("1.0", "2.0")
+        (other / "run.tsv").write_text("YARD\tDOCK\tCedar\tCORK\t5\t3400\n")
+        truck = other / "truck.tsv"
+        truck.write_text(truck.read_text().replace("Kite", "Cedar"))
+        for index, file in enumerate(sorted(other.glob("*.tsv"))):
+            if file != name:
+                target = f"{index}.data"
+                manifest = manifest.replace(file.name, target)
+                file.rename(other / target)
+        # A silent original PCM fixture exercises the optional playlist decoder.
+        with wave.open(str(other / "silence.wav"), "wb") as track:
+            track.setparams((1, 2, 24000, 0, "NONE", ""))
+            track.writeframes(bytes(2400))
+        name.write_text(manifest.rstrip()+"\nmusic\tsilence.wav\n")
+        run(*config, "--ticks", "3", error="unavailable resource set")
+        custom = run("--set", "island", "--mix")
+        check(custom["job"]["phase"] == "paid" and custom["visual"]["root"] == "Cedar" and
+              custom["job"]["from"] == "YARD" and custom["sound"]["tracks"] == 1, custom)
+        run("--set", "island", "--run-load", "leg.rhtu", error="incompatible journey journal")
+        run("--set", "island", "--overlay", "parcel", error="incompatible_base")
+        name.write_text(manifest.replace("engine\t1", "engine\t2"))
+        run("--set", "island", error="incompatible_api")
+        name.write_text(manifest.replace("geometry\t", "geometry\tmissing-"))
+        run("--set", "island", error="missing_resource")
+        print(first["resources"], job["tick"], job["balance_micro"], new["job"]["balance_micro"])
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("program", type=Path)
+    p.add_argument("root", type=Path)
+    p.add_argument("--runner", nargs=argparse.REMAINDER, default=[])
+    args = p.parse_args()
+    verify(args.program.resolve(), args.root.resolve(), args.runner)

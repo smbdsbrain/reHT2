@@ -22,6 +22,7 @@ unsigned menu_number(std::string_view text) {
     return ms;
 }
 void menu_fonts(Options& opts,const ports::IReadStore& source) {
+    if (opts.contract() || opts.font) return;
     if (!opts.fonts && (opts.lite || opts.headless)) return;
     bool ru=true;
     ports::ByteBuffer data;
@@ -105,7 +106,7 @@ bool startup(Options& opts,const assets::Catalog& catalog,const ports::IReadStor
         menu_fonts(opts,source);
         session::Menu menu(p,std::move(choices),available,job.gate!=0);
         menu.language(opts.font && !opts.font->cyrillic);
-        const bool library=opts.film_menu || (!opts.headless && opts.menu_input.empty());
+        const bool library=!opts.contract() && (opts.film_menu || (!opts.headless && opts.menu_input.empty()));
         if (library) menu.library(movies(opts));
         std::string_view events=opts.menu_input;
         const auto service=[&]{
@@ -191,6 +192,7 @@ bool startup(Options& opts,const assets::Catalog& catalog,const ports::IReadStor
             std::cout << ",\"triangles\":" << presentation::costs(scene,frame.frame).triangles << "}\n";
             return false;
         }
+        if (opts.contract() && !menu.recording().empty()) throw std::invalid_argument("film recording unavailable for packaged contracts");
         if (!menu.recording().empty()) opts.recording=menu.recording();
         const bool loading=menu.launch()==session::Launch::resume;
         job.resume=loading ? resume : fs::path{};
