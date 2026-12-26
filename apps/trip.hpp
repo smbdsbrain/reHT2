@@ -105,7 +105,7 @@ struct Options {
     unsigned restart_at=0,park_at=0,release_at=0;
     reht2::session::Route route = reht2::session::Route::drive;
     std::filesystem::path data, capture;
-    bool headless = false, trace = false, lite = false, mute = false, mix = false, test = false;
+    bool headless = false, trace = false, lite = false, mute = false, mix = false, test = false, touch = false;
     sky_io::Options weather;
     std::optional<unsigned> vehicle;
     unsigned quality=0,level=0,damage=0;

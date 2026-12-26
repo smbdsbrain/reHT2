@@ -1,5 +1,6 @@
 #include "check.hpp"
 #include <reht2/session/player.hpp>
+#include <reht2/session/touch.hpp>
 #include <reht2/presentation/rumble.hpp>
 #include <cmath>
 
@@ -36,4 +37,25 @@ int main() {
     CHECK(r.update(216,{0,0,.5f},.5f)->high==.5f);
     CHECK(!r.update(217,{},0)->hold_ms);
     CHECK(!r.update(218,{},1));
+    session::TouchControls t;
+    t.layout(800);
+    CHECK(t.button(t.steer).y+t.button(t.steer).h<=508);
+    CHECK(!t.press(0,.2f,.78f) && t.held(t.steer));
+    t.move(0,.35f,.78f);
+    CHECK(t.apply({},0).steer==-900);
+    CHECK(!t.press(-7,.9f,.6f) && t.held(t.gas));
+    CHECK(t.apply({},0).pedals.throttle>900 && t.apply({},-2).pedals.brake==1000);
+    t.move(-7,.9f,1);
+    CHECK(t.level(t.gas)==.35f);
+    t.move(-7,.80f,.69f);
+    CHECK(!t.held(t.gas) && t.held(t.brake) && t.apply({},0).pedals.brake>900);
+    CHECK(!t.press(9,.93f,.6f));
+    t.move(9,.78f,.8f);
+    CHECK(t.held(t.gas) && t.held(t.brake) && !t.apply({},0).pedals.throttle);
+    t.release(-7);
+    CHECK(t.apply({},0).pedals.throttle>350);
+    CHECK(t.press(42,.9f,.45f) && !t.press(42,.9f,.45f));
+    t.layout(1000);
+    CHECK(!t.held(t.gas) && !t.held(t.steer) && !t.held(t.action));
+    CHECK(!t.apply({},0).steer && !t.apply({},0).pedals.throttle);
 }

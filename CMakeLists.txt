@@ -79,7 +79,7 @@ add_library(reht2_session STATIC src/session/weather_save.cpp src/session/sessio
     src/session/circuit.cpp src/session/station.cpp src/session/road_desk.cpp src/session/shift.cpp src/session/career.cpp src/session/load_sheet.cpp src/session/parking_pilot.cpp src/session/career_tape.cpp src/session/trip_tape.cpp src/session/trip.cpp src/session/player.cpp src/session/keys.cpp src/session/menu.cpp src/session/audio_profile.cpp src/session/delivery.cpp src/session/freight_world.cpp src/session/checkpoint.cpp src/session/freight_save.cpp src/session/road_save.cpp src/session/map_save.cpp src/session/employment.cpp src/session/commerce.cpp
     src/session/company_save.cpp src/session/profile_book.cpp src/session/economy.cpp src/session/haulage.cpp src/session/haulage_save.cpp src/session/cab.cpp src/session/cab_save.cpp src/session/road_fleet.cpp src/session/fleet_step.cpp src/session/radio.cpp src/session/hud.cpp)
 target_link_libraries(reht2_session PUBLIC reht2_base reht2_model reht2_ports PRIVATE reht2_sim)
-target_sources(reht2_session PRIVATE src/session/gamepad.cpp)
+target_sources(reht2_session PRIVATE src/session/gamepad.cpp src/session/touch.cpp)
 
 add_library(reht2_memory STATIC src/adapters/memory.cpp)
 target_link_libraries(reht2_memory PUBLIC reht2_ports)

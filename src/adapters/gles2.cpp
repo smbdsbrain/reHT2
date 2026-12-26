@@ -260,7 +260,7 @@ struct Gles2::Device {
     std::vector<Buffers> meshes;
     std::vector<GLuint> textures;
     struct Surface { GLuint id=0; unsigned w=0,h=0; std::uint64_t revision=0; };
-    std::array<Surface,4> hud{};
+    std::array<Surface,8> hud{};
     GLuint quad=0;
     const presentation::RoadHud* panel=nullptr;
     GraphicsInfo capabilities{};
@@ -586,12 +586,19 @@ bool Gles2::drive(const presentation::TruckFrame& f,const presentation::Views& v
 // Replacing a streamed road room must not invalidate an unchanged HUD.
 void Gles2::overlay(const presentation::RoadHud& hud) {
     auto& d=*device_;
-    const auto& gl=d.gl;
-    if (!hud.width()) return;
     if (d.panel!=&hud) {
         d.panel=&hud;
-        for (auto& s:d.hud) s.revision=0;
+        for (unsigned i=0;i<4;++i) d.hud[i].revision=0;
     }
+    layers(hud.layers(),hud.width(),0);
+}
+void Gles2::controls(const std::array<presentation::HudLayer,4>& buttons,unsigned width) {
+    layers(buttons,width,4);
+}
+void Gles2::layers(const std::array<presentation::HudLayer,4>& layers,unsigned width,unsigned offset) {
+    if (!width) return;
+    auto& d=*device_;
+    const auto& gl=d.gl;
     gl.UseProgram(d.program);
     gl.Disable(GL_DEPTH_TEST);
     gl.Disable(GL_CULL_FACE);
@@ -613,11 +620,11 @@ void Gles2::overlay(const presentation::RoadHud& hud) {
     gl.EnableVertexAttribArray(1);
     gl.VertexAttribPointer(0,3,GL_FLOAT,GL_FALSE,5*sizeof(GLfloat),nullptr);
     gl.VertexAttribPointer(1,2,GL_FLOAT,GL_FALSE,5*sizeof(GLfloat),reinterpret_cast<void*>(3*sizeof(GLfloat)));
-    const float dx=2.f/float(hud.width()),dy=-2.f/600.f;
+    const float dx=2.f/float(width),dy=-2.f/600.f;
     for (unsigned n:{1u,2u,0u,3u}) {
-        const auto& layer=hud.layers()[n];
+        const auto& layer=layers[n];
         if (!layer.visible) continue;
-        auto& surface=d.hud[n];
+        auto& surface=d.hud[n+offset];
         const auto& m=layer.image;
         if (!surface.id) {
             gl.GenTextures(1,&surface.id);

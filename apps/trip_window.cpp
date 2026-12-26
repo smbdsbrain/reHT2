@@ -3,6 +3,7 @@
 
 #include "projector.hpp"
 #include "road_hud.hpp"
+#include "touch_panel.hpp"
 #include "window.hpp"
 
 #include <reht2/assets/passage.hpp>
@@ -79,7 +80,7 @@ session::Keys sample_keys(const session::Bindings& map,const Uint8* physical) {
 
 class Controls {
 public:
-    explicit Controls(Run& run) : mapping_(run.options.mapping) {
+    Controls(Run& run,session::TouchControls& touch) : mapping_(run.options.mapping),touch_(touch) {
         reload(run);
         if (SDL_InitSubSystem(SDL_INIT_GAMECONTROLLER)==0) {
             SDL_InitSubSystem(SDL_INIT_HAPTIC);
@@ -98,7 +99,7 @@ public:
                                           e.window.event == SDL_WINDOWEVENT_FOCUS_GAINED)) {
             focused = e.window.event == SDL_WINDOWEVENT_FOCUS_GAINED;
             input_.focus(focused);
-            if (!focused) { arrows_=initial_; stop(); }
+            if (!focused) { arrows_=initial_; touch_.reset(); stop(); }
         }
     }
 
@@ -150,7 +151,7 @@ public:
             if (effect_>=0) SDL_HapticRunEffect(motor_,effect_,1);
         }
     }
-    void reset() { stop(); arrows_=initial_; input_.focus(false); input_.focus(focused); }
+    void reset() { stop(); touch_.reset(); arrows_=initial_; input_.focus(false); input_.focus(focused); }
 
     model::TripInput sample(Run& run) {
         const auto speed=run.session.state().drive.speed_m_s;
@@ -193,7 +194,8 @@ public:
             pad.reverse=SDL_JoystickGetButton(wheel_,1)!=0;
             input_.controller(true,mapping_.read(pad,speed));
         } else input_.controller(false);
-        return opts.bound_keys() ? run.shifter.couple(input_.sample(),opts.settings.manual) : input_.sample();
+        const auto input=opts.touch ? touch_.apply(input_.sample(),speed) : input_.sample();
+        return opts.bound_keys() ? run.shifter.couple(input,opts.settings.manual) : input;
     }
 
     bool focused = true;
@@ -242,6 +244,7 @@ private:
     SDL_GameController* pad_ = nullptr;
     session::TripControls input_;
     session::Mapping mapping_;
+    session::TouchControls& touch_;
     session::KeyPedals initial_,arrows_;
 };
 
@@ -451,6 +454,14 @@ void window(Run& run) {
     Sound output(run);
     auto dashboard=win.device().info().max_texture>=1600 ? road_hud(run) : nullptr;
     auto& bonnet=run.cabin;
+    session::TouchControls touch;
+    TouchPanel buttons;
+    const auto touch_visible=[&] {
+        return opts.touch && (!opts.replay || opts.test) && !run.player.suspended() && !run.console.open() &&
+            !(run.world && (run.world->page ||
+              (run.world->job && session::RoadDesk::ordering(*run.world->job))));
+    };
+    touch.layout(unsigned(600.*w/h));
     auto draw = [&](double alpha, bool capture) {
         SDL_GL_GetDrawableSize(win.native(),&w,&h);
         if (w <= 0 || h <= 0) return;
@@ -475,6 +486,11 @@ void window(Run& run) {
         if (!device.drive(frame,views,w,h))
             throw std::runtime_error("invalid trip frame");
         if (panel) device.overlay(*dashboard);
+        if (touch_visible()) {
+            touch.layout(unsigned(600.*w/h));
+            buttons.update(touch);
+            device.controls(buttons.layers,touch.width());
+        }
         ++run.frames;
         run.batches = std::max(run.batches,frame.frame.commands.size());
         if (capture) {
@@ -529,7 +545,7 @@ void window(Run& run) {
     }
 
     using Clock = std::chrono::steady_clock;
-    Controls controls(run);
+    Controls controls(run,touch);
     using Key=session::CabKey;
     auto& player=run.player;
     session::FrameClock clock({});
@@ -544,6 +560,18 @@ void window(Run& run) {
         while (SDL_PollEvent(&e)) {
             if (e.type==SDL_QUIT) return;
             controls.event(e);
+            if (opts.touch && e.type==SDL_FINGERUP) touch.release(e.tfinger.fingerId);
+            if (touch_visible() && controls.focused && !opts.replay) {
+                if (e.type==SDL_FINGERMOTION)
+                    touch.move(e.tfinger.fingerId,e.tfinger.x,e.tfinger.y);
+                if (e.type==SDL_FINGERDOWN && touch.press(e.tfinger.fingerId,e.tfinger.x,e.tfinger.y)) {
+                    // Enter follows the same depot and recovery logic as the keyboard.
+                    e={};
+                    e.type=SDL_KEYDOWN;
+                    e.key.keysym.sym=SDLK_RETURN;
+                    e.key.keysym.scancode=SDL_SCANCODE_RETURN;
+                }
+            }
             if (e.type==SDL_WINDOWEVENT && (e.window.event==SDL_WINDOWEVENT_FOCUS_LOST ||
                                              e.window.event==SDL_WINDOWEVENT_FOCUS_GAINED)) {
                 player.focus(controls.focused);

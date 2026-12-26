@@ -726,6 +726,7 @@ int execute(const std::vector<std::string>& args,bool revisit) {
                 opts.delay < 0 || opts.delay > 2000) throw std::invalid_argument("delay must be 0..2000");
         } else if (arg == "--headless") opts.headless = true;
         else if (arg == "--lite") opts.lite = true;
+        else if (arg == "--touch") opts.touch = true;
         else if (arg == "--mute") opts.mute = true;
         else if (arg == "--mix") opts.mix = true;
         else if (arg == "--trace") opts.trace = true;
@@ -746,7 +747,7 @@ int execute(const std::vector<std::string>& args,bool revisit) {
                          "  [--manual] [--keys-at TICK UP,CTRL,... | --keys-at TICK -]  Physical keys, '-' releases all.\n"
                          "  [--language ru|en] [--currency USD|EUR] [--mph] [--instruments] F3 and digital dashboard\n"
                          "  [--trace] [--delay-ms N] [--lite] [--mute | --mix] [--capture NEW.bmp]\n"
-                         "  [--combined] [--invert-wheel] [--dead-zone 0..32766] [--park FROM UNTIL] [--restart-at TICK]\n"
+                         "  [--touch] [--combined] [--invert-wheel] [--dead-zone 0..32766] [--park FROM UNTIL] [--restart-at TICK]\n"
                          "  B parking brake, P pause, R then Enter restart, Esc cancel / exit.\n"
                          "  Del / PgDn look, drag right button to orbit, wheel zoom, Home reset, End rear.\n"
                          "  [--world [--map 0..2] [--from ROOM [--pose X Y GROUND YAW]] [--to ROOM] [--ticks N] [--change TICK SITE]]\n"

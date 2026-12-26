@@ -27,9 +27,11 @@ public:
     [[nodiscard]] bool drive(const presentation::TruckFrame&,const presentation::Views&,int width,int height);
     [[nodiscard]] std::vector<std::uint8_t> pixels(int width, int height) const;
     void overlay(const presentation::RoadHud& hud);
+    void controls(const std::array<presentation::HudLayer,4>& layers,unsigned width);
     void finish() const;
 
 private:
+    void layers(const std::array<presentation::HudLayer,4>&,unsigned width,unsigned offset);
     struct Device;
     std::unique_ptr<Device> device_;
 };
