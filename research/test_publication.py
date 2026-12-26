@@ -157,6 +157,18 @@ class PublicTests(unittest.TestCase):
         for value in (set(), {"blocked", "internal", "absent", "observed"}):
             self.assertEqual(site.state(value), 2)
 
+    def test_private_engine(self):
+        source = "engine/src/core/Span.h"
+        public.check(source, b"#pragma once", private=True)
+        with self.assertRaises(ValueError):
+            public.check(source, b"#pragma once")
+        for path, data in [(source, b"a\0"), ("engine/src/vehicle.tech", b"data"),
+                           ("engine/src/third_party/song.cpp", b"data")]:
+            with self.assertRaises(ValueError):
+                public.check(path, data, private=True)
+        with self.assertRaisesRegex(ValueError, "полная сборка"):
+            public.snapshot({source: b"data"}, public.ROOT / ".local/public.zip")
+
     def test_export(self):
         with TemporaryDirectory() as temp, redirect_stdout(StringIO()):
             out = Path(temp)

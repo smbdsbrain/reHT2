@@ -32,7 +32,21 @@ BAD = re.compile(
     rb"|\b(?:AKIA|ASIA)[A-Z0-9]{16}\b", re.I)
 
 
-def check(name, data):
+# Библиотеки, готовые шейдеры, конфигурации и документация импорта 022f5929.
+# Учитываются имена и содержимое. Эти файлы не входят в публичный архив.
+ENGINE_INPUTS = "281497d4306aa9acda85c7f920ebd22fbd04f7caa169022642233e115a846d82"
+
+
+def local_source(name):
+    """Файлы для дальнейшей работы над движком. Данные и зависимости сюда не входят."""
+    return name == "engine/CMakeLists.txt" or (
+        name.startswith(("engine/src/", "engine/tools/", "engine/cmake/"))
+        and not name.startswith("engine/src/third_party/")
+        and PurePosixPath(name).suffix in {".cpp", ".c", ".h", ".hpp", ".cmake", ".py", ".mm"}
+    )
+
+
+def check(name, data, *, private=False):
     path = PurePosixPath(name)
     if (path.is_absolute() or ".." in path.parts or path.as_posix() != name
             or not re.fullmatch(r"[\w./-]+", name)):
@@ -41,7 +55,9 @@ def check(name, data):
         if sha256(data).hexdigest() != ASSETS[name]:
             raise ValueError(f"изменён файл оформления {name}")
         return
-    if name not in SPECIAL and not (
+    if private and not local_source(name):
+        raise ValueError(f"неизвестный исходник движка {name}")
+    if not private and name not in SPECIAL and not (
         path.suffix in TEXT and (path.parts[0] in DIRS or
                                  len(path.parts) == 1 and (path.suffix == ".md" or name == "CMakePresets.json"))
         and not any(part.startswith(".") for part in path.parts if part != ".github")
@@ -69,17 +85,32 @@ def candidates():
     if required.difference(names):
         raise ValueError(f"не хватает файлов {sorted(required.difference(names))}")
     files = {}
+    imported = sha256()
+    private = 0
     for name in names:
         path = ROOT / name
         if path.resolve() != path or not path.is_file() or path.stat().st_size > 64 * 1024**2:
             raise ValueError(f"недопустимый вход {name}")
         data = path.read_bytes()
+        if name.startswith("engine/"):
+            private += 1
+            if local_source(name):
+                check(name, data, private=True)
+            else:
+                imported.update(name.encode("utf8") + b"\0" + sha256(data).digest())
+            continue
         check(name, data)
         files[name] = data if name in ASSETS else data.replace(b"\r\n", b"\n")
+    if private:
+        if imported.hexdigest() != ENGINE_INPUTS:
+            raise ValueError("изменился состав или содержимое зависимостей и материалов Enhanced")
+        print(f"Локальная полная сборка, исключено из публичного архива {private} файлов engine/")
     return files
 
 
 def snapshot(files, dest):
+    if any(name.startswith("engine/") for name in files):
+        raise ValueError("полная сборка не входит в публичный архив")
     if ROOT / ".local" not in dest.resolve().parents or dest.suffix != ".zip":
         raise ValueError("снимок сохраняется только как .local/…/*.zip")
     dest.parent.mkdir(parents=True, exist_ok=True)
