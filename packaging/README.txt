@@ -1,6 +1,15 @@
 reHT2 · локальная консольная сборка
 
 Распакуйте архив в отдельный каталог. Запускайте команды из него.
+Для независимых наборов укажите общий каталог их установки.
+Демонстрационные ресурсы устанавливаются отдельно компонентом Demo.
+
+  bin/reht2_trip --sets sets --list-sets
+  bin/reht2_trip --sets sets --set harbor --headless
+  bin/reht2_trip --sets sets --choose-set --set-settings active.cfg
+  bin/reht2_trip --sets sets --set-settings active.cfg
+
+Для команд с оригинальными данными понадобится ваша копия игры.
 Вместо ROOT укажите в кавычках корень своей установки Hard Truck 2
 с vehicle.tech, ENV и merchandise.sch. Достаточно одного издания.
 
