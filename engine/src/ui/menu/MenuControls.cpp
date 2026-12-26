@@ -304,6 +304,7 @@ int32 MenuControls::CaptureDeviceInput() {
 // дефолты рантайма (ResetControlBinding) и записать их обратно.
 void MenuControls::WriteControlsToProfile() {
     std::unique_ptr<CfbStorage> file = OpenFileForPlayer(gMenuDriver->GetLastDriverName(), kProfileRead);
+    if (!file) LogError("Cannot read driver profile", gMenuDriver->GetLastDriverName());
 
     int32 version = 0;
     if (std::unique_ptr<CfbStream> stream = file->OpenStream("ver")) {
@@ -327,6 +328,7 @@ void MenuControls::WriteControlsToProfile() {
         WriteControlsToProfile_();
 
         file    = OpenFileForPlayer(gMenuDriver->GetLastDriverName(), kProfileReadWrite);
+        if (!file) LogError("Cannot update driver profile", gMenuDriver->GetLastDriverName());
         version = 4;
         file->CreateStream("ver")->Write(&version, 4);
     }
@@ -340,6 +342,7 @@ void MenuControls::WriteControlsToProfile() {
 void MenuControls::WriteControlsToProfile_() {
     {
         std::unique_ptr<CfbStorage> file  = OpenFileForPlayer(gMenuDriver->GetLastDriverName(), kProfileReadWrite);
+        if (!file) LogError("Cannot write driver controls", gMenuDriver->GetLastDriverName());
         std::unique_ptr<CfbStream> stream = OpenDeviceBindingsStream(file.get(), gCurrentInputDevice.mName, kBindingsRewrite);
         if (!stream) {
             stream = OpenDeviceBindingsStream(file.get(), gCurrentInputDevice.mName, kBindingsWrite);

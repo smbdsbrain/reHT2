@@ -8,12 +8,14 @@
 #include <reht2/assets/fingerprint.hpp>
 #include "io/FilePath.h"
 #include "platform/Platform.h"
+#include "third_party/nlohmann/json.hpp"
 #include <SDL3/SDL.h>
 #include <algorithm>
 #include <cstdlib>
 #include <filesystem>
 #include <iostream>
 #include <map>
+#include <set>
 #include <stdexcept>
 
 namespace reht2::game {
@@ -64,15 +66,32 @@ fs::path profile_for(const adapters::Mounted& pack, const fs::path& parent) {
 
 GameFiles project(const adapters::Mounted& pack, const fs::path& parent) {
     const auto& names = pack.store->index().names();
+    // A previous run of a different executable may have left player files in the import.
+    // Never serve those through the read-only mount while writing to another profile.
+    std::set<std::string> inventory;
+    const auto report = names.find("reht2-local.json");
+    if (report != names.end()) {
+        const auto bytes = adapters::read_file(pack.root / fs::u8path(report->second), 4 * 1024 * 1024);
+        const auto info = nlohmann::json::parse(bytes, nullptr, false);
+        if (!info.contains("files") || !info["files"].is_object())
+            throw std::invalid_argument("invalid import inventory");
+        for (const auto& entry : info["files"].items()) {
+            const auto key = fold(entry.key());
+            if (!names.count(key)) throw std::invalid_argument("missing imported file: " + key);
+            inventory.emplace(key);
+        }
+    }
     for (const char* file : {"truck.ini", "kmjin.ini", "menu.fon", "mess.txt", "common/common.res",
                             "common/trucks.b3d", "merchandise.sch", "load.res", "env/bf.way"}) {
-        if (!names.count(file))
+        if (!names.count(file) || (report != names.end() && !inventory.count(file)))
             throw std::invalid_argument(std::string("missing ") + file + " (repeat tools/import_game.py in a new directory)");
     }
     GameFiles files;
     files.profile = profile_for(pack, parent);
     for (const auto& pair : names) {
         const auto& key = pair.first;
+        if (report != names.end() && !inventory.count(key)) continue;
+        if (key.size() >= 4 && key.compare(key.size()-4,4,".pl1") == 0) continue;
         const auto relative = fs::u8path(pair.second);
         if (key == "truck.ini" || key == "kmjin.ini") {
             // Original controls and video options are editable per profile.

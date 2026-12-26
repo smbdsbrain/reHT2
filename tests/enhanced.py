@@ -38,8 +38,9 @@ def check(value, context):
 
 def test(exe, work, options):
     results = {}
-    def run(*args, fail=None):
-        proc = subprocess.run([*options.emulator, exe, *args], cwd=work, capture_output=True, timeout=90)
+    def run(*args, fail=None, reply=b""):
+        proc = subprocess.run([*options.emulator, exe, *args], cwd=work, input=reply,
+                              capture_output=True, timeout=90)
         if fail is None:
             check(proc.returncode == 0, (args, proc.returncode, proc.stderr[-500:]))
         else:
@@ -65,6 +66,13 @@ def test(exe, work, options):
     layer = json.loads(run("--sets", sets, "--set-settings", cfg, "--headless"))
     check(layer["resources"]["overlays"] == ["parcel@1"] and layer["job"]["phase"] == "paid", "overlay")
     results["harbor+parcel"] = dict(ticks=layer["ticks"], kg=layer["job"]["received"], frames=0)
+    dialog = ["--sets", sets, "--choose-set", "--set-settings", cfg, "--check-set"]
+    before = cfg.read_bytes()
+    run(*dialog, reply=b"0\n")
+    check(cfg.read_bytes() == before, "cancel changed settings")
+    run(*dialog, reply=b"1\n1\n")
+    base = json.loads(run("--sets", sets, "--set-settings", cfg, "--headless"))
+    check(base["resources"] == demo["resources"], "settings did not switch back to base")
     run("--sets", sets, "--overlay", "parcel", "--check-set", fail=b"missing base")
     broken = work / "missing/steam"
     broken.mkdir(parents=True)
@@ -116,6 +124,8 @@ def drive(exe, root, edition, work, api):
     check("gameframes 80 " in log and [int(s[0]) for s in states] == list(range(81)), "incomplete drive")
     check(all(int(s[1]) > 1 for s in states) and len({s[2] for s in states}) > 1, "empty world")
     check(len(list((work / edition).glob("*.png"))) == 4, "missing frames")
+    profiles = list((work / edition / "profiles").glob("*/*.pl1"))
+    check(len(profiles) == 1 and profiles[0].stat().st_size > 0, "missing isolated driver profile")
     print("OK", edition, api, "states", len(states), "last", states[-1])
     return dict(frames=len(states)-1, players=int(states[-1][1]), state=states[-1][2])
 
