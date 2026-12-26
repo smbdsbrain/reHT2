@@ -57,6 +57,7 @@ add_library(reht2_assets STATIC src/assets/weather.cpp src/assets/variants.cpp s
     src/assets/wheels.cpp src/assets/circuit.cpp src/assets/sport.cpp src/assets/station.cpp src/assets/oil.cpp src/assets/warehouse.cpp src/assets/fences.cpp src/assets/roadworks.cpp src/assets/map.cpp
     src/assets/mesh.cpp src/assets/scene.cpp src/assets/atlas.cpp src/assets/terrain.cpp src/assets/roam.cpp src/assets/trail.cpp src/assets/passage.cpp src/assets/sound.cpp)
 target_link_libraries(reht2_assets PUBLIC reht2_formats reht2_model reht2_ports)
+target_sources(reht2_assets PRIVATE src/assets/resource_set.cpp)
 
 add_library(reht2_presentation STATIC src/presentation/view.cpp src/presentation/display.cpp src/presentation/mixer.cpp src/presentation/soundscape.cpp src/presentation/deck.cpp
     src/presentation/truck.cpp src/presentation/truck_card.cpp src/presentation/road_hud.cpp src/presentation/chart.cpp src/presentation/hud.cpp src/presentation/map.cpp src/presentation/pager.cpp)
@@ -64,6 +65,9 @@ target_link_libraries(reht2_presentation PUBLIC reht2_model)
 
 add_library(reht2_directory STATIC src/adapters/directory.cpp src/adapters/output.cpp)
 target_link_libraries(reht2_directory PUBLIC reht2_ports)
+
+add_library(reht2_sets STATIC src/adapters/sets.cpp)
+target_link_libraries(reht2_sets PUBLIC reht2_assets reht2_directory)
 
 add_library(reht2_sim STATIC src/sim/weather.cpp src/sim/wheels.cpp src/sim/hitch.cpp src/sim/step.cpp src/sim/drive.cpp src/sim/trip.cpp src/sim/roam.cpp src/sim/delivery.cpp
     src/sim/circuit.cpp src/sim/sport.cpp src/sim/station.cpp src/sim/devices.cpp src/sim/navigation.cpp src/sim/shortcuts.cpp src/sim/fuel.cpp src/sim/radar.cpp src/sim/steering.cpp src/sim/freight.cpp src/sim/draws.cpp src/sim/depot.cpp src/sim/manifest.cpp src/sim/collision.cpp src/sim/encounter.cpp src/sim/race.cpp src/sim/rival_motion.cpp src/sim/traffic.cpp src/sim/congestion.cpp src/sim/incident.cpp src/sim/access.cpp src/sim/patrol.cpp src/sim/law.cpp src/sim/intervention.cpp src/sim/pursuit.cpp src/sim/roadside.cpp src/sim/roadworks.cpp src/sim/rockfall.cpp src/sim/departure.cpp src/sim/signals.cpp src/sim/traffic_path.cpp src/sim/traffic_pass.cpp src/sim/licences.cpp src/sim/company.cpp src/sim/economy.cpp src/sim/competition.cpp src/sim/haulage.cpp src/sim/standings.cpp src/sim/dealer.cpp src/sim/commerce.cpp src/sim/market.cpp src/sim/radio.cpp)

@@ -25,7 +25,8 @@ void publish(const fs::path& data, const fs::path& output, base::ByteView bytes,
         throw std::runtime_error("invalid_output");
     const auto parent = fs::canonical(fs::absolute(output).parent_path());
     for (auto p=parent;;p=p.parent_path()) {
-        if (fs::equivalent(p,data) || (fs::exists(p/"vehicle.tech") && fs::is_directory(p/"ENV")))
+        if (fs::equivalent(p,data) || fs::exists(p/"set.tsv") ||
+            (fs::exists(p/"vehicle.tech") && fs::is_directory(p/"ENV")))
             throw std::runtime_error("output_inside_installation");
         if (p==p.root_path()) break;
     }

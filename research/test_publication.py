@@ -73,7 +73,14 @@ class ImportTests(unittest.TestCase):
             self.assertEqual(count, game.install(self.root, dest, edition))
             self.assertEqual(count, game.verify(dest, edition))
             self.assertEqual({p.relative_to(dest).as_posix() for p in dest.rglob("*") if p.is_file()},
-                             game.REQUIRED | {"reht2-local.json"})
+                             game.REQUIRED | {"reht2-local.json", "set.tsv"})
+            manifest = dest / "set.tsv"
+            self.assertEqual(manifest.read_bytes(), game.set_manifest(edition))
+            manifest.write_bytes(game.set_manifest("cd"))
+            with self.assertRaises(ValueError):
+                game.verify(dest, edition)
+            manifest.unlink()
+            self.assertEqual(count, game.verify(dest, edition))  # импорт до появления set.tsv
             with self.assertRaises(ValueError):
                 game.verify(dest, "cd")
             (dest / "vehicle.tech").write_bytes(b"changed")

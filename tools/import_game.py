@@ -145,6 +145,11 @@ def copy_item(item, root):
     return digest.hexdigest()
 
 
+def set_manifest(edition):
+    require(edition in ("steam", "gog", "cd"), "Неизвестная редакция")
+    return (f"reht2-set\t1\nengine\t1\nid\t{edition}\nversion\t1\nprovider\t{edition}\n").encode()
+
+
 def install(root, dest, edition, dry_run=False):
     root, dest = root.resolve(strict=True), dest.absolute()
     require(not dest.is_symlink() and not dest.exists(), f"Каталог назначения уже существует — {dest}")
@@ -157,12 +162,18 @@ def install(root, dest, edition, dry_run=False):
             files = {item.name: copy_item(item, stage) for item in sorted(entries.values(), key=lambda e:e.offset)}
             report = {"edition": edition, "files": files}
             (stage / "reht2-local.json").write_text(json.dumps(report, sort_keys=True, indent=2)+"\n", encoding="utf8")
+            (stage / "set.tsv").write_bytes(set_manifest(edition))
             require(not dest.exists() and not dest.is_symlink(), "Место назначения уже занято")
             stage.rename(dest)
     return len(entries), sum(f.size for f in entries.values())
 
 
 def verify(dest, edition):
+    manifest = dest / "set.tsv"
+    if manifest.exists():
+        status = local_file(manifest)
+        require(stat.S_ISREG(status.st_mode) and status.st_size <= 8192
+                and manifest.read_bytes() == set_manifest(edition), "Изменился set.tsv")
     report = json.loads((dest / "reht2-local.json").read_text(encoding="utf8"))
     require(report["edition"] == edition, "Другая редакция в манифесте")
     items = inventory(dest)
@@ -183,13 +194,17 @@ def main():
     parser.add_argument("--out", type=Path, help="Новая папка, по умолчанию .local/game/РЕДАКЦИЯ")
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--verify", action="store_true", help="Сверить импорт с локальной описью")
+    action.add_argument("--register", action="store_true", help="Проверить прежний импорт и добавить set.tsv")
     action.add_argument("--dry-run", action="store_true", help="Только проверить состав источника")
     args = parser.parse_args()
     dest = args.out or Path(".local") / "game" / args.edition
     try:
-        if args.verify:
+        if args.verify or args.register:
             require(args.source is None, "Для проверки укажите --out без источника")
             count, size = verify(dest, args.edition)
+            if args.register and not (dest / "set.tsv").exists():
+                with (dest / "set.tsv").open("xb") as stream:
+                    stream.write(set_manifest(args.edition))
         else:
             hint = "HT2_" + args.edition.upper()
             source = args.source or os.getenv(hint)
