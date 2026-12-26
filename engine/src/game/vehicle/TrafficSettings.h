@@ -14,8 +14,8 @@ struct TrafficSettings : config::Section<TrafficSettings, config::Scope::User> {
     static constexpr double kMinDensity = 0.25;
     static constexpr double kMaxDensity = 4.0;
 
-    CONFIG_FIELD(bool, earlyDetail, true, {.label = "Подробное движение трафика с 150 м", .tooltip = "Машины трафика переходят на полную физику в 150 м от игрока, а не в 80 м: меньше дёргаются и реже едут задом на виду. Выключено - как в оригинале"})
-    CONFIG_FIELD(double, density, 1.0, {.min = kMinDensity, .max = kMaxDensity, .label = "Плотность трафика", .tooltip = "Во сколько раз больше попутных машин может ездить вокруг игрока и во сколько раз чаще они появляются. 1 - как в оригинале. Частота появления меняется со следующей загрузки игры. В сетевой игре не действует", .format = "%.2f"})
+    CONFIG_FIELD(bool, earlyDetail, true, ::config::Meta{}.WithLabel("Подробное движение трафика с 150 м").WithTooltip("Машины трафика переходят на полную физику в 150 м от игрока, а не в 80 м: меньше дёргаются и реже едут задом на виду. Выключено - как в оригинале"))
+    CONFIG_FIELD(double, density, 1.0, ::config::Meta{}.WithMin(kMinDensity).WithMax(kMaxDensity).WithLabel("Плотность трафика").WithTooltip("Во сколько раз больше попутных машин может ездить вокруг игрока и во сколько раз чаще они появляются. 1 - как в оригинале. Частота появления меняется со следующей загрузки игры. В сетевой игре не действует").WithFormat("%.2f"))
 
     double EnterDistance() const { return earlyDetail ? kEarlyEnterDistance : kOriginalEnterDistance; }
     double LeaveDistance() const { return earlyDetail ? kEarlyLeaveDistance : kOriginalLeaveDistance; }

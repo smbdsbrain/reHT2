@@ -2,7 +2,7 @@
 #include "core/common.h"
 
 #include <limits>
-#include <span>
+#include "core/Span.h"
 
 namespace config {
 
@@ -31,7 +31,7 @@ struct Meta {
     double max          = std::numeric_limits<double>::infinity();
     const char* label   = nullptr;
     const char* tooltip = nullptr;
-    std::span<const char* const> names {};
+    reht2::Span<const char* const> names {};
     Ui ui = Ui::Auto;
     // printf-формат числа в панели
     const char* format = nullptr;
@@ -40,6 +40,17 @@ struct Meta {
     double sliderMax = std::numeric_limits<double>::quiet_NaN();
     // Ширина элемента панели в высотах шрифта
     float width = 16.0f;
+
+    Meta& WithMin(decltype(min) value) { min = value; return *this; }
+    Meta& WithMax(decltype(max) value) { max = value; return *this; }
+    Meta& WithLabel(decltype(label) value) { label = value; return *this; }
+    Meta& WithTooltip(decltype(tooltip) value) { tooltip = value; return *this; }
+    Meta& WithNames(decltype(names) value) { names = value; return *this; }
+    Meta& WithUi(decltype(ui) value) { ui = value; return *this; }
+    Meta& WithFormat(decltype(format) value) { format = value; return *this; }
+    Meta& WithSliderMin(decltype(sliderMin) value) { sliderMin = value; return *this; }
+    Meta& WithSliderMax(decltype(sliderMax) value) { sliderMax = value; return *this; }
+    Meta& WithWidth(decltype(width) value) { width = value; return *this; }
 };
 
 inline Meta MakeMeta() {

@@ -1,6 +1,9 @@
 {
   "version": 3,
   "configurePresets": [
+    { "name": "enhanced", "inherits": "headless", "cacheVariables": { "REHT2_ENHANCED": "ON" } },
+    { "name": "enhanced-x64", "inherits": "headless-x64", "cacheVariables": { "REHT2_ENHANCED": "ON" } },
+    { "name": "enhanced-x86", "inherits": "headless-x86", "cacheVariables": { "REHT2_ENHANCED": "ON" } },
     {
       "name": "headless",
       "binaryDir": "${sourceDir}/build/${hostSystemName}/${presetName}",
@@ -116,6 +119,9 @@
     }
   ],
   "buildPresets": [
+    { "name": "enhanced", "configurePreset": "enhanced", "configuration": "Release", "targets": ["reht2"] },
+    { "name": "enhanced-x64", "configurePreset": "enhanced-x64", "configuration": "Release", "targets": ["reht2"] },
+    { "name": "enhanced-x86", "configurePreset": "enhanced-x86", "configuration": "Release", "targets": ["reht2"] },
     { "name": "cli-x64", "configurePreset": "cli-x64", "configuration": "Release", "targets": ["PACKAGE"] },
     { "name": "cli-x86", "configurePreset": "cli-x86", "configuration": "Release", "targets": ["PACKAGE"] },
     { "name": "cli-linux", "configurePreset": "cli-linux", "configuration": "Release", "targets": ["package"] },
@@ -159,6 +165,9 @@
     }
   ],
   "testPresets": [
+    { "name": "enhanced", "configurePreset": "enhanced", "configuration": "Release" },
+    { "name": "enhanced-x64", "configurePreset": "enhanced-x64", "configuration": "Release" },
+    { "name": "enhanced-x86", "configurePreset": "enhanced-x86", "configuration": "Release" },
     { "name": "gles", "configurePreset": "gles", "inherits": "headless" },
     { "name": "gles-x86", "configurePreset": "gles-x86", "inherits": "headless" },
     { "name": "gles-x64", "configurePreset": "gles-x64", "inherits": "headless" },

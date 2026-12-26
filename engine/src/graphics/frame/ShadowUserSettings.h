@@ -14,8 +14,8 @@ struct ShadowUserSettings : config::Section<ShadowUserSettings, config::Scope::U
 
     static constexpr const char* kQualityNames[] = {"low", "medium", "high", "ultra"};
 
-    CONFIG_FIELD(bool, enabled, true, {.label = "Тени", .tooltip = "Все тени отложенного освещения"})
-    CONFIG_FIELD(Quality, quality, Quality::High, {.label = "Качество", .tooltip = "Набор значений теней; правки набора разработчиком - в config/dev/shadows.json", .names = kQualityNames})
+    CONFIG_FIELD(bool, enabled, true, ::config::Meta{}.WithLabel("Тени").WithTooltip("Все тени отложенного освещения"))
+    CONFIG_FIELD(Quality, quality, Quality::High, ::config::Meta{}.WithLabel("Качество").WithTooltip("Набор значений теней; правки набора разработчиком - в config/dev/shadows.json").WithNames(kQualityNames))
 
     static const char* QualityName(Quality value) { return value < Quality::Count ? kQualityNames[static_cast<size_t>(value)] : "custom"; }
 };

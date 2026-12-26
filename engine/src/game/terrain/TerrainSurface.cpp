@@ -244,7 +244,7 @@ TerrainSurface::~TerrainSurface() {
 }
 
 // 0x61BCD0 - селектор, 3 тайла 257x257 и загрузка данных
-int TerrainSurface::InitTiles(uint32 gridSizeX, uint32 gridSizeY, std::span<FILE* const> tileFiles) {
+int TerrainSurface::InitTiles(uint32 gridSizeX, uint32 gridSizeY, reht2::Span<FILE* const> tileFiles) {
     mTileGridX                         = gridSizeX;
     mTileGridY                         = gridSizeY;
     mUvOriginX                         = 30000.0f; // "origin ещё не ставился"

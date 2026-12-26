@@ -59,8 +59,7 @@ public:
     static bool SaveUser();
     // Файл и путь раздела для журнала и подсказок
     static Context ContextOf(const void* instance, TypeKey type);
-    template <class T>
-        requires std::is_base_of_v<SectionTag, T>
+    template <class T, std::enable_if_t<std::is_base_of_v<SectionTag, T>, int> = 0>
     static Context ContextOf(const T& section) {
         return ContextOf(&section, TypeKeyOf<T>());
     }

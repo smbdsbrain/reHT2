@@ -17,14 +17,14 @@ struct DisplaySettings : config::Section<DisplaySettings, config::Scope::User> {
     static constexpr const char* kFrameSizeNames[] = {"monitor", "custom", "menu"};
     static constexpr const char* kLightingNames[]  = {"forward", "deferred"};
 
-    CONFIG_FIELD(int32, monitor, -1, {.min = -1, .max = 64, .label = "Монитор", .tooltip = "Номер монитора в порядке перечисления; -1 и номер вне списка - основной"})
-    CONFIG_FIELD(FrameSize, frameSize, FrameSize::Monitor, {.label = "Размер кадра", .tooltip = "Размер кадра заезда: monitor - размер монитора, custom - width x height, menu - размер ступени [EFFECTS] video из truck.ini. На Android и iOS - всегда размер экрана", .names = kFrameSizeNames})
-    CONFIG_FIELD(int32, width, {}, {.min = 0, .max = 16384, .label = "Ширина кадра", .tooltip = "Ширина кадра при frameSize = custom; меньше 640 - размер монитора"})
-    CONFIG_FIELD(int32, height, {}, {.min = 0, .max = 16384, .label = "Высота кадра", .tooltip = "Высота кадра при frameSize = custom; меньше 480 - размер монитора"})
-    CONFIG_FIELD(bool, windowed, {}, {.label = "В окне", .tooltip = "Оконный режим; на Android и iOS - всегда полный экран"})
-    CONFIG_FIELD(bool, vsync, true, {.label = "Вертикальная синхронизация"})
-    CONFIG_FIELD(bool, showDialog, true, {.label = "Окно выбора при старте", .tooltip = "Выключено - окно открывают Shift при запуске или ключ командной строки -display"})
-    CONFIG_FIELD(bool, noLod, true, {.label = "Без LOD", .tooltip = "Модели рисуются самым детальным уровнем; фонари, колёса и другие детали, которые оригинал убирает вдали, остаются на любом расстоянии (в тенях и отражениях окружения их нет); отсечение по области остаётся"})
+    CONFIG_FIELD(int32, monitor, -1, ::config::Meta{}.WithMin(-1).WithMax(64).WithLabel("Монитор").WithTooltip("Номер монитора в порядке перечисления; -1 и номер вне списка - основной"))
+    CONFIG_FIELD(FrameSize, frameSize, FrameSize::Monitor, ::config::Meta{}.WithLabel("Размер кадра").WithTooltip("Размер кадра заезда: monitor - размер монитора, custom - width x height, menu - размер ступени [EFFECTS] video из truck.ini. На Android и iOS - всегда размер экрана").WithNames(kFrameSizeNames))
+    CONFIG_FIELD(int32, width, {}, ::config::Meta{}.WithMin(0).WithMax(16384).WithLabel("Ширина кадра").WithTooltip("Ширина кадра при frameSize = custom; меньше 640 - размер монитора"))
+    CONFIG_FIELD(int32, height, {}, ::config::Meta{}.WithMin(0).WithMax(16384).WithLabel("Высота кадра").WithTooltip("Высота кадра при frameSize = custom; меньше 480 - размер монитора"))
+    CONFIG_FIELD(bool, windowed, {}, ::config::Meta{}.WithLabel("В окне").WithTooltip("Оконный режим; на Android и iOS - всегда полный экран"))
+    CONFIG_FIELD(bool, vsync, true, ::config::Meta{}.WithLabel("Вертикальная синхронизация"))
+    CONFIG_FIELD(bool, showDialog, true, ::config::Meta{}.WithLabel("Окно выбора при старте").WithTooltip("Выключено - окно открывают Shift при запуске или ключ командной строки -display"))
+    CONFIG_FIELD(bool, noLod, true, ::config::Meta{}.WithLabel("Без LOD").WithTooltip("Модели рисуются самым детальным уровнем; фонари, колёса и другие детали, которые оригинал убирает вдали, остаются на любом расстоянии (в тенях и отражениях окружения их нет); отсечение по области остаётся"))
 
     // Бэкенд рендера этого запуска: render.renderApi под платформу
     rhi::Backend activeRenderApi = rhi::Backend::D3D11;

@@ -494,7 +494,8 @@ void ThreadedDevice::WaitForGpu(PersistentRing::Wait wait) {
 void ThreadedDevice::CheckRingWrite(BufferInfo& info, const PersistentRing::Reservation& reservation) {
 #ifndef NDEBUG
     const uint32 storage = info.mRing.GetStorageSize();
-    std::erase_if(info.mSegments, [this](const RingSegment& segment) { return segment.mEpoch <= mDoneEpoch; });
+    auto& segments = info.mSegments;
+    segments.erase(std::remove_if(segments.begin(), segments.end(), [this](const RingSegment& segment) { return segment.mEpoch <= mDoneEpoch; }), segments.end());
     for (const RingSegment& segment : info.mSegments) {
         if (RingOverlaps(segment.mBegin, segment.mLength, reservation.mOffset, reservation.mSize, storage)) {
             DebugLog("Render commands: ring write %u+%u overlaps unfinished epoch %llu at %u+%u", reservation.mOffset, reservation.mSize, static_cast<unsigned long long>(segment.mEpoch), segment.mBegin, segment.mLength);

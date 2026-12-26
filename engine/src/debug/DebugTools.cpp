@@ -12,7 +12,7 @@ DebugTool sTools[] = {
 
 } // namespace
 
-std::span<DebugTool> GetDebugTools() {
+reht2::Span<DebugTool> GetDebugTools() {
     return sTools;
 }
 

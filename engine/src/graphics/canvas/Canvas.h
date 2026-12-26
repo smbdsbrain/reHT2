@@ -4,7 +4,7 @@
 #include "graphics/rhi/Device.h"
 #include "math/Rect.h"
 
-#include <span>
+#include "core/Span.h"
 #include <vector>
 
 class GpuImage;
@@ -55,9 +55,9 @@ public:
     // Кусок src готовой текстуры width x height в dst кадра, без смешивания
     void DrawTexture(rhi::Texture texture, uint32 width, uint32 height, const RectF& dst, const Rect& src);
     // Отрезки по парам концов; концы - центры пикселей, оба включаются
-    void DrawLines(std::span<const CanvasPoint> ends, uint32 argb, bool blend);
+    void DrawLines(reht2::Span<const CanvasPoint> ends, uint32 argb, bool blend);
     // Отрезки по парам концов толщиной width пикселей, концы круглые, край сглажен
-    void DrawThickLines(std::span<const CanvasPoint> ends, float width, uint32 argb);
+    void DrawThickLines(reht2::Span<const CanvasPoint> ends, float width, uint32 argb);
 
     void Flush();
     bool HasPending() const { return !mBatches.empty(); }

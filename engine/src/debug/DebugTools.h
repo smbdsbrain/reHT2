@@ -1,7 +1,7 @@
 #pragma once
 #include "core/common.h"
 
-#include <span>
+#include "core/Span.h"
 
 // Инструмент отладочного слоя: флажок в меню и отрисовка каждый кадр, пока включён
 struct DebugTool {
@@ -10,7 +10,7 @@ struct DebugTool {
     void (*mDraw)();
 };
 
-std::span<DebugTool> GetDebugTools();
+reht2::Span<DebugTool> GetDebugTools();
 
 // Габариты физики машин, сетевая цель и подписи с владельцем
 void DrawVehicleDebug();

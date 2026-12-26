@@ -1,20 +1,9 @@
-﻿cmake_minimum_required (VERSION 3.8)
-
-# Enable Hot Reload for MSVC compilers if supported.
-if (POLICY CMP0141)
-  cmake_policy(SET CMP0141 NEW)
-  set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "$<IF:$<AND:$<C_COMPILER_ID:MSVC>,$<CXX_COMPILER_ID:MSVC>>,$<$<CONFIG:Debug,RelWithDebInfo>:EditAndContinue>,$<$<CONFIG:Debug,RelWithDebInfo>:ProgramDatabase>>")
-endif()
-
-# CMAKE_MSVC_RUNTIME_LIBRARY: CRT вшивается в exe, Visual C++ Redistributable не нужен
-if (POLICY CMP0091)
-  cmake_policy(SET CMP0091 NEW)
-endif()
-
-project ("king_enhanced")
+# Local reHT2 game target. Keep the vendor compilers and flags private to this directory.
+set_property(DIRECTORY PROPERTY COMPILE_OPTIONS "")
+set(CMAKE_CXX_EXTENSIONS OFF)
 
 # Тестовый харнесс (tools/harness): сценарии, снимки кадров, хеш состояния.
-# Только для отдельной папки сборки; exe называется king_harness и остаётся в ней
+# Без сценария тестовая сборка запускает обычную игру
 option(KING_TEST_HARNESS "Build the scripted test harness into the game" OFF)
 
 file(
@@ -75,7 +64,7 @@ endif()
 # tools/ffmpeg/build.sh) нужен только для копирования DLL. Остальные ОС: заголовки системного FFmpeg
 # (pkg-config) или из KING_FFMPEG_ROOT.
 option(KING_MOVIES_LIBAVCODEC "Decode movies with a dynamically loaded libavcodec" ON)
-set(KING_FFMPEG_ROOT "$ENV{KING_FFMPEG_ROOT}" CACHE PATH "FFmpeg build: DLLs to copy next to the game (Windows) or headers and libraries (other systems)")
+set(KING_FFMPEG_ROOT "" CACHE PATH "FFmpeg build: DLLs to copy next to the game (Windows) or headers and libraries (other systems)")
 set(king_have_libavcodec OFF)
 if (KING_MOVIES_LIBAVCODEC AND (WIN32 OR (UNIX AND NOT IOS AND NOT ANDROID)))
     if (WIN32)
@@ -119,7 +108,7 @@ endif()
 
 if (WIN32)
     add_executable(
-            king
+            reht2
             WIN32
             ${game_sources}
             ${game_headers}
@@ -127,7 +116,7 @@ if (WIN32)
 elseif (ANDROID)
     # SDLActivity загружает libmain.so и зовёт из неё SDL_main
     add_library(
-            king
+            reht2
             SHARED
             ${game_sources}
             ${game_headers})
@@ -135,14 +124,14 @@ elseif (IOS)
     # Иконка - каталог ресурсов, собирает Xcode
     set(ios_assets ${CMAKE_CURRENT_SOURCE_DIR}/ios/Assets.xcassets)
     add_executable(
-            king
+            reht2
             MACOSX_BUNDLE
             ${game_sources}
             ${game_headers}
             ${ios_assets})
     set_source_files_properties(${ios_assets} PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
     set(KING_IOS_TEAM "" CACHE STRING "Apple development team ID for signing")
-    set_target_properties(king PROPERTIES
+    set_target_properties(reht2 PROPERTIES
                           MACOSX_BUNDLE_INFO_PLIST ${CMAKE_CURRENT_SOURCE_DIR}/ios/Info.plist.in
                           MACOSX_BUNDLE_GUI_IDENTIFIER com.king.enhanced
                           MACOSX_BUNDLE_BUNDLE_NAME "King of the Road"
@@ -155,21 +144,21 @@ elseif (IOS)
                           XCODE_ATTRIBUTE_DEVELOPMENT_TEAM "${KING_IOS_TEAM}")
 else()
     add_executable(
-            king
+            reht2
             ${game_sources}
             ${game_headers})
 endif()
 
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/EmbedFile.cmake)
-king_embed_file(king ${CMAKE_CURRENT_SOURCE_DIR}/src/third_party/fonts/NotoSans-Regular.ttf kNotoSansRegular)
+king_embed_file(reht2 ${CMAKE_CURRENT_SOURCE_DIR}/src/third_party/fonts/NotoSans-Regular.ttf kNotoSansRegular)
 # Шейдеры: исходники Slang в src/graphics/rhi/shaders, сгенерированное tools/shaders/build_shaders.py
 # лежит рядом в generated и вшивается в exe
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/ShaderStamp.cmake)
 king_check_shader_stamp(${CMAKE_CURRENT_SOURCE_DIR}/src/graphics/rhi/shaders/generated/stamp.txt ${CMAKE_CURRENT_SOURCE_DIR}/src/graphics/rhi/shaders)
-king_embed_directory(king ${CMAKE_CURRENT_SOURCE_DIR}/src/graphics/rhi/shaders/generated *.glsl kGlShaderFiles)
+king_embed_directory(reht2 ${CMAKE_CURRENT_SOURCE_DIR}/src/graphics/rhi/shaders/generated *.glsl kGlShaderFiles)
 if (WIN32)
     # Байткод D3D11
-    king_embed_directory(king ${CMAKE_CURRENT_SOURCE_DIR}/src/graphics/rhi/shaders/generated *.dxbc kDxbcShaderFiles)
+    king_embed_directory(reht2 ${CMAKE_CURRENT_SOURCE_DIR}/src/graphics/rhi/shaders/generated *.dxbc kDxbcShaderFiles)
 endif()
 
 # Сторонний код собирается без предупреждений
@@ -187,16 +176,16 @@ if (MSVC)
 endif()
 
 target_include_directories(
-        king
+        reht2
         PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/src
         ${CMAKE_CURRENT_SOURCE_DIR}/src/third_party/enet/include
         ${CMAKE_CURRENT_SOURCE_DIR}/src/third_party/imgui
 )
 
-target_compile_definitions(king PRIVATE IMGUI_ENABLE_FREETYPE _CRT_SECURE_NO_WARNINGS)
+target_compile_definitions(reht2 PRIVATE IMGUI_ENABLE_FREETYPE _CRT_SECURE_NO_WARNINGS)
 if (KING_TEST_HARNESS)
-    target_compile_definitions(king PRIVATE KING_TEST_HARNESS)
+    target_compile_definitions(reht2 PRIVATE KING_TEST_HARNESS)
     # Проверки assert работают и в Release
     string(REPLACE "/DNDEBUG" "" CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE}")
     string(REPLACE "/DNDEBUG" "" CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE}")
@@ -204,10 +193,10 @@ endif()
 
 # Код игры рассчитан на знаковый char, как на x86; на ARM Linux он беззнаковый
 if (NOT MSVC)
-    target_compile_options(king PRIVATE -fsigned-char)
+    target_compile_options(reht2 PRIVATE -fsigned-char)
 endif()
 if (ANDROID)
-    target_compile_options(king PRIVATE -Wno-error=format-security)
+    target_compile_options(reht2 PRIVATE -Wno-error=format-security)
 endif()
 if (UNIX AND NOT APPLE)
     # Возможности libc для enet, на Apple они заданы в самом unix.c
@@ -221,14 +210,14 @@ if (IOS)
     set_source_files_properties(${CMAKE_CURRENT_SOURCE_DIR}/src/third_party/imgui/imgui_impl_opengl3.cpp PROPERTIES COMPILE_DEFINITIONS IMGUI_IMPL_OPENGL_ES3)
 endif()
 
-target_link_libraries(king PRIVATE SDL3::SDL3-static freetype)
+target_link_libraries(reht2 PRIVATE SDL3::SDL3-static freetype)
 if (king_have_libavcodec)
-    target_include_directories(king SYSTEM AFTER PRIVATE ${KING_AVCODEC_INCLUDE_DIR})
-    target_compile_definitions(king PRIVATE KING_HAVE_LIBAVCODEC)
+    target_include_directories(reht2 SYSTEM AFTER PRIVATE ${KING_AVCODEC_INCLUDE_DIR})
+    target_compile_definitions(reht2 PRIVATE KING_HAVE_LIBAVCODEC)
     if (NOT WIN32)
         # Игра ищет библиотеки и в папке lib той сборки FFmpeg, чьи заголовки нашёл CMake (Homebrew, свой префикс)
         get_filename_component(king_avcodec_lib_dir "${king_avcodec_lib_dir}" ABSOLUTE)
-        target_compile_definitions(king PRIVATE KING_AVCODEC_LIB_DIR="${king_avcodec_lib_dir}")
+        target_compile_definitions(reht2 PRIVATE KING_AVCODEC_LIB_DIR="${king_avcodec_lib_dir}")
     endif()
 endif()
 if (king_have_libavcodec AND WIN32 AND KING_FFMPEG_ROOT)
@@ -242,70 +231,43 @@ if (king_have_libavcodec AND WIN32 AND KING_FFMPEG_ROOT)
     if (NOT king_ffmpeg_dlls)
         message(WARNING "KING_FFMPEG_ROOT=${KING_FFMPEG_ROOT}: no avcodec-*.dll and avutil-*.dll in bin, nothing to copy")
     endif()
-    add_custom_command(TARGET king POST_BUILD COMMAND ${CMAKE_COMMAND} -E make_directory $<TARGET_FILE_DIR:king>/ffmpeg/${king_ffmpeg_arch})
+    add_custom_command(TARGET reht2 POST_BUILD COMMAND ${CMAKE_COMMAND} -E make_directory $<TARGET_FILE_DIR:reht2>/ffmpeg/${king_ffmpeg_arch})
     foreach (dll ${king_ffmpeg_dlls})
-        add_custom_command(TARGET king POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different ${dll} $<TARGET_FILE_DIR:king>/ffmpeg/${king_ffmpeg_arch}/)
+        add_custom_command(TARGET reht2 POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different ${dll} $<TARGET_FILE_DIR:reht2>/ffmpeg/${king_ffmpeg_arch}/)
     endforeach()
 endif()
 if (WIN32)
-    target_link_libraries(king PRIVATE winmm vfw32 d3d11 dxgi dwmapi ws2_32)
+    target_link_libraries(reht2 PRIVATE winmm vfw32 d3d11 dxgi dwmapi ws2_32)
     # D3DCompile зовёт только imgui_impl_dx11 для двух своих шейдеров
-    target_link_libraries(king PRIVATE d3dcompiler)
+    target_link_libraries(reht2 PRIVATE d3dcompiler)
 elseif (ANDROID)
-    target_link_libraries(king PRIVATE android log EGL GLESv3)
+    target_link_libraries(reht2 PRIVATE android log EGL GLESv3)
 elseif (IOS)
-    target_link_libraries(king PRIVATE "-framework OpenGLES" "-framework AVFoundation" "-framework AudioToolbox" "-framework CoreAudio" "-framework CoreFoundation")
+    target_link_libraries(reht2 PRIVATE "-framework OpenGLES" "-framework AVFoundation" "-framework AudioToolbox" "-framework CoreAudio" "-framework CoreFoundation")
 elseif (APPLE)
     # CGLLockContext потока рендера
-    target_link_libraries(king PRIVATE "-framework OpenGL")
+    target_link_libraries(reht2 PRIVATE "-framework OpenGL")
 else()
     # libGL и libEGL SDL загружает сам
     find_package(Threads REQUIRED)
-    target_link_libraries(king PRIVATE Threads::Threads ${CMAKE_DL_LIBS} m)
+    target_link_libraries(reht2 PRIVATE Threads::Threads ${CMAKE_DL_LIBS} m)
 endif()
 
 if (MSVC)
-    target_compile_options(king PRIVATE /MP)
+    target_compile_options(reht2 PRIVATE $<$<CXX_COMPILER_ID:MSVC>:/utf-8>)
     # Подписи отладочной панели - строки UTF-8, как их ждёт imgui
     set(debug_ui_sources ${game_sources})
     list(FILTER debug_ui_sources INCLUDE REGEX "/src/debug/")
     set_source_files_properties(${debug_ui_sources} PROPERTIES COMPILE_OPTIONS /utf-8)
     if (CMAKE_SIZEOF_VOID_P EQUAL 4)
-        target_link_options(king PRIVATE $<$<CONFIG:Debug>:/SAFESEH:NO>)
+        target_link_options(reht2 PRIVATE $<$<CONFIG:Debug>:/SAFESEH:NO>)
     endif()
 endif()
 
-set_target_properties(king PROPERTIES MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+set_target_properties(reht2 PROPERTIES MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
-if (CMAKE_VERSION VERSION_GREATER 3.12)
-  set_property(TARGET king PROPERTY CXX_STANDARD 20)
+set_target_properties(reht2 PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED YES)
+set_property(DIRECTORY PROPERTY VS_STARTUP_PROJECT reht2)
+if(ANDROID)
+    set_target_properties(reht2 PROPERTIES OUTPUT_NAME "main")
 endif()
-
-set_property(
-    DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    PROPERTY VS_STARTUP_PROJECT king)
-
-# Папка игры (по умолчанию - переменная окружения KING_GAME_DIR); пустая - exe остаётся в папке сборки
-set(KING_GAME_DIR "$ENV{KING_GAME_DIR}" CACHE PATH "Game data folder")
-if (KING_GAME_DIR AND NOT KING_TEST_HARNESS)
-    set_target_properties(king PROPERTIES
-                          RUNTIME_OUTPUT_DIRECTORY_DEBUG "${KING_GAME_DIR}"
-                          RUNTIME_OUTPUT_DIRECTORY_RELEASE "${KING_GAME_DIR}"
-    )
-endif()
-
-# 64-битная сборка кладётся рядом с 32-битной под своим именем
-if (KING_TEST_HARNESS)
-    set_target_properties(king PROPERTIES OUTPUT_NAME "king_harness")
-elseif (ANDROID)
-    set_target_properties(king PROPERTIES OUTPUT_NAME "main")
-elseif (IOS)
-    set_target_properties(king PROPERTIES OUTPUT_NAME "king")
-elseif (CMAKE_SIZEOF_VOID_P EQUAL 8)
-    set_target_properties(king PROPERTIES OUTPUT_NAME "king64")
-endif()
-
-set_property(
-  TARGET king
-  PROPERTY VS_DEBUGGER_WORKING_DIRECTORY
-  "${KING_GAME_DIR}")

@@ -349,13 +349,13 @@ bool DrawScaleSlider(const char* id, const char* label, const char* tip, double&
 
 InterfaceValues ReadInterfaceValues(const HudSettings& settings) {
     return {
-        .topBarScale  = settings.topBarScale,
-        .sideScale    = settings.sideScale,
-        .bottomScale  = settings.bottomScale,
-        .mapLineScale = settings.mapLineScale,
-        .mapIconScale = settings.mapIconScale,
-        .mapSize      = settings.mapSize,
-        .minimapSize  = settings.minimapSize,
+        settings.topBarScale,
+        settings.sideScale,
+        settings.bottomScale,
+        settings.mapLineScale,
+        settings.mapIconScale,
+        settings.mapSize,
+        settings.minimapSize,
     };
 }
 

@@ -107,7 +107,9 @@ struct InterfaceValues {
     double mapSize      = 1.0;
     double minimapSize  = 1.0;
 
-    bool operator==(const InterfaceValues&) const = default;
+    bool operator==(const InterfaceValues& other) const { return topBarScale == other.topBarScale && sideScale == other.sideScale && bottomScale == other.bottomScale &&
+               mapLineScale == other.mapLineScale && mapIconScale == other.mapIconScale && mapSize == other.mapSize && minimapSize == other.minimapSize; }
+    bool operator!=(const InterfaceValues& other) const { return !(*this == other); }
 };
 InterfaceValues ReadInterfaceValues(const HudSettings& settings);
 void WriteInterfaceValues(const InterfaceValues& values, HudSettings& settings);

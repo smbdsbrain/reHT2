@@ -19,7 +19,7 @@
 #include <cmath> // std::sqrt - DistanceToNearestCityAnchor ниже
 #include <cstddef>
 #include <cstring>
-#include <span>
+#include "core/Span.h"
 #include <vector>
 
 struct VehicleOrders; // блок заказов техники (game/economy/VehicleOrders.h)
@@ -815,6 +815,6 @@ struct DeliveryOrder;
 // Запись без годной техники - фатальный ассерт "Internal error 9012"
 std::vector<DeliveryOrder>* FindPlayerOrders(AI_Player& ai);
 // Те же заказы для обхода; у записи без годной техники - пустой диапазон
-std::span<DeliveryOrder> PlayerOrders(AI_Player& ai);
+reht2::Span<DeliveryOrder> PlayerOrders(AI_Player& ai);
 // 0x477B00 - первый заказ записи либо nullptr
 DeliveryOrder* GetAiPlayerVehData(AI_Player* ai);

@@ -19,8 +19,8 @@ struct ControlsSettings : config::Section<ControlsSettings, config::Scope::User>
 
     static constexpr const char* kSteerNames[] = {"touch", "tilt"};
 
-    CONFIG_FIELD(bool, touch, kDefaultTouchControls, {.label = "Сенсорное управление"})
-    CONFIG_FIELD(Steer, steer, Steer::Touch, {.label = "Руль", .tooltip = "touch - касанием экрана, tilt - наклоном устройства; без датчика - касанием", .names = kSteerNames})
+    CONFIG_FIELD(bool, touch, kDefaultTouchControls, ::config::Meta{}.WithLabel("Сенсорное управление"))
+    CONFIG_FIELD(Steer, steer, Steer::Touch, ::config::Meta{}.WithLabel("Руль").WithTooltip("touch - касанием экрана, tilt - наклоном устройства; без датчика - касанием").WithNames(kSteerNames))
 };
 
 extern ControlsSettings& gControlsSettings;

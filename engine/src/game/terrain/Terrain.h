@@ -3,7 +3,7 @@
 #include "math/Vector3.h"
 
 #include <cstdio>
-#include <span>
+#include "core/Span.h"
 
 class TerrainRoam;
 class TerrainDetailGridLayer;
@@ -48,7 +48,7 @@ public:
     ~Terrain();
 
     // 0x614280 - поля патча, new TerrainRoam, Build, конфиг. Возвращает this
-    Terrain* LoadTerrainData(float posX, float posY, float posZ, float sizeX, float sizeY, std::span<FILE* const> tileFiles);
+    Terrain* LoadTerrainData(float posX, float posY, float posZ, float sizeX, float sizeY, reht2::Span<FILE* const> tileFiles);
 
     // 0x6148F0 - per-frame установка вида. Сдвиг >= 50 или поворот >= 45 гр. -
     // резкий путь: полный дренаж рёбер, подмена forward у двух точек интереса в

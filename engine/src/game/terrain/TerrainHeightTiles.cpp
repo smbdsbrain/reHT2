@@ -45,7 +45,7 @@ float TerrainHeightTiles::SampleHeight(uint32 gridX, uint32 gridY) const {
 // (gx == 0 / gy == 0) разность высот односторонняя, а шаг по координате двойной;
 // тангенс по X направлен отрицательно; почти вертикальная нормаль дребезжится
 // rand() игры и перенормализуется
-int32 TerrainHeightTiles::LoadTileData(std::span<FILE* const> files) {
+int32 TerrainHeightTiles::LoadTileData(reht2::Span<FILE* const> files) {
     if (files.size() != 3) {
         return 0;
     }

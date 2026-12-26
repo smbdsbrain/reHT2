@@ -1355,7 +1355,7 @@ static TerrainSurface* TerrainCreateSurface(float centerX, float centerY, float 
 
 // 0x61A830. При параметрах игры 3000x3000: nx = ny = 3, 9 ячеек, 16 узлов,
 // 18 треугольников; вырезаются угловые ячейки [0] и [8]
-int TerrainRoam::Build(const Vector3* pos, float sizeX, float sizeY, std::span<FILE* const> tileFiles) {
+int TerrainRoam::Build(const Vector3* pos, float sizeX, float sizeY, reht2::Span<FILE* const> tileFiles) {
     const uint32 nx               = TerrainGridCells(sizeX);
     const uint32 ny               = TerrainGridCells(sizeY);
     TerrainSurface* const surface = TerrainCreateSurface(pos->x, pos->y, sizeX, sizeY, nx, ny);

@@ -2,7 +2,7 @@
 #include "core/common.h"
 
 #include <cstdio>
-#include <span>
+#include "core/Span.h"
 
 class TerrainTile;
 
@@ -20,5 +20,5 @@ struct TerrainHeightTiles {
     float SampleHeight(uint32 gridX, uint32 gridY) const;
 
     // 0x613AE0 - высоты 3 тайлов и per-vertex нормали
-    int32 LoadTileData(std::span<FILE* const> files);
+    int32 LoadTileData(reht2::Span<FILE* const> files);
 };

@@ -152,17 +152,17 @@ std::vector<DeliveryOrder>* FindPlayerOrders(AI_Player& ai) {
     AimsFatal(0, 1, kAiPlayHFile, kAiPlayId, 740, "Internal error 9012", gPoolFreeListsText, gPoolFreeListsText);
 }
 
-std::span<DeliveryOrder> PlayerOrders(AI_Player& ai) {
+reht2::Span<DeliveryOrder> PlayerOrders(AI_Player& ai) {
     std::vector<DeliveryOrder>* const orders = FindPlayerOrders(ai);
     if (!orders) {
         return {};
     }
-    return std::span<DeliveryOrder>(orders->data(), orders->size());
+    return reht2::Span<DeliveryOrder>(orders->data(), orders->size());
 }
 
 // 0x477B00
 DeliveryOrder* GetAiPlayerVehData(AI_Player* ai) {
-    const std::span<DeliveryOrder> orders = PlayerOrders(*ai);
+    const reht2::Span<DeliveryOrder> orders = PlayerOrders(*ai);
     return orders.empty() ? nullptr : orders.data();
 }
 

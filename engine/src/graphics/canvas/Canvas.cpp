@@ -208,7 +208,7 @@ void Canvas::PutTexturedQuad(CanvasVertex* out, const RectF& dst, const Rect& sr
     }
 }
 
-void Canvas::DrawLines(std::span<const CanvasPoint> ends, uint32 argb, bool blend) {
+void Canvas::DrawLines(reht2::Span<const CanvasPoint> ends, uint32 argb, bool blend) {
     rhi::DeviceTimeScope timeScope;
     const Blend mode = blend ? Blend::Alpha : Blend::Opaque;
     const float clip = static_cast<float>(DrawClipTop());
@@ -234,7 +234,7 @@ void Canvas::DrawLines(std::span<const CanvasPoint> ends, uint32 argb, bool blen
     }
 }
 
-void Canvas::DrawThickLines(std::span<const CanvasPoint> ends, float width, uint32 argb) {
+void Canvas::DrawThickLines(reht2::Span<const CanvasPoint> ends, float width, uint32 argb) {
     rhi::DeviceTimeScope timeScope;
     const float radius = width * 0.5f;
     const float margin = radius + kLineEdgeMargin;

@@ -1,4 +1,5 @@
 #pragma once
+#include <algorithm>
 #include "graphics/rhi/Programs.h"
 
 #include <cstddef>
@@ -49,7 +50,8 @@ struct SceneShaderKey {
     uint32 mStages[kSceneStages] {};
     uint32 mFlags {};
 
-    bool operator==(const SceneShaderKey& other) const = default;
+    bool operator==(const SceneShaderKey& other) const { return mFlags == other.mFlags && std::equal(mStages, mStages + kSceneStages, other.mStages); }
+    bool operator!=(const SceneShaderKey& other) const { return !(*this == other); }
     uint32 StageCount() const { return mFlags & kSceneStageCountMask; }
 };
 

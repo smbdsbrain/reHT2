@@ -97,13 +97,13 @@ void InitState(DialogState& state) {
     state.mHide            = !state.mInitial.showDialog;
     state.mGameplay        = state.mInitial.gameplay;
     state.mInterface       = {
-              .topBarScale  = state.mInitial.topBarScale,
-              .sideScale    = state.mInitial.sideScale,
-              .bottomScale  = state.mInitial.bottomScale,
-              .mapLineScale = state.mInitial.mapLineScale,
-              .mapIconScale = state.mInitial.mapIconScale,
-              .mapSize      = state.mInitial.mapSize,
-              .minimapSize  = state.mInitial.minimapSize,
+              state.mInitial.topBarScale,
+              state.mInitial.sideScale,
+              state.mInitial.bottomScale,
+              state.mInitial.mapLineScale,
+              state.mInitial.mapIconScale,
+              state.mInitial.mapSize,
+              state.mInitial.minimapSize,
     };
 }
 

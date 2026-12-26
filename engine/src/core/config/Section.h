@@ -4,11 +4,18 @@
 #include <algorithm>
 #include <cassert>
 #include <memory>
-#include <span>
+#include "core/Span.h"
 #include <string_view>
 #include <type_traits>
 
 namespace config {
+
+namespace detail {
+template<class T, class = void> struct HasBaseline : std::false_type {};
+template<class T> struct HasBaseline<T, std::void_t<decltype(std::declval<const T&>().MakeBaseline())>> : std::true_type {};
+template<class T, class = void> struct HasSanitize : std::false_type {};
+template<class T> struct HasSanitize<T, std::void_t<decltype(std::declval<T&>().Sanitize())>> : std::true_type {};
+} // namespace detail
 
 // Вид раздела: User - выбор игрока (config/settings.json), Dev - параметры, которые
 // подбираются при разработке (config/dev/<раздел>.json). Вложенный раздел пишется в
@@ -21,16 +28,16 @@ enum class Scope : uint8 {
 namespace detail {
 
 // Значения ключей object поверх полей owner; ключи без поля и поля без ключа не трогаются
-void ApplyFields(std::span<const Field* const> fields, void* owner, const Value& object, const Context& context);
+void ApplyFields(reht2::Span<const Field* const> fields, void* owner, const Value& object, const Context& context);
 // Поля owner в object: равные полю base удаляются (base - nullptr: пишутся все), прочие ключи остаются
-void StoreFields(std::span<const Field* const> fields, const void* owner, const void* base, Value& object);
-bool FieldsEqual(std::span<const Field* const> fields, const void* a, const void* b);
-void CopyFields(std::span<const Field* const> fields, void* to, const void* from);
-bool DrawFields(std::span<const Field* const> fields, void* owner, const Context& context);
-const Field* FindField(std::span<const Field* const> fields, const void* owner, const void* address, TypeKey type);
+void StoreFields(reht2::Span<const Field* const> fields, const void* owner, const void* base, Value& object);
+bool FieldsEqual(reht2::Span<const Field* const> fields, const void* a, const void* b);
+void CopyFields(reht2::Span<const Field* const> fields, void* to, const void* from);
+bool DrawFields(reht2::Span<const Field* const> fields, void* owner, const Context& context);
+const Field* FindField(reht2::Span<const Field* const> fields, const void* owner, const void* address, TypeKey type);
 // Одно поле; context - путь владельца
 bool DrawOne(const Field* field, void* owner, const Context& context);
-bool FindSectionPath(std::span<const Field* const> fields, const void* owner, const void* target, TypeKey type, std::string& path);
+bool FindSectionPath(reht2::Span<const Field* const> fields, const void* owner, const void* target, TypeKey type, std::string& path);
 bool IsEmptyObject(const Value& value);
 // Файл и путь раздела из реестра (вложенного - внутри корня); не из реестра - пустые
 Context ContextOf(const void* instance, TypeKey type);
@@ -42,7 +49,7 @@ enum class ButtonAction : uint8 {
 };
 
 // Кнопки "Сохранить" (каждая часть - в файл своего корня) и "Сбросить"
-ButtonAction DrawSectionButtons(std::span<const void* const> parts);
+ButtonAction DrawSectionButtons(reht2::Span<const void* const> parts);
 
 } // namespace detail
 
@@ -59,7 +66,7 @@ public:
     using Self                    = T;
     static constexpr Scope kScope = S;
 
-    static std::span<const Field* const> Fields() {
+    static reht2::Span<const Field* const> Fields() {
         static const std::vector<const Field*> sFields = BuildFields();
         return sFields;
     }
@@ -87,7 +94,7 @@ public:
     }
 
     T Baseline() const {
-        if constexpr (requires(const T& t) { t.MakeBaseline(); }) {
+        if constexpr (detail::HasBaseline<T>::value) {
             return Get().MakeBaseline();
         } else {
             return T {};
@@ -161,7 +168,7 @@ public:
     }
 
     void SanitizeIfAny() {
-        if constexpr (requires(T& t) { t.Sanitize(); }) {
+        if constexpr (detail::HasSanitize<T>::value) {
             Get().Sanitize();
         }
     }
@@ -220,7 +227,7 @@ struct Traits<T, std::enable_if_t<std::is_base_of_v<SectionTag, T>>> {
 } // namespace config
 
 // Поле раздела: CONFIG_FIELD(тип, имя, умолчание) или CONFIG_FIELD(тип, имя, умолчание,
-// {.min = ..., .max = ..., .label = "...", .tooltip = "..."}). Ключ файла - имя поля.
+// ::config::Meta{}.WithMin(...).WithMax(...).WithLabel("...")). Ключ файла - имя поля.
 // Умолчание с запятыми - в скобках
 #define CONFIG_FIELD(type, name, def, ...) \
     type name = def;                       \

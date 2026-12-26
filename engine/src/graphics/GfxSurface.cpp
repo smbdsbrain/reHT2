@@ -12,7 +12,7 @@
 #include <cmath>
 #include <cstdlib>
 #include <cstring>
-#include <span>
+#include "core/Span.h"
 #include <vector>
 
 // 0x702EB4 - формат пикселя kPixel* (задаётся GetDepthMode); не путать с gDepthMode - там
@@ -352,7 +352,7 @@ static CanvasPoint FramePoint(const Rect& window, float x, float y) {
     return point;
 }
 
-void DrawThickLines(GfxSurface* surface, std::span<const LineSegment> lines, float width, SurfaceColor color) {
+void DrawThickLines(GfxSurface* surface, reht2::Span<const LineSegment> lines, float width, SurfaceColor color) {
     if (surface->mIsD3D != 1 || !surface->GetPalette() || lines.empty()) {
         return;
     }

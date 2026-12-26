@@ -2,7 +2,7 @@
 
 namespace config::detail {
 
-void ApplyFields(std::span<const Field* const> fields, void* owner, const Value& object, const Context& context) {
+void ApplyFields(reht2::Span<const Field* const> fields, void* owner, const Value& object, const Context& context) {
     if (!object.IsObject()) {
         return;
     }
@@ -19,7 +19,7 @@ void ApplyFields(std::span<const Field* const> fields, void* owner, const Value&
     }
 }
 
-void StoreFields(std::span<const Field* const> fields, const void* owner, const void* base, Value& object) {
+void StoreFields(reht2::Span<const Field* const> fields, const void* owner, const void* base, Value& object) {
     if (!object.IsObject()) {
         object = Value::MakeObject();
     }
@@ -32,7 +32,7 @@ void StoreFields(std::span<const Field* const> fields, const void* owner, const 
     }
 }
 
-bool FieldsEqual(std::span<const Field* const> fields, const void* a, const void* b) {
+bool FieldsEqual(reht2::Span<const Field* const> fields, const void* a, const void* b) {
     for (const Field* field : fields) {
         if (!field->Equal(a, b)) {
             return false;
@@ -41,13 +41,13 @@ bool FieldsEqual(std::span<const Field* const> fields, const void* a, const void
     return true;
 }
 
-void CopyFields(std::span<const Field* const> fields, void* to, const void* from) {
+void CopyFields(reht2::Span<const Field* const> fields, void* to, const void* from) {
     for (const Field* field : fields) {
         field->Copy(to, from);
     }
 }
 
-bool DrawFields(std::span<const Field* const> fields, void* owner, const Context& context) {
+bool DrawFields(reht2::Span<const Field* const> fields, void* owner, const Context& context) {
     bool changed = false;
     for (const Field* field : fields) {
         if (field->GetMeta().ui != Ui::Hidden) {
@@ -64,7 +64,7 @@ bool DrawOne(const Field* field, void* owner, const Context& context) {
     return changed;
 }
 
-const Field* FindField(std::span<const Field* const> fields, const void* owner, const void* address, TypeKey type) {
+const Field* FindField(reht2::Span<const Field* const> fields, const void* owner, const void* address, TypeKey type) {
     for (const Field* field : fields) {
         if (field->Address(owner) == address && field->ValueType() == type) {
             return field;
@@ -73,7 +73,7 @@ const Field* FindField(std::span<const Field* const> fields, const void* owner, 
     return nullptr;
 }
 
-bool FindSectionPath(std::span<const Field* const> fields, const void* owner, const void* target, TypeKey type, std::string& path) {
+bool FindSectionPath(reht2::Span<const Field* const> fields, const void* owner, const void* target, TypeKey type, std::string& path) {
     for (const Field* field : fields) {
         if (field->FindSection(owner, target, type, path)) {
             return true;

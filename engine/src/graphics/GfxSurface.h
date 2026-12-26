@@ -5,7 +5,7 @@
 #include "graphics/SurfaceColor.h"
 #include "math/Rect.h"
 
-#include <span>
+#include "core/Span.h"
 
 class GfxSurface;
 class Texture;
@@ -91,7 +91,7 @@ struct LineSegment {
 
 // Много отрезков одного цвета толщиной width пикселей кадра, концы круглые. Только для
 // аппаратного кадра
-void DrawThickLines(GfxSurface* surface, std::span<const LineSegment> lines, float width, SurfaceColor color);
+void DrawThickLines(GfxSurface* surface, reht2::Span<const LineSegment> lines, float width, SurfaceColor color);
 
 struct RGBA {
     uint8 r;

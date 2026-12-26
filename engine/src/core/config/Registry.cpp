@@ -122,7 +122,7 @@ Context ContextOf(const void* instance, TypeKey type) {
     return Registry::ContextOf(instance, type);
 }
 
-ButtonAction DrawSectionButtons(std::span<const void* const> parts) {
+ButtonAction DrawSectionButtons(reht2::Span<const void* const> parts) {
     static const void* sStatusOwner = nullptr;
     static std::string sStatus;
     std::vector<const Registry::Entry*> entries;

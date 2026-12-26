@@ -1,4 +1,5 @@
 #pragma once
+#include <algorithm>
 #include "graphics/rhi/Device.h"
 #include "graphics/rhi/HandleTable.h"
 
@@ -82,7 +83,8 @@ private:
         uint32 mFirst {};
         uint32 mCount {};
 
-        bool operator==(const ConstantRange& other) const = default;
+        bool operator==(const ConstantRange& other) const { return mBuffer == other.mBuffer && mFirst == other.mFirst && mCount == other.mCount; }
+        bool operator!=(const ConstantRange& other) const { return !(*this == other); }
     };
 
     // Вид sRGB держит свою ссылку на mTexture исходной текстуры
@@ -118,7 +120,8 @@ private:
         ID3D11RenderTargetView* mColor[kMaxColorTargets] {};
         ID3D11DepthStencilView* mDepth {};
 
-        bool operator==(const BoundTargets& other) const = default;
+        bool operator==(const BoundTargets& other) const { return mDepth == other.mDepth && std::equal(mColor, mColor + kMaxColorTargets, other.mColor); }
+        bool operator!=(const BoundTargets& other) const { return !(*this == other); }
     };
 
     struct ProgramEntry {

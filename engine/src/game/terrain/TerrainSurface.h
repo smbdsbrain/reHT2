@@ -7,7 +7,7 @@
 #include "math/Vector3.h"
 
 #include <cstdio>
-#include <span>
+#include "core/Span.h"
 
 struct TerrainRoamFacet;    // аргумент TriWeight/FacetWeight
 struct TerrainRoamTriangle; // аргумент EmitTriangle
@@ -33,7 +33,7 @@ public:
     }
     // 0x61BCD0 - селектор, 3 тайла 257x257, чтение .raw и расчёт нормалей.
     // Аргументы (nx << 8, ny << 8) уходят в mTileGridX/Y и больше не читаются
-    virtual int InitTiles(uint32 gridSizeX, uint32 gridSizeY, std::span<FILE* const> tileFiles);
+    virtual int InitTiles(uint32 gridSizeX, uint32 gridSizeY, reht2::Span<FILE* const> tileFiles);
     // 0x61BB50 - обнулить счётчики кадра; возврат 0
     virtual int BeginFrame();
     // 0x61BF70 - подключить вершинный буфер меша

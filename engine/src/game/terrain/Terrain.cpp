@@ -27,7 +27,7 @@ static const float kTerrainCfgE8 = 0.0250000004f; // 0x6532E8
 static float kTerrainZero        = 0.0f;          // 0x64C264
 
 // 0x614280
-Terrain* Terrain::LoadTerrainData(float posX, float posY, float posZ, float sizeX, float sizeY, std::span<FILE* const> tileFiles) {
+Terrain* Terrain::LoadTerrainData(float posX, float posY, float posZ, float sizeX, float sizeY, reht2::Span<FILE* const> tileFiles) {
     mCenter.x = posX;
     mCenter.y = posY;
     mCenter.z = posZ;

@@ -10,6 +10,8 @@
 #include <algorithm>
 #include <cmath>
 #include <vector>
+#include <type_traits>
+#include <utility>
 
 #ifdef KING_TEST_HARNESS
 #include "test/harness/HarnessHooks.h"
@@ -48,13 +50,16 @@ int32 QualityLevel(const User& user) {
 }
 
 // SSR отражений при смене уровня - по уровню
+template<class T, class Q, class = void> struct HasApplyQuality : std::false_type {};
+template<class T, class Q> struct HasApplyQuality<T, Q, std::void_t<decltype(std::declval<T&>().ApplyQuality(std::declval<Q>()))>> : std::true_type {};
+
 template <class User>
 void ApplyQualityLevel(User& user, int32 level) {
     user.enabled = level > 0;
     if (level > 0 && level <= kQualityLevels) {
         const auto quality = static_cast<typename User::Quality>(level - 1);
         if (quality != user.quality) {
-            if constexpr (requires { user.ApplyQuality(quality); }) {
+            if constexpr (HasApplyQuality<User, decltype(quality)>::value) {
                 user.ApplyQuality(quality);
             } else {
                 user.quality = quality;

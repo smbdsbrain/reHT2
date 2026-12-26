@@ -9,7 +9,7 @@
 
 #include <algorithm>
 #include <cmath>
-#include <numbers>
+
 
 namespace {
 
@@ -49,7 +49,7 @@ float RimSpeed(const CarVBase& car, int32 w) {
         return 0.0f;
     }
     const float ratio = std::fabs(car.m_aGearsData[gear]);
-    return ratio > 0.0f ? car.mCurrentEngineRpm * 2.0f * std::numbers::pi_v<float> * car.mSuspRefHeight[w] / ratio : 0.0f;
+    return ratio > 0.0f ? car.mCurrentEngineRpm * 2.0f * 3.14159265358979323846f * car.mSuspRefHeight[w] / ratio : 0.0f;
 }
 
 } // namespace

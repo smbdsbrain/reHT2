@@ -14,20 +14,20 @@ inline constexpr uint32 kDefaultRenderThread = 0;
 struct RenderSettings : config::Section<RenderSettings> {
     static constexpr const char* kRenderApiNames[] = {"d3d11", "gl", "gles"};
 
-    CONFIG_FIELD(rhi::Backend, renderApi, rhi::Backend::D3D11, {.label = "Бэкенд", .tooltip = "Вне Windows d3d11 становится gl, на Android и iOS всегда gles", .names = kRenderApiNames})
-    CONFIG_FIELD(uint32, thread, kDefaultRenderThread, {.max = 2, .label = "Поток рендера", .tooltip = "0 - прямые вызовы бэкенда, 1 - поток рендера, 2 - запись и проигрывание в том же потоке (отладка записи)"})
-    CONFIG_FIELD(uint32, persistentBuffers, 1, {.max = 2, .label = "Постоянно отображённые буферы", .tooltip = "0 - выключены, 1 - включены на GLES, 2 - и на настольном OpenGL"})
-    CONFIG_FIELD(uint32, commandLogFrames, {}, {.label = "Кадров в журнале команд", .tooltip = "Число первых кадров, команды которых пишутся в render_commands.log (при thread не 0)"})
-    CONFIG_FIELD(bool, dumpShaders, {}, {.label = "Выгрузка шейдеров GL", .tooltip = "Собранные варианты программы сцены GL дописываются в shader_variants.txt (для tools/shader_check)"})
-    CONFIG_FIELD(bool, rhiTest, {}, {.label = "Самотест RHI", .tooltip = "Проверка возможностей RHI после создания устройства, итог - в king_debug.log"})
-    CONFIG_FIELD(float, scale, 1.0f, {.min = 0.5, .max = 1.0, .label = "Доля кадра", .tooltip = "Трёхмерные виды рисуются в цель этой доли кадра"})
-    CONFIG_FIELD(bool, stats, {}, {.label = "Статистика кадра"})
-    CONFIG_FIELD(bool, debugView, {}, {.label = "Вид из фар", .tooltip = "Вид из фар машины игрока в углу кадра"})
-    CONFIG_FIELD(bool, globalLamps, true, {.label = "Лампы светят всему виду", .tooltip = "Выключено - лампа поддерева светит только своему поддереву, как в forward"})
-    CONFIG_FIELD(bool, offscreenLamps, true, {.label = "Лампы вне обхода", .tooltip = "Подавать лампы, до блоков которых обход вида не дошёл; только при globalLamps"})
-    CONFIG_FIELD(float, exposure, 1.0f, {.min = 0.05, .max = 20.0, .label = "Экспозиция", .tooltip = "Множитель яркости перед tone mapping"})
-    CONFIG_FIELD(float, glowGain, 2.0f, {.min = 0.0, .max = 20.0, .label = "Усиление свечений", .tooltip = "Множитель яркости светящегося отложенного прозрачного"})
-    CONFIG_FIELD(bool, headlightCones, true, {.label = "Лучи фар", .tooltip = "Выключено - прожекторы фар модели, как в forward, без света стоп-сигналов и заднего хода"})
+    CONFIG_FIELD(rhi::Backend, renderApi, rhi::Backend::D3D11, ::config::Meta{}.WithLabel("Бэкенд").WithTooltip("Вне Windows d3d11 становится gl, на Android и iOS всегда gles").WithNames(kRenderApiNames))
+    CONFIG_FIELD(uint32, thread, kDefaultRenderThread, ::config::Meta{}.WithMax(2).WithLabel("Поток рендера").WithTooltip("0 - прямые вызовы бэкенда, 1 - поток рендера, 2 - запись и проигрывание в том же потоке (отладка записи)"))
+    CONFIG_FIELD(uint32, persistentBuffers, 1, ::config::Meta{}.WithMax(2).WithLabel("Постоянно отображённые буферы").WithTooltip("0 - выключены, 1 - включены на GLES, 2 - и на настольном OpenGL"))
+    CONFIG_FIELD(uint32, commandLogFrames, {}, ::config::Meta{}.WithLabel("Кадров в журнале команд").WithTooltip("Число первых кадров, команды которых пишутся в render_commands.log (при thread не 0)"))
+    CONFIG_FIELD(bool, dumpShaders, {}, ::config::Meta{}.WithLabel("Выгрузка шейдеров GL").WithTooltip("Собранные варианты программы сцены GL дописываются в shader_variants.txt (для tools/shader_check)"))
+    CONFIG_FIELD(bool, rhiTest, {}, ::config::Meta{}.WithLabel("Самотест RHI").WithTooltip("Проверка возможностей RHI после создания устройства, итог - в king_debug.log"))
+    CONFIG_FIELD(float, scale, 1.0f, ::config::Meta{}.WithMin(0.5).WithMax(1.0).WithLabel("Доля кадра").WithTooltip("Трёхмерные виды рисуются в цель этой доли кадра"))
+    CONFIG_FIELD(bool, stats, {}, ::config::Meta{}.WithLabel("Статистика кадра"))
+    CONFIG_FIELD(bool, debugView, {}, ::config::Meta{}.WithLabel("Вид из фар").WithTooltip("Вид из фар машины игрока в углу кадра"))
+    CONFIG_FIELD(bool, globalLamps, true, ::config::Meta{}.WithLabel("Лампы светят всему виду").WithTooltip("Выключено - лампа поддерева светит только своему поддереву, как в forward"))
+    CONFIG_FIELD(bool, offscreenLamps, true, ::config::Meta{}.WithLabel("Лампы вне обхода").WithTooltip("Подавать лампы, до блоков которых обход вида не дошёл; только при globalLamps"))
+    CONFIG_FIELD(float, exposure, 1.0f, ::config::Meta{}.WithMin(0.05).WithMax(20.0).WithLabel("Экспозиция").WithTooltip("Множитель яркости перед tone mapping"))
+    CONFIG_FIELD(float, glowGain, 2.0f, ::config::Meta{}.WithMin(0.0).WithMax(20.0).WithLabel("Усиление свечений").WithTooltip("Множитель яркости светящегося отложенного прозрачного"))
+    CONFIG_FIELD(bool, headlightCones, true, ::config::Meta{}.WithLabel("Лучи фар").WithTooltip("Выключено - прожекторы фар модели, как в forward, без света стоп-сигналов и заднего хода"))
 
     void Apply() const;
 };

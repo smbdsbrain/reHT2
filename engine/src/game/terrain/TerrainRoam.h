@@ -11,7 +11,7 @@
 #include "math/Vector3.h"
 
 #include <cstdio>
-#include <span>
+#include "core/Span.h"
 
 // ROAM-менеджер живого террейна: держит TerrainSurface (рендер и хайтмап),
 // адаптивную сетку (bintree-ячейки, grid-узлы, треугольники, рёбра), сорт-списки
@@ -127,7 +127,7 @@ public:
     // (nx + 1) x (ny + 1) узлов с шагом 256, 2 треугольника на ячейку (диагональ по
     // чётности (x ^ y) & 1), линковка соседей, SetRoots, вырез обоих треугольников
     // угловых ячеек [0] и [8], BuildFrustum по нулевому виду, первичный AdaptiveRefine
-    int Build(const Vector3* pos, float sizeX, float sizeY, std::span<FILE* const> tileFiles);
+    int Build(const Vector3* pos, float sizeX, float sizeY, reht2::Span<FILE* const> tileFiles);
     // Сетка пробы куба окружения на тайлах высот source (их не читает и не
     // освобождает): тот же патч, клин во все стороны, свой бюджет; первичный refine
     // от viewPos

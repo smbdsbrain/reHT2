@@ -1,6 +1,6 @@
 #pragma once
 
-#include <span>
+#include "core/Span.h"
 
 // Вкладка "Геймплей" окна при запуске и окна настроек: значения полей вкладки - копия, которую окно
 // правит, пока игрок не принял выбор. Новое поле вкладки - член здесь и строка в GameplayRows()
@@ -38,4 +38,4 @@ struct GameplayRow {
 };
 
 // Строки вкладки в порядке показа
-std::span<const GameplayRow> GameplayRows();
+reht2::Span<const GameplayRow> GameplayRows();

@@ -37,7 +37,7 @@ constexpr InputEntries MakeInputEntries() {
     }
     return entries;
 }
-constinit InputEntries sInputEntries = MakeInputEntries();
+InputEntries sInputEntries = MakeInputEntries();
 } // namespace
 
 KeyEntry* const gKeyEntries   = sInputEntries.mKeys;
