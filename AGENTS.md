@@ -6,7 +6,7 @@
 
 Собственный код reHT2 распространяется по [WTFPL v2](LICENSE). Соблюдай [границы поставки](PROVENANCE.md). Данные Steam, GOG и русского CD 8.0 импортируй через `tools/import_game.py` только в локальный каталог. Не добавляй в Git установку, ISO, личные пути, закрытые таблицы, эталонные кадры, музыку, материалы других проектов и игровые файлы. Указание издания при импорте не подтверждает совпадение поведения.
 
-После обновления [технического журнала](coverage/results.tsv) проверь [публичные карточки](coverage/scenarios.tsv) и [описания расхождений](coverage/differences.tsv), а также [примеры совпадений](coverage/confirmed.tsv). Правила в [инструкции](docs/PUBLISHING.md). Выполни `python tools/build_site.py`, `python tools/check_public.py` и `python -m unittest discover -s research -p test_publication.py`. Страница находится в `.local/pages/index.html`. В Pages загружай только этот каталог. Первый публичный push в `smbdsbrain/reHT2` отложен до просмотра владельцем и его подтверждения.
+После обновления [технического журнала](coverage/results.tsv) проверь [публичные карточки](coverage/scenarios.tsv) и [описания расхождений](coverage/differences.tsv), а также [примеры совпадений](coverage/confirmed.tsv). Правила в [инструкции](docs/PUBLISHING.md). Выполни `python tools/build_site.py`, `python tools/check_public.py` и `python -m unittest discover -s research -p test_publication.py`. Страница находится в `.local/pages/index.html`. В Pages загружай только этот каталог. [Публичный репозиторий](https://github.com/smbdsbrain/reHT2) публикует [матрицу](https://smbdsbrain.github.io/reHT2/) из ветки `main` через GitHub Actions.
 
 ## С чего начать
 

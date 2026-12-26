@@ -116,7 +116,11 @@ void waybill() {
     auto truck=synthetic_vehicle();
     truck.slot=21;
     const auto run=[&]{ return Delivery::create(o,road(o),truck); };
+    // Debug builds can reserve a full Delivery for every temporary until
+    // this function returns. Keep repeated construction on its own frame.
     auto x=ok(run());
+    const auto reset=[&]{ x=ok(run()); };
+    const auto reject=[&](std::string_view reason){ fails(run(),reason); };
     x.step();
     CHECK(x.state().tick==0 && x.state().phase==Phase::offered && !x.state().cargo);
     CHECK(checkpoint(x).empty());
@@ -130,7 +134,7 @@ void waybill() {
     CHECK(x.events().size()==6 && x.state().balance==2573452 && !x.state().cargo);
     x.step(DepotAction::drop);
     CHECK(x.state().balance==2573452);
-    x=ok(run());
+    reset();
     x.step(DepotAction::load);
     while (x.state().phase!=Phase::driving && !x.finished()) x.step();
     x.step(DepotAction::drop);
@@ -155,14 +159,14 @@ void waybill() {
     damaged.metres=1000.0006;
     fails(Delivery::create(o,damaged,truck),"invalid_length");
     o.bill->opening_micro+=4900;
-    x=ok(run());
+    reset();
     x.step(DepotAction::load);
     x.step(DepotAction::drop);
     CHECK(x.opening_cents()==2500000 && x.paid_cents()==-458258);
     CHECK(x.state().balance==2041743);
     o.bill->opening_micro-=4900;
     o.bill->contract_mm=1100123;
-    x=ok(run());
+    reset();
     CHECK(x.deadline()==13561 && x.route().length()==1000000);
     CHECK(std::abs(x.rate()-998.190153819)<.00001);
     o.bill->contract_mm=0;
@@ -193,28 +197,29 @@ void waybill() {
     p.erase(p.begin()+1);
     fails(assets::plan(curve,o,12),"unsupported_curve");
     o.bill->ahead=0;
-    x=ok(run());
+    reset();
     x.step(DepotAction::load);
     finish(x);
     CHECK(x.success() && x.state().balance==2621634);
     o.bill->integrity_ppb=1000000000;
-    CHECK(ok(run()).fee()==144547);
+    reset();
+    CHECK(x.fee()==144547);
     o.bill->cargo="MISSING";
-    fails(run(),"invalid_waybill");
+    reject("invalid_waybill");
     o.bill->cargo="AUTO_MECCANO";
     o.bill->integrity_ppb=1000000001;
-    fails(run(),"invalid_waybill");
+    reject("invalid_waybill");
     o.bill->integrity_ppb=1000000000;
     o.bill->quantity_micro=0;
-    fails(run(),"invalid_waybill");
+    reject("invalid_waybill");
     o.bill->quantity_micro=300000000;
     o.seconds=5;
-    x=ok(run());
+    reset();
     x.step(DepotAction::load);
     finish(x);
     CHECK(!x.success() && !x.state().received && x.state().balance==2500000);
     truck.slot=0;
-    fails(run(),"unsupported_vehicle");
+    reject("unsupported_vehicle");
 }
 
 void rejection() {
