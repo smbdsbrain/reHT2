@@ -1,0 +1,270 @@
+{
+ "reference": "1038ca7bf6bdde6524d5541fa4f6e12aa4058261595b106df9cbae8a0cc588ef",
+ "dispatch_reference": "c71495b16ef2f362a3afc06557d26a9709b98b49a5444e304bfbab9a2c524ae4",
+ "primary": "steam",
+ "programs": {
+  "win64": "963ec26f32b85db0f8071e1a210fb992a4c5985e0bfc544fbfe755f90c87da5f",
+  "win32": "782e6a396334e5552cbf89ca401cde0e04586d3ed7f9999ff675a6a1775d770b",
+  "linux64": "54924b67c311b4a97d811dca786de56736d3673642b68a82ad842e9d042247ab"
+ },
+ "results": {
+  "steam": {
+   "wave14route": {
+    "tick": 141505,
+    "rank": 5,
+    "ahead": 1,
+    "net_cents": 659054,
+    "integrity_ppb": 1000000000,
+    "finish": [
+     128046,
+     128599,
+     128239,
+     133794,
+     141753
+    ],
+    "collisions": 0,
+    "replay": true,
+    "standings_sha256": "c91537fee8b767f53de51fcff98fd8c0ec23c8d6951add022cc0d9d3817bd49e",
+    "dispatch": {
+     "load_tick": 1456,
+     "starts": [
+      1,
+      1,
+      1,
+      9164,
+      12704
+     ],
+     "counts": [
+      3,
+      3,
+      3,
+      4,
+      5
+     ],
+     "match": true
+    },
+    "outcome": true,
+    "delta_cents": 0,
+    "interval_delta_ticks": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "intervals_ok": 5
+   },
+   "ai02": {
+    "tick": 141505,
+    "rank": 6,
+    "ahead": 1,
+    "net_cents": 659054,
+    "integrity_ppb": 1000000000,
+    "finish": [
+     128044,
+     128596,
+     128237,
+     133821,
+     134045
+    ],
+    "collisions": 0,
+    "replay": true,
+    "standings_sha256": "ac007638eea7040af6c964adac08b0d3efc6f00eed4696ba38c95fa2bbeca90b",
+    "dispatch": {
+     "load_tick": 1454,
+     "starts": [
+      1,
+      1,
+      1,
+      9166,
+      12706
+     ],
+     "counts": [
+      3,
+      3,
+      3,
+      4,
+      5
+     ],
+     "match": true
+    },
+    "outcome": true,
+    "delta_cents": 0,
+    "interval_delta_ticks": [
+     0,
+     0,
+     0,
+     0,
+     2280
+    ],
+    "intervals_ok": 4
+   }
+  },
+  "gog": {
+   "wave14route": {
+    "tick": 141505,
+    "rank": 6,
+    "ahead": 1,
+    "net_cents": 659054,
+    "integrity_ppb": 1000000000,
+    "finish": [
+     128047,
+     128600,
+     128240,
+     130325,
+     133834
+    ],
+    "collisions": 0,
+    "replay": true,
+    "standings_sha256": "f052b148ea46bf52a48b5762689945e0860625a6d374a56b2d336367655881c6",
+    "dispatch": {
+     "load_tick": 1444,
+     "starts": [
+      1,
+      1,
+      1,
+      9176,
+      12716
+     ],
+     "counts": [
+      3,
+      3,
+      3,
+      4,
+      5
+     ],
+     "match": true
+    },
+    "outcome": false,
+    "delta_cents": 399991,
+    "interval_delta_ticks": [
+     -4803,
+     -8000,
+     -8360,
+     -2525,
+     -2766
+    ],
+    "intervals_ok": 0
+   },
+   "ai02": {
+    "tick": 141505,
+    "rank": 5,
+    "ahead": 1,
+    "net_cents": 659054,
+    "integrity_ppb": 1000000000,
+    "finish": [
+     128046,
+     128598,
+     128239,
+     130583,
+     141773
+    ],
+    "collisions": 0,
+    "replay": true,
+    "standings_sha256": "9843ed19b069db58dc3c2ac9b50129b6daac90a2fbc0a0405e33e47f254e6468",
+    "dispatch": {
+     "load_tick": 1458,
+     "starts": [
+      1,
+      1,
+      1,
+      9162,
+      12702
+     ],
+     "counts": [
+      3,
+      3,
+      3,
+      4,
+      5
+     ],
+     "match": true
+    },
+    "outcome": false,
+    "delta_cents": 5115,
+    "interval_delta_ticks": [
+     0,
+     0,
+     0,
+     0,
+     10329
+    ],
+    "intervals_ok": 4
+   }
+  }
+ },
+ "walls": {
+  "steam": {
+   "tick": 3155,
+   "point_mm": [
+    -2825880,
+    -4548010
+   ],
+   "impulse_ns": 110707,
+   "delta_mm_s": 16249,
+   "integrity_ppb": 918753462,
+   "solo_cents": 988581
+  },
+  "gog": {
+   "tick": 3155,
+   "point_mm": [
+    -2825880,
+    -4548010
+   ],
+   "impulse_ns": 110707,
+   "delta_mm_s": 16249,
+   "integrity_ppb": 918753462,
+   "solo_cents": 988581
+  }
+ },
+ "automatic": {
+  "steam": {
+   "slots": [
+    18,
+    19,
+    23,
+    22,
+    25
+   ],
+   "starts": [
+    1,
+    1,
+    1,
+    7080,
+    10620
+   ],
+   "finish": [
+    132047,
+    131790,
+    112047,
+    133217,
+    133453
+   ],
+   "rank": 6
+  },
+  "gog": {
+   "slots": [
+    18,
+    19,
+    23,
+    22,
+    25
+   ],
+   "starts": [
+    1,
+    1,
+    1,
+    7080,
+    10620
+   ],
+   "finish": [
+    132047,
+    131790,
+    112047,
+    133217,
+    133453
+   ],
+   "rank": 6
+  }
+ }
+}

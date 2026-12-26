@@ -1,0 +1,141 @@
+{
+ "reference": "3f0ac7d5f0309282df6e10f8796ba7735b3f4a517c2bd063c97ca36cec9a6644",
+ "runs": {
+  "gog": {
+   "wave14route": {
+    "scene": "67e81f4717e959bf5e1fd7689c33c85b78ee9bbff548d0e88a32bd0f5a6c2165",
+    "room": "room_ch10",
+    "offset": 651240,
+    "device": 3201,
+    "threshold": 65.0,
+    "plane": [
+     0.9699144959449768,
+     0.2434457391500473,
+     -0.0,
+     3243.1904296875
+    ],
+    "pilot_milli_kmh": 73197,
+    "hud_kmh": [
+     70,
+     70
+    ],
+    "bracket": [
+     1483,
+     1484
+    ],
+    "signed_mm": [
+     -926,
+     308
+    ],
+    "balance": 39750000000,
+    "cost": 250000000,
+    "checkpoints": [
+     933,
+     1483
+    ],
+    "control": "38485abfea7a2f710a2a973bd2ea45be06cca4d23eb0ee7d2f883739ff6a2e24"
+   },
+   "ai02": {
+    "scene": "67e81f4717e959bf5e1fd7689c33c85b78ee9bbff548d0e88a32bd0f5a6c2165",
+    "room": "room_ch10",
+    "offset": 651240,
+    "device": 3201,
+    "threshold": 65.0,
+    "plane": [
+     0.9699144959449768,
+     0.2434457391500473,
+     -0.0,
+     3243.1904296875
+    ],
+    "pilot_milli_kmh": 71382,
+    "hud_kmh": [
+     69,
+     69
+    ],
+    "bracket": [
+     1484,
+     1485
+    ],
+    "signed_mm": [
+     -592,
+     389
+    ],
+    "balance": 39750000000,
+    "cost": 250000000,
+    "checkpoints": [
+     1463,
+     2020
+    ],
+    "control": "2755f0c956aed2533218d7f4171a2c9e747f0071c52e1e8611797f3bbfe72491"
+   }
+  },
+  "steam": {
+   "wave14route": {
+    "scene": "67e81f4717e959bf5e1fd7689c33c85b78ee9bbff548d0e88a32bd0f5a6c2165",
+    "room": "room_ch10",
+    "offset": 651240,
+    "device": 3201,
+    "threshold": 65.0,
+    "plane": [
+     0.9699144959449768,
+     0.2434457391500473,
+     -0.0,
+     3243.1904296875
+    ],
+    "pilot_milli_kmh": 70153,
+    "hud_kmh": [
+     68,
+     68
+    ],
+    "bracket": [
+     1484,
+     1485
+    ],
+    "signed_mm": [
+     -575,
+     500
+    ],
+    "balance": 39750000000,
+    "cost": 250000000,
+    "checkpoints": [
+     931,
+     1490
+    ],
+    "control": "7d54f1ddb68b0f44b55af492e6c119deae7400a54a9178ae737efaf8a586d08e"
+   },
+   "ai02": {
+    "scene": "67e81f4717e959bf5e1fd7689c33c85b78ee9bbff548d0e88a32bd0f5a6c2165",
+    "room": "room_ch10",
+    "offset": 651240,
+    "device": 3201,
+    "threshold": 65.0,
+    "plane": [
+     0.9699144959449768,
+     0.2434457391500473,
+     -0.0,
+     3243.1904296875
+    ],
+    "pilot_milli_kmh": 76573,
+    "hud_kmh": [
+     69,
+     66
+    ],
+    "bracket": [
+     1484,
+     1485
+    ],
+    "signed_mm": [
+     -404,
+     631
+    ],
+    "balance": 39750000000,
+    "cost": 250000000,
+    "checkpoints": [
+     1474,
+     2030
+    ],
+    "control": "a902676b3203a369fb5c0e69c8325a80d06a0776f9b837fcfa9e76520a9d5bbc"
+   }
+  }
+ }
+}

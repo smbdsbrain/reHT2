@@ -1,0 +1,115 @@
+{
+ "inputs": {
+  "merchandise": "aefb0eafccdb5e1ae2ae34db4f4bba877b915ec62f2f32e11c22cfbda023858b",
+  "vd": "cdad7fc88b71ffaecdc17dfe411a4e96bbd563e26de32fa00bdaace62b06fe4f",
+  "evehicles": "811cd904268fa1d8534d0d6c4c5a25ad5b31a8424bd662c76131325215b7ce87"
+ },
+ "programs": {
+  "win64": "d899e317af336e8aa053bf1aed44bb4551fefcab8ff0135bd67daf5fe99a1616",
+  "win32": "8d067874b0ac5bd03af45556ca8a5be7e67a7b16b5ae1c1fa4dea08d3f0188c9",
+  "linux64": "7aa3ea1e4b28d655e79f26c0c262ffa34ac153def7a7323b3732f2a5dccab7ab"
+ },
+ "read_from": {
+  "win64": "linux64",
+  "win32": "win64",
+  "linux64": "win32"
+ },
+ "results": {
+  "gog": {
+   "first": {
+    "condition": {
+     "fuel_ppm": 463472,
+     "tyres_ppm": 426162,
+     "brakes_ppm": 637364,
+     "heat_ppm": 0,
+     "odometer_mm": 17215138,
+     "capacity_ul": 510000031,
+     "equipment": 1
+    },
+    "cash": 49885811344,
+    "tick": 140142,
+    "consumed_ul": 273629449,
+    "travel_mm": 17215138,
+    "calls": []
+   },
+   "second": {
+    "condition": {
+     "fuel_ppm": 224935,
+     "tyres_ppm": 935999,
+     "brakes_ppm": 979727,
+     "heat_ppm": 0,
+     "odometer_mm": 34430318,
+     "capacity_ul": 510000031,
+     "equipment": 1
+    },
+    "cash": 58465622670,
+    "tick": 280642,
+    "consumed_ul": 274653664,
+    "travel_mm": 17215180,
+    "calls": [
+     {
+      "tick": 124070,
+      "before_ppm": 0,
+      "after_ppm": 300000,
+      "price_micro": 1306000018,
+      "paid_micro": 1306000018,
+      "placed": true
+     }
+    ]
+   },
+   "snapshot": "f15db38784541014b6eb664ec06d4c429db6c18198a0e077ac3672e5cb508724",
+   "continued": "28ee9dab3200147763d74584b53fb991a2d20e71065788a102f8e3e6253cb713",
+   "exchanged": "bda054a28ff8dc0817dc3226c0004f10df960ebca8f3cd7d5818c55035683053",
+   "parked": 47,
+   "new_slot": 19
+  },
+  "steam": {
+   "first": {
+    "condition": {
+     "fuel_ppm": 463472,
+     "tyres_ppm": 426162,
+     "brakes_ppm": 637364,
+     "heat_ppm": 0,
+     "odometer_mm": 17215138,
+     "capacity_ul": 510000031,
+     "equipment": 1
+    },
+    "cash": 49885811344,
+    "tick": 140142,
+    "consumed_ul": 273629449,
+    "travel_mm": 17215138,
+    "calls": []
+   },
+   "second": {
+    "condition": {
+     "fuel_ppm": 224935,
+     "tyres_ppm": 935999,
+     "brakes_ppm": 979727,
+     "heat_ppm": 0,
+     "odometer_mm": 34430318,
+     "capacity_ul": 510000031,
+     "equipment": 1
+    },
+    "cash": 58465622670,
+    "tick": 280642,
+    "consumed_ul": 274653664,
+    "travel_mm": 17215180,
+    "calls": [
+     {
+      "tick": 124070,
+      "before_ppm": 0,
+      "after_ppm": 300000,
+      "price_micro": 1306000018,
+      "paid_micro": 1306000018,
+      "placed": true
+     }
+    ]
+   },
+   "snapshot": "8f17728740cbdcaa81f948620bf936678ff6b34810eed8fef1757013b5a003fd",
+   "continued": "cdba60b4b4f311f212139e58a26637be9275f1aa0985cabab449af4f5aed25f5",
+   "exchanged": "fd28de504bb3669caada450d910f864495a63c2aacbdc57063b0b18188559cac",
+   "parked": 47,
+   "new_slot": 19
+  }
+ }
+}

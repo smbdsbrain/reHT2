@@ -1,0 +1,74 @@
+{
+ "inputs": {
+  "original": "835d5bac8588e8e889ff56323fae4567747f456d7c29301f149ea62b502313f4",
+  "hud": "83ace4ecbecd8fb9c881c01f65e2529b07fa1b000119d4642159d65ef06b331b",
+  "tolerance": 5000
+ },
+ "programs": {
+  "win64": "d899e317af336e8aa053bf1aed44bb4551fefcab8ff0135bd67daf5fe99a1616",
+  "win32": "8d067874b0ac5bd03af45556ca8a5be7e67a7b16b5ae1c1fa4dea08d3f0188c9",
+  "linux64": "7aa3ea1e4b28d655e79f26c0c262ffa34ac153def7a7323b3732f2a5dccab7ab"
+ },
+ "results": {
+  "gog": {
+   "wave14route": {
+    "ref33": true,
+    "speed_delta_milli_kmh": 0,
+    "pilot_delta_milli_kmh": -2813,
+    "ticket": {
+     "tick": 11434,
+     "camera": 3201,
+     "progress_mm": 1427884,
+     "speed_milli_kmh": 70384,
+     "limit_kmh": 60,
+     "cost_micro": 250000000
+    },
+    "balance": 39750000000
+   },
+   "ai02": {
+    "ref33": true,
+    "speed_delta_milli_kmh": 385,
+    "pilot_delta_milli_kmh": -998,
+    "ticket": {
+     "tick": 11434,
+     "camera": 3201,
+     "progress_mm": 1427884,
+     "speed_milli_kmh": 70384,
+     "limit_kmh": 60,
+     "cost_micro": 250000000
+    },
+    "balance": 39750000000
+   }
+  },
+  "steam": {
+   "wave14route": {
+    "ref33": true,
+    "speed_delta_milli_kmh": 1385,
+    "pilot_delta_milli_kmh": 231,
+    "ticket": {
+     "tick": 11434,
+     "camera": 3201,
+     "progress_mm": 1427884,
+     "speed_milli_kmh": 70384,
+     "limit_kmh": 60,
+     "cost_micro": 250000000
+    },
+    "balance": 39750000000
+   },
+   "ai02": {
+    "ref33": true,
+    "speed_delta_milli_kmh": 385,
+    "pilot_delta_milli_kmh": -6189,
+    "ticket": {
+     "tick": 11434,
+     "camera": 3201,
+     "progress_mm": 1427884,
+     "speed_milli_kmh": 70384,
+     "limit_kmh": 60,
+     "cost_micro": 250000000
+    },
+    "balance": 39750000000
+   }
+  }
+ }
+}

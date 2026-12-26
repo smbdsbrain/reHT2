@@ -1,0 +1,583 @@
+{
+ "run": "field-20261226",
+ "programs": {
+  "win64": {
+   "trip": "4ab30f0fdb6e5c75715406905e4844d34662fb8ea050487a98fa7273f2de90ba",
+   "test": "33d4b9c2e34d9f00297a9afb21d0b107121b138c63733e1941a5d46f2250711c"
+  },
+  "win32": {
+   "trip": "16c6b4d9e7ccf1465249d3728eea8a087f508c72b062697ace29b5a583759855",
+   "test": "56f6ea4e0bcf374fcf958a493ac3bfe6f382867fc77386c5053954e6510574f7"
+  },
+  "linux64": {
+   "trip": "5513ffe02fec14835134130c541a349ce28863df08258916f27b823799243d90",
+   "test": "8f3a916238f0c00beeb22589a6b0728b1ab0229f7c42e779240472c395b49abb"
+  }
+ },
+ "cases": [
+  "stage_ticket",
+  "stage_seed",
+  "stage_due",
+  "stage_identity",
+  "stage_course",
+  "stage_empty",
+  "stage_clock",
+  "stage_stream",
+  "stage_grid",
+  "stage_entrant",
+  "stage_pose",
+  "stage_drive",
+  "stage_load",
+  "stage_career",
+  "stage_ledger",
+  "stage_copy",
+  "stage_hold",
+  "stage_again",
+  "away_clock",
+  "away_start",
+  "away_distance",
+  "away_rate",
+  "away_separate",
+  "away_single",
+  "away_traffic",
+  "away_quiet",
+  "away_reserve",
+  "away_occupied",
+  "away_unknown",
+  "away_variant",
+  "back_ticket",
+  "back_age",
+  "back_time",
+  "back_seed",
+  "back_board",
+  "back_grid",
+  "back_identity",
+  "back_licence",
+  "back_pose",
+  "back_local",
+  "back_radio",
+  "back_price",
+  "back_tick",
+  "back_place",
+  "back_progress",
+  "back_again",
+  "back_deadline",
+  "back_repeat",
+  "late_wait",
+  "late_reserved",
+  "late_launch",
+  "late_peer",
+  "late_start",
+  "late_cab",
+  "late_ticket",
+  "late_radio",
+  "late_place",
+  "late_move",
+  "anon_peer",
+  "anon_start",
+  "anon_cab",
+  "anon_ticket",
+  "anon_radio",
+  "anon_place",
+  "anon_move",
+  "orders_yield",
+  "orders_repeat",
+  "orders_still",
+  "orders_dump",
+  "orders_cargo",
+  "orders_absent",
+  "orders_out",
+  "reject_ticket",
+  "reject_vehicle",
+  "reject_cargo",
+  "reject_deadline",
+  "reject_origin",
+  "reject_target",
+  "reject_length",
+  "reject_time",
+  "reject_unfinished",
+  "reject_duplicate",
+  "reject_lost",
+  "reject_wrong_driver",
+  "transfer_drop",
+  "transfer_new",
+  "transfer_worker",
+  "transfer_wallet",
+  "transfer_save",
+  "transfer_tick",
+  "transfer_return",
+  "transfer_grid",
+  "transfer_second",
+  "paid_arrival",
+  "paid_title",
+  "paid_charge",
+  "paid_victor",
+  "paid_time",
+  "paid_other",
+  "paid_free",
+  "paid_competitor",
+  "paid_history",
+  "paid_orders",
+  "remote_arrival",
+  "remote_title",
+  "remote_charge",
+  "remote_victor",
+  "remote_time",
+  "remote_other",
+  "remote_free",
+  "remote_competitor",
+  "remote_history",
+  "remote_orders",
+  "victory_known",
+  "victory_forecast",
+  "victory_ledger",
+  "victory_winner",
+  "victory_clock",
+  "victory_award",
+  "victory_payment",
+  "victory_rank",
+  "victory_result",
+  "victory_bonus",
+  "victory_valid",
+  "victory_streak",
+  "victory_history",
+  "victory_save",
+  "victory_once",
+  "loss_known",
+  "loss_forecast",
+  "loss_ledger",
+  "loss_winner",
+  "loss_clock",
+  "loss_award",
+  "loss_payment",
+  "loss_rank",
+  "loss_result",
+  "loss_bonus",
+  "loss_valid",
+  "loss_streak",
+  "loss_history",
+  "loss_save",
+  "loss_once",
+  "previous_known",
+  "previous_forecast",
+  "previous_ledger",
+  "previous_winner",
+  "previous_clock",
+  "previous_award",
+  "previous_payment",
+  "previous_rank",
+  "previous_result",
+  "previous_bonus",
+  "previous_valid",
+  "previous_streak",
+  "previous_history",
+  "previous_save",
+  "previous_once",
+  "radio_fresh",
+  "radio_changed",
+  "radio_retained",
+  "radio_reset",
+  "radio_retry",
+  "radio_paid",
+  "radio_cost",
+  "radio_retired",
+  "radio_absent",
+  "radio_closed",
+  "radio_once",
+  "radio_rollback",
+  "radio_charged",
+  "radio_tick",
+  "radio_duplicate",
+  "abort_close",
+  "abort_carry",
+  "abort_elapsed",
+  "abort_cab",
+  "abort_ready",
+  "abort_ticket",
+  "abort_charge",
+  "abort_history",
+  "abort_next",
+  "abort_winner",
+  "abort_late",
+  "abort_same"
+ ],
+ "results": {
+  "steam": {
+   "game": "31fbd1dbbe7706183f09a3688482791255db2bfb557c02675374b96796ce2ebd",
+   "dispatch": [
+    1209460,
+    473280,
+    1,
+    177
+   ],
+   "staff": [
+    19,
+    74,
+    27,
+    145580
+   ],
+   "bills": [
+    [
+     21,
+     3379215,
+     226480,
+     5225041020,
+     551,
+     2,
+     4206441
+    ],
+    [
+     19,
+     27,
+     145580,
+     4279636331,
+     13889,
+     7,
+     452750
+    ],
+    [
+     21,
+     3379215,
+     226480,
+     5225041020,
+     2338,
+     2,
+     4208170
+    ]
+   ],
+   "crew": [
+    629,
+    4207070,
+    859764340,
+    22109,
+    491452
+   ],
+   "road": [
+    16,
+    159,
+    350,
+    10058169742
+   ],
+   "free": [
+    103,
+    50446,
+    4761613,
+    12037
+   ],
+   "receipt": [
+    -6399573849,
+    3658600049
+   ],
+   "panels": "d5b944f425dc333d02852ac9ddb15573b73e236707c8f4c475d538099a58dccc",
+   "denied": 6,
+   "simultaneous": 4,
+   "resumed": 90,
+   "bytes_equal": true,
+   "journal": "e82e3f7ab88c8346c549e0eda8d0a4ed07f6e201082326ee3244c855fedea96f",
+   "field": {
+    "solo": [
+     125762,
+     126412,
+     138849
+    ],
+    "slots": [
+     25,
+     17,
+     22,
+     21,
+     25
+    ],
+    "drivers": [
+     29,
+     12,
+     22,
+     14,
+     28
+    ],
+    "start": [
+     [
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      1,
+      10620,
+      14160
+     ],
+     [
+      1,
+      1,
+      1,
+      10620,
+      14160
+     ]
+    ],
+    "position": [
+     [
+      1137110,
+      1601786,
+      1941266,
+      0,
+      0
+     ],
+     [
+      2846331,
+      3052861,
+      3135097,
+      271252,
+      458
+     ],
+     [
+      2874830,
+      3096886,
+      3162655,
+      292727,
+      18336
+     ]
+    ],
+    "count": [
+     4,
+     6,
+     6
+    ],
+    "clocks": [
+     90,
+     14200,
+     14500,
+     121,
+     14500
+    ],
+    "switches": [
+     [
+      16,
+      19,
+      27,
+      145580
+     ],
+     [
+      14219,
+      21,
+      3379215,
+      226480
+     ],
+     [
+      14329,
+      19,
+      27,
+      145580
+     ],
+     [
+      14379,
+      21,
+      3379215,
+      226480
+     ]
+    ],
+    "claim": [
+     4,
+     -1,
+     7837561529,
+     10057742735
+    ],
+    "pages": "aa3788fe8c62680dbea06250389ce040f0f351d74f1d779a1a46c4c6015e9b8d",
+    "resume": 14200,
+    "equal": true,
+    "journal": "7322f3d86596e5b8791acf52d845a5120d9a5bdcf6a7474b83b94afffc536846"
+   }
+  },
+  "gog": {
+   "game": "4412a5f695dd016c9f92185b7d2d0be8ad3be787bfe2d77908f5b4d171eedd86",
+   "dispatch": [
+    1207380,
+    473360,
+    1,
+    177
+   ],
+   "staff": [
+    19,
+    74,
+    27,
+    145580
+   ],
+   "bills": [
+    [
+     21,
+     3379215,
+     226480,
+     5225041020,
+     551,
+     2,
+     4206441
+    ],
+    [
+     19,
+     27,
+     145580,
+     4279636331,
+     13889,
+     7,
+     452750
+    ],
+    [
+     21,
+     3379215,
+     226480,
+     5225041020,
+     2338,
+     2,
+     4208170
+    ]
+   ],
+   "crew": [
+    629,
+    4207070,
+    859764340,
+    22109,
+    491452
+   ],
+   "road": [
+    16,
+    159,
+    350,
+    10058169742
+   ],
+   "free": [
+    103,
+    50446,
+    4761613,
+    12037
+   ],
+   "receipt": [
+    -6399573849,
+    3658600049
+   ],
+   "panels": "d5b944f425dc333d02852ac9ddb15573b73e236707c8f4c475d538099a58dccc",
+   "denied": 6,
+   "simultaneous": 4,
+   "resumed": 90,
+   "bytes_equal": true,
+   "journal": "dd57eee995cb9b6491eb25968e64c99bc6de390f27bb7a54354dd06e964eca8b",
+   "field": {
+    "solo": [
+     125762,
+     126412,
+     138849
+    ],
+    "slots": [
+     25,
+     17,
+     22,
+     21,
+     25
+    ],
+    "drivers": [
+     29,
+     12,
+     22,
+     14,
+     28
+    ],
+    "start": [
+     [
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      1,
+      10620,
+      14160
+     ],
+     [
+      1,
+      1,
+      1,
+      10620,
+      14160
+     ]
+    ],
+    "position": [
+     [
+      1137110,
+      1601786,
+      1941266,
+      0,
+      0
+     ],
+     [
+      2846331,
+      3052861,
+      3135097,
+      271252,
+      458
+     ],
+     [
+      2874830,
+      3096886,
+      3162655,
+      292727,
+      18336
+     ]
+    ],
+    "count": [
+     4,
+     6,
+     6
+    ],
+    "clocks": [
+     90,
+     14200,
+     14500,
+     121,
+     14500
+    ],
+    "switches": [
+     [
+      16,
+      19,
+      27,
+      145580
+     ],
+     [
+      14219,
+      21,
+      3379215,
+      226480
+     ],
+     [
+      14329,
+      19,
+      27,
+      145580
+     ],
+     [
+      14379,
+      21,
+      3379215,
+      226480
+     ]
+    ],
+    "claim": [
+     4,
+     -1,
+     7837561529,
+     10057742735
+    ],
+    "pages": "aa3788fe8c62680dbea06250389ce040f0f351d74f1d779a1a46c4c6015e9b8d",
+    "resume": 14200,
+    "equal": true,
+    "journal": "3b5e373a95dec0690bba96b3df78ef6526e82002d3d35581e4a6ac75bfd08d4d"
+   }
+  }
+ },
+ "signature": "6f90751f094c6385b48c585f23d9ed3fd0027aa667ae239d92d47f43243cb5c9"
+}

@@ -1,0 +1,45 @@
+reHT2 • исходники для локальной сборки
+
+Это незавершённый движок для работы с внешними данными пользователя.
+Архив содержит C++17, сценарии сборки, тесты, инструкции и синтетический
+пример. Игровые ресурсы, оригинальные программы, сторонние репозитории,
+личные сохранения и исследовательские архивы не требуются для сборки.
+Авторский код доступен по WTFPL v2 (LICENSE). См. packaging/NOTICE.txt.
+Внутри архива импортёр запускается как python tools/import_game.py --help.
+В готовом ZIP консольной сборки он находится рядом с README.txt.
+
+Распакуйте ZIP и перейдите в каталог reHT2-source. Нужен CMake 3.21
+или новее и компилятор C++17. Для обычной безоконной сборки достаточно
+стандартной библиотеки. Приведённые команды запускаются по очереди.
+
+Linux с GCC или Clang
+
+cmake --preset headless
+cmake --build --preset headless --parallel 4
+ctest --preset headless --output-on-failure
+build/Linux/headless/reht2_replay --drive examples/flat.drive
+
+Windows с Visual Studio 2022 и инструментами C++
+
+cmake --preset headless-x64
+cmake --build --preset headless-x64 --parallel 4
+ctest --preset headless-x64 --output-on-failure
+build/Windows/headless-x64/Release/reht2_replay.exe --drive examples/flat.drive
+
+Для Win32 замените headless-x64 на headless-x86. Для других систем
+с доступным компилятором можно использовать базовые команды CMake.
+
+cmake -S . -B build/native -DCMAKE_BUILD_TYPE=Release
+cmake --build build/native --config Release
+ctest --test-dir build/native -C Release --output-on-failure
+
+Для игры с собственными данными см. packaging/README.txt и --help
+у программ. Консольные инструменты находятся в каталоге сборки или в
+его подкаталоге Release. Оконный просмотр включается флагом REHT2_GLES2
+и дополнительно требует среды SDL2 и OpenGL ES 2.0. Для необязательной
+проверки двух установок требуется Python 3.9 или новее. Задайте HT2_GOG,
+HT2_STEAM и добавьте -DREHT2_TEST_INSTALLATIONS=ON при конфигурировании.
+
+Файл research/results/compare.json содержит только контрольные числа
+и отпечатки TECH и WAY для этих проверок. Весь исследовательский стенд,
+архивы заездов и матрица ведутся отдельно в рабочем репозитории.

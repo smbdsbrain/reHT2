@@ -1,0 +1,391 @@
+{
+ "inputs": {
+  "merchandise": "aefb0eafccdb5e1ae2ae34db4f4bba877b915ec62f2f32e11c22cfbda023858b",
+  "evehicles": "811cd904268fa1d8534d0d6c4c5a25ad5b31a8424bd662c76131325215b7ce87"
+ },
+ "results": {
+  "gog": {
+   "tick": 141505,
+   "rate": 6590.54089572637,
+   "opening": 40000000000,
+   "receipt": 6590540896,
+   "commands": "47aa8fc2362694a33bb3bc7a2de5a9a9fd9c059cf401f605947aee56b2785298",
+   "contact": {
+    "count": 120,
+    "trace": "3937551fe0ebea148b06e7301ca1a52ddc3e47cd42e3ffca4706c9a7ce63b4df",
+    "peak": [
+     12.180589,
+     13.29583
+    ],
+    "samples": {
+     "22564": [
+      [
+       9.487324,
+       2126.920936
+      ],
+      [
+       12.75254,
+       2118.98386
+      ]
+     ],
+     "22576": [
+      [
+       11.312439,
+       2127.920861
+      ],
+      [
+       10.831852,
+       2120.250553
+      ]
+     ],
+     "22600": [
+      [
+       11.330787,
+       2130.324083
+      ],
+      [
+       9.861958,
+       2122.470115
+      ]
+     ],
+     "22620": [
+      [
+       11.629385,
+       2132.237584
+      ],
+      [
+       9.409489,
+       2124.076069
+      ]
+     ],
+     "22648": [
+      [
+       12.029156,
+       2134.998152
+      ],
+      [
+       8.837119,
+       2126.199798
+      ]
+     ]
+    }
+   },
+   "unpaid": {
+    "cancel": {
+     "reply": "unavailable",
+     "opening": 40000000000,
+     "balance": 46590540896,
+     "events": "a0327696c886659e4a4cb0b21200d2f7f9f3f7cdcd8eb83dc93af4c3e5a1a47d"
+    },
+    "refusal": {
+     "reply": "refused",
+     "opening": 40000000000,
+     "balance": 46590540896,
+     "events": "d3344704ff44f92efc62a7e4b151d8c0807f835b911156017b733af5e527b277"
+    },
+    "lost": {
+     "reply": "unavailable",
+     "opening": 40000000000,
+     "balance": 46590540896,
+     "events": "e59287fd99e6a889319777f4f01bed484d3633945d9038dbce1175cac1a00b93",
+     "lost": [
+      [
+       42852,
+       5,
+       43000
+      ],
+      [
+       46284,
+       129,
+       48000
+      ]
+     ]
+    },
+    "short": {
+     "reply": "funds",
+     "opening": 1699999999,
+     "balance": 8290540895,
+     "events": "f51dd23a451210db0bcea3caf228d4e78d34095dfe68cc1a1c2f740c4e523f9f"
+    }
+   },
+   "paid": {
+    "yield": {
+     "spent": 1647635224,
+     "receipt": 6590540896,
+     "balance": 44942905672,
+     "reload": 44942905672,
+     "company": "fe683456a7dded01d91ae7be671dcd78409e1ba3a15cf0424d93def9fca121df",
+     "transcript": "90d68ca68aba84155cd9098bb566ddcc8ff1c26ddbb5aeb8ea523ab88b59d7cd",
+     "field": 6,
+     "place": 4,
+     "target": {
+      "slot": 25,
+      "start": 10620,
+      "start_m": 0,
+      "progress_m": 17346.46411,
+      "speed_m_s": 10.560656,
+      "finish": 142103,
+      "retired": 0,
+      "integrity": 1,
+      "transaction_micro": 7879123660,
+      "local": false,
+      "local_ticks": 102896,
+      "activations": 1,
+      "driven_mm": 17331437,
+      "local_mm": 12939138,
+      "handoffs": 1,
+      "last_switch": 141506,
+      "yaw": 0,
+      "wheel": 0,
+      "yaw_rate": 0,
+      "gear": 5,
+      "aligning": false,
+      "conceded": 39012,
+      "xyz": [
+       2370.075,
+       -547.5,
+       210
+      ]
+     },
+     "first": 3,
+     "tick": 141505
+    },
+    "dump": {
+     "spent": 1700000000,
+     "receipt": 6590540896,
+     "balance": 44890540896,
+     "reload": 44890540896,
+     "company": "3da282738d1bdc7f6b54bd43f2c35eb03e43476eac78bb3913fc4be6f3ee9188",
+     "transcript": "1d068de5ff14e8a3ded81984415d665e17e4936a748280574c643c69bc927df9",
+     "field": 5,
+     "place": 5,
+     "target": {
+      "slot": 25,
+      "start": 10620,
+      "start_m": 0,
+      "progress_m": 4405.213,
+      "speed_m_s": 19.686589,
+      "finish": 0,
+      "retired": 39012,
+      "integrity": 1,
+      "transaction_micro": -4887483904,
+      "local": false,
+      "local_ticks": 403,
+      "activations": 1,
+      "driven_mm": 4405433,
+      "local_mm": 75314,
+      "handoffs": 0,
+      "last_switch": 38610,
+      "yaw": -0.0025344979,
+      "wheel": 0.000386784,
+      "yaw_rate": 0.002460714,
+      "gear": 7,
+      "aligning": false,
+      "discarded_kg": 2047.49990701675,
+      "xyz": [
+       -885.88565594,
+       -2847.00235171,
+       85
+      ]
+     },
+     "first": 3,
+     "tick": 141505
+    }
+   }
+  },
+  "steam": {
+   "tick": 141505,
+   "rate": 6590.54089572637,
+   "opening": 40000000000,
+   "receipt": 6590540896,
+   "commands": "47aa8fc2362694a33bb3bc7a2de5a9a9fd9c059cf401f605947aee56b2785298",
+   "contact": {
+    "count": 120,
+    "trace": "3937551fe0ebea148b06e7301ca1a52ddc3e47cd42e3ffca4706c9a7ce63b4df",
+    "peak": [
+     12.180589,
+     13.29583
+    ],
+    "samples": {
+     "22564": [
+      [
+       9.487324,
+       2126.920936
+      ],
+      [
+       12.75254,
+       2118.98386
+      ]
+     ],
+     "22576": [
+      [
+       11.312439,
+       2127.920861
+      ],
+      [
+       10.831852,
+       2120.250553
+      ]
+     ],
+     "22600": [
+      [
+       11.330787,
+       2130.324083
+      ],
+      [
+       9.861958,
+       2122.470115
+      ]
+     ],
+     "22620": [
+      [
+       11.629385,
+       2132.237584
+      ],
+      [
+       9.409489,
+       2124.076069
+      ]
+     ],
+     "22648": [
+      [
+       12.029156,
+       2134.998152
+      ],
+      [
+       8.837119,
+       2126.199798
+      ]
+     ]
+    }
+   },
+   "unpaid": {
+    "cancel": {
+     "reply": "unavailable",
+     "opening": 40000000000,
+     "balance": 46590540896,
+     "events": "a0327696c886659e4a4cb0b21200d2f7f9f3f7cdcd8eb83dc93af4c3e5a1a47d"
+    },
+    "refusal": {
+     "reply": "refused",
+     "opening": 40000000000,
+     "balance": 46590540896,
+     "events": "d3344704ff44f92efc62a7e4b151d8c0807f835b911156017b733af5e527b277"
+    },
+    "lost": {
+     "reply": "unavailable",
+     "opening": 40000000000,
+     "balance": 46590540896,
+     "events": "e59287fd99e6a889319777f4f01bed484d3633945d9038dbce1175cac1a00b93",
+     "lost": [
+      [
+       42852,
+       5,
+       43000
+      ],
+      [
+       46284,
+       129,
+       48000
+      ]
+     ]
+    },
+    "short": {
+     "reply": "funds",
+     "opening": 1699999999,
+     "balance": 8290540895,
+     "events": "f51dd23a451210db0bcea3caf228d4e78d34095dfe68cc1a1c2f740c4e523f9f"
+    }
+   },
+   "paid": {
+    "yield": {
+     "spent": 1647635224,
+     "receipt": 6590540896,
+     "balance": 44942905672,
+     "reload": 44942905672,
+     "company": "5e797fdfe503a5c11ae5e7d1ae5de2cb33e056c53b67c1655a09f3c884f6abd2",
+     "transcript": "90d68ca68aba84155cd9098bb566ddcc8ff1c26ddbb5aeb8ea523ab88b59d7cd",
+     "field": 6,
+     "place": 4,
+     "target": {
+      "slot": 25,
+      "start": 10620,
+      "start_m": 0,
+      "progress_m": 17346.46411,
+      "speed_m_s": 10.560656,
+      "finish": 142103,
+      "retired": 0,
+      "integrity": 1,
+      "transaction_micro": 7879123660,
+      "local": false,
+      "local_ticks": 102896,
+      "activations": 1,
+      "driven_mm": 17331437,
+      "local_mm": 12939138,
+      "handoffs": 1,
+      "last_switch": 141506,
+      "yaw": 0,
+      "wheel": 0,
+      "yaw_rate": 0,
+      "gear": 5,
+      "aligning": false,
+      "conceded": 39012,
+      "xyz": [
+       2370.075,
+       -547.5,
+       210
+      ]
+     },
+     "first": 3,
+     "tick": 141505
+    },
+    "dump": {
+     "spent": 1700000000,
+     "receipt": 6590540896,
+     "balance": 44890540896,
+     "reload": 44890540896,
+     "company": "3270eae65e5b2d1c680749b642f67b842e570d338e7a43281ec7f1a9e74ae611",
+     "transcript": "1d068de5ff14e8a3ded81984415d665e17e4936a748280574c643c69bc927df9",
+     "field": 5,
+     "place": 5,
+     "target": {
+      "slot": 25,
+      "start": 10620,
+      "start_m": 0,
+      "progress_m": 4405.213,
+      "speed_m_s": 19.686589,
+      "finish": 0,
+      "retired": 39012,
+      "integrity": 1,
+      "transaction_micro": -4887483904,
+      "local": false,
+      "local_ticks": 403,
+      "activations": 1,
+      "driven_mm": 4405433,
+      "local_mm": 75314,
+      "handoffs": 0,
+      "last_switch": 38610,
+      "yaw": -0.0025344979,
+      "wheel": 0.000386784,
+      "yaw_rate": 0.002460714,
+      "gear": 7,
+      "aligning": false,
+      "discarded_kg": 2047.49990701675,
+      "xyz": [
+       -885.88565594,
+       -2847.00235171,
+       85
+      ]
+     },
+     "first": 3,
+     "tick": 141505
+    }
+   }
+  }
+ },
+ "programs": {
+  "win64": "d899e317af336e8aa053bf1aed44bb4551fefcab8ff0135bd67daf5fe99a1616",
+  "win32": "8d067874b0ac5bd03af45556ca8a5be7e67a7b16b5ae1c1fa4dea08d3f0188c9",
+  "linux64": "7aa3ea1e4b28d655e79f26c0c262ffa34ac153def7a7323b3732f2a5dccab7ab"
+ }
+}

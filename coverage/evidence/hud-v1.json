@@ -1,0 +1,315 @@
+{
+ "programs": {
+  "win64": "d25c7b0245a00eac4c7038bb7af784942c6e0eeb2119405cd0f2ebe79f911a01",
+  "win32": "a5860b7719dda1d20e461b9b21f78c592ffec7bf413f8812b867deafcf334463",
+  "linux64": "bb7a7f57e2ba7916fdcbcb861d251bbb7a7572a38aa42643efe0621d482d47f8"
+ },
+ "inputs": {
+  "reference": "dd6941f2ebc35ee7dbe46a234e865ac8a8195f66c02d5779a69066ff9d49e511",
+  "vd": "cdad7fc88b71ffaecdc17dfe411a4e96bbd563e26de32fa00bdaace62b06fe4f",
+  "evehicles": "811cd904268fa1d8534d0d6c4c5a25ad5b31a8424bd662c76131325215b7ce87",
+  "merchandise": "aefb0eafccdb5e1ae2ae34db4f4bba877b915ec62f2f32e11c22cfbda023858b"
+ },
+ "results": {
+  "steam": {
+   "wave14route": {
+    "track": "ba68f543934497b4585eb60af6d99ba528a49131b5d00f10ea81d114ae444864",
+    "frames": 7135,
+    "anchor_gap_mm": 802,
+    "at": 140640,
+    "before": {
+     "kmh": 32,
+     "gear": "4",
+     "rpm100": 12,
+     "place": 5,
+     "field": 6,
+     "bars": {
+      "estimate": 66,
+      "mass": 16,
+      "volume": 64,
+      "cash": 101,
+      "vehicle": 56
+     },
+     "time": "09:26",
+     "cash_micro": 40000000000
+    },
+    "paid": {
+     "kmh": 7,
+     "gear": "1",
+     "rpm100": 14,
+     "place": null,
+     "field": null,
+     "bars": {
+      "estimate": 0,
+      "mass": 0,
+      "volume": 0,
+      "cash": 107,
+      "vehicle": 50
+     },
+     "time": "00:00",
+     "cash_micro": 46590540896
+    },
+    "accepted": {
+     "kmh": 0,
+     "gear": "N",
+     "rpm100": 2,
+     "place": 4,
+     "field": 4,
+     "bars": {
+      "estimate": 66,
+      "mass": 16,
+      "volume": 64,
+      "cash": 101,
+      "vehicle": 56
+     },
+     "time": "28:56",
+     "cash_micro": 40000000000
+    },
+    "live": "8b2e9fddcbafd0f12f435783c069bffa08092da333ebbc5bc86de5a25d6ca710",
+    "moving": {
+     "observed": 6,
+     "same_speed": 6,
+     "same_all": 4
+    },
+    "checks": {
+     "idle": true,
+     "place": true,
+     "freight": true,
+     "clear": true,
+     "cash_delta_cents": [
+      0,
+      140300,
+      140300
+     ],
+     "capital": false,
+     "ref25": true,
+     "ref26": false
+    }
+   },
+   "ai02": {
+    "track": "add08770f2fa80550e0f0b654d2a7304b6df1d46d5e0b3d1ce9209fca02e453e",
+    "frames": 7136,
+    "anchor_gap_mm": 143,
+    "at": 140664,
+    "before": {
+     "kmh": 28,
+     "gear": "4",
+     "rpm100": 10,
+     "place": 6,
+     "field": 6,
+     "bars": {
+      "estimate": 66,
+      "mass": 16,
+      "volume": 64,
+      "cash": 101,
+      "vehicle": 56
+     },
+     "time": "09:26",
+     "cash_micro": 40000000000
+    },
+    "paid": {
+     "kmh": 7,
+     "gear": "1",
+     "rpm100": 14,
+     "place": null,
+     "field": null,
+     "bars": {
+      "estimate": 0,
+      "mass": 0,
+      "volume": 0,
+      "cash": 107,
+      "vehicle": 50
+     },
+     "time": "00:00",
+     "cash_micro": 46590540896
+    },
+    "accepted": {
+     "kmh": 0,
+     "gear": "N",
+     "rpm100": 2,
+     "place": 4,
+     "field": 4,
+     "bars": {
+      "estimate": 66,
+      "mass": 16,
+      "volume": 64,
+      "cash": 101,
+      "vehicle": 56
+     },
+     "time": "28:56",
+     "cash_micro": 40000000000
+    },
+    "live": "8b2e9fddcbafd0f12f435783c069bffa08092da333ebbc5bc86de5a25d6ca710",
+    "moving": {
+     "observed": 5,
+     "same_speed": 5,
+     "same_all": 2
+    },
+    "checks": {
+     "idle": true,
+     "place": true,
+     "freight": true,
+     "clear": true,
+     "cash_delta_cents": [
+      0,
+      140300,
+      140300
+     ],
+     "capital": false,
+     "ref25": true,
+     "ref26": false
+    }
+   }
+  },
+  "gog": {
+   "wave14route": {
+    "track": "563537ccc05e692ad5c930d68fb6d13aa1a17b88d401d609fa93c059232e89d9",
+    "frames": 7135,
+    "anchor_gap_mm": 414,
+    "at": 140640,
+    "before": {
+     "kmh": 32,
+     "gear": "4",
+     "rpm100": 12,
+     "place": 5,
+     "field": 6,
+     "bars": {
+      "estimate": 66,
+      "mass": 16,
+      "volume": 64,
+      "cash": 101,
+      "vehicle": 56
+     },
+     "time": "09:26",
+     "cash_micro": 40000000000
+    },
+    "paid": {
+     "kmh": 7,
+     "gear": "1",
+     "rpm100": 14,
+     "place": null,
+     "field": null,
+     "bars": {
+      "estimate": 0,
+      "mass": 0,
+      "volume": 0,
+      "cash": 107,
+      "vehicle": 50
+     },
+     "time": "00:00",
+     "cash_micro": 46590540896
+    },
+    "accepted": {
+     "kmh": 0,
+     "gear": "N",
+     "rpm100": 2,
+     "place": 4,
+     "field": 4,
+     "bars": {
+      "estimate": 66,
+      "mass": 16,
+      "volume": 64,
+      "cash": 101,
+      "vehicle": 56
+     },
+     "time": "28:56",
+     "cash_micro": 40000000000
+    },
+    "live": "8b2e9fddcbafd0f12f435783c069bffa08092da333ebbc5bc86de5a25d6ca710",
+    "moving": {
+     "observed": 8,
+     "same_speed": 8,
+     "same_all": 5
+    },
+    "checks": {
+     "idle": true,
+     "place": false,
+     "freight": false,
+     "clear": true,
+     "cash_delta_cents": [
+      0,
+      343380,
+      743370
+     ],
+     "capital": false,
+     "ref25": false,
+     "ref26": false
+    }
+   },
+   "ai02": {
+    "track": "792f3b2e06ea7e77a30e76d20173aaebc0d28ba3d682b1a2da21ac34f62cecaf",
+    "frames": 7135,
+    "anchor_gap_mm": 518,
+    "at": 140640,
+    "before": {
+     "kmh": 32,
+     "gear": "4",
+     "rpm100": 12,
+     "place": 5,
+     "field": 6,
+     "bars": {
+      "estimate": 66,
+      "mass": 16,
+      "volume": 64,
+      "cash": 101,
+      "vehicle": 56
+     },
+     "time": "09:26",
+     "cash_micro": 40000000000
+    },
+    "paid": {
+     "kmh": 7,
+     "gear": "1",
+     "rpm100": 14,
+     "place": null,
+     "field": null,
+     "bars": {
+      "estimate": 0,
+      "mass": 0,
+      "volume": 0,
+      "cash": 107,
+      "vehicle": 50
+     },
+     "time": "00:00",
+     "cash_micro": 46590540896
+    },
+    "accepted": {
+     "kmh": 0,
+     "gear": "N",
+     "rpm100": 2,
+     "place": 4,
+     "field": 4,
+     "bars": {
+      "estimate": 66,
+      "mass": 16,
+      "volume": 64,
+      "cash": 101,
+      "vehicle": 56
+     },
+     "time": "28:56",
+     "cash_micro": 40000000000
+    },
+    "live": "8b2e9fddcbafd0f12f435783c069bffa08092da333ebbc5bc86de5a25d6ca710",
+    "moving": {
+     "observed": 6,
+     "same_speed": 6,
+     "same_all": 3
+    },
+    "checks": {
+     "idle": true,
+     "place": false,
+     "freight": false,
+     "clear": true,
+     "cash_delta_cents": [
+      0,
+      140784,
+      145899
+     ],
+     "capital": false,
+     "ref25": false,
+     "ref26": false
+    }
+   }
+  }
+ }
+}

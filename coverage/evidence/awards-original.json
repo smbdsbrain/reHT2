@@ -1,0 +1,167 @@
+{
+ "reference": "1038ca7bf6bdde6524d5541fa4f6e12aa4058261595b106df9cbae8a0cc588ef",
+ "hz": 120,
+ "runs": {
+  "gog": {
+   "wave14route": {
+    "winner": 72,
+    "player_licences": 0,
+    "transitions": [
+     {
+      "vehicle": 72,
+      "tick": 136599,
+      "rate_cents": 811723,
+      "change_cents": 1217001,
+      "remaining_ms": 611636
+     },
+     {
+      "vehicle": 78,
+      "tick": 136599,
+      "rate_cents": 1071474,
+      "change_cents": 789219,
+      "remaining_ms": 0
+     },
+     {
+      "vehicle": 86,
+      "tick": 140996,
+      "rate_cents": 855015,
+      "change_cents": 587150,
+      "remaining_ms": 0
+     },
+     {
+      "vehicle": 94,
+      "tick": 140996,
+      "rate_cents": 787912,
+      "change_cents": 725615,
+      "remaining_ms": 0
+     },
+     {
+      "vehicle": 88,
+      "tick": 140996,
+      "rate_cents": 846443,
+      "change_cents": 795619,
+      "remaining_ms": 0
+     }
+    ]
+   },
+   "ai02": {
+    "winner": 94,
+    "player_licences": 0,
+    "transitions": [
+     {
+      "vehicle": 72,
+      "tick": 131444,
+      "rate_cents": 811723,
+      "change_cents": 811009,
+      "remaining_ms": 0
+     },
+     {
+      "vehicle": 86,
+      "tick": 131444,
+      "rate_cents": 855015,
+      "change_cents": 854200,
+      "remaining_ms": 0
+     },
+     {
+      "vehicle": 94,
+      "tick": 131444,
+      "rate_cents": 787912,
+      "change_cents": 1177605,
+      "remaining_ms": 378181
+     },
+     {
+      "vehicle": 70,
+      "tick": 131444,
+      "rate_cents": 723985,
+      "change_cents": 722930,
+      "remaining_ms": 0
+     },
+     {
+      "vehicle": 68,
+      "tick": 131444,
+      "rate_cents": 723985,
+      "change_cents": 723029,
+      "remaining_ms": 0
+     }
+    ]
+   }
+  },
+  "steam": {
+   "wave14route": {
+    "winner": 86,
+    "player_licences": 0,
+    "transitions": [
+     {
+      "vehicle": 72,
+      "tick": 129772,
+      "rate_cents": 811723,
+      "change_cents": 811043,
+      "remaining_ms": 0
+     },
+     {
+      "vehicle": 86,
+      "tick": 129772,
+      "rate_cents": 855015,
+      "change_cents": 1281699,
+      "remaining_ms": 645368
+     },
+     {
+      "vehicle": 94,
+      "tick": 129772,
+      "rate_cents": 787912,
+      "change_cents": 783848,
+      "remaining_ms": 0
+     },
+     {
+      "vehicle": 80,
+      "tick": 134355,
+      "rate_cents": 928250,
+      "change_cents": 729355,
+      "remaining_ms": 0
+     }
+    ]
+   },
+   "ai02": {
+    "winner": 92,
+    "player_licences": 0,
+    "transitions": [
+     {
+      "vehicle": 72,
+      "tick": 131765,
+      "rate_cents": 811723,
+      "change_cents": 804178,
+      "remaining_ms": 0
+     },
+     {
+      "vehicle": 86,
+      "tick": 131765,
+      "rate_cents": 855015,
+      "change_cents": 854202,
+      "remaining_ms": 0
+     },
+     {
+      "vehicle": 94,
+      "tick": 131765,
+      "rate_cents": 787912,
+      "change_cents": 783719,
+      "remaining_ms": 0
+     },
+     {
+      "vehicle": 92,
+      "tick": 131765,
+      "rate_cents": 787912,
+      "change_cents": 1177591,
+      "remaining_ms": 590611
+     },
+     {
+      "vehicle": 80,
+      "tick": 135822,
+      "rate_cents": 928250,
+      "change_cents": 927197,
+      "remaining_ms": 0
+     }
+    ]
+   }
+  }
+ }
+}

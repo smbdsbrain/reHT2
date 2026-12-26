@@ -1,0 +1,11 @@
+REHT2-DRIVE 1
+profile flat-v1 1 120
+vehicle synthetic-v1
+speed_mm_s 0
+
+# ticks  selector  throttle  brake  (0..1000)
+3600 D 1000    0
+3600 D    0    0
+ 900 D    0 1000
+1200 R  800    0
+ 700 R    0 1000

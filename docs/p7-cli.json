@@ -1,0 +1,167 @@
+[
+  {
+    "archive": "reHT2-cli-0.1.0-Windows-x64.zip",
+    "bytes": 1056569,
+    "sha256": "4fa0de471e4b130f674d00e52a2675e04570d9c95ed04b55f34d24b10d15652e",
+    "files": [
+      "NOTICE.txt",
+      "README.txt",
+      "bin/reht2_delivery.exe",
+      "bin/reht2_inspect.exe",
+      "bin/reht2_replay.exe",
+      "bin/reht2_trip.exe",
+      "bin/reht2_view.exe",
+      "examples/flat.drive"
+    ],
+    "installs": {
+      "gog": {
+        "segments": 2259,
+        "triangles": 4569,
+        "crossings": 20,
+        "receipt_tick": 43327,
+        "paid_cents": 31120,
+        "resumed": true,
+        "delivery_ms": [
+          34.631,
+          23.785,
+          22.37,
+          25.509,
+          28.518,
+          24.521,
+          23.758
+        ],
+        "median_ms": 24.521,
+        "peak_rss_bytes": 5627904
+      },
+      "steam": {
+        "segments": 2259,
+        "triangles": 4569,
+        "crossings": 20,
+        "receipt_tick": 43327,
+        "paid_cents": 31120,
+        "resumed": true,
+        "delivery_ms": [
+          29.19,
+          28.889,
+          26.791,
+          27.71,
+          25.656,
+          25.828,
+          28.717
+        ],
+        "median_ms": 27.71,
+        "peak_rss_bytes": 5619712
+      }
+    }
+  },
+  {
+    "archive": "reHT2-cli-0.1.0-Windows-x86.zip",
+    "bytes": 915963,
+    "sha256": "ebaa29b9f9945b6801eb42c9f621c97a3c26924cf88d24c72c746232e8d91f56",
+    "files": [
+      "NOTICE.txt",
+      "README.txt",
+      "bin/reht2_delivery.exe",
+      "bin/reht2_inspect.exe",
+      "bin/reht2_replay.exe",
+      "bin/reht2_trip.exe",
+      "bin/reht2_view.exe",
+      "examples/flat.drive"
+    ],
+    "installs": {
+      "gog": {
+        "segments": 2259,
+        "triangles": 4569,
+        "crossings": 20,
+        "receipt_tick": 43327,
+        "paid_cents": 31120,
+        "resumed": true,
+        "delivery_ms": [
+          39.075,
+          36.476,
+          38.728,
+          32.203,
+          31.194,
+          31.75,
+          37.277
+        ],
+        "median_ms": 36.476,
+        "peak_rss_bytes": 6275072
+      },
+      "steam": {
+        "segments": 2259,
+        "triangles": 4569,
+        "crossings": 20,
+        "receipt_tick": 43327,
+        "paid_cents": 31120,
+        "resumed": true,
+        "delivery_ms": [
+          43.684,
+          39.003,
+          38.697,
+          37.248,
+          35.444,
+          36.647,
+          39.551
+        ],
+        "median_ms": 38.697,
+        "peak_rss_bytes": 6250496
+      }
+    }
+  },
+  {
+    "archive": "reHT2-cli-0.1.0-Linux-x86_64.zip",
+    "bytes": 542924,
+    "sha256": "499991c23e5be1ae8703dcc001bbe13c3e2aec7dbac3a9539df7caaca7db62ff",
+    "files": [
+      "NOTICE.txt",
+      "README.txt",
+      "bin/reht2_delivery",
+      "bin/reht2_inspect",
+      "bin/reht2_replay",
+      "bin/reht2_trip",
+      "bin/reht2_view",
+      "examples/flat.drive"
+    ],
+    "installs": {
+      "gog": {
+        "segments": 2259,
+        "triangles": 4569,
+        "crossings": 20,
+        "receipt_tick": 43327,
+        "paid_cents": 31120,
+        "resumed": true,
+        "delivery_ms": [
+          789.104,
+          787.183,
+          301.092,
+          398.583,
+          795.754,
+          808.711,
+          766.843
+        ],
+        "median_ms": 787.183,
+        "peak_rss_bytes": 20901888
+      },
+      "steam": {
+        "segments": 2259,
+        "triangles": 4569,
+        "crossings": 20,
+        "receipt_tick": 43327,
+        "paid_cents": 31120,
+        "resumed": true,
+        "delivery_ms": [
+          1034.976,
+          1031.918,
+          1016.741,
+          1024.06,
+          1013.443,
+          1027.382,
+          1018.136
+        ],
+        "median_ms": 1024.06,
+        "peak_rss_bytes": 20901888
+      }
+    }
+  }
+]

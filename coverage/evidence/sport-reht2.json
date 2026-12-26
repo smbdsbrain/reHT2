@@ -1,0 +1,765 @@
+{
+ "run": "sport-20261226",
+ "programs": {
+  "win64": "8f369a81ea4d5e24cd82ade21821fb863a4c69666e6e4d8385bdb3a613ad69dc",
+  "win32": "68e32b5200d3914ebb1f86637db5e90763018114521ef118e31a725c272b6084",
+  "linux64": "fb4404878637a665265554e449a2b96da234902c2b9613dc55db985a207886fa"
+ },
+ "atomic": 200,
+ "cases": [
+  "lobby.host",
+  "lobby.alone",
+  "lobby.bad_host",
+  "lobby.mode",
+  "lobby.stale",
+  "lobby.course",
+  "lobby.direction",
+  "lobby.traffic",
+  "lobby.level",
+  "lobby.weather",
+  "lobby.bad_ip",
+  "lobby.version",
+  "lobby.trailer",
+  "lobby.slot",
+  "lobby.paint",
+  "lobby.palette",
+  "lobby.duplicate",
+  "lobby.ascii",
+  "lobby.empty",
+  "lobby.space",
+  "lobby.utf",
+  "lobby.length",
+  "lobby.punctuation",
+  "lobby.capacity",
+  "lobby.ninth",
+  "lobby.reuse",
+  "lobby.host_exit",
+  "lobby.leave",
+  "lobby.guest",
+  "lobby.early",
+  "lobby.late",
+  "lobby.reload",
+  "lobby.waiting",
+  "lobby.drop",
+  "lobby.repeat",
+  "lobby.cancel",
+  "lobby.barrier",
+  "lobby.input",
+  "drive.tick",
+  "drive.lights",
+  "drive.old",
+  "drive.round",
+  "drive.stranger",
+  "drive.manual",
+  "drive.power",
+  "drive.turn",
+  "drive.close",
+  "drive.podium",
+  "drive.rematch",
+  "drive.start",
+  "drive.reverse",
+  "drive.left",
+  "drive.right",
+  "drive.timeout",
+  "drive.gas",
+  "drive.brake",
+  "drive.reset",
+  "drive.isolate",
+  "lap.start",
+  "lap.height",
+  "lap.left",
+  "lap.right",
+  "lap.reverse",
+  "lap.skip",
+  "lap.twice",
+  "lap.shortcut",
+  "lap.withdraw",
+  "lap.first",
+  "lap.second",
+  "lap.third",
+  "lap.after",
+  "trial.behind",
+  "trial.past",
+  "trial.edge",
+  "trial.park",
+  "trial.check",
+  "trial.skip",
+  "trial.before",
+  "trial.repeat",
+  "trial.detour",
+  "trial.area",
+  "trial.stationary",
+  "trial.middle",
+  "trial.line",
+  "trial.exit",
+  "ball.south",
+  "ball.east",
+  "ball.north",
+  "ball.west",
+  "ball.guest",
+  "ball.no_touch",
+  "ball.quit",
+  "ball.invalid",
+  "ball.paused",
+  "ball.block",
+  "ball.wait",
+  "ball.restart",
+  "ball.below",
+  "ball.limit",
+  "ball.over",
+  "ball.sealed",
+  "ball.post",
+  "ball.corner",
+  "ball.drag",
+  "ball.rest",
+  "ball.speed",
+  "ball.none",
+  "ball.door",
+  "ball.two",
+  "ball.tail",
+  "ball.away",
+  "ball.mass",
+  "ball.centre",
+  "ball.last",
+  "ball.cap",
+  "table.empty",
+  "table.threshold",
+  "table.time",
+  "table.laps",
+  "table.gates",
+  "table.road",
+  "table.sort",
+  "table.penalty",
+  "table.tie",
+  "table.quit",
+  "table.one",
+  "table.two",
+  "table.points",
+  "table.equal",
+  "wire.hello",
+  "wire.tag",
+  "wire.version",
+  "wire.cut",
+  "wire.bits",
+  "wire.extra",
+  "wire.name",
+  "wire.role",
+  "wire.large",
+  "wire.ghost",
+  "wire.null",
+  "wire.drive",
+  "wire.pedal",
+  "wire.key",
+  "wire.zero",
+  "wire.leave",
+  "wire.ack",
+  "wire.size",
+  "wire.race",
+  "wire.settings",
+  "wire.back",
+  "wire.refused",
+  "wire.corrupt",
+  "wire.missing",
+  "wire.repeat",
+  "wire.aliases",
+  "wire.invalid",
+  "wire.nan",
+  "wire.winner",
+  "wire.owner",
+  "wire.future",
+  "wire.roster",
+  "wire.clip",
+  "wire.same",
+  "wire.late",
+  "wire.nonce",
+  "wire.dataset",
+  "wire.swap",
+  "wire.rewind",
+  "wire.phase",
+  "wire.lost",
+  "wire.next",
+  "wire.close",
+  "keys.left",
+  "keys.right",
+  "keys.both",
+  "keys.gas",
+  "keys.back",
+  "keys.conflict",
+  "keys.change",
+  "keys.hand",
+  "keys.analogue",
+  "keys.delay",
+  "keys.kick",
+  "keys.stop",
+  "map.front",
+  "map.left",
+  "map.behind",
+  "map.wrap",
+  "map.line",
+  "map.clamp",
+  "map.trial",
+  "map.nearby",
+  "map.hidden",
+  "map.owner",
+  "map.empty",
+  "map.wrong",
+  "map.waiting",
+  "map.drive",
+  "map.result",
+  "map.switch"
+ ],
+ "results": {
+  "steam": {
+   "sport": {
+    "source": {
+     "game": "31fbd1dbbe7706183f09a3688482791255db2bfb557c02675374b96796ce2ebd",
+     "thresholds": [
+      10.0,
+      1.0,
+      1000.0
+     ]
+    },
+    "arenas": {
+     "files": "775b5e8438de3bd7a972869cda5720b10c962c4b8d27d7fc80ed58e95ac8e206",
+     "laps": [
+      [
+       8,
+       893,
+       5950,
+       4068786,
+       165017,
+       1846589,
+       2850372,
+       3734026,
+       15000
+      ],
+      [
+       8,
+       893,
+       5950,
+       4068786,
+       165017,
+       1796040,
+       2679695,
+       3660477,
+       15000
+      ]
+     ],
+     "trial": [
+      [
+       5754014,
+       9300939,
+       9394621
+      ],
+      [
+       5213854,
+       9029257,
+       9078210
+      ],
+      [
+       5788635,
+       9346545,
+       9429503
+      ],
+      [
+       5050301,
+       8631485,
+       8682102
+      ],
+      [
+       5106221,
+       8683368,
+       8738370
+      ],
+      [
+       5299174,
+       8908446,
+       8956585
+      ],
+      [
+       5103544,
+       9304528,
+       9370615
+      ],
+      [
+       6170712,
+       9791488,
+       9836140
+      ]
+     ],
+     "zones": [
+      [
+       2272500,
+       2287500,
+       -3240000,
+       -3180000
+      ],
+      [
+       4523652,
+       4538652,
+       -5658340,
+       -5598340
+      ],
+      [
+       2188500,
+       2203500,
+       -3789000,
+       -3729000
+      ]
+     ],
+     "awards": [
+      50,
+      200,
+      50,
+      400,
+      400,
+      50,
+      200,
+      50,
+      100
+     ],
+     "sphere": [
+      0,
+      0,
+      2500000,
+      2503501
+     ],
+     "target": 1000
+    },
+    "network": {
+     "tick": 810,
+     "rules": [
+      1,
+      1,
+      15,
+      1,
+      1
+     ],
+     "agreed": 3,
+     "rejected": [
+      "arena",
+      "duplicate"
+     ],
+     "contact": true
+    },
+    "ball2": [
+     71880,
+     2,
+     14,
+     [
+      900,
+      1000
+     ]
+    ],
+    "ball3": [
+     35973,
+     2,
+     14,
+     [
+      500,
+      1000,
+      800
+     ]
+    ],
+    "ball4": [
+     78993,
+     2,
+     14,
+     [
+      250,
+      1050,
+      350,
+      150
+     ]
+    ],
+    "ball8": [
+     76707,
+     8,
+     23,
+     [
+      250,
+      150,
+      100,
+      250,
+      450,
+      200,
+      750,
+      1000
+     ]
+    ],
+    "ring1": [
+     129582,
+     2,
+     0,
+     [
+      129162,
+      128939
+     ]
+    ],
+    "ring2": [
+     130608,
+     2,
+     0,
+     [
+      130188,
+      129962
+     ]
+    ],
+    "trial8": [
+     82426,
+     4,
+     0,
+     [
+      72700,
+      70973,
+      78608,
+      65820,
+      73490,
+      69545,
+      76085,
+      82006
+     ]
+    ],
+    "ball": [
+     [
+      -745,
+      0,
+      0,
+      2261,
+      0,
+      1
+     ],
+     [
+      1712,
+      -118,
+      0,
+      -2280,
+      0,
+      1
+     ]
+    ],
+    "circuit": [
+     [
+      184114,
+      -78458,
+      0,
+      16399,
+      1,
+      0
+     ],
+     [
+      196211,
+      -81021,
+      0,
+      15082,
+      1,
+      0
+     ]
+    ],
+    "trial": [
+     [
+      2304505,
+      -3223618,
+      451959,
+      15487,
+      1,
+      0
+     ],
+     [
+      2299083,
+      -3193999,
+      451959,
+      15487,
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  "gog": {
+   "sport": {
+    "source": {
+     "game": "4412a5f695dd016c9f92185b7d2d0be8ad3be787bfe2d77908f5b4d171eedd86",
+     "thresholds": [
+      10.0,
+      1.0,
+      1000.0
+     ]
+    },
+    "arenas": {
+     "files": "775b5e8438de3bd7a972869cda5720b10c962c4b8d27d7fc80ed58e95ac8e206",
+     "laps": [
+      [
+       8,
+       893,
+       5950,
+       4068786,
+       165017,
+       1846589,
+       2850372,
+       3734026,
+       15000
+      ],
+      [
+       8,
+       893,
+       5950,
+       4068786,
+       165017,
+       1796040,
+       2679695,
+       3660477,
+       15000
+      ]
+     ],
+     "trial": [
+      [
+       5754014,
+       9300939,
+       9394621
+      ],
+      [
+       5213854,
+       9029257,
+       9078210
+      ],
+      [
+       5788635,
+       9346545,
+       9429503
+      ],
+      [
+       5050301,
+       8631485,
+       8682102
+      ],
+      [
+       5106221,
+       8683368,
+       8738370
+      ],
+      [
+       5299174,
+       8908446,
+       8956585
+      ],
+      [
+       5103544,
+       9304528,
+       9370615
+      ],
+      [
+       6170712,
+       9791488,
+       9836140
+      ]
+     ],
+     "zones": [
+      [
+       2272500,
+       2287500,
+       -3240000,
+       -3180000
+      ],
+      [
+       4523652,
+       4538652,
+       -5658340,
+       -5598340
+      ],
+      [
+       2188500,
+       2203500,
+       -3789000,
+       -3729000
+      ]
+     ],
+     "awards": [
+      50,
+      200,
+      50,
+      400,
+      400,
+      50,
+      200,
+      50,
+      100
+     ],
+     "sphere": [
+      0,
+      0,
+      2500000,
+      2503501
+     ],
+     "target": 1000
+    },
+    "network": {
+     "tick": 810,
+     "rules": [
+      1,
+      1,
+      15,
+      1,
+      1
+     ],
+     "agreed": 3,
+     "rejected": [
+      "arena",
+      "duplicate"
+     ],
+     "contact": true
+    },
+    "ball2": [
+     71880,
+     2,
+     14,
+     [
+      900,
+      1000
+     ]
+    ],
+    "ball3": [
+     35973,
+     2,
+     14,
+     [
+      500,
+      1000,
+      800
+     ]
+    ],
+    "ball4": [
+     78993,
+     2,
+     14,
+     [
+      250,
+      1050,
+      350,
+      150
+     ]
+    ],
+    "ball8": [
+     76707,
+     8,
+     23,
+     [
+      250,
+      150,
+      100,
+      250,
+      450,
+      200,
+      750,
+      1000
+     ]
+    ],
+    "ring1": [
+     129582,
+     2,
+     0,
+     [
+      129162,
+      128939
+     ]
+    ],
+    "ring2": [
+     130608,
+     2,
+     0,
+     [
+      130188,
+      129962
+     ]
+    ],
+    "trial8": [
+     82426,
+     4,
+     0,
+     [
+      72700,
+      70973,
+      78608,
+      65820,
+      73490,
+      69545,
+      76085,
+      82006
+     ]
+    ],
+    "ball": [
+     [
+      -745,
+      0,
+      0,
+      2261,
+      0,
+      1
+     ],
+     [
+      1712,
+      -118,
+      0,
+      -2280,
+      0,
+      1
+     ]
+    ],
+    "circuit": [
+     [
+      184114,
+      -78458,
+      0,
+      16399,
+      1,
+      0
+     ],
+     [
+      196211,
+      -81021,
+      0,
+      15082,
+      1,
+      0
+     ]
+    ],
+    "trial": [
+     [
+      2304505,
+      -3223618,
+      451959,
+      15487,
+      1,
+      0
+     ],
+     [
+      2299083,
+      -3193999,
+      451959,
+      15487,
+      1,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "sport": "aefb0eafccdb5e1ae2ae34db4f4bba877b915ec62f2f32e11c22cfbda023858b",
+ "visual_programs": {
+  "win64": {
+   "sport": "ccb96a9d56a2448aa69316079672f93921abb639351e10b65f65db101c90702a"
+  },
+  "win32": {
+   "sport": "c5431514f1cdacdf982c8eb7938ef72c89a5f6797f0e110b32b170e48069700a"
+  },
+  "linux64": {
+   "sport": "352cdd2e70fb0dd437907a0f5b4f3191011365881804c7b0bee9b85f0926093c"
+  }
+ },
+ "fleet_programs": {
+  "win64": "d8cdc30a50944f5102267e2221b98c70a20d6b85cc3b6baf6d0c544962515754",
+  "win32": "cff54f8471f337e2c2a82b4ad87e53dd53f173a522bc60222f6f0ad2dcb5a5c3",
+  "linux64": "0c565c198db86b9d3b84d101349c1738163109e2c7b354e6bdd0e8b21ec442e0"
+ },
+ "signature": "2c7462340399ac694d1728bfb4e4cab919236b084692cce6a78386d940986833"
+}

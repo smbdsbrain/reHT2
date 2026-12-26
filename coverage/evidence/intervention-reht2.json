@@ -1,0 +1,503 @@
+{
+ "run": "intervention-20261225",
+ "programs": {
+  "win64": "ee80696fc01ecc81b4953795f13406c1d25e5ff9c6ab0536b0f594abddf58350",
+  "win32": "6020e4c1ed30b8cc756d8abf1e00aa8887bab1cbd8ae2111279b1e3928d3edea",
+  "linux64": "979c81c5707a1a335274f34e8205036beff2fdf171f4a136afe0a835b4c43b0c"
+ },
+ "atomic": 135,
+ "cases": [
+  "invoice.ordinary",
+  "invoice.concealed",
+  "invoice.blank",
+  "invoice.bad_factor",
+  "invoice.clean",
+  "invoice.boundary",
+  "invoice.cargo",
+  "invoice.wanted",
+  "invoice.roll",
+  "invoice.invalid",
+  "invoice.both",
+  "invoice.later",
+  "invoice.same",
+  "invoice.sum",
+  "invoice.radar",
+  "invoice.low",
+  "invoice.middle",
+  "invoice.fast",
+  "invoice.bribe",
+  "invoice.bits",
+  "invoice.expiry",
+  "invoice.forgive",
+  "price.waive",
+  "price.clear",
+  "price.escort",
+  "price.detain",
+  "price.truce",
+  "price.attack",
+  "price.small",
+  "price.ten",
+  "price.exact",
+  "price.hundred",
+  "price.cheap",
+  "price.invalid",
+  "price.unknown",
+  "price.negative",
+  "service.channel",
+  "service.id",
+  "service.cost",
+  "service.invalid",
+  "service.target",
+  "service.no_debt",
+  "service.refuse",
+  "service.guard",
+  "service.repeat",
+  "service.refresh",
+  "service.waive",
+  "service.deny",
+  "service.missing",
+  "service.detain",
+  "service.release",
+  "service.honest",
+  "service.attack",
+  "service.lie",
+  "service.pact",
+  "service.cheat",
+  "service.lock",
+  "service.revision",
+  "service.distance",
+  "threat.cash",
+  "threat.far",
+  "threat.empty",
+  "threat.no_car",
+  "threat.cover",
+  "threat.invalid",
+  "threat.entry",
+  "threat.grace",
+  "threat.fast",
+  "threat.reverse",
+  "threat.pursue",
+  "threat.edge",
+  "threat.escape",
+  "threat.police",
+  "threat.gone",
+  "threat.new",
+  "threat.surrender",
+  "threat.repeat",
+  "manifest.all",
+  "manifest.partial",
+  "manifest.receipt",
+  "manifest.again",
+  "manifest.cancel",
+  "manifest.robbed",
+  "trip.detain",
+  "trip.cycle",
+  "trip.attack",
+  "trip.retarget",
+  "trip.delay",
+  "trip.clear",
+  "trip.refuse",
+  "trip.seize",
+  "trip.mixed",
+  "trip.far",
+  "trip.broken",
+  "trip.pass",
+  "trip.check",
+  "trip.once",
+  "trip.poor",
+  "trip.quote",
+  "trip.pact",
+  "trip.cheat",
+  "trip.guard",
+  "trip.robbed",
+  "trip.repeat",
+  "trip.auto",
+  "trip.invalid",
+  "trip.channel",
+  "trip.blocked",
+  "trip.wanted",
+  "trip.register",
+  "trip.wrong_slot",
+  "trip.legal",
+  "trip.no_debt",
+  "trip.no_rival",
+  "trip.abort",
+  "trip.off",
+  "trip.end",
+  "trip.again",
+  "trip.deny",
+  "trip.hud_demand",
+  "trip.hud_truce",
+  "trip.hud_guard",
+  "trip.hud_held",
+  "trip.hud_end",
+  "trip.expiry",
+  "trip.haggling",
+  "trip.exact",
+  "trip.far_target",
+  "pursuit.call",
+  "pursuit.repeat",
+  "pursuit.ignore",
+  "pursuit.away",
+  "pursuit.return",
+  "pursuit.once",
+  "pursuit.post"
+ ],
+ "results": {
+  "steam": {
+   "intervention": {
+    "game": "31fbd1dbbe7706183f09a3688482791255db2bfb557c02675374b96796ce2ebd",
+    "tech": "5f66dbcb18ab0db444436fb84039c7ab2a73cd8de02aef04e7382a4b677868ff",
+    "ev": "811cd904268fa1d8534d0d6c4c5a25ad5b31a8424bd662c76131325215b7ce87",
+    "vd": "cdad7fc88b71ffaecdc17dfe411a4e96bbd563e26de32fa00bdaace62b06fe4f",
+    "messages": "9e48eafabecf556b3f7ef7fbec4d0bce5ad9120a00f976966d1c4164d2a5ea23",
+    "constants": {
+     "goods": 15000.0,
+     "car": 0.8,
+     "fees": [
+      200.0,
+      500.0,
+      300.0
+     ],
+     "pricing": [
+      200.0,
+      500.0,
+      500.0
+     ],
+     "discount": 0.5,
+     "rounding": 0.302,
+     "mafia": [
+      0.7,
+      0.7
+     ],
+     "tests": [
+      10000.0,
+      500000.0,
+      200000.0,
+      200000.0,
+      500000.0
+     ]
+    },
+    "factors": [
+     7,
+     13,
+     15,
+     12,
+     11,
+     13,
+     15,
+     7,
+     15
+    ],
+    "goods": [
+     30,
+     10500000000,
+     31,
+     19500000000,
+     32,
+     22500000000,
+     33,
+     18000000000,
+     34,
+     16500000000,
+     63,
+     19500000000,
+     64,
+     22500000000,
+     65,
+     10500000000,
+     66,
+     22500000000
+    ],
+    "stop": [
+     22000,
+     17600000000,
+     1940173725,
+     1400000000,
+     1981000000000,
+     1,
+     7202
+    ],
+    "demand": {
+     "template": "cc3f75b29cf588ed6e7eb843fa16154be18edd95a9c84e502e1af34bc002e8ff",
+     "road": {
+      "checks": 0,
+      "wanted": 22000,
+      "accepted": 0,
+      "refused": 0,
+      "cheated": 0,
+      "escort_until": 0,
+      "truce_until": 0,
+      "held": 0,
+      "held_until": 0,
+      "demands": 1,
+      "threat": 1,
+      "demand_micro": 3200000000,
+      "escapes": 0,
+      "robberies": 0,
+      "taken_micro": 0,
+      "confiscated": 0,
+      "pending_micro": {
+       "illicit": 0,
+       "stolen": 0,
+       "speed": 0,
+       "bribery": 0
+      },
+      "receipt_micro": {
+       "illicit": 0,
+       "stolen": 0,
+       "speed": 0,
+       "bribery": 0
+      }
+     },
+     "panel": {
+      "demand_micro": 3200000000,
+      "pursued": 0,
+      "escort_until": 0,
+      "truce_until": 0,
+      "held": 0,
+      "held_until": 0
+     },
+     "cash": [
+      40000000000,
+      9885811344,
+      0,
+      40000000000,
+      -4469993705,
+      35530006295
+     ]
+    },
+    "agreement": {
+     "template": "cc3f75b29cf588ed6e7eb843fa16154be18edd95a9c84e502e1af34bc002e8ff",
+     "road": {
+      "checks": 0,
+      "wanted": 22000,
+      "accepted": 1,
+      "refused": 0,
+      "cheated": 0,
+      "escort_until": 0,
+      "truce_until": 7202,
+      "held": 0,
+      "held_until": 0,
+      "demands": 1,
+      "threat": 3,
+      "demand_micro": 0,
+      "escapes": 1,
+      "robberies": 0,
+      "taken_micro": 0,
+      "confiscated": 0,
+      "pending_micro": {
+       "illicit": 0,
+       "stolen": 0,
+       "speed": 0,
+       "bribery": 0
+      },
+      "receipt_micro": {
+       "illicit": 0,
+       "stolen": 0,
+       "speed": 0,
+       "bribery": 0
+      }
+     },
+     "panel": {
+      "demand_micro": 0,
+      "pursued": 0,
+      "escort_until": 0,
+      "truce_until": 7202,
+      "held": 0,
+      "held_until": 0
+     },
+     "cash": [
+      40000000000,
+      9885811344,
+      7000000000,
+      33000000000,
+      -4469993705,
+      28530006295
+     ]
+    }
+   }
+  },
+  "gog": {
+   "intervention": {
+    "game": "4412a5f695dd016c9f92185b7d2d0be8ad3be787bfe2d77908f5b4d171eedd86",
+    "tech": "5f66dbcb18ab0db444436fb84039c7ab2a73cd8de02aef04e7382a4b677868ff",
+    "ev": "811cd904268fa1d8534d0d6c4c5a25ad5b31a8424bd662c76131325215b7ce87",
+    "vd": "cdad7fc88b71ffaecdc17dfe411a4e96bbd563e26de32fa00bdaace62b06fe4f",
+    "messages": "9e48eafabecf556b3f7ef7fbec4d0bce5ad9120a00f976966d1c4164d2a5ea23",
+    "constants": {
+     "goods": 15000.0,
+     "car": 0.8,
+     "fees": [
+      200.0,
+      500.0,
+      300.0
+     ],
+     "pricing": [
+      200.0,
+      500.0,
+      500.0
+     ],
+     "discount": 0.5,
+     "rounding": 0.302,
+     "mafia": [
+      0.7,
+      0.7
+     ],
+     "tests": [
+      10000.0,
+      500000.0,
+      200000.0,
+      200000.0,
+      500000.0
+     ]
+    },
+    "factors": [
+     7,
+     13,
+     15,
+     12,
+     11,
+     13,
+     15,
+     7,
+     15
+    ],
+    "goods": [
+     30,
+     10500000000,
+     31,
+     19500000000,
+     32,
+     22500000000,
+     33,
+     18000000000,
+     34,
+     16500000000,
+     63,
+     19500000000,
+     64,
+     22500000000,
+     65,
+     10500000000,
+     66,
+     22500000000
+    ],
+    "stop": [
+     22000,
+     17600000000,
+     1940173725,
+     1400000000,
+     1981000000000,
+     1,
+     7202
+    ],
+    "demand": {
+     "template": "cc3f75b29cf588ed6e7eb843fa16154be18edd95a9c84e502e1af34bc002e8ff",
+     "road": {
+      "checks": 0,
+      "wanted": 22000,
+      "accepted": 0,
+      "refused": 0,
+      "cheated": 0,
+      "escort_until": 0,
+      "truce_until": 0,
+      "held": 0,
+      "held_until": 0,
+      "demands": 1,
+      "threat": 1,
+      "demand_micro": 3200000000,
+      "escapes": 0,
+      "robberies": 0,
+      "taken_micro": 0,
+      "confiscated": 0,
+      "pending_micro": {
+       "illicit": 0,
+       "stolen": 0,
+       "speed": 0,
+       "bribery": 0
+      },
+      "receipt_micro": {
+       "illicit": 0,
+       "stolen": 0,
+       "speed": 0,
+       "bribery": 0
+      }
+     },
+     "panel": {
+      "demand_micro": 3200000000,
+      "pursued": 0,
+      "escort_until": 0,
+      "truce_until": 0,
+      "held": 0,
+      "held_until": 0
+     },
+     "cash": [
+      40000000000,
+      9885811344,
+      0,
+      40000000000,
+      -4469993705,
+      35530006295
+     ]
+    },
+    "agreement": {
+     "template": "cc3f75b29cf588ed6e7eb843fa16154be18edd95a9c84e502e1af34bc002e8ff",
+     "road": {
+      "checks": 0,
+      "wanted": 22000,
+      "accepted": 1,
+      "refused": 0,
+      "cheated": 0,
+      "escort_until": 0,
+      "truce_until": 7202,
+      "held": 0,
+      "held_until": 0,
+      "demands": 1,
+      "threat": 3,
+      "demand_micro": 0,
+      "escapes": 1,
+      "robberies": 0,
+      "taken_micro": 0,
+      "confiscated": 0,
+      "pending_micro": {
+       "illicit": 0,
+       "stolen": 0,
+       "speed": 0,
+       "bribery": 0
+      },
+      "receipt_micro": {
+       "illicit": 0,
+       "stolen": 0,
+       "speed": 0,
+       "bribery": 0
+      }
+     },
+     "panel": {
+      "demand_micro": 0,
+      "pursued": 0,
+      "escort_until": 0,
+      "truce_until": 7202,
+      "held": 0,
+      "held_until": 0
+     },
+     "cash": [
+      40000000000,
+      9885811344,
+      7000000000,
+      33000000000,
+      -4469993705,
+      28530006295
+     ]
+    }
+   }
+  }
+ },
+ "intervention": "aefb0eafccdb5e1ae2ae34db4f4bba877b915ec62f2f32e11c22cfbda023858b",
+ "fleet_programs": {
+  "win64": "a6483f6d17eb6672b8bf29add6ecd10501d2328432a1d0e41f06bb7f10c1e2ff",
+  "win32": "a42c71157d5178bf312685c5d74ea192fadfe3618e9e48d469992aba24575d14",
+  "linux64": "e020d252665e886c657ad0f2ccd06722087dd772e24131ac9fd6ef31e6742fae"
+ },
+ "signature": "ac165f84b833ad747f132ecf4363b5cd397437292d173b76e6c5a63ba3a361ff"
+}

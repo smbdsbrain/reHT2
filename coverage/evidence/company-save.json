@@ -1,0 +1,85 @@
+{
+ "reference": "e8f7234c66eb144108e3981dbe7eb319760d30a03d0bb2573fa9341d1a94f127",
+ "programs": {
+  "win64": "4bf4107d05fbdc095e615fc8a61e5692cad458620ab465d7367376950ec6469c",
+  "win32": "d6e4fed15e96b6dd037fdd603f5dd003400207424b255332bc45c4a7242caa16",
+  "linux64": "50340b6a3a402e706bc6fc87ddcbe527f9560418b0bc436c798f1d9fbac446d6"
+ },
+ "read_from": {
+  "win64": "linux64",
+  "win32": "win64",
+  "linux64": "win32"
+ },
+ "results": {
+  "gog": {
+   "initial": "9a646b5ca1199300dd3798ff1bb74f1d06b7aa429c03995992bba5f5180c5877",
+   "continued": "01f92dca17b5e2b58b3786b9faabcdb7f33dbb164cb4ec510567e9585b819aca",
+   "result": {
+    "profile": "company-v1",
+    "driver": 2,
+    "candidate": 72,
+    "slot": 19,
+    "hp": 269,
+    "capacity_kg": 10600,
+    "price": 32000,
+    "fee_micro": 120000000,
+    "status": "continued",
+    "licences_before": 0,
+    "licences_after": 0,
+    "after_hire_micro": 37438417667,
+    "work": {
+     "distance_mm": 17216261,
+     "renewals": 2,
+     "wages_micro": 240000000,
+     "ticks": 142033,
+     "left": 0,
+     "delivered": 1,
+     "transaction_micro": 9906794979
+    },
+    "tick": 567076,
+    "balance_micro": 47105212646,
+    "licences": 0,
+    "first_expiry": 0,
+    "employees": 1,
+    "logo": 1,
+    "worker_micro": 32480000000,
+    "used_mm": 4432522
+   }
+  },
+  "steam": {
+   "initial": "cbd6c4aa12dcce97289da0f65e16665bec329011c050d3a8dab25fc36ef9e21d",
+   "continued": "b01a0dc9954dc07b7c41cf61a69b073016a468d249d601bd660f6f7e956a4b7d",
+   "result": {
+    "profile": "company-v1",
+    "driver": 2,
+    "candidate": 72,
+    "slot": 19,
+    "hp": 269,
+    "capacity_kg": 10600,
+    "price": 32000,
+    "fee_micro": 120000000,
+    "status": "continued",
+    "licences_before": 0,
+    "licences_after": 0,
+    "after_hire_micro": 37438417667,
+    "work": {
+     "distance_mm": 17216261,
+     "renewals": 2,
+     "wages_micro": 240000000,
+     "ticks": 142033,
+     "left": 0,
+     "delivered": 1,
+     "transaction_micro": 9906794979
+    },
+    "tick": 567076,
+    "balance_micro": 47105212646,
+    "licences": 0,
+    "first_expiry": 0,
+    "employees": 1,
+    "logo": 1,
+    "worker_micro": 32480000000,
+    "used_mm": 4432522
+   }
+  }
+ }
+}

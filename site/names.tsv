@@ -1,0 +1,226 @@
+id	title
+TECH.00	ГАЗель
+TECH.01	ГАЗель 1С
+TECH.02	Внедорожник
+TECH.03	Пикап
+TECH.04	Patrol
+TECH.05	Cayman
+TECH.06	BMW M5
+TECH.07	BMW M5 полиции
+TECH.08	Автобус
+TECH.09	Marera
+TECH.10	Megan
+TECH.11	Mini
+TECH.12	Ока
+TECH.13	Фургон
+TECH.14	Avensis
+TECH.15	Волга
+TECH.16	Fiat
+TECH.17	Соболь
+TECH.18	Scania · грузовик
+TECH.19	КамАЗ · грузовик
+TECH.20	Renault · грузовик
+TECH.21	ЗИЛ · грузовик
+TECH.22	Mercedes · грузовик
+TECH.23	Volvo · грузовик
+TECH.24	DAF · грузовик
+TECH.25	Storm · грузовик
+TECH.26	Renault · тягач
+TECH.27	Freightliner · тягач
+TECH.28	Scania · тягач
+TECH.29	Mack · тягач
+TECH.30	Kenworth · тягач
+TECH.31	КамАЗ · тягач
+TECH.32	ЗИЛ · тягач
+TECH.33	Peterbilt · тягач
+TECH.34	DAF · тягач
+TECH.35	Mercedes · тягач
+TECH.36	Volvo · тягач
+TECH.37	Storm · тягач
+TECH.38	International · тягач
+TECH.39	Модульный полуприцеп
+TECH.40	Полуприцеп Storm
+TECH.41	Цистерна
+TECH.42	Платформа
+OPT.PR_FORCED_ENGINE	Форсированный двигатель
+OPT.PR_OIL_ADDITIVE	Присадка к маслу
+OPT.PR_ABS	АБС
+OPT.PR_ADJUSTABLE_SUSPENSION	Регулируемая подвеска
+OPT.PR_BRAKES	Усиленные тормоза
+OPT.PR_ENGINE_BRAKE	Моторный тормоз
+OPT.PR_REINFORCED_CHASSIS	Усиленное шасси
+OPT.PR_BULETPROOF_GLASS	Бронированное стекло
+OPT.PR_NAVIGATOR	Навигатор
+OPT.PR_TIRES	Шины
+OPT.PR_CARGO_SCANNER	Сканер груза
+OPT.PR_HORN	Звуковой сигнал
+OPT.PR_FIRE_PROTECTION	Противопожарная система
+OPT.PR_EXTRA_TANK	Дополнительный бак
+OPT.PR_FUEL	Топливо
+OPT.PR_ANTI_RADAR	Антирадар
+OPT.PR_STEALTH_BODY_PAINT	Маскировочная краска
+OPT.PR_HEADLIGHT_PROTECTION	Защита фар
+OPT.PR_AIR_FILTER_SNORKEL	Воздухозаборник
+GOOD.BREAD	Хлеб · грузовик
+GOOD.VODKA	Водка · грузовик
+GOOD.MARTINI	Мартини · грузовик
+GOOD.CHAMPAGNE	Шампанское · грузовик
+GOOD.COCA_COLA	Кола · грузовик
+GOOD.LINEN	Лён · грузовик
+GOOD.COTTON_FABRIC	Хлопчатобумажная ткань · грузовик
+GOOD.LYCRA	Лайкра · грузовик
+GOOD.COTTONWOOL	Вата · грузовик
+GOOD.TVSET14	Телевизоры 14″ · грузовик
+GOOD.TVSET21	Телевизоры 21″ · грузовик
+GOOD.VIDEOCAMERA	Видеокамеры · грузовик
+GOOD.PENTIUM_III	Процессоры · грузовик
+GOOD.LIGHT_BULBS	Лампочки · грузовик
+GOOD.CABLE_APPV	Провод АППВ · грузовик
+GOOD.CABLE_RK75	Кабель РК-75 · грузовик
+GOOD.ELECTRIC_ENGINE	Электродвигатели · грузовик
+GOOD.MIRROR	Зеркала · грузовик
+GOOD.WINDOW_PANE	Оконное стекло · грузовик
+GOOD.NAILS4	Гвозди · грузовик
+GOOD.FOAM_PLASTIC	Пенопласт · грузовик
+GOOD.VITAMIN_Z	Витамины · грузовик
+GOOD.ANALEPSIN	Аналепсин · грузовик
+GOOD.LORYZINE	Лоризин · грузовик
+GOOD.BRPVACCINE	Вакцина · грузовик
+GOOD.SOFT_TOYS	Мягкие игрушки · грузовик
+GOOD.AUTO_MECCANO	Автоконструктор · грузовик
+GOOD.MEGO_MECCANO	Конструктор · грузовик
+GOOD.COMPUTER_GAMES	Компьютерные игры · грузовик
+GOOD.RDIAMOND	Алмазы · грузовик
+GOOD.AKM	Автоматы · грузовик
+GOOD.HEROINE	Героин · грузовик
+GOOD.EXPLOSIVES	Взрывчатка · грузовик
+GOOD.RWASTE	Радиоактивные отходы · грузовик
+GOOD.CHWASTE	Химические отходы · грузовик
+GOOD.FUEL	Топливо · грузовик
+GOOD.EGGS	Яйца · грузовик
+GOOD.FRESHFISH	Свежая рыба · грузовик
+GOOD.SALTEDFISH	Солёная рыба · грузовик
+GOOD.CANNEDFISH	Рыбные консервы · грузовик
+GOOD.FRESHBEEF	Свежая говядина · грузовик
+GOOD.CANNEDBEEF	Мясные консервы · грузовик
+GOOD.CHICKEN	Куриное мясо · грузовик
+GOOD.MILK	Молоко · грузовик
+GOOD.SUGAR	Сахар · грузовик
+GOOD.FLOUR	Мука · грузовик
+GOOD.VEG_OIL	Растительное масло · грузовик
+GOOD.BUTTER	Сливочное масло · грузовик
+GOOD.COFFEE	Кофе · грузовик
+GOOD.TEA	Чай · грузовик
+GOOD.CIGARETTES	Сигареты · грузовик
+GOOD.BEER	Пиво · грузовик
+GOOD.CANDIES	Конфеты · грузовик
+GOOD.CHOCOLATES	Шоколад · грузовик
+GOOD.POTATOCHIPS	Чипсы · грузовик
+GOOD.SOAP	Мыло · грузовик
+GOOD.TOOTHPASTE	Зубная паста · грузовик
+GOOD.SHOES	Обувь · грузовик
+GOOD.AUTOPARTS	Автозапчасти · грузовик
+GOOD.LIVECHICKEN	Живые куры · грузовик
+GOOD.GLASSWARE	Стеклянная посуда · грузовик
+GOOD.TABLEWARE	Столовая посуда · грузовик
+GOOD.C_DIAMONDS	Бриллианты · легковая машина
+GOOD.C_HEROINE	Героин · легковая машина
+GOOD.C_EXPLOSIVES	Взрывчатка · легковая машина
+GOOD.C_FIREARMS	Оружие · легковая машина
+GOOD.C_FALSEMONEY	Фальшивые деньги · легковая машина
+GOOD.C_JEWELRY	Драгоценности · легковая машина
+GOOD.C_WAGES	Зарплата · легковая машина
+GOOD.C_MICROCHIPS	Микросхемы · легковая машина
+GOOD.C_MAIL	Почта · легковая машина
+GOOD.C_POSTAGE_STAMPS	Почтовые марки · легковая машина
+GOOD.C_MOBILE_PHONES	Мобильные телефоны · легковая машина
+GOOD.C_PIZZA	Пицца · легковая машина
+GOOD.C_CAKES	Пирожные · легковая машина
+GOOD.C_SANDWICHES	Бутерброды · легковая машина
+GOOD.C_BUTTER	Сливочное масло · легковая машина
+GOOD.C_COFFEE	Кофе · легковая машина
+GOOD.C_TEA	Чай · легковая машина
+GOOD.C_CIGARETTES	Сигареты · легковая машина
+GOOD.C_ICE_CREAM	Мороженое · легковая машина
+GOOD.C_BEER	Пиво · легковая машина
+GOOD.C_CANDIES	Конфеты · легковая машина
+GOOD.C_CHOCOLATES	Шоколад · легковая машина
+GOOD.C_POTATOCHIPS	Чипсы · легковая машина
+GOOD.C_SOAP	Мыло · легковая машина
+GOOD.C_TOOTHPASTE	Зубная паста · легковая машина
+GOOD.C_PARFUMERY	Парфюмерия · легковая машина
+GOOD.C_SHOES	Обувь · легковая машина
+GOOD.C_VITAMIN_Z	Витамины · легковая машина
+GOOD.C_ANALEPSIN	Аналепсин · легковая машина
+GOOD.C_LORYZINE	Лоризин · легковая машина
+GOOD.C_BRPVACCINE	Вакцина · легковая машина
+GOOD.C_SOFT_TOYS	Мягкие игрушки · легковая машина
+GOOD.C_AUTO_MECCANO	Автоконструктор · легковая машина
+GOOD.C_MEGO_MECCANO	Конструктор · легковая машина
+GOOD.C_COMPUTER_GAMES	Компьютерные игры · легковая машина
+GOOD.C_VODKA	Водка · легковая машина
+GOOD.C_MARTINI	Мартини · легковая машина
+GOOD.C_CHAMPAGNE	Шампанское · легковая машина
+GOOD.C_COCA_COLA	Кола · легковая машина
+GOOD.C_FRUIT_JUICE	Фруктовый сок · легковая машина
+GOOD.C_VIDEOCAMERA	Видеокамеры · легковая машина
+GOOD.C_CAMERA	Фотоаппараты · легковая машина
+GOOD.C_LIGHT_BULBS	Лампочки · легковая машина
+GOOD.C_GLASSWARE	Стеклянная посуда · легковая машина
+GOOD.C_TABLEWARE	Столовая посуда · легковая машина
+MSG.PLAYER_ROBBED_BY_MAFIA	Ограбление мафией
+MSG.PLAYER_ROBBED_BY_POLICE	Потеря денег при встрече с полицией
+MSG.ATTACKED_BY_MAFIA	Нападение мафии
+MSG.LOAD_SEIZED	Конфискация груза
+MSG.ORDER_EXPIRED	Срок доставки истёк
+MSG.FORFEIT	Неустойка
+MSG.ORDER_LOST	Потеря заказа
+MSG.NOT_ENOUGH_SPACE	Нехватка места
+MSG.NOT_ENOUGH_MONEY	Нехватка денег
+MSG.MONEY_PAID	Списание денег
+MSG.YOU_MADE	Доход игрока
+MSG.X_DAMAGED	Повреждение
+MSG.X_INTEGRITY	Сохранность
+MSG.EMPLOYEES_QUIT	Уход нескольких сотрудников
+MSG.EMPLOYEE_QUIT	Уход сотрудника
+MSG.YOU_ARE_0	Текущее место · вариант 0
+MSG.YOU_ARE_1	Текущее место · вариант 1
+MSG.YOU_ARE_2	Текущее место · вариант 2
+MSG.YOU_ARE_3	Текущее место · вариант 3
+MSG.YOU_ARE_4	Текущее место · вариант 4
+MSG.YOU_ARE_5	Текущее место · вариант 5
+MSG.YOU_ARE_6	Текущее место · вариант 6
+MSG.YOU_ARE_7	Текущее место · вариант 7
+MSG.YOU_ARE_8	Текущее место · вариант 8
+MSG.YOU_ARE_9	Текущее место · вариант 9
+MSG.YOU_CAME_0	Место на финише · вариант 0
+MSG.YOU_CAME_1	Место на финише · вариант 1
+MSG.YOU_CAME_2	Место на финише · вариант 2
+MSG.YOU_CAME_3	Место на финише · вариант 3
+MSG.YOU_CAME_4	Место на финише · вариант 4
+MSG.YOU_CAME_5	Место на финише · вариант 5
+MSG.YOU_CAME_6	Место на финише · вариант 6
+MSG.YOU_CAME_7	Место на финише · вариант 7
+MSG.YOU_CAME_8	Место на финише · вариант 8
+MSG.YOU_CAME_9	Место на финише · вариант 9
+MSG.COMPETITOR_ARRIVED	Прибытие соперника
+MSG.LICENCES_EXPIRED	Срок лицензий истёк
+MSG.NO_LICENCES	Нет лицензий
+MSG.NO_MONEY_TO_HIRE	Нехватка денег на наём
+MSG.NO_MONEY_FOR_ADVANCE	Нехватка денег на аванс
+MSG.RACES_TO_TAKE_PLACE_IN	До начала гонки
+MSG.DISQUALIFIED	Дисквалификация
+MSG.VIOLATION_WRONG_SIDE	Встречная полоса
+MSG.VIOLATION_REVERSE_GEAR	Движение задним ходом
+MSG.VIOLATION_ILLEGAL_PARKING	Неправильная парковка
+MSG.VIOLATION_CROSSING_FULL_LINE	Пересечение сплошной
+MSG.VIOLATION_CHANGING_LANE	Перестроение
+MSG.VIOLATION_NEGLIGENCE	Неосторожное вождение
+MSG.FINE_IM	Взыскание
+MSG.FINE_STOLEN	Угнанная машина
+MSG.FINE_SPEEDING	Превышение скорости
+MSG.FINE_RED_LIGHT	Проезд на красный
+MSG.FINE_BRIBERY	Попытка подкупа
+MSG.FINE_ACCIDENT	Авария
+MSG.NEED_A_PETROL_SEMITRAILER	Требуется цистерна
+MSG.LOAD_AT_AN_OIL_TANK	Погрузка на нефтебазе

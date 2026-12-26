@@ -1,0 +1,543 @@
+{
+ "run": "weather-20261225",
+ "programs": {
+  "win64": "fc78ab543e6733b1740e8c49b6a9ff77a19b23cbb8ccac40e704ffeacca83f03",
+  "win32": "5859bd6d279475ede17aa66b6860de3c914b14a39964bae619c953f0f1d36e7c",
+  "linux64": "5baa2301db947937c66f30152410853dcb3b0a9372b4bdd8095b605bcd577a7e"
+ },
+ "atomic": 183,
+ "cases": [
+  "config.first",
+  "config.nul",
+  "config.empty",
+  "config.long",
+  "config.size",
+  "config.outside",
+  "config.bracket",
+  "config.header",
+  "config.key",
+  "config.equals",
+  "config.sections",
+  "config.fields",
+  "files.missing",
+  "files.absent",
+  "files.no_options",
+  "files.defaults",
+  "files.palette",
+  "files.channel",
+  "files.short",
+  "files.extra",
+  "files.switch",
+  "files.fog",
+  "files.plane",
+  "files.finite",
+  "files.start",
+  "files.period",
+  "files.days",
+  "files.fair",
+  "files.partial",
+  "calendar.short",
+  "calendar.long",
+  "calendar.normal",
+  "calendar.hour",
+  "calendar.before",
+  "calendar.dates",
+  "calendar.night",
+  "calendar.dawn",
+  "calendar.sunset",
+  "calendar.day",
+  "calendar.noon",
+  "calendar.clear",
+  "calendar.bad",
+  "calendar.mix",
+  "calendar.zone",
+  "calendar.fog",
+  "calendar.plane",
+  "calendar.limit",
+  "calendar.clock",
+  "calendar.midnight",
+  "calendar.wave",
+  "calendar.rate",
+  "storm.wind",
+  "storm.drift",
+  "storm.soak",
+  "storm.puddle",
+  "storm.dry",
+  "storm.residual",
+  "storm.fast",
+  "storm.finite",
+  "storm.screen",
+  "storm.flash",
+  "storm.automatic",
+  "storm.clear",
+  "storm.roof",
+  "storm.far",
+  "storm.near",
+  "storm.busy",
+  "storm.echo",
+  "storm.delay",
+  "storm.once",
+  "storm.last",
+  "tunnel.invalid",
+  "tunnel.same",
+  "tunnel.start",
+  "tunnel.fade",
+  "tunnel.edge",
+  "tunnel.off",
+  "tunnel.cover",
+  "tunnel.lamps",
+  "tunnel.return",
+  "tunnel.auto",
+  "controls.unknown",
+  "controls.payload",
+  "controls.days",
+  "controls.fair",
+  "controls.low",
+  "controls.toggle",
+  "controls.high",
+  "controls.dip",
+  "controls.off",
+  "controls.edge",
+  "controls.dry",
+  "controls.clean",
+  "controls.apex",
+  "controls.sound",
+  "controls.return",
+  "controls.park",
+  "controls.idle",
+  "wet.less",
+  "wet.more",
+  "wet.nan",
+  "wet.dry",
+  "wet.full",
+  "wet.forced",
+  "wet.missing",
+  "wet.custom",
+  "wet.clay",
+  "wet.paving",
+  "wet.worn",
+  "wet.road",
+  "wet.soil",
+  "wet.half",
+  "persist.size",
+  "persist.short",
+  "persist.flip",
+  "persist.long",
+  "persist.key",
+  "persist.edition",
+  "persist.equal",
+  "persist.phase",
+  "persist.future",
+  "persist.clock",
+  "persist.period",
+  "persist.zone",
+  "persist.previous",
+  "persist.transition",
+  "persist.blade",
+  "persist.delay",
+  "persist.flash",
+  "persist.lights",
+  "persist.wet",
+  "persist.glass",
+  "persist.date",
+  "audio.pad",
+  "audio.extra",
+  "audio.empty",
+  "audio.silent",
+  "audio.gust",
+  "audio.roof",
+  "audio.echo",
+  "audio.once",
+  "audio.swipe",
+  "audio.in",
+  "audio.limit",
+  "audio.rain",
+  "audio.cabin",
+  "audio.duplicate",
+  "scene.sky",
+  "scene.tunnel",
+  "scene.normal",
+  "scene.high",
+  "scene.stop",
+  "scene.reverse",
+  "scene.tail",
+  "scene.cabin",
+  "scene.panel",
+  "scene.damp",
+  "scene.flash",
+  "scene.fog",
+  "delivery.disabled",
+  "delivery.repeat",
+  "delivery.idle",
+  "delivery.clock",
+  "delivery.load",
+  "delivery.midnight",
+  "delivery.deadline",
+  "delivery.finished",
+  "delivery.lamps",
+  "delivery.command",
+  "delivery.replay",
+  "cli.implicit",
+  "cli.zero",
+  "cli.day",
+  "cli.zone",
+  "cli.fair",
+  "cli.hour",
+  "cli.tick",
+  "cli.out_of_order",
+  "cli.malformed",
+  "cli.unknown",
+  "cli.duplicate",
+  "cli.missing",
+  "cli.same_tick"
+ ],
+ "results": {
+  "steam": {
+   "weather": {
+    "game": "31fbd1dbbe7706183f09a3688482791255db2bfb557c02675374b96796ce2ebd",
+    "tech": "5f66dbcb18ab0db444436fb84039c7ab2a73cd8de02aef04e7382a4b677868ff",
+    "ev": "811cd904268fa1d8534d0d6c4c5a25ad5b31a8424bd662c76131325215b7ce87",
+    "vd": "cdad7fc88b71ffaecdc17dfe411a4e96bbd563e26de32fa00bdaace62b06fe4f",
+    "constants": [
+     0.01,
+     0.01,
+     0.25,
+     0.5,
+     0.02,
+     0.041666666666666664,
+     0.05000000074505806,
+     0.17543859649122806,
+     6.2831852,
+     1.5707963,
+     0.3,
+     2.3561944500000003,
+     2.3561944500000003,
+     1.5707963,
+     0.8,
+     0.5,
+     0.7,
+     -0.2,
+     0.2,
+     0.7,
+     3.333333333333333,
+     2.0,
+     24.0,
+     3600.0
+    ],
+    "settings": [
+     36000,
+     50,
+     60,
+     468000
+    ],
+    "climate": "9d299800a14e2d59f8ed873b38183ad91095b8739f626b694646d4e08949c623",
+    "sky": [
+     96,
+     "eea397d82294198818d52d48b306b358496127ecccf4515584177fef7af3d8ab"
+    ],
+    "sounds": {
+     "rain": [
+      1,
+      22050,
+      50317,
+      216584704
+     ],
+     "wind": [
+      1,
+      22050,
+      178694,
+      809877248
+     ],
+     "thunder": [
+      1,
+      11025,
+      142294,
+      629624576
+     ],
+     "wipers": [
+      1,
+      22050,
+      35630,
+      19171584
+     ]
+    },
+    "flow": {
+     "traction": [
+      [
+       0,
+       0,
+       35733,
+       12727,
+       8905
+      ],
+      [
+       500000,
+       0,
+       13280,
+       11743,
+       6580
+      ],
+      [
+       1000000,
+       0,
+       35536,
+       12684,
+       5325
+      ],
+      [
+       0,
+       1,
+       35733,
+       12727,
+       8905
+      ]
+     ],
+     "asphalt": [
+      [
+       0,
+       135082,
+       9999,
+       8385,
+       9292
+      ],
+      [
+       500000,
+       135082,
+       9999,
+       7688,
+       8486
+      ],
+      [
+       1000000,
+       136796,
+       10414,
+       7277,
+       7878
+      ],
+      [
+       833333,
+       136563,
+       10535,
+       7607,
+       8137
+      ],
+      [
+       0,
+       136796,
+       10414,
+       8732,
+       9458
+      ]
+     ],
+     "save": "c83c9a21dc90c1fe1b51f2b413bee3497792b088aada64c195b85a2169b504b3",
+     "split": [
+      [
+       47,
+       1,
+       469,
+       2,
+       2,
+       587500,
+       0,
+       0
+      ],
+      [
+       120,
+       1,
+       1199,
+       8,
+       2,
+       500000,
+       1,
+       1
+      ]
+     ],
+     "mix": [
+      1760,
+      1760,
+      22,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  "gog": {
+   "weather": {
+    "game": "4412a5f695dd016c9f92185b7d2d0be8ad3be787bfe2d77908f5b4d171eedd86",
+    "tech": "5f66dbcb18ab0db444436fb84039c7ab2a73cd8de02aef04e7382a4b677868ff",
+    "ev": "811cd904268fa1d8534d0d6c4c5a25ad5b31a8424bd662c76131325215b7ce87",
+    "vd": "cdad7fc88b71ffaecdc17dfe411a4e96bbd563e26de32fa00bdaace62b06fe4f",
+    "constants": [
+     0.01,
+     0.01,
+     0.25,
+     0.5,
+     0.02,
+     0.041666666666666664,
+     0.05000000074505806,
+     0.17543859649122806,
+     6.2831852,
+     1.5707963,
+     0.3,
+     2.3561944500000003,
+     2.3561944500000003,
+     1.5707963,
+     0.8,
+     0.5,
+     0.7,
+     -0.2,
+     0.2,
+     0.7,
+     3.333333333333333,
+     2.0,
+     24.0,
+     3600.0
+    ],
+    "settings": [
+     36000,
+     50,
+     60,
+     468000
+    ],
+    "climate": "9d299800a14e2d59f8ed873b38183ad91095b8739f626b694646d4e08949c623",
+    "sky": [
+     96,
+     "eea397d82294198818d52d48b306b358496127ecccf4515584177fef7af3d8ab"
+    ],
+    "sounds": {
+     "rain": [
+      2,
+      22050,
+      50317,
+      116795648
+     ],
+     "wind": [
+      1,
+      22050,
+      178694,
+      809877248
+     ],
+     "thunder": [
+      1,
+      11025,
+      142294,
+      629624576
+     ],
+     "wipers": [
+      1,
+      22050,
+      35630,
+      19171584
+     ]
+    },
+    "flow": {
+     "traction": [
+      [
+       0,
+       0,
+       35733,
+       12727,
+       8905
+      ],
+      [
+       500000,
+       0,
+       13280,
+       11743,
+       6580
+      ],
+      [
+       1000000,
+       0,
+       35536,
+       12684,
+       5325
+      ],
+      [
+       0,
+       1,
+       35733,
+       12727,
+       8905
+      ]
+     ],
+     "asphalt": [
+      [
+       0,
+       135082,
+       9999,
+       8385,
+       9292
+      ],
+      [
+       500000,
+       135082,
+       9999,
+       7688,
+       8486
+      ],
+      [
+       1000000,
+       136796,
+       10414,
+       7277,
+       7878
+      ],
+      [
+       833333,
+       136563,
+       10535,
+       7607,
+       8137
+      ],
+      [
+       0,
+       136796,
+       10414,
+       8732,
+       9458
+      ]
+     ],
+     "save": "1fb5afeb26e69382d457a30b062c2e6f4ae9378e4afd8282ecb4df104f32dbb3",
+     "split": [
+      [
+       47,
+       1,
+       469,
+       2,
+       2,
+       587500,
+       0,
+       0
+      ],
+      [
+       120,
+       1,
+       1199,
+       8,
+       2,
+       500000,
+       1,
+       1
+      ]
+     ],
+     "mix": [
+      1760,
+      1760,
+      22,
+      1,
+      0
+     ]
+    }
+   }
+  }
+ },
+ "weather": "aefb0eafccdb5e1ae2ae34db4f4bba877b915ec62f2f32e11c22cfbda023858b",
+ "fleet_programs": {
+  "win64": "f237b239e6abfacb1aabcf416c40e384cdefbfe4285f4267f56e68bb13e63dac",
+  "win32": "cc56a296cad39b82430f9fbd8711ecaf6d3d37e42f39fe7f94374351e1efa086",
+  "linux64": "7b47c6464cfa18079db8485b2e732745fac4246922bc17c3db26b9a06d061899"
+ },
+ "signature": "462301b668f859b08a34c04d4895881aebd1a5396252795adddddcb1d0f16ca7"
+}

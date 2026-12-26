@@ -1,0 +1,53 @@
+{
+ "run": "continuity-20261226",
+ "producer": "win64",
+ "targets": {
+  "win64": {
+   "trip": "b1baf882532f26123d535fc369e3b257ffff55318996fa50e0c95b0061b23808"
+  },
+  "win32": {
+   "trip": "b5e5be37e5d04eeaf8dc5d8032c3e2477127581202f68f87023cc7dc7e87c63c"
+  },
+  "linux64": {
+   "trip": "9e3c001d3670a182b34647cb39ba87cfec56b9aeae4114768250eac8e6a7e1d9"
+  }
+ },
+ "ticks": 110,
+ "editions": {
+  "gog": {
+   "hire": [
+    43500,
+    "0f06696267191ff500b3a4e66f9f865a2abc92d3883f18ee855aaba0bda735e4",
+    "9b0e58e2bb51ba827a5a4420fa673d0ff5b1af7b64b674d11c3f6d3467452818"
+   ],
+   "road": [
+    811,
+    "cdfa9bb87cd9ad2007476e9815b3b84305229540bb20bd03fe7dace0a89ace8c",
+    "74c997402ef15bb472d8e5361b675a49b872b893f8291852cf2ed4b5b605a710"
+   ],
+   "race": [
+    503,
+    "f0a4c9834a9756cf00a60f698c58dd71cd66af9ef5bf29430c1e5538ca9b65d2",
+    "8dcf74449270f75ac4d15aa4025b575ef7829cd5f31a5c75cdd3d92adb76d7df"
+   ]
+  },
+  "steam": {
+   "hire": [
+    43500,
+    "984236e77c096c01dddb42b3e9c2604416b6b34f09f237c6865ee09930a72eb5",
+    "5e353c8f709e7a36d3f0c3c649ebde3e88d331ae8f9f350584ccfbdbb0f631da"
+   ],
+   "road": [
+    811,
+    "175610b0d8fd734e6d6171161d158d48b2f1993573fdde1a28483c4a3ac439be",
+    "f6990bf84c8a3c61a64758860fe766f310beffc94b7a6997e123d2b53b188155"
+   ],
+   "race": [
+    503,
+    "529a6de839e7acc32d9d06decabb79e94b173e012ae51a307f91b05cadab90c3",
+    "81f660891fdf7dc8ed037c9aea1efbb91759fc4635514da857def7b0a8c26be9"
+   ]
+  }
+ },
+ "signature": "e114fbbd7ac12e397af37953b9cc7c805de61adf46479b36d9950d15d99613d3"
+}

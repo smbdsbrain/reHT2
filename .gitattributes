@@ -1,0 +1,28 @@
+* text=auto eol=lf
+*.woff2 binary
+*.webp binary
+*.tsv text eol=lf
+research/reference/*.sh text eol=lf
+coverage/evidence/ref0-*.json text eol=lf
+coverage/evidence/freight-*.json text eol=lf
+coverage/evidence/pilot-*.json text eol=lf
+coverage/evidence/wheel/*.json text eol=lf
+coverage/evidence/orders-*.json text eol=lf
+coverage/evidence/race-*.json text eol=lf
+coverage/evidence/dispatch-*.json text eol=lf
+coverage/evidence/awards-*.json text eol=lf
+coverage/evidence/passes-*.json text eol=lf
+coverage/evidence/company-*.json text eol=lf
+coverage/evidence/dealer-*.json text eol=lf
+coverage/evidence/market-*.json text eol=lf
+coverage/evidence/radio-*.json text eol=lf
+coverage/evidence/negotiation-*.json text eol=lf
+coverage/evidence/approach-*.json text eol=lf
+coverage/evidence/north-*.json text eol=lf
+coverage/evidence/hud-*.json text eol=lf
+coverage/evidence/rescue-*.json text eol=lf
+coverage/evidence/transmission-*.json text eol=lf
+coverage/evidence/radar-*.json text eol=lf
+coverage/evidence/condition-*.json text eol=lf
+coverage/evidence/source-*.json text eol=lf
+coverage/evidence/travel-*.json text eol=lf

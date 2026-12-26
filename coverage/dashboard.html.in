@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>reHT2 · Матрица проверок</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f6;color:#172734;font:15px/1.45 system-ui,Arial,sans-serif}
+main{max-width:1480px;margin:auto;padding:24px 4vw}header{background:#102e3a;color:#fff;border-top:5px solid #ffbd52}
+header main{display:flex;align-items:center;justify-content:space-between;gap:24px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,3vw,34px);letter-spacing:-.03em}
+h2{font-size:22px;line-height:1.25;margin:8px 0 16px;overflow-wrap:anywhere}
+h3,small,label{font-size:12px;letter-spacing:.04em;font-weight:650;color:#506572}
+h3{margin:16px 0 3px;text-transform:uppercase}header p{color:#c6d9e2;margin-top:3px}
+#counts{display:flex;gap:26px}#counts b{display:block;color:#ffca70;font-size:23px}
+#counts span{color:#d8e6e9;white-space:nowrap;font-size:13px}
+button,input,select{font:inherit;color:inherit;background:white;border:1px solid #cbd6da;border-radius:6px;padding:8px 11px;min-width:0}
+button,select{cursor:pointer}button:hover,select:hover{border-color:#177371}button.selected{background:#155955;color:white;border-color:#155955}
+:focus-visible{outline:3px solid #df941b;outline-offset:1px}
+#tabs,#quick,.fields,.pager{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#quick{margin:12px 0}#quick button{font-size:13px;border-radius:20px;padding:5px 12px;color:#1b585a;background:#edf6f5}
+#q{flex:1;min-width:180px;padding-left:14px}
+label{flex:1;min-width:104px}
+label:first-child{flex:2;min-width:175px}
+select{display:block;margin-top:4px;width:100%;font-size:14px;font-weight:400;padding:7px}
+#summary{padding:18px 0 12px;color:#455c68;font-variant-numeric:tabular-nums}
+.split{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;align-items:start}
+section,article{background:white;border:1px solid #d6dee1;border-radius:9px;overflow:hidden}
+article{padding:20px 24px;position:sticky;top:10px}
+.row{display:grid;grid-template-columns:minmax(90px,25%) 1fr 64px;text-align:left;width:100%;border:0;border-bottom:1px solid #e4e9ec;border-radius:0;padding:12px 15px;align-items:center;gap:12px}
+.row:hover{background:#f8fafb}.row.on{background:#e3f2ef;box-shadow:inset 4px 0 #14766c}
+code{font:600 13px/1.4 Consolas,monospace;color:#126761;overflow-wrap:anywhere}
+.row span{overflow-wrap:anywhere;font-weight:550}.row small{display:block;font-weight:400;letter-spacing:0;margin-top:2px}.row em{font-size:12px;font-style:normal;text-align:right}
+.pager{padding:12px;justify-content:space-between}.pager button{font-size:13px}.pager button:disabled{opacity:.45;cursor:default}
+#detail>small{display:block;margin-bottom:12px}#detail p{overflow-wrap:anywhere}
+.note{padding:12px 14px;background:#fff7e7;color:#68480d;font-size:13px;border-radius:5px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:12px;text-align:left}
+th,td{padding:6px 3px;border-bottom:1px solid #e1eaec}
+td[data-v=open]{color:#657883}td[data-v=match]{color:#12654e}td[data-v=different]{color:#b43e14}
+footer{padding:16px 0;color:#465c69;font-size:13px}
+details{margin-top:14px;color:#294c55;font-size:13px}summary{cursor:pointer;font-weight:600}details p{margin:8px 0}
+@media(max-width:900px){.split{grid-template-columns:1fr}header main{align-items:flex-start;flex-direction:column;gap:12px}article{position:static}section{max-height:380px;overflow:auto}#counts{gap:16px;flex-wrap:wrap}.row{grid-template-columns:95px 1fr 48px;padding:9px;gap:6px}article{padding:14px}#q{flex-basis:100%}}
+</style>
+<header><main><div><h1>reHT2 · Матрица проверок</h1><p>Сценарии, объекты и сравнение с оригиналом</p></div><div id="counts"></div></main></header>
+<main>
+<div id="tabs"><button id="cases">Сценарии</button><button id="items">Объекты и маршруты</button><button id="all">Всё</button><input id="q" aria-label="Поиск" placeholder="Поиск по ID, имени или действию"><button id="reset">Сбросить</button></div>
+<div id="quick"></div>
+<div class="fields">
+<label>Группа<select id="group"></select></label><label>Тип<select id="type"></select></label>
+<label>Издание<select id="edition"></select></label><label>Режим<select id="mode"></select></label>
+<label>Платформа<select id="platform"></select></label><label>Итог<select id="verdict"></select></label>
+</div>
+<p id="summary" aria-live="polite"></p>
+<div class="split">
+<section><div id="list"></div><div class="pager"><button id="prev">← Назад</button><small id="page"></small><button id="next">Далее →</button></div></section>
+<article id="detail"></article>
+</div>
+<footer>Локальный снимок. Для обновления внесите свидетельства в coverage/results.tsv и пересоберите отчёт. Ключи источников раскрыты в coverage/SOURCES.md. «Совпало» относится только к выбранному опыту.</footer>
+</main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+'use strict';
+const d=JSON.parse(document.getElementById('data').textContent), $=id=>document.getElementById(id);
+const fmt=x=>x.toLocaleString('ru-RU'), el=(tag,txt,c)=>{const a=document.createElement(tag);a.textContent=txt;if(c)a.className=c;return a};
+const label={gog:'GOG',steam:'Steam',arcade:'Аркада',sim:'Симулятор',network:'Сеть',win32:'Win x86',win64:'Win x64',linux64:'Linux x64',open:'Открыто',internal:'Внутренний',observed:'Замер',different:'Отличие',blocked:'Блокер',absent:'Нет в версии',match:'Совпало'};
+const results=new Map(d.records.map(r=>[[r.id,r.edition,r.mode,r.platform].join('/'),r]));
+const names={CB:'Рация',HUD:'HUD',RING:'Кольцо',CUT:'Срезки',DEAL:'Продавцы',HIRE:'Найм',MAP3:'Модели карты',TRUCK:'Модели машин',TECH:'Слоты TECH',CAB:'Кабины',PAIR:'Рейсы'};
+const caseCount=d.rows.filter(r=>r[2]==='CASE').length;
+for(const [n,title] of [[Object.keys(d.groups).length,'групп'],[caseCount,'сценариев'],[d.rows.length-caseCount,'объектов и пар']]){
+ const s=el('span',title);s.prepend(el('b',fmt(n)));$('counts').append(s)
+}
+function options(id,values,display){
+ $(id).add(new Option('Все',''));for(const key of values)$(id).add(new Option(display(key),key))
+}
+options('group',Object.keys(d.groups),k=>k+' · '+d.groups[k].title);
+options('type',Object.keys(d.types),k=>k+' · '+d.types[k][1]);
+for(const id of ['edition','platform','mode','verdict'])options(id,d[id+'s'],k=>label[k]);
+let tab='cases',page=0,chosen='',rows=[],pageSize=16;
+const byKind=r=>r[2]==='CASE'?r.slice(5):d.types[r[2]].slice(2);
+const index=d.rows.map(r=>[...r.slice(0,4),...byKind(r),d.groups[r[1]].title].join(' ').toLowerCase());
+function forCells(r,fn){
+ for(const e of d.editions)if(!$('edition').value||e===$('edition').value)
+ for(const m of r[4])if(!$('mode').value||m===$('mode').value)
+ for(const p of d.platforms)if(!$('platform').value||p===$('platform').value){
+  const rec=results.get([r[0],e,m,p].join('/'));fn(e,m,p,rec?.verdict||'open',rec)
+ }
+}
+function filter(){
+ page=0;rows=[];let count=0,matches=0;
+ const query=$('q').value.trim().toLowerCase().split(/\s+/),g=$('group').value,t=$('type').value,v=$('verdict').value;
+ for(const id of ['cases','items','all'])$(id).classList.toggle('selected',tab===id);
+ $('type').disabled=tab==='cases';
+ d.rows.forEach((r,i)=>{
+  if(tab==='cases'&&r[2]!=='CASE'||tab==='items'&&r[2]==='CASE'||g&&r[1]!==g||t&&r[2]!==t||!query.every(q=>index[i].includes(q)))return;
+  let n=0,ok=0,show=false;
+  forCells(r,(e,m,p,x)=>{n++;if(x==='match')ok++;if(!v||x===v)show=true});
+  if(show){count+=n;matches+=ok;rows.push([r,ok,n])}
+ });
+ $('summary').textContent='Задач в выборке '+fmt(rows.length)+'   ·   Совпадений в выбранных конфигурациях '+fmt(matches)+' из '+fmt(count);
+ render()
+}
+function detail(r){
+ const a=$('detail');a.replaceChildren();
+ if(!r){a.append(el('h2','Нет подходящих задач'),el('p','Измените фильтры или сбросьте поиск.'));return}
+ const [key,g,k,title]=r, group=d.groups[g];
+ a.append(el('code',key),el('h2',title),el('small','Волна '+group.wave+'  /  '+group.title+'  /  '+(k==='CASE'?'Сценарий':d.types[k][1])));
+ const fields=byKind(r);
+ ['Условия и действие','Что сравнить','Контрольная ветвь'].forEach((n,i)=>a.append(el('h3',n),el('p',fields[i])));
+ if(d.predictions[key])a.append(el('h3','Проверяемый прогноз'),el('p',d.predictions[key],'note'));
+ const info=el('details','');info.append(el('summary','Источники · '+fields[3]));
+ for(const ref of fields[3].split(' '))info.append(el('p',ref+' · '+d.sources[ref]));
+ a.append(info);
+ a.append(el('h3','Предшествующие группы'),el('p',group.deps.join(', ')||'Можно начать сразу'));
+ const base=d.baseline[key]||d.baseline[k+'.*'];
+ if(base)a.append(el('h3','Уже проверено в reHT2'),el('p',base));
+ if(k!=='CASE')a.append(el('p','Запись в инвентаре подтверждает цель проверки. Привязка, внешний вид и поведение требуют отдельного опыта.','note'));
+ a.append(el('h3','Состояние проверок'));
+ const table=el('table',''),head=table.insertRow(),lines=new Map(),notes=[];
+ head.append(el('th','Издание и режим'));
+ for(const p of d.platforms)if(!$('platform').value||$('platform').value===p)head.append(el('th',label[p]));
+ forCells(r,(e,m,p,v,rec)=>{
+  if(!lines.has(e+m)){const row=table.insertRow();row.append(el('th',label[e]+' · '+label[m]));lines.set(e+m,row)}
+  const cell=lines.get(e+m).insertCell();cell.textContent=label[v];cell.dataset.v=v;
+  if(rec)notes.push([e,m,p,rec.run,rec.original,rec.actual,rec.note].join(' · '))
+ });
+ a.append(table);for(const n of notes)a.append(el('p',n,'note'))
+}
+function render(){
+ const slice=rows.slice(page*pageSize,(page+1)*pageSize),box=$('list');box.replaceChildren();
+ if(!slice.some(([r])=>r[0]===chosen))chosen=slice[0]?.[0][0]||'';
+ for(const [r,ok,n] of slice){
+  const btn=el('button','','row'),s=el('span',r[3]);s.append(el('small',d.groups[r[1]].title));
+  btn.append(el('code',r[0]),s,el('em',ok+' / '+n));btn.classList.toggle('on',r[0]===chosen);
+  btn.onclick=()=>{chosen=r[0];for(const b of box.children)b.classList.toggle('on',b===btn);detail(r)};
+  box.append(btn)
+ }
+ detail(slice.find(([r])=>r[0]===chosen)?.[0]);
+ $('page').textContent=(rows.length?page+1:0)+' / '+Math.ceil(rows.length/pageSize);
+ $('prev').disabled=!page;$('next').disabled=(page+1)*pageSize>=rows.length;
+ box.parentElement.scrollTop=0
+}
+function reset(){for(const s of document.querySelectorAll('select,input'))s.value='';tab='cases';chosen=''}
+for(const [key,name] of Object.entries(names)){
+ const b=el('button',name);b.onclick=()=>{reset();if(d.groups[key])$('group').value=key;else{tab='items';$('type').value=key}filter()};$('quick').append(b)
+}
+for(const id of ['prev','next'])$(id).onclick=()=>{page+=id==='next'?1:-1;render();$('summary').scrollIntoView({block:'start'})};
+for(const id of ['cases','items','all'])$(id).onclick=()=>{tab=id;$('group').value='';$('type').value='';filter()};
+$('reset').onclick=()=>{reset();filter()};
+for(const s of document.querySelectorAll('select'))s.onchange=filter;
+$('q').oninput=filter;
+reset();filter()
+</script>
+</html>

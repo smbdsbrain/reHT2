@@ -1,0 +1,79 @@
+x64 14.44.35207 10.0.26100.0\
+cl.exe /nologo /Zs /std:c++14 /W3 /Icommon /Iai /Itruck
+fp instruction sample {'sqrtsd': 3}
+ai/ai_containers.cpp	C2338
+ai/ai_drivers.cpp	C2338
+ai/ai_saveload.cpp	C2338
+ai/ai_statics.cpp	C2338
+ai/ai_task.cpp	C2338
+ai/ai_traffic.cpp	C2338
+ai/ai_world.cpp	C2338
+ai/cargo_orders.cpp	C2338
+ai/road_graph.cpp	C2338
+ai/route_search.cpp	C2338
+common/x87.cpp	OK
+engine/clusters.cpp	C2338
+engine/controls.cpp	C2338
+engine/core.cpp	C2338
+engine/crt.cpp	C2338
+engine/data.cpp	OK
+engine/data_image.cpp	C2338
+engine/directdraw.cpp	C2338
+engine/framework.cpp	C2338
+engine/game_app.cpp	C2338
+engine/input.cpp	C2338
+engine/main_loop.cpp	C2338
+engine/media.cpp	C2338
+engine/mfc.cpp	C2338
+engine/renderer.cpp	C2338
+engine/scene.cpp	C2338
+engine/sound_files.cpp	C2338
+engine/spans.cpp	C2338
+engine/vecmath.cpp	C2338
+engine/video_mode.cpp	C2338
+marine/marine_core.cpp	C2338
+marine/marine_grid.cpp	C2338
+marine/marine_startup.cpp	C2338
+marine/mesh_construct.cpp	C2338
+marine/refinement_math.cpp	C2338
+marine/wave_vertices.cpp	C2338
+script/evaluator.cpp	C2338
+script/native_values.cpp	C2338
+script/natives.cpp	C2338
+script/runtime.cpp	C2338
+script/values.cpp	C2338
+sound/directsound.cpp	C2338
+sound/sound_gate.cpp	C2338
+sound/timer.cpp	C2338
+terrain/grid_base.cpp	C2338
+terrain/grid_support.cpp	C2338
+terrain/grid_topology.cpp	C2338
+terrain/gzip.cpp	C2338
+terrain/terrain.cpp	C2338
+terrain/terrain_grid.cpp	C2338
+truck/copter_step.cpp	C2338
+truck/drivetrain.cpp	C2338
+truck/effects.cpp	C2338
+truck/force_feedback.cpp	C2338
+truck/game_shell.cpp	C2338
+truck/helicopter.cpp	C2338
+truck/hitch_solver.cpp	C2338
+truck/king_app.cpp	C2338
+truck/moving_bodies.cpp	C2338
+truck/moving_items.cpp	C2338
+truck/object_ids.cpp	C2338
+truck/scenery.cpp	C2338
+truck/startup.cpp	C2338
+truck/vehicle.cpp	C2338
+truck/vehicle_engine.cpp	C2338
+truck/vehicle_physics.cpp	C2338
+truck/vehicle_setup.cpp	C2338
+truck/weather.cpp	C2338
+truck/world.cpp	C2338
+truck/world_objects.cpp	C2338
+70 {'C2338': 68, 'OK': 2}
+sin different 462 max bit-pattern distance 3
+cos different 560 max bit-pattern distance 1
+sqrt different 0 max bit-pattern distance 0
+exp different 2265 max bit-pattern distance 1
+normalize_x different 1014 max bit-pattern distance 1

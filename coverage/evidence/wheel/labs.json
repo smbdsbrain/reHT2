@@ -1,0 +1,14 @@
+{
+  "gog": {
+    "braking": "wave14stop",
+    "coast": "wave14coastretry1",
+    "rolling": "wave14rollretry2",
+    "validate": "wave14blind"
+  },
+  "steam": {
+    "braking": "wave14stopretry2",
+    "coast": "wave14coastretry4",
+    "rolling": "wave14rollretry4",
+    "validate": "wave14blindretry1"
+  }
+}

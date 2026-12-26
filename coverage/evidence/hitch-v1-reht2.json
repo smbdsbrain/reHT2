@@ -1,0 +1,792 @@
+{
+ "run": "hitch-20261225",
+ "programs": {
+  "win64": "2e91b887d0840f1ad9c60001f8d8b38f97d94648947f42ba86d23293f52ff843",
+  "win32": "eb8a77939d99b8a48a93cdabdf8fd7bd77211ec44cce3c493cfc7bc1e59bddd7",
+  "linux64": "2640ba325a4babf2bd0660af128d4891c122e8bdfd76e1c35097c920290f981d"
+ },
+ "results": {
+  "steam": {
+   "hitch": {
+    "tech": "5f66dbcb18ab0db444436fb84039c7ab2a73cd8de02aef04e7382a4b677868ff",
+    "trucks": "67368ebf7c98b419c3034559e93eb10d10a455a5a4c54d1f1b87df5d6eb992f1",
+    "stock": "8375d0972b50ffb42ca9a4dc81f09098f599018de3a5bb96cec036750d5f8f09",
+    "ev": "811cd904268fa1d8534d0d6c4c5a25ad5b31a8424bd662c76131325215b7ce87",
+    "game": "31fbd1dbbe7706183f09a3688482791255db2bfb557c02675374b96796ce2ebd",
+    "limits": [
+     30000000,
+     100000000,
+     300000,
+     200000,
+     3000000,
+     2356194,
+     785398,
+     10000,
+     1200,
+     5000
+    ],
+    "fleet": {
+     "links": 572,
+     "listed": 484,
+     "catalog": "7a15a3b6535030c1170e57c4f5989276b790882c19578342504fbffd0a0dd43a",
+     "rigs": 52,
+     "fits": 37,
+     "path": "6c7e0fd4cecc1e791de6cabffb42d755c66e5603b2220ef7dfc5760c0ce549d5",
+     "excluded": [
+      [
+       26,
+       40
+      ],
+      [
+       27,
+       40
+      ],
+      [
+       28,
+       40
+      ],
+      [
+       29,
+       40
+      ],
+      [
+       30,
+       40
+      ],
+      [
+       31,
+       40
+      ],
+      [
+       32,
+       40
+      ],
+      [
+       33,
+       40
+      ],
+      [
+       34,
+       40
+      ],
+      [
+       35,
+       40
+      ],
+      [
+       36,
+       40
+      ],
+      [
+       37,
+       39
+      ],
+      [
+       37,
+       41
+      ],
+      [
+       37,
+       42
+      ],
+      [
+       38,
+       40
+      ]
+     ],
+     "steps": 4440
+    },
+    "pickup": {
+     "masses": [
+      7265,
+      25415,
+      7265,
+      25415,
+      25415
+     ],
+     "lamps": [
+      0,
+      1,
+      2,
+      1,
+      1
+     ],
+     "accepted": 363,
+     "deadline": 49145,
+     "bend_urad": 108367,
+     "events": [
+      [
+       0,
+       "offered"
+      ],
+      [
+       0,
+       "approach_trailer"
+      ],
+      [
+       1,
+       "hitch_refused"
+      ],
+      [
+       2,
+       "reverse"
+      ],
+      [
+       363,
+       "coupled"
+      ],
+      [
+       363,
+       "accepted"
+      ],
+      [
+       363,
+       "loaded"
+      ],
+      [
+       364,
+       "uncoupled"
+      ],
+      [
+       365,
+       "coupled"
+      ],
+      [
+       606,
+       "forward"
+      ],
+      [
+       787,
+       "forfeited"
+      ]
+     ],
+     "debit": -1211685528,
+     "saves": [
+      [
+       362,
+       44,
+       "5aceb8a28ab44f84805d3ee36f7f24276493e668d11d640bb9cc82165d304eed"
+      ],
+      [
+       364,
+       48,
+       "f9b468069c02dedecd9b8c4a096bb7f9ad107f4a05b56beb7fe6dbb81778ed3f"
+      ],
+      [
+       786,
+       60,
+       "11aa8650a6bfc261d7c5a5dd393154c1dd59f455bf5fdabf88b3be6346757a07"
+      ]
+     ]
+    },
+    "depot": {
+     "masses": [
+      9265,
+      25415,
+      7265,
+      25415,
+      25415
+     ],
+     "lamps": [
+      1,
+      1,
+      2,
+      1,
+      1
+     ],
+     "accepted": 0,
+     "deadline": 48782,
+     "bend_urad": 108367,
+     "events": [
+      [
+       0,
+       "offered"
+      ],
+      [
+       1,
+       "accepted"
+      ],
+      [
+       1,
+       "loaded"
+      ],
+      [
+       2,
+       "uncoupled"
+      ],
+      [
+       3,
+       "coupled"
+      ],
+      [
+       284,
+       "forfeited"
+      ]
+     ],
+     "debit": -1211685528,
+     "saves": [
+      [
+       183,
+       44,
+       "c3257acffa536d08574fd3faf6fa0b11f1163e110d48b6790d27ef12e5b36cae"
+      ]
+     ]
+    },
+    "storm": {
+     "masses": [
+      16000,
+      33000,
+      12000,
+      33000,
+      33000
+     ],
+     "lamps": [
+      1,
+      1,
+      2,
+      1,
+      1
+     ],
+     "accepted": 0,
+     "deadline": 48782,
+     "bend_urad": 145267,
+     "events": [
+      [
+       0,
+       "offered"
+      ],
+      [
+       1,
+       "accepted"
+      ],
+      [
+       1,
+       "loaded"
+      ],
+      [
+       2,
+       "uncoupled"
+      ],
+      [
+       3,
+       "coupled"
+      ],
+      [
+       284,
+       "forfeited"
+      ]
+     ],
+     "debit": -1243163121,
+     "saves": [
+      [
+       183,
+       44,
+       "fd9642be0f07042849aa6788a9caa053dac932db29428bcb24e79f75c54fbee9"
+      ]
+     ]
+    },
+    "platform": {
+     "masses": [
+      7100,
+      17300,
+      5100,
+      17300,
+      17300
+     ],
+     "lamps": [
+      1,
+      1,
+      2,
+      1,
+      1
+     ],
+     "accepted": 0,
+     "deadline": 48782,
+     "bend_urad": 88400,
+     "events": [
+      [
+       0,
+       "offered"
+      ],
+      [
+       1,
+       "accepted"
+      ],
+      [
+       1,
+       "loaded"
+      ],
+      [
+       2,
+       "uncoupled"
+      ],
+      [
+       3,
+       "coupled"
+      ],
+      [
+       284,
+       "forfeited"
+      ]
+     ],
+     "debit": -962950013,
+     "saves": [
+      [
+       183,
+       44,
+       "fce48cc291662b696106b8ebd3ed2e645fb0237e5b8f5bbf45dfb24776e6c0cc"
+      ]
+     ]
+    }
+   }
+  },
+  "gog": {
+   "hitch": {
+    "tech": "5f66dbcb18ab0db444436fb84039c7ab2a73cd8de02aef04e7382a4b677868ff",
+    "trucks": "67368ebf7c98b419c3034559e93eb10d10a455a5a4c54d1f1b87df5d6eb992f1",
+    "stock": "8375d0972b50ffb42ca9a4dc81f09098f599018de3a5bb96cec036750d5f8f09",
+    "ev": "811cd904268fa1d8534d0d6c4c5a25ad5b31a8424bd662c76131325215b7ce87",
+    "game": "4412a5f695dd016c9f92185b7d2d0be8ad3be787bfe2d77908f5b4d171eedd86",
+    "limits": [
+     30000000,
+     100000000,
+     300000,
+     200000,
+     3000000,
+     2356194,
+     785398,
+     10000,
+     1200,
+     5000
+    ],
+    "fleet": {
+     "links": 572,
+     "listed": 484,
+     "catalog": "7a15a3b6535030c1170e57c4f5989276b790882c19578342504fbffd0a0dd43a",
+     "rigs": 52,
+     "fits": 37,
+     "path": "6c7e0fd4cecc1e791de6cabffb42d755c66e5603b2220ef7dfc5760c0ce549d5",
+     "excluded": [
+      [
+       26,
+       40
+      ],
+      [
+       27,
+       40
+      ],
+      [
+       28,
+       40
+      ],
+      [
+       29,
+       40
+      ],
+      [
+       30,
+       40
+      ],
+      [
+       31,
+       40
+      ],
+      [
+       32,
+       40
+      ],
+      [
+       33,
+       40
+      ],
+      [
+       34,
+       40
+      ],
+      [
+       35,
+       40
+      ],
+      [
+       36,
+       40
+      ],
+      [
+       37,
+       39
+      ],
+      [
+       37,
+       41
+      ],
+      [
+       37,
+       42
+      ],
+      [
+       38,
+       40
+      ]
+     ],
+     "steps": 4440
+    },
+    "pickup": {
+     "masses": [
+      7265,
+      25415,
+      7265,
+      25415,
+      25415
+     ],
+     "lamps": [
+      0,
+      1,
+      2,
+      1,
+      1
+     ],
+     "accepted": 363,
+     "deadline": 49145,
+     "bend_urad": 108367,
+     "events": [
+      [
+       0,
+       "offered"
+      ],
+      [
+       0,
+       "approach_trailer"
+      ],
+      [
+       1,
+       "hitch_refused"
+      ],
+      [
+       2,
+       "reverse"
+      ],
+      [
+       363,
+       "coupled"
+      ],
+      [
+       363,
+       "accepted"
+      ],
+      [
+       363,
+       "loaded"
+      ],
+      [
+       364,
+       "uncoupled"
+      ],
+      [
+       365,
+       "coupled"
+      ],
+      [
+       606,
+       "forward"
+      ],
+      [
+       787,
+       "forfeited"
+      ]
+     ],
+     "debit": -1211685528,
+     "saves": [
+      [
+       362,
+       44,
+       "ed1f1bbe032ab8c71eed6949006ed6ea4c7d710882b9d338a50e69342fad09c7"
+      ],
+      [
+       364,
+       48,
+       "6ec26c0b63467a982f0f2233ae0c6c204be4dc1ccdca4898d0b40ece7d61c199"
+      ],
+      [
+       786,
+       60,
+       "4ede18b894219473f1947c9630ac3a46aa9ad1a2513ce4b31fac4a757f0d8788"
+      ]
+     ]
+    },
+    "depot": {
+     "masses": [
+      9265,
+      25415,
+      7265,
+      25415,
+      25415
+     ],
+     "lamps": [
+      1,
+      1,
+      2,
+      1,
+      1
+     ],
+     "accepted": 0,
+     "deadline": 48782,
+     "bend_urad": 108367,
+     "events": [
+      [
+       0,
+       "offered"
+      ],
+      [
+       1,
+       "accepted"
+      ],
+      [
+       1,
+       "loaded"
+      ],
+      [
+       2,
+       "uncoupled"
+      ],
+      [
+       3,
+       "coupled"
+      ],
+      [
+       284,
+       "forfeited"
+      ]
+     ],
+     "debit": -1211685528,
+     "saves": [
+      [
+       183,
+       44,
+       "3d0158ea2299d764c0169b11a908dd56c7366567e7ed7f6cfc16e4e9020a729e"
+      ]
+     ]
+    },
+    "storm": {
+     "masses": [
+      16000,
+      33000,
+      12000,
+      33000,
+      33000
+     ],
+     "lamps": [
+      1,
+      1,
+      2,
+      1,
+      1
+     ],
+     "accepted": 0,
+     "deadline": 48782,
+     "bend_urad": 145267,
+     "events": [
+      [
+       0,
+       "offered"
+      ],
+      [
+       1,
+       "accepted"
+      ],
+      [
+       1,
+       "loaded"
+      ],
+      [
+       2,
+       "uncoupled"
+      ],
+      [
+       3,
+       "coupled"
+      ],
+      [
+       284,
+       "forfeited"
+      ]
+     ],
+     "debit": -1243163121,
+     "saves": [
+      [
+       183,
+       44,
+       "590414d58bbe88da4eb4a5f7183778166cd3f2fd3f0f0254516a4e9a9e83d4fd"
+      ]
+     ]
+    },
+    "platform": {
+     "masses": [
+      7100,
+      17300,
+      5100,
+      17300,
+      17300
+     ],
+     "lamps": [
+      1,
+      1,
+      2,
+      1,
+      1
+     ],
+     "accepted": 0,
+     "deadline": 48782,
+     "bend_urad": 88400,
+     "events": [
+      [
+       0,
+       "offered"
+      ],
+      [
+       1,
+       "accepted"
+      ],
+      [
+       1,
+       "loaded"
+      ],
+      [
+       2,
+       "uncoupled"
+      ],
+      [
+       3,
+       "coupled"
+      ],
+      [
+       284,
+       "forfeited"
+      ]
+     ],
+     "debit": -962950013,
+     "saves": [
+      [
+       183,
+       44,
+       "bd816af4d03e31812eaa54e117d9155ea2110ac40405982a714766f9fca10fc2"
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "atomic": 104,
+ "hitch": "aefb0eafccdb5e1ae2ae34db4f4bba877b915ec62f2f32e11c22cfbda023858b",
+ "cases": [
+  "wrong_tractor",
+  "wrong_trailer",
+  "unknown_type",
+  "swapped_rig",
+  "no_rear",
+  "no_front",
+  "invalid_height",
+  "bad_geometry",
+  "empty_mass",
+  "class",
+  "capacity",
+  "tanker",
+  "platform",
+  "shift",
+  "right_axis",
+  "rotate",
+  "zero_driver",
+  "missing",
+  "nan_pose",
+  "distance_equal",
+  "distance_over",
+  "height_in_distance",
+  "height_equal",
+  "height_fail",
+  "direction_inside",
+  "direction_outside",
+  "opposite",
+  "priority",
+  "catalogue",
+  "bad_variant",
+  "owner",
+  "wrong_owner",
+  "release",
+  "takeover",
+  "cannot_park_linked",
+  "lamp",
+  "lamp_recouple",
+  "wait_time",
+  "wait_range",
+  "wait_freight",
+  "saddle_empty",
+  "saddle_full",
+  "saddle_loose",
+  "straight",
+  "reverse",
+  "offtracking",
+  "straighten",
+  "seam",
+  "jackknife",
+  "break_distance",
+  "break_equal",
+  "break_pitch",
+  "break_roll",
+  "tilt_inside",
+  "free_roll",
+  "free_stop",
+  "wall",
+  "bridge",
+  "nonfinite",
+  "keys",
+  "take_back",
+  "take_far",
+  "take_first",
+  "take_timer",
+  "take_deliver",
+  "loaded_turn",
+  "drop_mass",
+  "preserve_deadline",
+  "keep_damage",
+  "free_hud",
+  "loaded_hud",
+  "no_pay",
+  "loose_expiry",
+  "loose_drop",
+  "late_rejoin",
+  "finish",
+  "rejoin_finish",
+  "reverse_key",
+  "reverse_lockout",
+  "reverse_brake",
+  "reverse_steer",
+  "moving_release",
+  "bad_share",
+  "bad_axle",
+  "rear_wheels",
+  "seat_load",
+  "axle_load",
+  "rear_brake",
+  "no_rear_drive",
+  "clear_axle",
+  "wheel_session",
+  "save_approach",
+  "save_loose",
+  "save_cycle",
+  "save_table",
+  "save_wrong_magic",
+  "save_turn",
+  "search_free",
+  "search_nearest",
+  "search_tie",
+  "search_range",
+  "remove_empty",
+  "preserve_loaded",
+  "preserve_owned"
+ ],
+ "fleet_programs": {
+  "win64": "65ac4862c688f36ed59933c81d00a68697fbe339e60fc4b197a6a3e4b0eeae98",
+  "win32": "2939203d9ed85fabde179c8bcaea7033419fff1c384d8aee6c25295280cc2f70",
+  "linux64": "5cb408fac02c9f58a81201b2ca7fed3f6e929d31bbb594521b46846778ec0b37"
+ },
+ "signature": "2fae987ae8d9d0548a971c2cb68513e6fb9269479830e14455447eb5c982639d"
+}

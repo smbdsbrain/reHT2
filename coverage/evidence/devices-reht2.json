@@ -1,0 +1,490 @@
+{
+ "run": "devices-20261225",
+ "programs": {
+  "win64": "affd239b75aa77bbdd9cf13fb76bb0b37ab990f76978282dd2464d535984c8b6",
+  "win32": "97eef0949a0c78cde540171c1ff9d015305efcce7a08cf0451c32caae41f6cde",
+  "linux64": "0787b37df9ade36d80c1147514d7fd0ced0573b5ee566b0769f5d24476d5409d"
+ },
+ "results": {
+  "steam": {
+   "devices": {
+    "source": {
+     "binary": "31fbd1dbbe7706183f09a3688482791255db2bfb557c02675374b96796ce2ebd",
+     "operands": 30,
+     "branches": 3
+    },
+    "tech": "5f66dbcb18ab0db444436fb84039c7ab2a73cd8de02aef04e7382a4b677868ff",
+    "fleet": {
+     "pairs": 4601,
+     "vehicles": 39,
+     "panels": 78,
+     "allowed": 1201,
+     "disguised": 1201,
+     "by_mass": 654,
+     "by_space": 547,
+     "output": "0b2f3a463f73dfe3e01d9a44e520b3e5f0b28e7a3be9a8ecc83e4bfe0e473cf4"
+    },
+    "controls": [
+     [
+      425984,
+      [
+       26,
+       26,
+       30,
+       30,
+       30,
+       30,
+       26
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       3,
+       3,
+       0,
+       0,
+       0
+      ],
+      {
+       "remaining_mm": 17353889,
+       "forward_ppm": 1000000,
+       "left_ppm": 0
+      },
+      12177,
+      -11841054007
+     ],
+     [
+      262144,
+      [
+       26,
+       26,
+       26,
+       26,
+       26,
+       26,
+       26
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       3,
+       3,
+       0,
+       0,
+       0
+      ],
+      null,
+      12177,
+      -11841054007
+     ],
+     [
+      32768,
+      [
+       26,
+       26,
+       26,
+       26,
+       26,
+       26,
+       26
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       2,
+       2,
+       0,
+       0,
+       0
+      ],
+      null,
+      9885,
+      -4469993705
+     ],
+     [
+      32768,
+      [
+       26,
+       26,
+       26,
+       26,
+       26,
+       26,
+       26
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       2,
+       2,
+       0,
+       0,
+       0
+      ],
+      null,
+      9885,
+      -4469993705
+     ]
+    ],
+    "fire": [
+     [
+      603,
+      2,
+      4,
+      916666667,
+      416
+     ],
+     [
+      604,
+      4,
+      3,
+      916527778,
+      417
+     ],
+     [
+      1204,
+      4,
+      3,
+      916527778,
+      417
+     ],
+     [
+      1205,
+      0,
+      3,
+      916527778,
+      417
+     ],
+     [
+      604,
+      2,
+      0,
+      916527778,
+      417
+     ]
+    ]
+   }
+  },
+  "gog": {
+   "devices": {
+    "source": {
+     "binary": "4412a5f695dd016c9f92185b7d2d0be8ad3be787bfe2d77908f5b4d171eedd86",
+     "operands": 30,
+     "branches": 3
+    },
+    "tech": "5f66dbcb18ab0db444436fb84039c7ab2a73cd8de02aef04e7382a4b677868ff",
+    "fleet": {
+     "pairs": 4601,
+     "vehicles": 39,
+     "panels": 78,
+     "allowed": 1201,
+     "disguised": 1201,
+     "by_mass": 654,
+     "by_space": 547,
+     "output": "0b2f3a463f73dfe3e01d9a44e520b3e5f0b28e7a3be9a8ecc83e4bfe0e473cf4"
+    },
+    "controls": [
+     [
+      425984,
+      [
+       26,
+       26,
+       30,
+       30,
+       30,
+       30,
+       26
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       3,
+       3,
+       0,
+       0,
+       0
+      ],
+      {
+       "remaining_mm": 17353889,
+       "forward_ppm": 1000000,
+       "left_ppm": 0
+      },
+      12177,
+      -11841054007
+     ],
+     [
+      262144,
+      [
+       26,
+       26,
+       26,
+       26,
+       26,
+       26,
+       26
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       3,
+       3,
+       0,
+       0,
+       0
+      ],
+      null,
+      12177,
+      -11841054007
+     ],
+     [
+      32768,
+      [
+       26,
+       26,
+       26,
+       26,
+       26,
+       26,
+       26
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       2,
+       2,
+       0,
+       0,
+       0
+      ],
+      null,
+      9885,
+      -4469993705
+     ],
+     [
+      32768,
+      [
+       26,
+       26,
+       26,
+       26,
+       26,
+       26,
+       26
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       2,
+       2,
+       0,
+       0,
+       0
+      ],
+      null,
+      9885,
+      -4469993705
+     ]
+    ],
+    "fire": [
+     [
+      603,
+      2,
+      4,
+      916666667,
+      416
+     ],
+     [
+      604,
+      4,
+      3,
+      916527778,
+      417
+     ],
+     [
+      1204,
+      4,
+      3,
+      916527778,
+      417
+     ],
+     [
+      1205,
+      0,
+      3,
+      916527778,
+      417
+     ],
+     [
+      604,
+      2,
+      0,
+      916527778,
+      417
+     ]
+    ]
+   }
+  }
+ },
+ "atomic": 136,
+ "devices": "aefb0eafccdb5e1ae2ae34db4f4bba877b915ec62f2f32e11c22cfbda023858b",
+ "cases": [
+  "frame_below",
+  "frame_above",
+  "frame_clear",
+  "glass_plain",
+  "glass_stop",
+  "glass_hot",
+  "glass_zero",
+  "glass_invalid",
+  "hit_small",
+  "hit_threshold",
+  "hit_rear",
+  "hit_angle",
+  "hit_side",
+  "hit_first",
+  "hit_second",
+  "hit_third",
+  "hit_cap",
+  "hit_stale",
+  "hit_bad",
+  "torque_plain",
+  "torque_boost",
+  "torque_zero",
+  "torque_bad",
+  "fire_start",
+  "fire_repeat",
+  "fire_near",
+  "fire_break",
+  "fire_far",
+  "fire_hold",
+  "fire_delayed",
+  "fire_suppressed",
+  "fire_free",
+  "fire_empty",
+  "fire_60",
+  "fire_burnt",
+  "fire_cooling",
+  "fire_restart",
+  "fire_fuel",
+  "fire_engine",
+  "fire_invalid",
+  "fire_charge1",
+  "fire_charge2",
+  "fire_charge3",
+  "fire_charge4",
+  "fire_fifth",
+  "service_engine",
+  "service_cab",
+  "service_cancel",
+  "service_short",
+  "service_swap",
+  "service_hold",
+  "service_911",
+  "service_empty",
+  "hud_full",
+  "hud_half",
+  "hud_low",
+  "hud_cost",
+  "hud_warning",
+  "hud_healthy",
+  "hud_road",
+  "hud_dirt",
+  "horn_light",
+  "horn_heavy",
+  "horn_bonus",
+  "horn_mute",
+  "horn_off",
+  "horn_cabin",
+  "radar_none",
+  "radar_near",
+  "radar_half",
+  "radar_max",
+  "radar_direction",
+  "radar_paint",
+  "radar_before",
+  "radar_after",
+  "radar_meter",
+  "radar_ticket",
+  "patrol_plain",
+  "patrol_paint",
+  "patrol_close",
+  "patrol_far",
+  "patrol_bad",
+  "patrol_remove",
+  "patrol_red",
+  "risk_low",
+  "risk_equal",
+  "risk_high",
+  "risk_miss",
+  "risk_wrap",
+  "risk_fuel",
+  "risk_legal",
+  "risk_body",
+  "risk_car",
+  "risk_empty",
+  "risk_terms",
+  "risk_raw",
+  "risk_mask",
+  "risk_scanner",
+  "risk_odd",
+  "risk_even",
+  "trip_device",
+  "trip_horn",
+  "trip_scanner",
+  "trip_hidden",
+  "trip_camera",
+  "trip_paint",
+  "trip_fire",
+  "trip_four",
+  "trip_water",
+  "trip_dry",
+  "trip_snorkel",
+  "trip_frame",
+  "trip_wrong",
+  "trip_level",
+  "save_still",
+  "save_fire",
+  "save_cool",
+  "save_charge",
+  "save_engine",
+  "save_clock",
+  "save_kind",
+  "save_drop",
+  "save_high",
+  "save_bad_charge",
+  "gps_off",
+  "gps_ahead",
+  "gps_left",
+  "gps_right",
+  "gps_offer",
+  "gps_cancel",
+  "gps_unreachable",
+  "hold_horn",
+  "hold_release",
+  "hold_cancel",
+  "hold_repress",
+  "hit_exact"
+ ],
+ "fleet_programs": {
+  "win64": "f35ee550a368616a591626c62c2de6e6dc11dbae56a44d0132606476230e64f0",
+  "win32": "4d8568e429ef345a389cbdbdbfcff393a88fa39c032ec1e7de4e1d9db72334cb",
+  "linux64": "9144ab61cb1f551ac8c391b6db0b23447b2fe5b2a402c0bedd0d2db4b6486626"
+ },
+ "signature": "ece2bb153439aef6abdb9df71d18931123baa3050ca94427603a40c66040f602"
+}

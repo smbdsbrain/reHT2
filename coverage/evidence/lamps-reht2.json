@@ -1,0 +1,666 @@
+{
+ "run": "lamps-20261226",
+ "programs": {
+  "win64": {
+   "test": "c3fe37bda4248e25a9790623fef19d994b9caa9b941a067e36dc859d52c2b35d",
+   "delivery": "60b63bcb8491837ae60cf433fe9048daedc47e166ccb5719bbf410795af1c6e8"
+  },
+  "win32": {
+   "test": "e6180cecdf64cb3ad2d5d63025f3d6a670db99c394bb5e0344989ab843417a7f",
+   "delivery": "b40af13d1903f597d5447cb8e54342616f67f45dcb5ade28b1064593081ab1f2"
+  },
+  "linux64": {
+   "test": "fd7afb9adde2dcec524b7723ec4988c932b85b0761f7b1117e2dcbdc7b5d157f",
+   "delivery": "f9aad1514e8d7b93cfdbac3dd7af4bb6a27a7603d1532f386582976e6d140beb"
+  }
+ },
+ "cases": [
+  "input_key",
+  "input_repeat",
+  "input_count",
+  "input_output",
+  "input_normal",
+  "input_press",
+  "input_pause",
+  "input_locked",
+  "input_focus",
+  "input_reset",
+  "input_reverse",
+  "input_physical",
+  "cab_ready",
+  "cab_service",
+  "cab_loaded",
+  "cab_attached",
+  "cab_empty",
+  "cab_together",
+  "cab_recouple",
+  "cab_held",
+  "cab_deadline",
+  "cab_release",
+  "cab_drive",
+  "cab_stop",
+  "cab_backward",
+  "cab_loose",
+  "cab_wear",
+  "cab_loss",
+  "cab_lamp",
+  "cab_edge",
+  "cab_clear",
+  "cab_trigger",
+  "tape_old",
+  "tape_train",
+  "tape_truck",
+  "tape_first",
+  "tape_reload",
+  "tape_speed",
+  "tape_repeat",
+  "tape_off",
+  "tape_badge",
+  "tape_gear",
+  "tape_start",
+  "tape_version",
+  "tape_corrupt",
+  "tape_bad",
+  "tape_unknown",
+  "tape_pedal",
+  "tape_turn",
+  "tape_trailing",
+  "tape_reserved",
+  "tape_mixed"
+ ],
+ "results": {
+  "steam": {
+   "game": "31fbd1dbbe7706183f09a3688482791255db2bfb557c02675374b96796ce2ebd",
+   "tech": "5f66dbcb18ab0db444436fb84039c7ab2a73cd8de02aef04e7382a4b677868ff",
+   "stock": "8375d0972b50ffb42ca9a4dc81f09098f599018de3a5bb96cec036750d5f8f09",
+   "trucks": "67368ebf7c98b419c3034559e93eb10d10a455a5a4c54d1f1b87df5d6eb992f1",
+   "rigs": {
+    "depot": {
+     "slots": [
+      26,
+      39
+     ],
+     "kg": 16150,
+     "debit": -1211685528,
+     "states": [
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       1
+      ],
+      [
+       2,
+       1,
+       1
+      ],
+      [
+       122,
+       1,
+       1
+      ],
+      [
+       123,
+       1,
+       2
+      ],
+      [
+       1323,
+       1,
+       2
+      ],
+      [
+       1324,
+       1,
+       0
+      ],
+      [
+       1325,
+       1,
+       1
+      ],
+      [
+       1326,
+       0,
+       1
+      ],
+      [
+       1506,
+       0,
+       1
+      ]
+     ],
+     "changes": [
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       2,
+       1,
+       1
+      ],
+      [
+       123,
+       1,
+       2
+      ],
+      [
+       1324,
+       1,
+       0
+      ],
+      [
+       1325,
+       1,
+       1
+      ],
+      [
+       1326,
+       0,
+       1
+      ]
+     ],
+     "speed": 2573,
+     "resume": 123,
+     "journal": "ea9544582707e103c47c6b066da10b562eaa5d33c6ea1b8ca00d3574edc907bf",
+     "template": "5052e526466677400dbecefd9a8466ed6964cb4ff2645621f9b3d093522d6559"
+    },
+    "storm": {
+     "slots": [
+      37,
+      40
+     ],
+     "kg": 17000,
+     "debit": -1243163121,
+     "states": [
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       1
+      ],
+      [
+       2,
+       1,
+       1
+      ],
+      [
+       122,
+       1,
+       1
+      ],
+      [
+       123,
+       1,
+       2
+      ],
+      [
+       1323,
+       1,
+       2
+      ],
+      [
+       1324,
+       1,
+       0
+      ],
+      [
+       1325,
+       1,
+       1
+      ],
+      [
+       1326,
+       0,
+       1
+      ],
+      [
+       1506,
+       0,
+       1
+      ]
+     ],
+     "changes": [
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       2,
+       1,
+       1
+      ],
+      [
+       123,
+       1,
+       2
+      ],
+      [
+       1324,
+       1,
+       0
+      ],
+      [
+       1325,
+       1,
+       1
+      ],
+      [
+       1326,
+       0,
+       1
+      ]
+     ],
+     "speed": 3186,
+     "resume": 123,
+     "journal": "39b1d518b02ffbd0360adb934502eb09fb48a802fb75f3b05d1e8d913feff3cb",
+     "template": "5052e526466677400dbecefd9a8466ed6964cb4ff2645621f9b3d093522d6559"
+    },
+    "platform": {
+     "slots": [
+      31,
+      42
+     ],
+     "kg": 10200,
+     "debit": -962950013,
+     "states": [
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       1
+      ],
+      [
+       2,
+       1,
+       1
+      ],
+      [
+       122,
+       1,
+       1
+      ],
+      [
+       123,
+       1,
+       2
+      ],
+      [
+       1323,
+       1,
+       2
+      ],
+      [
+       1324,
+       1,
+       0
+      ],
+      [
+       1325,
+       1,
+       1
+      ],
+      [
+       1326,
+       0,
+       1
+      ],
+      [
+       1506,
+       0,
+       1
+      ]
+     ],
+     "changes": [
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       2,
+       1,
+       1
+      ],
+      [
+       123,
+       1,
+       2
+      ],
+      [
+       1324,
+       1,
+       0
+      ],
+      [
+       1325,
+       1,
+       1
+      ],
+      [
+       1326,
+       0,
+       1
+      ]
+     ],
+     "speed": 2248,
+     "resume": 123,
+     "journal": "bc99181ce5c5d4a4c11546dec8729d97710d3091350a5e3f53ad4fcacfb7e2ac",
+     "template": "5052e526466677400dbecefd9a8466ed6964cb4ff2645621f9b3d093522d6559"
+    }
+   }
+  },
+  "gog": {
+   "game": "4412a5f695dd016c9f92185b7d2d0be8ad3be787bfe2d77908f5b4d171eedd86",
+   "tech": "5f66dbcb18ab0db444436fb84039c7ab2a73cd8de02aef04e7382a4b677868ff",
+   "stock": "8375d0972b50ffb42ca9a4dc81f09098f599018de3a5bb96cec036750d5f8f09",
+   "trucks": "67368ebf7c98b419c3034559e93eb10d10a455a5a4c54d1f1b87df5d6eb992f1",
+   "rigs": {
+    "depot": {
+     "slots": [
+      26,
+      39
+     ],
+     "kg": 16150,
+     "debit": -1211685528,
+     "states": [
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       1
+      ],
+      [
+       2,
+       1,
+       1
+      ],
+      [
+       122,
+       1,
+       1
+      ],
+      [
+       123,
+       1,
+       2
+      ],
+      [
+       1323,
+       1,
+       2
+      ],
+      [
+       1324,
+       1,
+       0
+      ],
+      [
+       1325,
+       1,
+       1
+      ],
+      [
+       1326,
+       0,
+       1
+      ],
+      [
+       1506,
+       0,
+       1
+      ]
+     ],
+     "changes": [
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       2,
+       1,
+       1
+      ],
+      [
+       123,
+       1,
+       2
+      ],
+      [
+       1324,
+       1,
+       0
+      ],
+      [
+       1325,
+       1,
+       1
+      ],
+      [
+       1326,
+       0,
+       1
+      ]
+     ],
+     "speed": 2573,
+     "resume": 123,
+     "journal": "24ff441e8834696c58d782a10a28cddeaa0c97ede1ca4b13ded9a49f3dab8106",
+     "template": "5052e526466677400dbecefd9a8466ed6964cb4ff2645621f9b3d093522d6559"
+    },
+    "storm": {
+     "slots": [
+      37,
+      40
+     ],
+     "kg": 17000,
+     "debit": -1243163121,
+     "states": [
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       1
+      ],
+      [
+       2,
+       1,
+       1
+      ],
+      [
+       122,
+       1,
+       1
+      ],
+      [
+       123,
+       1,
+       2
+      ],
+      [
+       1323,
+       1,
+       2
+      ],
+      [
+       1324,
+       1,
+       0
+      ],
+      [
+       1325,
+       1,
+       1
+      ],
+      [
+       1326,
+       0,
+       1
+      ],
+      [
+       1506,
+       0,
+       1
+      ]
+     ],
+     "changes": [
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       2,
+       1,
+       1
+      ],
+      [
+       123,
+       1,
+       2
+      ],
+      [
+       1324,
+       1,
+       0
+      ],
+      [
+       1325,
+       1,
+       1
+      ],
+      [
+       1326,
+       0,
+       1
+      ]
+     ],
+     "speed": 3186,
+     "resume": 123,
+     "journal": "a6bbf6d1939d69fab6f3c65e69ddb2bb70de6b423c85fa59e225b1caad7864ac",
+     "template": "5052e526466677400dbecefd9a8466ed6964cb4ff2645621f9b3d093522d6559"
+    },
+    "platform": {
+     "slots": [
+      31,
+      42
+     ],
+     "kg": 10200,
+     "debit": -962950013,
+     "states": [
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       1
+      ],
+      [
+       2,
+       1,
+       1
+      ],
+      [
+       122,
+       1,
+       1
+      ],
+      [
+       123,
+       1,
+       2
+      ],
+      [
+       1323,
+       1,
+       2
+      ],
+      [
+       1324,
+       1,
+       0
+      ],
+      [
+       1325,
+       1,
+       1
+      ],
+      [
+       1326,
+       0,
+       1
+      ],
+      [
+       1506,
+       0,
+       1
+      ]
+     ],
+     "changes": [
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       2,
+       1,
+       1
+      ],
+      [
+       123,
+       1,
+       2
+      ],
+      [
+       1324,
+       1,
+       0
+      ],
+      [
+       1325,
+       1,
+       1
+      ],
+      [
+       1326,
+       0,
+       1
+      ]
+     ],
+     "speed": 2248,
+     "resume": 123,
+     "journal": "c0d277e2ff4e976d4943c3bd2351f197bc479718bf6bf833b0b9a90036cb8a26",
+     "template": "5052e526466677400dbecefd9a8466ed6964cb4ff2645621f9b3d093522d6559"
+    }
+   }
+  }
+ },
+ "signature": "343fd4030c9f36679a97a2a7d59d8ff0392e14c94c47bafcb5d321760cbdc600"
+}

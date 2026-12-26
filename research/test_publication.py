@@ -1,0 +1,174 @@
+"""Synthetic tests for player import, offline Pages and the Git preflight."""
+from contextlib import redirect_stdout
+from io import StringIO
+import json
+from pathlib import Path
+import struct
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import build_site as site
+import check_public as public
+import import_game as game
+
+
+def image():
+    # A primary descriptor without a usable tree, then a Joliet tree with full names.
+    block = game.BLOCK
+    data = bytearray(block * 36)
+
+    def put(sector, offset, raw):
+        start = sector * block + offset
+        data[start:start + len(raw)] = raw
+
+    def record(name, sector, length=block, folder=False):
+        name = name.encode("utf-16be") if name else bytes(1)
+        row = bytearray((34 + len(name)) // 2 * 2)
+        row[0], row[25], row[32] = len(row), 2 if folder else 0, len(name)
+        struct.pack_into("<I", row, 2, sector)
+        struct.pack_into("<I", row, 10, length)
+        row[33:33+len(name)] = name
+        return row
+
+    for sector, kind in [(16, 1), (17, 2), (18, 255)]:
+        put(sector, 0, bytes([kind]) + b"CD001\x01")
+    put(17, 88, b"%/E")
+    put(17, 128, b"\x00\x08")
+    put(17, 156, record("", 19, folder=True))
+    folders = {"": 19, "env": 20, "common": 21}
+    children = {f: bytearray() for f in folders}
+    for folder in ("env", "common"):
+        children[""].extend(record(folder, folders[folder], folder=True))
+    for sector, key in enumerate(sorted(game.REQUIRED | {"game.exe", "env/save.pl1"}), 22):
+        folder, _, name = key.rpartition("/")
+        raw = key.encode()
+        put(sector, 0, raw)
+        children[folder].extend(record(name + ";1", sector, len(raw)))
+    for folder, rows in children.items():
+        put(folders[folder], 0, rows)
+    return data
+
+
+class ImportTests(unittest.TestCase):
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name) / "original"
+        self.dest = self.root.parent / "data"
+        for name in game.REQUIRED | {"user.pl1", "game.exe", "env/image.bmp", "common/user.txt",
+                                     "env/a/b.b3d", "common/x.wav", "options.ini", "vd.txt", "log.log"}:
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(name.encode())
+
+    def test_selection_and_integrity(self):
+        for edition in ("steam", "gog"):
+            dest = self.dest / edition
+            count = game.install(self.root, dest, edition, dry_run=True)
+            self.assertEqual(len(game.REQUIRED), count[0])
+            self.assertFalse(dest.exists())
+            self.assertEqual(count, game.install(self.root, dest, edition))
+            self.assertEqual(count, game.verify(dest, edition))
+            self.assertEqual({p.relative_to(dest).as_posix() for p in dest.rglob("*") if p.is_file()},
+                             game.REQUIRED | {"reht2-local.json"})
+            with self.assertRaises(ValueError):
+                game.verify(dest, "cd")
+            (dest / "vehicle.tech").write_bytes(b"changed")
+            with self.assertRaises(ValueError):
+                game.verify(dest, edition)
+            with self.assertRaises(ValueError):
+                game.install(self.root, dest, edition)
+            self.assertEqual((self.root / "vehicle.tech").read_bytes(), b"vehicle.tech")
+
+    def test_cd(self):
+        source = self.root.parent / "disc.iso"
+        source.write_bytes(image())
+        count = game.install(source, self.dest, "cd")
+        self.assertEqual(game.verify(self.dest, "cd"), count)
+        self.assertEqual(len(game.REQUIRED), count[0])
+        for name in game.REQUIRED:
+            self.assertEqual((self.dest / name).read_bytes(), name.encode())
+
+    def test_bad_image(self):
+        source = self.root.parent / "disc.iso"
+        for raw in (bytes(100), image()[:23*game.BLOCK], image()[:19*game.BLOCK+6]):
+            source.write_bytes(raw)
+            with self.assertRaises(ValueError):
+                game.install(source, self.dest, "cd")
+            self.assertFalse(self.dest.exists())
+
+    def test_input_boundaries(self):
+        for name in ("../a.b3d", "LPT1.res", "a.b3d:exe", "a/b.res", "save.pl1", "bad.b3d.exe"):
+            self.assertFalse(game.supported("ENV", name))
+        with self.assertRaises(ValueError):
+            game.install(self.root, self.root / "sub", "gog")
+        with patch.object(game, "copy_item", side_effect=OSError):
+            with self.assertRaises(OSError):
+                game.install(self.root, self.dest, "gog")
+        self.assertFalse(self.dest.exists())
+        (self.root / "vehicle.tech").unlink()
+        with self.assertRaises(ValueError):
+            game.inventory(self.root)
+
+    def test_duplicate(self):
+        one = game.Entry("ENV/BF.B3D", 10, self.root)
+        two = game.Entry("env/bf.b3d", 10, self.root)
+        with patch.object(game, "directory", return_value=[one, two]):
+            with self.assertRaisesRegex(ValueError, "Две версии"):
+                game.inventory(self.root)
+
+
+class PublicTests(unittest.TestCase):
+    def test_not_publishable(self):
+        for name in ("site/game.iso", "apps/truck.b3d", "tests/profile.pl1", ".local/file.json",
+                     "docs/../README.md", "coverage/reht2-local.json", "site/assets/pass.webp",
+                     "tools/merchandise.txt", "site/game.exe", "docs/screenshots.jpg"):
+            with self.assertRaises(ValueError, msg=name):
+                public.check(name, b"example")
+        for value in (b"abc\0xyz", b"ghp_" + b"x"*36, b"C:\\" + b"Users\\player\\archive"):
+            with self.assertRaises(ValueError):
+                public.check("docs/README.md", value)
+        public.check("tools/import_game.py", b"print('offline')")
+
+    def test_verdict_precedence(self):
+        self.assertEqual(site.state({"internal", "different", "match"}), 1)
+        self.assertEqual(site.state({"internal", "match"}), 0)
+        self.assertEqual(site.state(set(), pending=True), 3)
+        for value in (set(), {"blocked", "internal", "absent", "observed"}):
+            self.assertEqual(site.state(value), 2)
+
+    def test_export(self):
+        with TemporaryDirectory() as temp, redirect_stdout(StringIO()):
+            out = Path(temp)
+            site.build(out)
+            actual = {p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file()}
+            self.assertEqual(actual, {"index.html", *site.FILES})
+            html = (out / "index.html").read_text(encoding="utf-8")
+            self.assertFalse("@@BOARD@@" in html or "evidence/" in html)
+            payload = html.split('id="matrix-data"', 1)[1].split('>', 1)[1].split('</script>', 1)[0]
+            board = json.loads(payload)
+            # A stable ID belongs in the URL, never in the car's visible title.
+            objects = {row[0]: row[2] for row in board["objects"]}
+            self.assertIn("TRUCK.COMMON.TRUCKS.2298", objects)
+            self.assertEqual("ГАЗель", objects["TECH.00"])
+            self.assertFalse(any("TRUCK.COMMON.TRUCKS." in title for title in objects.values()))
+            _, items, _ = site.matrix.catalogue()
+            self.assertEqual(set(items), {r[0] for k in ("cases", "objects") for r in board[k]})
+            self.assertTrue(all(len(r[4]) == len(site.EDITIONS) and set(r[4]) <= set("0123")
+                                for k in ("cases", "objects") for r in board[k]))
+            for r in board["cases"]:
+                for ix, flag in enumerate(r[4]):
+                    if flag == "1":
+                        self.assertTrue(r[9][ix])
+                    elif flag != "0":
+                        self.assertIsNone(r[9][ix])
+            (out / "extra.tmp").touch()
+            with patch.object(site, "public_data", return_value=board), self.assertRaises(ValueError):
+                site.build(out)
+
+
+if __name__ == "__main__":
+    unittest.main()

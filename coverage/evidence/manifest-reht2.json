@@ -1,0 +1,822 @@
+{
+ "run": "manifest-20261225",
+ "programs": {
+  "win64": "a3b2f8bf80b63fa8573a2c50d397bf14f7af3feb6f5af236bac1e71e41d3d99d",
+  "win32": "085f70998043a989a976fac5b9e51ef02512855c61ba3eb6e54b7fee08aa5b06",
+  "linux64": "435bc8338cf4ae11272234ff0d80f0a4c1947fa5f896a47212af9f13c914f371"
+ },
+ "results": {
+  "steam": {
+   "manifest": {
+    "tech": "5f66dbcb18ab0db444436fb84039c7ab2a73cd8de02aef04e7382a4b677868ff",
+    "stock": "8375d0972b50ffb42ca9a4dc81f09098f599018de3a5bb96cec036750d5f8f09",
+    "fleet": {
+     "candidates": 111228,
+     "pairs": 228,
+     "slots": 18,
+     "both_orders": 456,
+     "keys": "fc8334e536dfed35c1cf74d8110d2ce3b0dcacefe4bc4a1dd5961cad507df866",
+     "output": "6c4904e826a0d887b148f040984fb61c96e9d8fc36293cc57d91e588251366f3",
+     "local": [
+      [
+       0,
+       69,
+       72,
+       6
+      ],
+      [
+       0,
+       70,
+       72,
+       6
+      ],
+      [
+       0,
+       72,
+       106,
+       6
+      ],
+      [
+       1,
+       69,
+       72,
+       6
+      ],
+      [
+       1,
+       70,
+       72,
+       6
+      ],
+      [
+       1,
+       72,
+       106,
+       6
+      ],
+      [
+       9,
+       69,
+       72,
+       6
+      ],
+      [
+       9,
+       70,
+       72,
+       6
+      ],
+      [
+       9,
+       70,
+       73,
+       0
+      ],
+      [
+       9,
+       70,
+       73,
+       4
+      ],
+      [
+       9,
+       70,
+       74,
+       0
+      ],
+      [
+       9,
+       70,
+       74,
+       4
+      ],
+      [
+       9,
+       70,
+       75,
+       0
+      ],
+      [
+       9,
+       70,
+       75,
+       4
+      ],
+      [
+       9,
+       72,
+       106,
+       6
+      ],
+      [
+       13,
+       72,
+       106,
+       6
+      ],
+      [
+       17,
+       42,
+       59,
+       4
+      ],
+      [
+       17,
+       43,
+       59,
+       4
+      ],
+      [
+       19,
+       42,
+       59,
+       4
+      ],
+      [
+       19,
+       43,
+       59,
+       4
+      ],
+      [
+       21,
+       42,
+       59,
+       4
+      ],
+      [
+       21,
+       43,
+       59,
+       4
+      ],
+      [
+       25,
+       5,
+       55,
+       9
+      ],
+      [
+       25,
+       6,
+       44,
+       1
+      ],
+      [
+       25,
+       7,
+       55,
+       9
+      ]
+     ]
+    },
+    "solo": {
+     "gauges": [
+      43,
+      1,
+      899,
+      965,
+      48300
+     ],
+     "course": "0800",
+     "tick": 487,
+     "debit": -2094925548,
+     "events": [
+      [
+       0,
+       "offered"
+      ],
+      [
+       1,
+       "accepted"
+      ],
+      [
+       1,
+       "loaded"
+      ],
+      [
+       482,
+       "loaded_more"
+      ],
+      [
+       487,
+       "forfeited"
+      ]
+     ],
+     "receipts": [
+      {
+       "ticket": 33,
+       "gate": 401,
+       "town": 8,
+       "tick": 487,
+       "outcome": "forfeited",
+       "premium": false,
+       "integrity_ppb": 1000000000,
+       "amount_micro": -786245393
+      },
+      {
+       "ticket": 35,
+       "gate": 402,
+       "town": 5,
+       "tick": 487,
+       "outcome": "forfeited",
+       "premium": false,
+       "integrity_ppb": 1000000000,
+       "amount_micro": -1308680155
+      }
+     ],
+     "saved": 482,
+     "bytes": 44,
+     "journal": "007c5408701a1c9ab8f8a6f4b7f936e3a31bb2376f9cada796c333e408777eda"
+    },
+    "race": {
+     "gauges": [
+      43,
+      4,
+      899,
+      965,
+      48300
+     ],
+     "course": "0800",
+     "tick": 487,
+     "debit": -2094925548,
+     "events": [
+      [
+       0,
+       "offered"
+      ],
+      [
+       1,
+       "accepted"
+      ],
+      [
+       1,
+       "loaded"
+      ],
+      [
+       482,
+       "loaded_more"
+      ],
+      [
+       487,
+       "forfeited"
+      ]
+     ],
+     "receipts": [
+      {
+       "ticket": 33,
+       "gate": 401,
+       "town": 8,
+       "tick": 487,
+       "outcome": "forfeited",
+       "premium": false,
+       "integrity_ppb": 1000000000,
+       "amount_micro": -786245393
+      },
+      {
+       "ticket": 35,
+       "gate": 402,
+       "town": 5,
+       "tick": 487,
+       "outcome": "forfeited",
+       "premium": false,
+       "integrity_ppb": 1000000000,
+       "amount_micro": -1308680155
+      }
+     ],
+     "saved": 482,
+     "bytes": 44,
+     "journal": "dd184d9e48a129de616d403866215f4067af12c726f7b709d4d26ef64b3e2777"
+    },
+    "loss": {
+     "gauges": [
+      43,
+      0,
+      899,
+      965,
+      48300
+     ],
+     "course": "0500",
+     "tick": 487,
+     "debit": -2094925548,
+     "events": [
+      [
+       0,
+       "offered"
+      ],
+      [
+       1,
+       "accepted"
+      ],
+      [
+       1,
+       "loaded"
+      ],
+      [
+       482,
+       "loaded_more"
+      ],
+      [
+       483,
+       "damaged"
+      ],
+      [
+       483,
+       "lost"
+      ],
+      [
+       487,
+       "forfeited"
+      ]
+     ],
+     "receipts": [
+      {
+       "ticket": 33,
+       "gate": 401,
+       "town": 8,
+       "tick": 483,
+       "outcome": "lost",
+       "premium": false,
+       "integrity_ppb": 0,
+       "amount_micro": -786245393
+      },
+      {
+       "ticket": 35,
+       "gate": 402,
+       "town": 5,
+       "tick": 487,
+       "outcome": "forfeited",
+       "premium": false,
+       "integrity_ppb": 408000000,
+       "amount_micro": -1308680155
+      }
+     ],
+     "saved": 484,
+     "bytes": 48,
+     "journal": "a20aa6d8addc08acbf2349a86bba8208c730995e956ff6dc40babffdcf8e265e"
+    }
+   }
+  },
+  "gog": {
+   "manifest": {
+    "tech": "5f66dbcb18ab0db444436fb84039c7ab2a73cd8de02aef04e7382a4b677868ff",
+    "stock": "8375d0972b50ffb42ca9a4dc81f09098f599018de3a5bb96cec036750d5f8f09",
+    "fleet": {
+     "candidates": 111228,
+     "pairs": 228,
+     "slots": 18,
+     "both_orders": 456,
+     "keys": "fc8334e536dfed35c1cf74d8110d2ce3b0dcacefe4bc4a1dd5961cad507df866",
+     "output": "6c4904e826a0d887b148f040984fb61c96e9d8fc36293cc57d91e588251366f3",
+     "local": [
+      [
+       0,
+       69,
+       72,
+       6
+      ],
+      [
+       0,
+       70,
+       72,
+       6
+      ],
+      [
+       0,
+       72,
+       106,
+       6
+      ],
+      [
+       1,
+       69,
+       72,
+       6
+      ],
+      [
+       1,
+       70,
+       72,
+       6
+      ],
+      [
+       1,
+       72,
+       106,
+       6
+      ],
+      [
+       9,
+       69,
+       72,
+       6
+      ],
+      [
+       9,
+       70,
+       72,
+       6
+      ],
+      [
+       9,
+       70,
+       73,
+       0
+      ],
+      [
+       9,
+       70,
+       73,
+       4
+      ],
+      [
+       9,
+       70,
+       74,
+       0
+      ],
+      [
+       9,
+       70,
+       74,
+       4
+      ],
+      [
+       9,
+       70,
+       75,
+       0
+      ],
+      [
+       9,
+       70,
+       75,
+       4
+      ],
+      [
+       9,
+       72,
+       106,
+       6
+      ],
+      [
+       13,
+       72,
+       106,
+       6
+      ],
+      [
+       17,
+       42,
+       59,
+       4
+      ],
+      [
+       17,
+       43,
+       59,
+       4
+      ],
+      [
+       19,
+       42,
+       59,
+       4
+      ],
+      [
+       19,
+       43,
+       59,
+       4
+      ],
+      [
+       21,
+       42,
+       59,
+       4
+      ],
+      [
+       21,
+       43,
+       59,
+       4
+      ],
+      [
+       25,
+       5,
+       55,
+       9
+      ],
+      [
+       25,
+       6,
+       44,
+       1
+      ],
+      [
+       25,
+       7,
+       55,
+       9
+      ]
+     ]
+    },
+    "solo": {
+     "gauges": [
+      43,
+      1,
+      899,
+      965,
+      48300
+     ],
+     "course": "0800",
+     "tick": 487,
+     "debit": -2094925548,
+     "events": [
+      [
+       0,
+       "offered"
+      ],
+      [
+       1,
+       "accepted"
+      ],
+      [
+       1,
+       "loaded"
+      ],
+      [
+       482,
+       "loaded_more"
+      ],
+      [
+       487,
+       "forfeited"
+      ]
+     ],
+     "receipts": [
+      {
+       "ticket": 33,
+       "gate": 401,
+       "town": 8,
+       "tick": 487,
+       "outcome": "forfeited",
+       "premium": false,
+       "integrity_ppb": 1000000000,
+       "amount_micro": -786245393
+      },
+      {
+       "ticket": 35,
+       "gate": 402,
+       "town": 5,
+       "tick": 487,
+       "outcome": "forfeited",
+       "premium": false,
+       "integrity_ppb": 1000000000,
+       "amount_micro": -1308680155
+      }
+     ],
+     "saved": 482,
+     "bytes": 44,
+     "journal": "8e79f35853d7ca821530727d1cf4593de5277a48201dc33aee666481e82ce873"
+    },
+    "race": {
+     "gauges": [
+      43,
+      4,
+      899,
+      965,
+      48300
+     ],
+     "course": "0800",
+     "tick": 487,
+     "debit": -2094925548,
+     "events": [
+      [
+       0,
+       "offered"
+      ],
+      [
+       1,
+       "accepted"
+      ],
+      [
+       1,
+       "loaded"
+      ],
+      [
+       482,
+       "loaded_more"
+      ],
+      [
+       487,
+       "forfeited"
+      ]
+     ],
+     "receipts": [
+      {
+       "ticket": 33,
+       "gate": 401,
+       "town": 8,
+       "tick": 487,
+       "outcome": "forfeited",
+       "premium": false,
+       "integrity_ppb": 1000000000,
+       "amount_micro": -786245393
+      },
+      {
+       "ticket": 35,
+       "gate": 402,
+       "town": 5,
+       "tick": 487,
+       "outcome": "forfeited",
+       "premium": false,
+       "integrity_ppb": 1000000000,
+       "amount_micro": -1308680155
+      }
+     ],
+     "saved": 482,
+     "bytes": 44,
+     "journal": "bd0c7b6a7015d73edb05c788f75bd2fa13663e5716b63d3216065df06cb1ceaf"
+    },
+    "loss": {
+     "gauges": [
+      43,
+      0,
+      899,
+      965,
+      48300
+     ],
+     "course": "0500",
+     "tick": 487,
+     "debit": -2094925548,
+     "events": [
+      [
+       0,
+       "offered"
+      ],
+      [
+       1,
+       "accepted"
+      ],
+      [
+       1,
+       "loaded"
+      ],
+      [
+       482,
+       "loaded_more"
+      ],
+      [
+       483,
+       "damaged"
+      ],
+      [
+       483,
+       "lost"
+      ],
+      [
+       487,
+       "forfeited"
+      ]
+     ],
+     "receipts": [
+      {
+       "ticket": 33,
+       "gate": 401,
+       "town": 8,
+       "tick": 483,
+       "outcome": "lost",
+       "premium": false,
+       "integrity_ppb": 0,
+       "amount_micro": -786245393
+      },
+      {
+       "ticket": 35,
+       "gate": 402,
+       "town": 5,
+       "tick": 487,
+       "outcome": "forfeited",
+       "premium": false,
+       "integrity_ppb": 408000000,
+       "amount_micro": -1308680155
+      }
+     ],
+     "saved": 484,
+     "bytes": 48,
+     "journal": "e3945a2ba66558ee717ef01a9129f1d361f2707aac8d478ce1a5662974b5096c"
+    }
+   }
+  }
+ },
+ "atomic": 100,
+ "manifest": "aefb0eafccdb5e1ae2ae34db4f4bba877b915ec62f2f32e11c22cfbda023858b",
+ "cases": [
+  "initial",
+  "wrong_start",
+  "wrong_vehicle",
+  "changed_price",
+  "changed_time",
+  "late_activation",
+  "wrong_height",
+  "receiver_pickup",
+  "absent_bay",
+  "duplicate",
+  "stale",
+  "overweight",
+  "disconnected",
+  "second_ticket",
+  "only_two",
+  "old_damage",
+  "joint",
+  "joint_round",
+  "joint_damage",
+  "joint_late",
+  "both_limits",
+  "unshrunk",
+  "own_distances",
+  "clock_shift",
+  "world_origin",
+  "monotone",
+  "repost",
+  "deadline_equal",
+  "expire_one",
+  "expire_two",
+  "shorter_second",
+  "late_after_hit",
+  "late_then_paid",
+  "tiny_impact",
+  "different_resistance",
+  "compound",
+  "lost_one",
+  "lost_near_zero",
+  "lost_final",
+  "estimate",
+  "estimate_damage",
+  "all_forfeit",
+  "forfeit_twice",
+  "forfeit_damage",
+  "crossing",
+  "vertical_miss",
+  "loading_only",
+  "first_early",
+  "no_double",
+  "mixed_finish",
+  "partial_hit",
+  "partial_cancel",
+  "partial_expire",
+  "play_joint",
+  "play_solo",
+  "play_prestart",
+  "play_duplicate",
+  "play_speed",
+  "play_clock",
+  "play_mass",
+  "play_overload",
+  "play_drop",
+  "play_impact",
+  "play_destroy",
+  "play_partial",
+  "play_partial_drop",
+  "play_rank_change",
+  "play_expire",
+  "play_paid_once",
+  "save_empty",
+  "save_legacy",
+  "save_command",
+  "save_partial",
+  "save_turn",
+  "save_pair",
+  "save_rle",
+  "save_tick_mismatch",
+  "save_wrong_world",
+  "save_wrong_table",
+  "save_wrong_race",
+  "save_changed_state",
+  "save_finished",
+  "save_truncated",
+  "save_extended",
+  "save_checksum",
+  "save_version",
+  "save_frequency",
+  "save_size",
+  "save_total",
+  "save_overflow",
+  "save_no_first",
+  "save_poison_turn",
+  "save_cancel",
+  "save_zero",
+  "save_split",
+  "missing_destination",
+  "secondary_unreachable",
+  "copy_lifetime",
+  "deadline_skip",
+  "deadline_tie"
+ ],
+ "fleet_programs": {
+  "win64": "d12f285feaff30d795b1d47fc82569fb9cd33a0486ff3689170c7ee4b9506a62",
+  "win32": "7adb8d0ae67f4b27b8febee124fb9e4a6b8446f32662a40b6aad9508fb97c74d",
+  "linux64": "d93edbc9cc3726cf969281331b34ea29c913a20929d417124d8b0389333430bc"
+ },
+ "signature": "9a690913c04200466343ea1d7c87152b2a23312b6cb9d603afab0eae82ee6b96"
+}

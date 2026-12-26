@@ -1,0 +1,78 @@
+x86_64-linux-gnu 13.3.0
+g++ -std=c++14 -fsyntax-only -Icommon -Iai -Itruck
+ai/ai_containers.cpp	windows.h
+ai/ai_drivers.cpp	windows.h
+ai/ai_saveload.cpp	windows.h
+ai/ai_statics.cpp	windows.h
+ai/ai_task.cpp	windows.h
+ai/ai_traffic.cpp	windows.h
+ai/ai_world.cpp	windows.h
+ai/cargo_orders.cpp	windows.h
+ai/road_graph.cpp	windows.h
+ai/route_search.cpp	windows.h
+common/x87.cpp	OK
+engine/clusters.cpp	windows.h
+engine/controls.cpp	windows.h
+engine/core.cpp	windows.h
+engine/crt.cpp	windows.h
+engine/data.cpp	other error
+engine/data_image.cpp	other error
+engine/directdraw.cpp	windows.h
+engine/framework.cpp	windows.h
+engine/game_app.cpp	windows.h
+engine/input.cpp	windows.h
+engine/main_loop.cpp	windows.h
+engine/media.cpp	windows.h
+engine/mfc.cpp	windows.h
+engine/renderer.cpp	windows.h
+engine/scene.cpp	windows.h
+engine/sound_files.cpp	windows.h
+engine/spans.cpp	windows.h
+engine/vecmath.cpp	windows.h
+engine/video_mode.cpp	windows.h
+marine/marine_core.cpp	windows.h
+marine/marine_grid.cpp	windows.h
+marine/marine_startup.cpp	windows.h
+marine/mesh_construct.cpp	windows.h
+marine/refinement_math.cpp	windows.h
+marine/wave_vertices.cpp	windows.h
+script/evaluator.cpp	windows.h
+script/native_values.cpp	windows.h
+script/natives.cpp	windows.h
+script/runtime.cpp	windows.h
+script/values.cpp	windows.h
+sound/directsound.cpp	windows.h
+sound/sound_gate.cpp	windows.h
+sound/timer.cpp	windows.h
+terrain/grid_base.cpp	windows.h
+terrain/grid_support.cpp	windows.h
+terrain/grid_topology.cpp	windows.h
+terrain/gzip.cpp	windows.h
+terrain/terrain.cpp	windows.h
+terrain/terrain_grid.cpp	windows.h
+truck/copter_step.cpp	windows.h
+truck/drivetrain.cpp	windows.h
+truck/effects.cpp	windows.h
+truck/force_feedback.cpp	windows.h
+truck/game_shell.cpp	intrin.h
+truck/helicopter.cpp	windows.h
+truck/hitch_solver.cpp	windows.h
+truck/king_app.cpp	windows.h
+truck/moving_bodies.cpp	windows.h
+truck/moving_items.cpp	windows.h
+truck/object_ids.cpp	windows.h
+truck/scenery.cpp	windows.h
+truck/startup.cpp	windows.h
+truck/vehicle.cpp	windows.h
+truck/vehicle_engine.cpp	windows.h
+truck/vehicle_physics.cpp	windows.h
+truck/vehicle_setup.cpp	windows.h
+truck/weather.cpp	windows.h
+truck/world.cpp	windows.h
+truck/world_objects.cpp	windows.h
+70 {'OK': 1, 'intrin.h': 1, 'other error': 2, 'windows.h': 66}
+sin different 40 max bit-pattern distance 3
+cos different 32 max bit-pattern distance 1
+sqrt different 0 max bit-pattern distance 0
+exp different 2265 max bit-pattern distance 1
+normalize_x different 5416 max bit-pattern distance 2

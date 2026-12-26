@@ -1,0 +1,89 @@
+{
+ "run": "sport-20261226",
+ "builds": {
+  "win32": "c5431514f1cdacdf982c8eb7938ef72c89a5f6797f0e110b32b170e48069700a",
+  "win64": "ccb96a9d56a2448aa69316079672f93921abb639351e10b65f65db101c90702a"
+ },
+ "results": [
+  {
+   "host": "win32",
+   "clients": "win64",
+   "edition": "steam",
+   "rejected_edition": "gog",
+   "tick": 810,
+   "rules": [
+    1,
+    1,
+    15,
+    1,
+    1
+   ],
+   "agreed": 3,
+   "rejected": [
+    "edition",
+    "duplicate"
+   ],
+   "contact": true
+  },
+  {
+   "host": "win32",
+   "clients": "win64",
+   "edition": "gog",
+   "rejected_edition": "steam",
+   "tick": 810,
+   "rules": [
+    1,
+    1,
+    15,
+    1,
+    1
+   ],
+   "agreed": 3,
+   "rejected": [
+    "edition",
+    "duplicate"
+   ],
+   "contact": true
+  },
+  {
+   "host": "win64",
+   "clients": "win32",
+   "edition": "steam",
+   "rejected_edition": "gog",
+   "tick": 810,
+   "rules": [
+    1,
+    1,
+    15,
+    1,
+    1
+   ],
+   "agreed": 3,
+   "rejected": [
+    "edition",
+    "duplicate"
+   ],
+   "contact": true
+  },
+  {
+   "host": "win64",
+   "clients": "win32",
+   "edition": "gog",
+   "rejected_edition": "steam",
+   "tick": 810,
+   "rules": [
+    1,
+    1,
+    15,
+    1,
+    1
+   ],
+   "agreed": 3,
+   "rejected": [
+    "edition",
+    "duplicate"
+   ],
+   "contact": true
+  }
+ ]
+}

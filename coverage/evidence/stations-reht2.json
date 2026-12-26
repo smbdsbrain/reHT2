@@ -1,0 +1,109 @@
+{
+ "run": "stations-20261225",
+ "programs": {
+  "win64": "f94e601fdeacdd4039cdde4004c763d7da750d83969390ec693375b22658305e",
+  "win32": "bf9743c66c1dee43c00c4e5c6e7fc69d260120417e307b16a5620b71cb8ce2a6",
+  "linux64": "abf23e20c7ae39b7dfca3d49df347c6e7af20bc46b9fbf2ba74499bff5f33012"
+ },
+ "results": {
+  "steam": {
+   "stations": {
+    "source": {
+     "binary": "31fbd1dbbe7706183f09a3688482791255db2bfb557c02675374b96796ce2ebd",
+     "operands": 18,
+     "offsets": [
+      1508314,
+      1182578,
+      209682,
+      969910,
+      270229
+     ]
+    },
+    "offers": "58a999dd0504318f5f3f8b3b14167c90be33ed2fa1b36a0d6c35cbfd04b940fb",
+    "stock": "7ba367e2fc2c27369fc97ac7a4455ba6cb390ee58d80f50853f86b11fcdc8c6c",
+    "layout": "16d1dd5fec44b63b0f28a2d670cdde77dc683b7b8ba53cdfa55a7677ee231675",
+    "common": "ad8f02e510559a6d56e812ef934d742b6e67abbd3b689c853fadeca20f899695",
+    "tech": "5f66dbcb18ab0db444436fb84039c7ab2a73cd8de02aef04e7382a4b677868ff",
+    "actions": [
+     45,
+     1,
+     17,
+     0
+    ],
+    "sites": 38,
+    "pumps": 15,
+    "records": 37,
+    "slots": 39,
+    "switches": 437,
+    "available": 262,
+    "rows": 5201,
+    "checks": 14667,
+    "output": "08ba581d97bf825a1c0b619d1a40bdf46447ff739e1955dd55218b1a7b5850f0",
+    "rates": [
+     23,
+     27,
+     31,
+     32,
+     33,
+     34,
+     35,
+     37,
+     39,
+     40,
+     53
+    ]
+   }
+  },
+  "gog": {
+   "stations": {
+    "source": {
+     "binary": "4412a5f695dd016c9f92185b7d2d0be8ad3be787bfe2d77908f5b4d171eedd86",
+     "operands": 18,
+     "offsets": [
+      1505962,
+      1180498,
+      209906,
+      967990,
+      270181
+     ]
+    },
+    "offers": "58a999dd0504318f5f3f8b3b14167c90be33ed2fa1b36a0d6c35cbfd04b940fb",
+    "stock": "a510d30a60dd294aba83ef1877a7c265172a75be1974dc279bf2817c0fd794b4",
+    "layout": "16d1dd5fec44b63b0f28a2d670cdde77dc683b7b8ba53cdfa55a7677ee231675",
+    "common": "ad8f02e510559a6d56e812ef934d742b6e67abbd3b689c853fadeca20f899695",
+    "tech": "5f66dbcb18ab0db444436fb84039c7ab2a73cd8de02aef04e7382a4b677868ff",
+    "actions": [
+     45,
+     1,
+     17,
+     0
+    ],
+    "sites": 38,
+    "pumps": 15,
+    "records": 37,
+    "slots": 39,
+    "switches": 437,
+    "available": 262,
+    "rows": 5201,
+    "checks": 14667,
+    "output": "08ba581d97bf825a1c0b619d1a40bdf46447ff739e1955dd55218b1a7b5850f0",
+    "rates": [
+     23,
+     27,
+     31,
+     32,
+     33,
+     34,
+     35,
+     37,
+     39,
+     40,
+     53
+    ]
+   }
+  }
+ },
+ "atomic": 122,
+ "stations": "4c3a33a46e1413558ae04ed48dd33eb47ae7acd970f791e27d55e4df3a2a5e6d",
+ "signature": "32a04b45bd3366a37b0b57a42deb650a490a332f4a3a1e13d61a237c990620bb"
+}

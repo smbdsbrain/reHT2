@@ -1,0 +1,189 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "headless",
+      "binaryDir": "${sourceDir}/build/${hostSystemName}/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "REHT2_GLES2": "OFF",
+        "BUILD_TESTING": "ON"
+      }
+    },
+    {
+      "name": "headless-debug",
+      "inherits": "headless",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "headless-x86",
+      "inherits": "headless",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "generator": "Visual Studio 17 2022",
+      "architecture": "Win32",
+      "cacheVariables": {
+        "REHT2_EXPECT_POINTER_SIZE": "4"
+      }
+    },
+    {
+      "name": "headless-x64",
+      "inherits": "headless",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "cacheVariables": {
+        "REHT2_EXPECT_POINTER_SIZE": "8"
+      }
+    },
+    {
+      "name": "headless-sanitize",
+      "inherits": "headless-debug",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      },
+      "cacheVariables": {
+        "REHT2_SANITIZE": "ON"
+      }
+    },
+    {
+      "name": "headless-armhf",
+      "inherits": "headless",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      },
+      "toolchainFile": "${sourceDir}/cmake/toolchains/linux-armhf.cmake",
+      "cacheVariables": {
+        "REHT2_EXPECT_POINTER_SIZE": "4"
+      }
+    },
+    {
+      "name": "gles",
+      "inherits": "headless",
+      "cacheVariables": { "REHT2_GLES2": "ON" }
+    },
+    {
+      "name": "gles-x86",
+      "inherits": "headless-x86",
+      "cacheVariables": { "REHT2_GLES2": "ON" }
+    },
+    {
+      "name": "gles-x64",
+      "inherits": "headless-x64",
+      "cacheVariables": { "REHT2_GLES2": "ON" }
+    },
+    {
+      "name": "cli-x64",
+      "inherits": "headless-x64",
+      "cacheVariables": { "REHT2_PACKAGE": "ON", "BUILD_TESTING": "OFF" }
+    },
+    {
+      "name": "cli-x86",
+      "inherits": "headless-x86",
+      "cacheVariables": { "REHT2_PACKAGE": "ON", "BUILD_TESTING": "OFF" }
+    },
+    {
+      "name": "cli-linux",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux" },
+      "inherits": "headless",
+      "cacheVariables": { "REHT2_PACKAGE": "ON", "BUILD_TESTING": "OFF" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "cli-x64", "configurePreset": "cli-x64", "configuration": "Release", "targets": ["PACKAGE"] },
+    { "name": "cli-x86", "configurePreset": "cli-x86", "configuration": "Release", "targets": ["PACKAGE"] },
+    { "name": "cli-linux", "configurePreset": "cli-linux", "configuration": "Release", "targets": ["package"] },
+    { "name": "gles", "configurePreset": "gles", "configuration": "Release" },
+    { "name": "gles-x86", "configurePreset": "gles-x86", "configuration": "Release" },
+    { "name": "gles-x64", "configurePreset": "gles-x64", "configuration": "Release" },
+    {
+      "name": "headless",
+      "configurePreset": "headless",
+      "configuration": "Release"
+    },
+    {
+      "name": "headless-debug",
+      "configurePreset": "headless-debug",
+      "configuration": "Debug"
+    },
+    {
+      "name": "headless-x86",
+      "configurePreset": "headless-x86",
+      "configuration": "Release"
+    },
+    {
+      "name": "headless-x64",
+      "configurePreset": "headless-x64",
+      "configuration": "Release"
+    },
+    {
+      "name": "headless-sanitize",
+      "configurePreset": "headless-sanitize",
+      "configuration": "Debug"
+    },
+    {
+      "name": "headless-armhf",
+      "configurePreset": "headless-armhf",
+      "configuration": "Release"
+    }
+  ],
+  "testPresets": [
+    { "name": "gles", "configurePreset": "gles", "inherits": "headless" },
+    { "name": "gles-x86", "configurePreset": "gles-x86", "inherits": "headless" },
+    { "name": "gles-x64", "configurePreset": "gles-x64", "inherits": "headless" },
+    {
+      "name": "headless",
+      "configurePreset": "headless",
+      "configuration": "Release",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error"
+      }
+    },
+    {
+      "name": "headless-debug",
+      "configurePreset": "headless-debug",
+      "configuration": "Debug",
+      "inherits": "headless"
+    },
+    {
+      "name": "headless-x86",
+      "configurePreset": "headless-x86",
+      "configuration": "Release",
+      "inherits": "headless"
+    },
+    {
+      "name": "headless-x64",
+      "configurePreset": "headless-x64",
+      "configuration": "Release",
+      "inherits": "headless"
+    },
+    {
+      "name": "headless-sanitize",
+      "configurePreset": "headless-sanitize",
+      "configuration": "Debug",
+      "inherits": "headless"
+    },
+    {
+      "name": "headless-armhf",
+      "configurePreset": "headless-armhf",
+      "configuration": "Release",
+      "inherits": "headless"
+    }
+  ]
+}

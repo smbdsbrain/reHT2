@@ -1,0 +1,365 @@
+{
+ "motion": {
+  "control": "5b9c2e3ce6f0d6f9b7fd31299ba72378a6ae2a8269b16905c9d9778160e17016",
+  "excluded": {
+   "timing": 62,
+   "stationary": 148,
+   "speed": 87
+  },
+  "heading": {
+   "n": 1087,
+   "mae": 0.026508,
+   "p95": 0.07082,
+   "maximum": 0.32689,
+   "limits": [
+    0.04,
+    0.1,
+    0.3
+   ],
+   "accepted": false
+  },
+  "lateral": {
+   "n": 1087,
+   "mae": 0.324144,
+   "p95": 0.806678,
+   "maximum": 4.643859,
+   "limits": [
+    0.35,
+    0.9,
+    2.0
+   ],
+   "accepted": false
+  },
+  "worst": {
+   "index": 712,
+   "left": 91,
+   "right": 0,
+   "ticks": 117,
+   "original_y": -1.96116,
+   "replay_y": 2.682699,
+   "original_yaw": -0.139012,
+   "replay_yaw": 0.187878
+  },
+  "straight_heading": 0.104788,
+  "straight_lateral": 1.219308
+ },
+ "gate": {
+  "id": "delivery",
+  "source": "3d57326bcd04ebe7817991eea447384784e6f818f44e23d468f403436c656654",
+  "paid": true,
+  "entered": true,
+  "accepted": true,
+  "delta_ms": 198,
+  "stop_xy": [
+   2380.7961,
+   -549.7922
+  ],
+  "entry_xy": [
+   2377.738,
+   -549.9918
+  ]
+ },
+ "invoice": {
+  "way": {
+   "profile": "waybill-v1",
+   "status": "paid",
+   "dataset": "e43c1a10ae7e5ac",
+   "edition": "f73026510539210e",
+   "from": "0302",
+   "to": "0900",
+   "cargo": "AUTO_MECCANO",
+   "truck": 21,
+   "way_metres": 17353.8891176665,
+   "kg": 1713,
+   "on_board_kg": 0,
+   "received_kg": 1713,
+   "length_mm": 17353889,
+   "duration_s": 1738.38891176665,
+   "deadline_tick": 208606,
+   "maximum": 9885,
+   "rate": 6590.54089618158,
+   "tick": 141505,
+   "events": [
+    [
+     0,
+     "offered"
+    ],
+    [
+     1,
+     "accepted"
+    ],
+    [
+     1,
+     "loaded"
+    ],
+    [
+     141505,
+     "arrived"
+    ],
+    [
+     141505,
+     "delivered"
+    ],
+    [
+     141505,
+     "paid"
+    ]
+   ],
+   "paid_cents": 601566,
+   "balance_cents": 4397510,
+   "contract_mm": 0,
+   "speed_m_s": 2.018592,
+   "progress_mm": 17346395,
+   "opening_micro": 37959438224,
+   "transaction_micro": 6015662855,
+   "balance_micro": 43975101079,
+   "receipt": {
+    "gross": 6590,
+    "loss": 574,
+    "damage_pct": 12,
+    "total": 6016
+   },
+   "delta_cents": 0,
+   "key_ticks": {
+    "release": 45234,
+    "up": 49378,
+    "kickdown": 28035,
+    "down": 18858
+   },
+   "replay": {
+    "packets": 10082,
+    "sha256": "045dd3fc9d46642e76860a3ac5ae4159e251b61e6b5a38f09b09268b339593e2"
+   },
+   "motion": {
+    "samples": 11794,
+    "longest_step_mm": 2003,
+    "xyz_mm": [
+     2370006,
+     -547986,
+     210000
+    ],
+    "controls": {
+     "profile": "steering-v1",
+     "centre": 91490,
+     "left": 24906,
+     "right": 25109,
+     "peak_offset_mm": 4804,
+     "peak_at_mm": 10725169,
+     "maximum_jump_mm": 4318,
+     "odometer_mm": 17215970,
+     "yaw_urad": 105174
+    },
+    "warehouse": {
+     "key": "4f7a7009e05e910c",
+     "store": 900,
+     "centre": [
+      2377.5,
+      -545,
+      210
+     ],
+     "axis": [
+      1,
+      0
+     ],
+     "extent": [
+      7.5,
+      5,
+      2
+     ]
+    }
+   }
+  },
+  "invoice": {
+   "profile": "waybill-v1",
+   "status": "paid",
+   "dataset": "e43c1a10ae7e5ac",
+   "edition": "f73026510539210e",
+   "from": "0302",
+   "to": "0900",
+   "cargo": "AUTO_MECCANO",
+   "truck": 21,
+   "way_metres": 17353.8891176665,
+   "kg": 1713,
+   "on_board_kg": 0,
+   "received_kg": 1713,
+   "length_mm": 17353889,
+   "duration_s": 1738.3889,
+   "deadline_tick": 208606,
+   "maximum": 9885,
+   "rate": 6590.54085558665,
+   "tick": 141505,
+   "events": [
+    [
+     0,
+     "offered"
+    ],
+    [
+     1,
+     "accepted"
+    ],
+    [
+     1,
+     "loaded"
+    ],
+    [
+     141505,
+     "arrived"
+    ],
+    [
+     141505,
+     "delivered"
+    ],
+    [
+     141505,
+     "paid"
+    ]
+   ],
+   "paid_cents": 601566,
+   "balance_cents": 4397510,
+   "contract_mm": 17353889,
+   "speed_m_s": 2.018592,
+   "progress_mm": 17346395,
+   "opening_micro": 37959438224,
+   "transaction_micro": 6015662814,
+   "balance_micro": 43975101038,
+   "receipt": {
+    "gross": 6590,
+    "loss": 574,
+    "damage_pct": 12,
+    "total": 6016
+   },
+   "delta_cents": 0,
+   "key_ticks": {
+    "release": 45234,
+    "up": 49378,
+    "kickdown": 28035,
+    "down": 18858
+   },
+   "motion": {
+    "samples": 11794,
+    "longest_step_mm": 2003,
+    "xyz_mm": [
+     2370006,
+     -547986,
+     210000
+    ],
+    "controls": {
+     "profile": "steering-v1",
+     "centre": 91490,
+     "left": 24906,
+     "right": 25109,
+     "peak_offset_mm": 4804,
+     "peak_at_mm": 10725169,
+     "maximum_jump_mm": 4318,
+     "odometer_mm": 17215970,
+     "yaw_urad": 105174
+    },
+    "warehouse": {
+     "key": "4f7a7009e05e910c",
+     "store": 900,
+     "centre": [
+      2377.5,
+      -545,
+      210
+     ],
+     "axis": [
+      1,
+      0
+     ],
+     "extent": [
+      7.5,
+      5,
+      2
+     ]
+    }
+   }
+  },
+  "drop": {
+   "profile": "waybill-v1",
+   "status": "failed",
+   "dataset": "e43c1a10ae7e5ac",
+   "edition": "f73026510539210e",
+   "from": "0302",
+   "to": "0900",
+   "cargo": "AUTO_MECCANO",
+   "truck": 21,
+   "way_metres": 17353.8891176665,
+   "kg": 1713,
+   "on_board_kg": 0,
+   "received_kg": 0,
+   "length_mm": 17353889,
+   "duration_s": 1738.38891176665,
+   "deadline_tick": 208606,
+   "maximum": 9885,
+   "rate": 6590.54089618158,
+   "tick": 600,
+   "events": [
+    [
+     0,
+     "offered"
+    ],
+    [
+     1,
+     "accepted"
+    ],
+    [
+     1,
+     "loaded"
+    ],
+    [
+     600,
+     "forfeited"
+    ]
+   ],
+   "paid_cents": -446999,
+   "balance_cents": 3348944,
+   "contract_mm": 0,
+   "speed_m_s": 7.643001,
+   "progress_mm": 27790,
+   "opening_micro": 37959438224,
+   "transaction_micro": -4469993708,
+   "balance_micro": 33489444516,
+   "receipt": null,
+   "delta_cents": 0,
+   "key_ticks": {
+    "release": 96,
+    "up": 455,
+    "kickdown": 0,
+    "down": 49
+   },
+   "replay": {
+    "packets": 16,
+    "sha256": "3e13f000bac0898127f2a887eeea53c29081295dff0906815f73faeaf84af8fd"
+   }
+  },
+  "missing": "invalid_waybill",
+  "net_cents": 601566,
+  "forfeited_cents": -446999
+ },
+ "stops": {
+  "direct": {
+   "n": 42,
+   "mae": 0.129935,
+   "p95": 0.342744,
+   "maximum": 0.472583,
+   "limits": [
+    0.25,
+    0.65,
+    1.0
+   ],
+   "accepted": true
+  },
+  "rolling": {
+   "n": 30,
+   "mae": 0.076801,
+   "p95": 0.171603,
+   "maximum": 0.376107,
+   "limits": [
+    0.15,
+    0.4,
+    0.65
+   ],
+   "accepted": true
+  }
+ }
+}

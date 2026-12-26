@@ -1,0 +1,636 @@
+{
+ "run": "population-20261226",
+ "programs": {
+  "win64": "2100081c6a458311f269d8ce0cc60efa6661f0d81a6e8c5e70fa617172748dfd",
+  "win32": "cb36f448c9f1c6402cdc84384c40e4a107ffd582a132b126eb9793a9980d4f85",
+  "linux64": "b74f8de375004fcd4b0e381ab4b59415ef6517c772c7eb84b7506ed2737e84da"
+ },
+ "atomic": 153,
+ "cases": [
+  "paint.base",
+  "paint.first",
+  "paint.second",
+  "paint.third",
+  "paint.fourth",
+  "paint.fifth",
+  "paint.static",
+  "paint.offset",
+  "paint.space",
+  "paint.name",
+  "paint.part",
+  "paint.range",
+  "paint.excess",
+  "paint.zero",
+  "paint.dangling",
+  "paint.bad",
+  "paint.double",
+  "paint.self",
+  "paint.loop",
+  "paint.suffix",
+  "paint.negative",
+  "paint.huge",
+  "lod.park",
+  "lod.near",
+  "lod.cut",
+  "lod.middle",
+  "lod.far",
+  "lod.stay",
+  "lod.leave",
+  "lod.approach",
+  "lod.enter",
+  "lod.hold",
+  "lod.depart",
+  "lod.reverse",
+  "lod.return",
+  "lod.jump",
+  "lod.jitter",
+  "rig.mass",
+  "rig.brake",
+  "rig.volume",
+  "rig.type",
+  "rig.source",
+  "rig.tanker",
+  "rig.bare",
+  "rig.foreign",
+  "rig.double",
+  "rig.pickup",
+  "rig.rear",
+  "rig.front",
+  "rig.badbody",
+  "rig.badtype",
+  "rig.tankflag",
+  "rig.dryflag",
+  "rig.wrongbay",
+  "rig.wrongfuel",
+  "rig.buyer",
+  "rig.blocked",
+  "rig.last",
+  "rig.blocked_oil",
+  "rig.load",
+  "rig.fuel",
+  "rig.station",
+  "rig.terminal",
+  "rig.tariff",
+  "rig.expired",
+  "rig.tag",
+  "rig.mistarget",
+  "rig.badgate",
+  "rig.misload",
+  "rig.delivery",
+  "rig.spill",
+  "rig.split",
+  "market.empty",
+  "market.duplicate",
+  "market.invalid",
+  "market.next",
+  "market.remove",
+  "market.ordered",
+  "market.bought",
+  "market.used",
+  "market.rare",
+  "market.open",
+  "market.balanced",
+  "market.duration",
+  "market.second",
+  "market.full",
+  "market.overflow",
+  "market.vacate",
+  "market.protected",
+  "market.repeat",
+  "opening.market",
+  "opening.firm",
+  "opening.badlink",
+  "opening.tractor",
+  "opening.missing",
+  "opening.legacy",
+  "opening.oldwait",
+  "opening.repeat",
+  "opening.seed",
+  "opening.zero",
+  "opening.count",
+  "opening.drivers",
+  "opening.waiting",
+  "opening.stand",
+  "opening.mass",
+  "opening.rear",
+  "opening.solo",
+  "opening.attached",
+  "opening.ready",
+  "opening.town",
+  "opening.seeds",
+  "opening.duplicate",
+  "opening.version",
+  "opening.short",
+  "opening.checksum",
+  "opening.nested",
+  "opening.new_seed",
+  "opening.stable",
+  "work.paused",
+  "work.unplanned",
+  "work.retry",
+  "work.stale",
+  "work.rotate",
+  "work.split_rotate",
+  "work.start",
+  "work.balance",
+  "work.reserve",
+  "work.unique",
+  "work.match",
+  "work.occupied",
+  "work.progress",
+  "work.expense",
+  "work.preserve",
+  "work.deadline",
+  "work.arrival",
+  "work.salary",
+  "work.again",
+  "work.split",
+  "work.resume",
+  "work.failed",
+  "work.unlicensed",
+  "terminal.far",
+  "terminal.stale",
+  "terminal.ticket",
+  "terminal.quote",
+  "terminal.rig",
+  "terminal.buyer",
+  "terminal.closed",
+  "terminal.load",
+  "terminal.detach",
+  "terminal.return",
+  "terminal.finish",
+  "terminal.cash"
+ ],
+ "results": {
+  "steam": {
+   "population": {
+    "source": {
+     "frames": {
+      "wave14route": [
+       32,
+       "e5d8e1267cf14b887922635bfa282bf6ca0f63bb918d028a9024cf79522610ce"
+      ],
+      "ai02": [
+       33,
+       "d94cd58982457eed1fb30007331cbc8baa297e5f7d25570061c04fdb64ec6f8e"
+      ]
+     },
+     "drivers": "ff7adaca1377e727a0c8363f1a3c7be6e4f47ea9991f20b5f82dfcdd35c79e5a",
+     "groups": [
+      20,
+      3,
+      27
+     ],
+     "trailers": 22,
+     "links": [
+      447,
+      155,
+      "a85d1a385226b0f2b8e774603f71513f96280da55f6ac8bf86f7836f669b33e6"
+     ]
+    },
+    "models": {
+     "models": 474,
+     "painted": 348,
+     "faces": [
+      197343,
+      153508,
+      100901
+     ],
+     "digest": "2d00cb0530e09cc3ab1558e399ea9ec8a8a42fd753f03ef1595311e487ac4d9f"
+    },
+    "opening": [
+     20,
+     27,
+     0,
+     27,
+     9,
+     [
+      1101,
+      1201,
+      1301,
+      1401
+     ]
+    ],
+    "actual": {
+     "identities": 50,
+     "same_rear": 2,
+     "combinations": "d2f55543e32c96a1ad4c8c3dc7bd1f04455464874db33f137011850cf9b85cf8",
+     "slots": [
+      0,
+      4,
+      19,
+      26,
+      27,
+      28,
+      29,
+      32,
+      35,
+      36,
+      42,
+      43,
+      44,
+      45,
+      47,
+      48,
+      53,
+      54,
+      58,
+      62,
+      66,
+      69,
+      455,
+      474
+     ],
+     "cash": 40000000000
+    },
+    "race": [
+     20,
+     25,
+     5,
+     25,
+     9,
+     [
+      1101,
+      1201,
+      1301,
+      1401
+     ]
+    ],
+    "call": [
+     20,
+     27,
+     2,
+     27,
+     9,
+     [
+      1101,
+      1201,
+      1301,
+      1401
+     ]
+    ],
+    "waiting": [
+     [
+      234,
+      110,
+      3,
+      0,
+      1389
+     ],
+     [
+      268435690,
+      147,
+      0,
+      0,
+      1292
+     ]
+    ],
+    "save": [
+     15,
+     7,
+     13,
+     13,
+     805176
+    ],
+    "trade": [
+     [
+      135,
+      64,
+      0,
+      200000000000,
+      [
+       0,
+       4,
+       19,
+       26,
+       27,
+       28,
+       29,
+       32,
+       35,
+       36,
+       42,
+       43,
+       44,
+       45,
+       47,
+       48,
+       53,
+       54,
+       58,
+       62,
+       66,
+       69,
+       455,
+       474
+      ]
+     ],
+     [
+      158,
+      117,
+      -53100000000,
+      146900000000,
+      [
+       0,
+       4,
+       19,
+       26,
+       27,
+       28,
+       29,
+       32,
+       35,
+       36,
+       37,
+       38,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       53,
+       54,
+       56,
+       69,
+       72,
+       76,
+       80,
+       84,
+       88,
+       92,
+       96,
+       100,
+       104,
+       108,
+       112
+      ]
+     ]
+    ],
+    "tow": [
+     41,
+     1,
+     1,
+     10
+    ],
+    "boundary": [
+     20,
+     27,
+     0,
+     27,
+     9,
+     [
+      1101,
+      1201,
+      1301,
+      1401
+     ]
+    ]
+   }
+  },
+  "gog": {
+   "population": {
+    "source": {
+     "frames": {
+      "wave14route": [
+       33,
+       "0c9953cb092ec0821c604438ceb445215a3d4d5f375da9685948b4d05f78f68c"
+      ],
+      "ai02": [
+       35,
+       "3f1bfa558dc9d35db4078a46cdaaa500ca51239480f65027a235ef03da97b8e1"
+      ]
+     },
+     "drivers": "ff7adaca1377e727a0c8363f1a3c7be6e4f47ea9991f20b5f82dfcdd35c79e5a",
+     "groups": [
+      20,
+      3,
+      27
+     ],
+     "trailers": 22,
+     "links": [
+      447,
+      155,
+      "a85d1a385226b0f2b8e774603f71513f96280da55f6ac8bf86f7836f669b33e6"
+     ]
+    },
+    "models": {
+     "models": 474,
+     "painted": 348,
+     "faces": [
+      197343,
+      153508,
+      100901
+     ],
+     "digest": "2d00cb0530e09cc3ab1558e399ea9ec8a8a42fd753f03ef1595311e487ac4d9f"
+    },
+    "opening": [
+     20,
+     27,
+     0,
+     27,
+     9,
+     [
+      1101,
+      1201,
+      1301,
+      1401
+     ]
+    ],
+    "actual": {
+     "identities": 50,
+     "same_rear": 2,
+     "combinations": "d2f55543e32c96a1ad4c8c3dc7bd1f04455464874db33f137011850cf9b85cf8",
+     "slots": [
+      0,
+      4,
+      19,
+      26,
+      27,
+      28,
+      29,
+      32,
+      35,
+      36,
+      42,
+      43,
+      44,
+      45,
+      47,
+      48,
+      53,
+      54,
+      58,
+      62,
+      66,
+      69,
+      455,
+      474
+     ],
+     "cash": 40000000000
+    },
+    "race": [
+     20,
+     25,
+     5,
+     25,
+     9,
+     [
+      1101,
+      1201,
+      1301,
+      1401
+     ]
+    ],
+    "call": [
+     20,
+     27,
+     2,
+     27,
+     9,
+     [
+      1101,
+      1201,
+      1301,
+      1401
+     ]
+    ],
+    "waiting": [
+     [
+      234,
+      110,
+      3,
+      0,
+      1389
+     ],
+     [
+      268435690,
+      147,
+      0,
+      0,
+      1292
+     ]
+    ],
+    "save": [
+     15,
+     7,
+     13,
+     13,
+     805176
+    ],
+    "trade": [
+     [
+      135,
+      64,
+      0,
+      200000000000,
+      [
+       0,
+       4,
+       19,
+       26,
+       27,
+       28,
+       29,
+       32,
+       35,
+       36,
+       42,
+       43,
+       44,
+       45,
+       47,
+       48,
+       53,
+       54,
+       58,
+       62,
+       66,
+       69,
+       455,
+       474
+      ]
+     ],
+     [
+      158,
+      117,
+      -53100000000,
+      146900000000,
+      [
+       0,
+       4,
+       19,
+       26,
+       27,
+       28,
+       29,
+       32,
+       35,
+       36,
+       37,
+       38,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       53,
+       54,
+       56,
+       69,
+       72,
+       76,
+       80,
+       84,
+       88,
+       92,
+       96,
+       100,
+       104,
+       108,
+       112
+      ]
+     ]
+    ],
+    "tow": [
+     41,
+     1,
+     1,
+     10
+    ],
+    "boundary": [
+     20,
+     27,
+     0,
+     27,
+     9,
+     [
+      1101,
+      1201,
+      1301,
+      1401
+     ]
+    ]
+   }
+  }
+ },
+ "population": "aefb0eafccdb5e1ae2ae34db4f4bba877b915ec62f2f32e11c22cfbda023858b",
+ "visual_programs": {
+  "win64": {
+   "trip": "77c214934d202c57198422d360b4ee81ec8ae9818ca897ffb7b3307623832e37"
+  },
+  "win32": {
+   "trip": "276e80de4934297d9fbd27d0db279404d8ad4db97ebe2a25165497189e31b310"
+  },
+  "linux64": {
+   "trip": "289003b575af5521cc62cd9f8fcec89be9a23830e3fe6b101a9afaf515a07006"
+  }
+ },
+ "fleet_programs": {
+  "win64": "1760086f3a272bb72b79a371b900edd35cc8cbb96a98be42f366e096523f32d9",
+  "win32": "49846b799f1c3a1b4a5f7a4fbde1edb0928af8b429eb62331417336d59fa46cc",
+  "linux64": "80c36406c55d4f0c44fdc571fa95c6f0d90f5ba4ce85a73326200e14fc303922"
+ },
+ "signature": "410e363de61a5ad6169a35b3ec86b6bd238aca89883016960e2689354634efee"
+}

@@ -1,0 +1,625 @@
+{
+ "run": "video-20261226",
+ "programs": {
+  "win64": "56600442eeb6089a0359dab9bf4ff27d520d49d39c7b3c5c673cb464b6231f75",
+  "win32": "996b905e9f203db22ae7e5b941491c3c4137c389ff9401f4bae889f9da3b7c4a",
+  "linux64": "b99b1b94d42e57931015a530f86256c449450a886b6c944da0ec7036181c5067"
+ },
+ "atomic": 178,
+ "cases": [
+  "clock.start",
+  "clock.empty",
+  "clock.still",
+  "clock.short",
+  "clock.carry",
+  "clock.frame",
+  "clock.clamp",
+  "clock.jump",
+  "clock.long",
+  "clock.max",
+  "clock.focus",
+  "clock.recover",
+  "clock.micro",
+  "clock.normal",
+  "clock.stop",
+  "clock.step",
+  "clock.home",
+  "clock.faster",
+  "clock.slower",
+  "clock.fraction",
+  "clock.end",
+  "clock.exit",
+  "clock.back",
+  "clock.rewind",
+  "clock.pivot",
+  "clock.backstep",
+  "clock.negative",
+  "clock.negative_slow",
+  "codec.tail",
+  "codec.bounds",
+  "codec.seek",
+  "codec.reverse",
+  "codec.packed",
+  "codec.copy",
+  "codec.actor",
+  "codec.air",
+  "codec.spawn",
+  "codec.despawn",
+  "codec.camera",
+  "codec.money",
+  "codec.hud",
+  "codec.bill",
+  "codec.remove",
+  "codec.sky",
+  "codec.rain",
+  "codec.impact",
+  "codec.dent",
+  "codec.turn",
+  "codec.clock",
+  "codec.engine",
+  "codec.handbrake",
+  "codec.room",
+  "codec.voice",
+  "codec.shot",
+  "codec.horn",
+  "file.seal",
+  "file.empty",
+  "file.zero",
+  "file.short",
+  "file.dataset",
+  "file.edition",
+  "file.truncate",
+  "file.corrupt",
+  "file.magic",
+  "file.version",
+  "file.count",
+  "file.extra",
+  "file.shorter",
+  "file.long",
+  "file.packed",
+  "file.slots",
+  "file.tick",
+  "file.missing",
+  "invalid.duplicate",
+  "invalid.gap",
+  "invalid.partial",
+  "invalid.start",
+  "invalid.nan",
+  "invalid.inf",
+  "invalid.room",
+  "invalid.label",
+  "invalid.path",
+  "invalid.world",
+  "invalid.contact",
+  "invalid.gear",
+  "invalid.slot",
+  "invalid.dent",
+  "invalid.speed",
+  "invalid.zoom",
+  "invalid.panel",
+  "invalid.deadline",
+  "invalid.place",
+  "invalid.wallet",
+  "invalid.sound",
+  "invalid.gain",
+  "invalid.pan",
+  "invalid.actor",
+  "invalid.air",
+  "invalid.object",
+  "invalid.lamps",
+  "invalid.zone",
+  "invalid.clock",
+  "invalid.stray",
+  "menu.open",
+  "menu.next",
+  "menu.back",
+  "menu.empty",
+  "menu.demo",
+  "menu.mouse",
+  "menu.scroll",
+  "menu.wheel",
+  "menu.play",
+  "menu.del",
+  "menu.cancel",
+  "menu.erase",
+  "menu.replace",
+  "menu.reject",
+  "menu.edit",
+  "menu.blank",
+  "menu.invalid",
+  "menu.existing",
+  "menu.utf",
+  "menu.toggle",
+  "menu.armed",
+  "menu.decline",
+  "menu.rename",
+  "menu.launch",
+  "menu.geometry",
+  "ui.latin",
+  "ui.cyrillic",
+  "ui.empty",
+  "ui.dot",
+  "ui.space",
+  "ui.colon",
+  "ui.slash",
+  "ui.backslash",
+  "ui.limit",
+  "ui.truncated",
+  "ui.badutf",
+  "ui.zero",
+  "ui.letterbox",
+  "ui.aspect",
+  "ui.edge",
+  "ui.unknown",
+  "ui.bar",
+  "ui.record",
+  "rate.p1",
+  "rate.p2",
+  "rate.p3",
+  "rate.p4",
+  "rate.p5",
+  "rate.m1",
+  "rate.m2",
+  "rate.m3",
+  "rate.m4",
+  "rate.m5",
+  "rate.m6",
+  "rate.m7",
+  "rate.m8",
+  "rate.m9",
+  "rate.m10",
+  "rate.m11",
+  "rate.m12",
+  "rate.m13",
+  "rate.m14",
+  "rate.m15",
+  "rate.m16",
+  "rate.m17",
+  "rate.m18",
+  "button.home",
+  "button.prev",
+  "button.slower",
+  "button.reverse",
+  "button.pause",
+  "button.play",
+  "button.faster",
+  "button.next",
+  "button.exit"
+ ],
+ "results": {
+  "steam": {
+   "video": {
+    "source": {
+     "game": "31fbd1dbbe7706183f09a3688482791255db2bfb557c02675374b96796ce2ebd",
+     "branches": [
+      27,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216
+     ],
+     "keys": [
+      -20,
+      -10,
+      3,
+      -3,
+      2,
+      1,
+      10,
+      20
+     ],
+     "samples": 192,
+     "paths": "f38428eadcbdb9f09263dd2c39a500aaf1e818da51ccf66989dde8c874e6bb8e",
+     "demo": false
+    },
+    "wall": {
+     "ticks": [
+      0,
+      212,
+      216,
+      212,
+      216,
+      216,
+      212,
+      0,
+      1105
+     ],
+     "dents": [
+      0,
+      0,
+      2,
+      0,
+      2,
+      2,
+      0,
+      0,
+      2
+     ],
+     "loaded": 6,
+     "drawn": 19,
+     "sound": true,
+     "step_audio": 0
+    },
+    "Post": {
+     "ticks": [
+      0,
+      872,
+      2320,
+      2436,
+      2432,
+      2436,
+      0,
+      2600
+     ],
+     "rooms": [
+      "room_db_018",
+      "room_db_019",
+      "room_db_020",
+      "room_db_020",
+      "room_db_020",
+      "room_db_020",
+      "room_db_018",
+      "room_db_020"
+     ],
+     "panels": [
+      13,
+      31,
+      32,
+      32,
+      32,
+      32,
+      13,
+      32
+     ],
+     "actors": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1
+     ],
+     "cash": 40000000000,
+     "dents": 4,
+     "maximum": 1,
+     "preserved": true
+    },
+    "library": {
+     "demo": 5,
+     "camera": [
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      0,
+      4,
+      8,
+      12,
+      13,
+      13,
+      0,
+      0
+     ],
+     "list": [
+      "Road",
+      "\u0413\u043e\u0440\u043d\u044b\u0439"
+     ],
+     "deleted": 1,
+     "rejected": 5,
+     "profile": true
+    },
+    "Valley": {
+     "ticks": [
+      0,
+      1380,
+      0,
+      1380,
+      0
+     ],
+     "rooms": [
+      "room_da_190",
+      "room_aa_000",
+      "room_da_190",
+      "room_aa_000",
+      "room_da_190"
+     ],
+     "panels": [
+      13,
+      13,
+      13,
+      13,
+      13
+     ],
+     "actors": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "cash": 40000000000,
+     "dents": 0,
+     "maximum": 0,
+     "preserved": true
+    },
+    "Stores": {
+     "ticks": [
+      0,
+      4,
+      8,
+      4,
+      8,
+      9
+     ],
+     "rooms": [
+      "room_ar_046",
+      "room_ar_046",
+      "room_ar_046",
+      "room_ar_046",
+      "room_ar_046",
+      "room_ar_046"
+     ],
+     "panels": [
+      14,
+      0,
+      14,
+      0,
+      14,
+      14
+     ],
+     "actors": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "cash": 39310072468,
+     "dents": 0,
+     "maximum": 5,
+     "preserved": true
+    }
+   }
+  },
+  "gog": {
+   "video": {
+    "source": {
+     "game": "4412a5f695dd016c9f92185b7d2d0be8ad3be787bfe2d77908f5b4d171eedd86",
+     "branches": [
+      27,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216
+     ],
+     "keys": [
+      -20,
+      -10,
+      3,
+      -3,
+      2,
+      1,
+      10,
+      20
+     ],
+     "samples": 192,
+     "paths": "f38428eadcbdb9f09263dd2c39a500aaf1e818da51ccf66989dde8c874e6bb8e",
+     "demo": false
+    },
+    "wall": {
+     "ticks": [
+      0,
+      212,
+      216,
+      212,
+      216,
+      216,
+      212,
+      0,
+      1105
+     ],
+     "dents": [
+      0,
+      0,
+      2,
+      0,
+      2,
+      2,
+      0,
+      0,
+      2
+     ],
+     "loaded": 6,
+     "drawn": 19,
+     "sound": true,
+     "step_audio": 0
+    },
+    "Post": {
+     "ticks": [
+      0,
+      872,
+      2320,
+      2436,
+      2432,
+      2436,
+      0,
+      2600
+     ],
+     "rooms": [
+      "room_db_018",
+      "room_db_019",
+      "room_db_020",
+      "room_db_020",
+      "room_db_020",
+      "room_db_020",
+      "room_db_018",
+      "room_db_020"
+     ],
+     "panels": [
+      13,
+      31,
+      32,
+      32,
+      32,
+      32,
+      13,
+      32
+     ],
+     "actors": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1
+     ],
+     "cash": 40000000000,
+     "dents": 4,
+     "maximum": 1,
+     "preserved": true
+    },
+    "library": {
+     "demo": 5,
+     "camera": [
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      0,
+      4,
+      8,
+      12,
+      13,
+      13,
+      0,
+      0
+     ],
+     "list": [
+      "Road",
+      "\u0413\u043e\u0440\u043d\u044b\u0439"
+     ],
+     "deleted": 1,
+     "rejected": 5,
+     "profile": true
+    },
+    "Valley": {
+     "ticks": [
+      0,
+      1380,
+      0,
+      1380,
+      0
+     ],
+     "rooms": [
+      "room_da_190",
+      "room_aa_000",
+      "room_da_190",
+      "room_aa_000",
+      "room_da_190"
+     ],
+     "panels": [
+      13,
+      13,
+      13,
+      13,
+      13
+     ],
+     "actors": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "cash": 40000000000,
+     "dents": 0,
+     "maximum": 0,
+     "preserved": true
+    },
+    "Stores": {
+     "ticks": [
+      0,
+      4,
+      8,
+      4,
+      8,
+      9
+     ],
+     "rooms": [
+      "room_ar_046",
+      "room_ar_046",
+      "room_ar_046",
+      "room_ar_046",
+      "room_ar_046",
+      "room_ar_046"
+     ],
+     "panels": [
+      14,
+      0,
+      14,
+      0,
+      14,
+      14
+     ],
+     "actors": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "cash": 39310072468,
+     "dents": 0,
+     "maximum": 5,
+     "preserved": true
+    }
+   }
+  }
+ },
+ "video": "aefb0eafccdb5e1ae2ae34db4f4bba877b915ec62f2f32e11c22cfbda023858b",
+ "visual_programs": {
+  "win64": {
+   "trip": "f3c9b71f28a52842ae077f019ac5c47c1df67a352a8387d83bbc8e65791d129b"
+  },
+  "win32": {
+   "trip": "01b6f5cfba6ba6fe773f1bc7c1a6008b059ce8e6d15c8baf8969ecabe854ad25"
+  },
+  "linux64": {
+   "trip": "4c30268a9eddb9f037196c67613883680f1165ef3e151589d6b10fe892ec7c11"
+  }
+ },
+ "fleet_programs": {
+  "win64": "3af3931a0a36d1b361cc04e9c6f2b792161b0a52d84067fecaed69060806f1cb",
+  "win32": "51bc1dca59595336a21624720a1fc9760c8e24e2bff522363e7cfb64733cc86e",
+  "linux64": "72d81538c93ba0c245850e2316f4bbb2aeef8953303b701795664fd334c70963"
+ },
+ "signature": "6bc43c1f5dc57bf9465f75d21a8903f4f1222ef7d8bb3e7be5b8ae1e1d63439b"
+}

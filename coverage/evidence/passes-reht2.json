@@ -1,0 +1,436 @@
+{
+ "reference": "1038ca7bf6bdde6524d5541fa4f6e12aa4058261595b106df9cbae8a0cc588ef",
+ "dispatch_reference": "c71495b16ef2f362a3afc06557d26a9709b98b49a5444e304bfbab9a2c524ae4",
+ "awards_reference": "c46200bc3869306689e78f5c4a4bf2c1f6d7da4a04aeacdc6330e52371d2839b",
+ "passes_reference": "d64c54641203e491fff97f3f270208d6ffd59f3ae48593048b76f2484008dba2",
+ "primary": "steam",
+ "programs": {
+  "win64": "4bf4107d05fbdc095e615fc8a61e5692cad458620ab465d7367376950ec6469c",
+  "win32": "d6e4fed15e96b6dd037fdd603f5dd003400207424b255332bc45c4a7242caa16",
+  "linux64": "50340b6a3a402e706bc6fc87ddcbe527f9560418b0bc436c798f1d9fbac446d6"
+ },
+ "results": {
+  "steam": {
+   "wave14route": {
+    "tick": 141505,
+    "rank": 5,
+    "ahead": 1,
+    "net_cents": 659054,
+    "first_delivery": {
+     "driver": 3,
+     "tick": 129059,
+     "licence_until": 177179,
+     "active": 1
+    },
+    "rival_micro": [
+     8117229414,
+     8550148316,
+     11818685490,
+     9282502506,
+     8464429719
+    ],
+    "integrity_ppb": 1000000000,
+    "finish": [
+     129479,
+     129744,
+     129059,
+     133631,
+     141753
+    ],
+    "collisions": 0,
+    "replay": true,
+    "standings_sha256": "477f3545c315baf24da6098c58e43be734c7a0d4821935a4e0a02cdc41096b6b",
+    "order_trace": {
+     "points": [
+      [
+       [
+        34200,
+        -497164
+       ],
+       [
+        34800,
+        -495774
+       ]
+      ],
+      [
+       [
+        40200,
+        -564249
+       ],
+       [
+        40800,
+        -568200
+       ]
+      ]
+     ],
+     "first_ahead": null
+    },
+    "pass_match": true,
+    "dispatch": {
+     "load_tick": 1456,
+     "starts": [
+      1,
+      1,
+      1,
+      9164,
+      12704
+     ],
+     "counts": [
+      3,
+      3,
+      3,
+      4,
+      5
+     ],
+     "match": true
+    },
+    "winner": 94,
+    "award_match": false,
+    "outcome": true,
+    "delta_cents": 0,
+    "interval_delta_ticks": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "intervals_ok": 5
+   },
+   "ai02": {
+    "tick": 141505,
+    "rank": 6,
+    "ahead": 1,
+    "net_cents": 659054,
+    "first_delivery": {
+     "driver": 3,
+     "tick": 129059,
+     "licence_until": 177179,
+     "active": 1
+    },
+    "rival_micro": [
+     8117229414,
+     8550148316,
+     11818685490,
+     9282502506,
+     7879123660
+    ],
+    "integrity_ppb": 1000000000,
+    "finish": [
+     129479,
+     129744,
+     129059,
+     133657,
+     129972
+    ],
+    "collisions": 0,
+    "replay": true,
+    "standings_sha256": "97592d1cecd8308c8ff8b75c3092c6ff50cfd5196e113678f1af375af37c87f6",
+    "order_trace": {
+     "points": [
+      [
+       [
+        34200,
+        -21303
+       ],
+       [
+        34800,
+        -18185
+       ]
+      ],
+      [
+       [
+        39600,
+        90389
+       ],
+       [
+        40200,
+        114305
+       ]
+      ]
+     ],
+     "first_ahead": 36000
+    },
+    "pass_match": true,
+    "dispatch": {
+     "load_tick": 1454,
+     "starts": [
+      1,
+      1,
+      1,
+      9166,
+      12706
+     ],
+     "counts": [
+      3,
+      3,
+      3,
+      4,
+      5
+     ],
+     "match": true
+    },
+    "winner": 94,
+    "award_match": false,
+    "outcome": true,
+    "delta_cents": 0,
+    "interval_delta_ticks": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "intervals_ok": 5
+   }
+  },
+  "gog": {
+   "wave14route": {
+    "tick": 141505,
+    "rank": 6,
+    "ahead": 1,
+    "net_cents": 659054,
+    "first_delivery": {
+     "driver": 3,
+     "tick": 129059,
+     "licence_until": 177179,
+     "active": 1
+    },
+    "rival_micro": [
+     8117229414,
+     8550148316,
+     11818685490,
+     10714742671,
+     8464429719
+    ],
+    "integrity_ppb": 1000000000,
+    "finish": [
+     129480,
+     129744,
+     129059,
+     130324,
+     133834
+    ],
+    "collisions": 0,
+    "replay": true,
+    "standings_sha256": "18f7ced238a4710d7b8a549b37dd070c74a88bad5559ba65681c127048716e96",
+    "order_trace": {
+     "points": [
+      [
+       [
+        34200,
+        -537650
+       ],
+       [
+        34800,
+        -538932
+       ]
+      ],
+      [
+       [
+        40200,
+        -646350
+       ],
+       [
+        40800,
+        -654884
+       ]
+      ]
+     ],
+     "first_ahead": null
+    },
+    "pass_match": true,
+    "dispatch": {
+     "load_tick": 1444,
+     "starts": [
+      1,
+      1,
+      1,
+      9176,
+      12716
+     ],
+     "counts": [
+      3,
+      3,
+      3,
+      4,
+      5
+     ],
+     "match": true
+    },
+    "winner": 94,
+    "award_match": false,
+    "outcome": false,
+    "delta_cents": 399991,
+    "interval_delta_ticks": [
+     -3370,
+     -6856,
+     -7541,
+     -2526,
+     -2766
+    ],
+    "intervals_ok": 0
+   },
+   "ai02": {
+    "tick": 141505,
+    "rank": 5,
+    "ahead": 1,
+    "net_cents": 659054,
+    "first_delivery": {
+     "driver": 3,
+     "tick": 129059,
+     "licence_until": 177179,
+     "active": 1
+    },
+    "rival_micro": [
+     8117229414,
+     8550148316,
+     11818685490,
+     7239847024,
+     7239847024
+    ],
+    "integrity_ppb": 1000000000,
+    "finish": [
+     129479,
+     129744,
+     129059,
+     130581,
+     141773
+    ],
+    "collisions": 0,
+    "replay": true,
+    "standings_sha256": "f3f9bb24af6104eb034ae475ad43a267231ea1b3da4a7504897e4a1397dc6531",
+    "order_trace": {
+     "points": [
+      [
+       [
+        34200,
+        -580830
+       ],
+       [
+        34800,
+        -578220
+       ]
+      ],
+      [
+       [
+        39600,
+        -693252
+       ],
+       [
+        40200,
+        -718096
+       ]
+      ]
+     ],
+     "first_ahead": null
+    },
+    "pass_match": true,
+    "dispatch": {
+     "load_tick": 1458,
+     "starts": [
+      1,
+      1,
+      1,
+      9162,
+      12702
+     ],
+     "counts": [
+      3,
+      3,
+      3,
+      4,
+      5
+     ],
+     "match": true
+    },
+    "winner": 94,
+    "award_match": true,
+    "outcome": false,
+    "delta_cents": 5115,
+    "interval_delta_ticks": [
+     0,
+     0,
+     0,
+     0,
+     10329
+    ],
+    "intervals_ok": 4
+   }
+  }
+ },
+ "walls": {
+  "steam": {
+   "tick": 3155,
+   "point_mm": [
+    -2825880,
+    -4548010
+   ],
+   "impulse_ns": 110707,
+   "delta_mm_s": 16249,
+   "integrity_ppb": 918753462,
+   "solo_cents": 988581
+  },
+  "gog": {
+   "tick": 3155,
+   "point_mm": [
+    -2825880,
+    -4548010
+   ],
+   "impulse_ns": 110707,
+   "delta_mm_s": 16249,
+   "integrity_ppb": 918753462,
+   "solo_cents": 988581
+  }
+ },
+ "automatic": {
+  "steam": {
+   "slots": [
+    18,
+    19,
+    23,
+    22,
+    25
+   ],
+   "starts": [
+    1,
+    1,
+    1,
+    7080,
+    10620
+   ],
+   "finish": [
+    129495,
+    129854,
+    129197,
+    130114,
+    130342
+   ],
+   "rank": 6
+  },
+  "gog": {
+   "slots": [
+    18,
+    19,
+    23,
+    22,
+    25
+   ],
+   "starts": [
+    1,
+    1,
+    1,
+    7080,
+    10620
+   ],
+   "finish": [
+    129495,
+    129854,
+    129197,
+    130114,
+    130342
+   ],
+   "rank": 6
+  }
+ }
+}

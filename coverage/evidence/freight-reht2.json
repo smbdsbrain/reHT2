@@ -1,0 +1,829 @@
+{
+ "source": "waybill-v1/keys-v1",
+ "binaries": {
+  "win32": {
+   "program": "1327b185904b2e4182df1f265a9a378ac4c4eb99073111c780d5ec1f15e8c385",
+   "replay": "f652f0f5c731d7f975a4fde63bfe271c8e911285e97c64d4cbdb6d9f52b46d7b"
+  },
+  "win64": {
+   "program": "8b0351165633b7a4e6e887ae25af6f51e900621c443b955203532ad09c9c6729",
+   "replay": "db898cc10cfa8b7ccae622f2e1ec4799add9d2f45a74b72047e6b5bd842f7308"
+  },
+  "linux64": {
+   "program": "99537061768ebd149afab69cade17421ccb90ab293fe21669482406084a23a83",
+   "replay": "cd7539498217b4eca44683ba7260a72ef652a78d73d5486ebf9730cddaf2ebca"
+  }
+ },
+ "results": {
+  "gog": {
+   "way": {
+    "profile": "waybill-v1",
+    "status": "paid",
+    "dataset": "e43c1a10ae7e5ac",
+    "edition": "31bd4ef6b3fad4e7",
+    "from": "0302",
+    "to": "0900",
+    "cargo": "AUTO_MECCANO",
+    "truck": 21,
+    "kg": 1713,
+    "on_board_kg": 0,
+    "received_kg": 1713,
+    "length_mm": 17353619,
+    "duration_s": 1738.3619,
+    "deadline_tick": 208603,
+    "maximum": 9885,
+    "rate": 6590.44770558665,
+    "tick": 129558,
+    "events": [
+     [
+      0,
+      "offered"
+     ],
+     [
+      1,
+      "accepted"
+     ],
+     [
+      1,
+      "loaded"
+     ],
+     [
+      129558,
+      "arrived"
+     ],
+     [
+      129558,
+      "delivered"
+     ],
+     [
+      129558,
+      "paid"
+     ]
+    ],
+    "paid_cents": 449566,
+    "balance_cents": 4096605,
+    "contract_mm": 0,
+    "speed_m_s": 3.494881,
+    "progress_mm": 17352125,
+    "opening_micro": 36470392252,
+    "transaction_micro": 4495659504,
+    "balance_micro": 40966051756,
+    "receipt": {
+     "gross": 6590,
+     "loss": 2094,
+     "damage_pct": 46,
+     "total": 4496
+    },
+    "delta_cents": -9
+   },
+   "invoice": {
+    "profile": "waybill-v1",
+    "status": "paid",
+    "dataset": "e43c1a10ae7e5ac",
+    "edition": "31bd4ef6b3fad4e7",
+    "from": "0302",
+    "to": "0900",
+    "cargo": "AUTO_MECCANO",
+    "truck": 21,
+    "kg": 1713,
+    "on_board_kg": 0,
+    "received_kg": 1713,
+    "length_mm": 17353619,
+    "duration_s": 1738.3889,
+    "deadline_tick": 208606,
+    "maximum": 9885,
+    "rate": 6590.54085558665,
+    "tick": 129558,
+    "events": [
+     [
+      0,
+      "offered"
+     ],
+     [
+      1,
+      "accepted"
+     ],
+     [
+      1,
+      "loaded"
+     ],
+     [
+      129558,
+      "arrived"
+     ],
+     [
+      129558,
+      "delivered"
+     ],
+     [
+      129558,
+      "paid"
+     ]
+    ],
+    "paid_cents": 449575,
+    "balance_cents": 4096614,
+    "contract_mm": 17353889,
+    "speed_m_s": 3.494881,
+    "progress_mm": 17352125,
+    "opening_micro": 36470392252,
+    "transaction_micro": 4495752654,
+    "balance_micro": 40966144906,
+    "receipt": {
+     "gross": 6590,
+     "loss": 2094,
+     "damage_pct": 46,
+     "total": 4496
+    },
+    "delta_cents": 0
+   },
+   "drop": {
+    "profile": "waybill-v1",
+    "status": "failed",
+    "dataset": "e43c1a10ae7e5ac",
+    "edition": "31bd4ef6b3fad4e7",
+    "from": "0302",
+    "to": "0900",
+    "cargo": "AUTO_MECCANO",
+    "truck": 21,
+    "kg": 1713,
+    "on_board_kg": 0,
+    "received_kg": 0,
+    "length_mm": 17353619,
+    "duration_s": 1738.3619,
+    "deadline_tick": 208603,
+    "maximum": 9885,
+    "rate": 6590.44770558665,
+    "tick": 600,
+    "events": [
+     [
+      0,
+      "offered"
+     ],
+     [
+      1,
+      "accepted"
+     ],
+     [
+      1,
+      "loaded"
+     ],
+     [
+      600,
+      "forfeited"
+     ]
+    ],
+    "paid_cents": -446999,
+    "balance_cents": 3200040,
+    "contract_mm": 0,
+    "speed_m_s": 13.995692,
+    "progress_mm": 45155,
+    "opening_micro": 36470392252,
+    "transaction_micro": -4469993708,
+    "balance_micro": 32000398544,
+    "receipt": null,
+    "delta_cents": 0
+   },
+   "missing": "invalid_waybill",
+   "net_cents": 449575,
+   "forfeited_cents": -446999,
+   "keys": {
+    "up": [
+     {
+      "run": "sim2/0",
+      "hud": 30,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 34.79498
+      },
+      "keys": {
+       "peak": 31.1449,
+       "metres": 22.22331
+      }
+     },
+     {
+      "run": "sim2/1",
+      "hud": 28,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 34.79498
+      },
+      "keys": {
+       "peak": 31.1449,
+       "metres": 22.22331
+      }
+     },
+     {
+      "run": "sim2/2",
+      "hud": 30,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 34.79498
+      },
+      "keys": {
+       "peak": 31.1449,
+       "metres": 22.22331
+      }
+     },
+     {
+      "run": "sim3/0",
+      "hud": 30,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 34.79498
+      },
+      "keys": {
+       "peak": 31.1449,
+       "metres": 22.22331
+      }
+     },
+     {
+      "run": "sim3/1",
+      "hud": 31,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 34.79498
+      },
+      "keys": {
+       "peak": 31.1449,
+       "metres": 22.22331
+      }
+     },
+     {
+      "run": "sim4/0",
+      "hud": 30,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 34.79498
+      },
+      "keys": {
+       "peak": 31.1449,
+       "metres": 22.22331
+      }
+     },
+     {
+      "run": "maps/0",
+      "hud": 31,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 34.79498
+      },
+      "keys": {
+       "peak": 31.1449,
+       "metres": 22.22331
+      }
+     }
+    ],
+    "kickdown": [
+     {
+      "run": "ctrlsim1/0",
+      "hud": 41,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 34.99811
+      },
+      "keys": {
+       "peak": 41.8589,
+       "metres": 35.73421
+      }
+     },
+     {
+      "run": "ctrlsim1/1",
+      "hud": 41,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 34.99811
+      },
+      "keys": {
+       "peak": 41.8589,
+       "metres": 35.73421
+      }
+     },
+     {
+      "run": "ctrlsim1/2",
+      "hud": 41,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 34.99811
+      },
+      "keys": {
+       "peak": 41.8589,
+       "metres": 35.73421
+      }
+     },
+     {
+      "run": "ctrlsim2/0",
+      "hud": 40,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 34.99811
+      },
+      "keys": {
+       "peak": 41.8589,
+       "metres": 35.73421
+      }
+     },
+     {
+      "run": "ctrlsim2/1",
+      "hud": 42,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 34.99811
+      },
+      "keys": {
+       "peak": 41.8589,
+       "metres": 35.73421
+      }
+     }
+    ],
+    "distance": [
+     {
+      "role": "fit",
+      "kmh": 22,
+      "metres": 22.750977903874386,
+      "kick": false,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 34.89655
+      },
+      "keys": {
+       "peak": 31.1449,
+       "metres": 22.29302
+      }
+     },
+     {
+      "role": "fit",
+      "kmh": 40,
+      "metres": 35.04223731126671,
+      "kick": true,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 35.09965
+      },
+      "keys": {
+       "peak": 41.8589,
+       "metres": 35.82799
+      }
+     },
+     {
+      "role": "holdout",
+      "kmh": 31,
+      "metres": 23.495362627001697,
+      "kick": false,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 34.79498
+      },
+      "keys": {
+       "peak": 31.1449,
+       "metres": 22.22331
+      }
+     },
+     {
+      "role": "holdout",
+      "kmh": 41,
+      "metres": 35.62649568128445,
+      "kick": true,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 35.09965
+      },
+      "keys": {
+       "peak": 41.8589,
+       "metres": 35.82799
+      }
+     }
+    ],
+    "loaded": [
+     {
+      "ticks": [
+       0,
+       133,
+       460,
+       720
+      ],
+      "original_m": 2.239473038922048,
+      "port_m": 1.7270507823485988,
+      "error_m": -0.5124222565734493
+     },
+     {
+      "ticks": [
+       0,
+       186,
+       461,
+       720
+      ],
+      "original_m": 5.911953750442351,
+      "port_m": 4.814954266842346,
+      "error_m": -1.0969994836000057
+     }
+    ]
+   },
+   "reference": "ad17df4021bdae12fdc511a7b75b31abdaa127e5e7a029b34611423ea8cb95d0"
+  },
+  "steam": {
+   "way": {
+    "profile": "waybill-v1",
+    "status": "paid",
+    "dataset": "e43c1a10ae7e5ac",
+    "edition": "f73026510539210e",
+    "from": "0302",
+    "to": "0900",
+    "cargo": "AUTO_MECCANO",
+    "truck": 21,
+    "kg": 1713,
+    "on_board_kg": 0,
+    "received_kg": 1713,
+    "length_mm": 17353619,
+    "duration_s": 1738.3619,
+    "deadline_tick": 208603,
+    "maximum": 9885,
+    "rate": 6590.44770558665,
+    "tick": 129558,
+    "events": [
+     [
+      0,
+      "offered"
+     ],
+     [
+      1,
+      "accepted"
+     ],
+     [
+      1,
+      "loaded"
+     ],
+     [
+      129558,
+      "arrived"
+     ],
+     [
+      129558,
+      "delivered"
+     ],
+     [
+      129558,
+      "paid"
+     ]
+    ],
+    "paid_cents": 395341,
+    "balance_cents": 4158353,
+    "contract_mm": 0,
+    "speed_m_s": 3.494881,
+    "progress_mm": 17352125,
+    "opening_micro": 37630126620,
+    "transaction_micro": 3953405997,
+    "balance_micro": 41583532617,
+    "receipt": {
+     "gross": 6590,
+     "loss": 2637,
+     "damage_pct": 58,
+     "total": 3953
+    },
+    "delta_cents": -9
+   },
+   "invoice": {
+    "profile": "waybill-v1",
+    "status": "paid",
+    "dataset": "e43c1a10ae7e5ac",
+    "edition": "f73026510539210e",
+    "from": "0302",
+    "to": "0900",
+    "cargo": "AUTO_MECCANO",
+    "truck": 21,
+    "kg": 1713,
+    "on_board_kg": 0,
+    "received_kg": 1713,
+    "length_mm": 17353619,
+    "duration_s": 1738.3889,
+    "deadline_tick": 208606,
+    "maximum": 9885,
+    "rate": 6590.54085558665,
+    "tick": 129558,
+    "events": [
+     [
+      0,
+      "offered"
+     ],
+     [
+      1,
+      "accepted"
+     ],
+     [
+      1,
+      "loaded"
+     ],
+     [
+      129558,
+      "arrived"
+     ],
+     [
+      129558,
+      "delivered"
+     ],
+     [
+      129558,
+      "paid"
+     ]
+    ],
+    "paid_cents": 395350,
+    "balance_cents": 4158363,
+    "contract_mm": 17353889,
+    "speed_m_s": 3.494881,
+    "progress_mm": 17352125,
+    "opening_micro": 37630126620,
+    "transaction_micro": 3953499147,
+    "balance_micro": 41583625767,
+    "receipt": {
+     "gross": 6590,
+     "loss": 2637,
+     "damage_pct": 58,
+     "total": 3953
+    },
+    "delta_cents": 0
+   },
+   "drop": {
+    "profile": "waybill-v1",
+    "status": "failed",
+    "dataset": "e43c1a10ae7e5ac",
+    "edition": "f73026510539210e",
+    "from": "0302",
+    "to": "0900",
+    "cargo": "AUTO_MECCANO",
+    "truck": 21,
+    "kg": 1713,
+    "on_board_kg": 0,
+    "received_kg": 0,
+    "length_mm": 17353619,
+    "duration_s": 1738.3619,
+    "deadline_tick": 208603,
+    "maximum": 9885,
+    "rate": 6590.44770558665,
+    "tick": 600,
+    "events": [
+     [
+      0,
+      "offered"
+     ],
+     [
+      1,
+      "accepted"
+     ],
+     [
+      1,
+      "loaded"
+     ],
+     [
+      600,
+      "forfeited"
+     ]
+    ],
+    "paid_cents": -446999,
+    "balance_cents": 3316013,
+    "contract_mm": 0,
+    "speed_m_s": 13.995692,
+    "progress_mm": 45155,
+    "opening_micro": 37630126620,
+    "transaction_micro": -4469993708,
+    "balance_micro": 33160132912,
+    "receipt": null,
+    "delta_cents": 0
+   },
+   "missing": "invalid_waybill",
+   "net_cents": 395350,
+   "forfeited_cents": -446999,
+   "keys": {
+    "up": [
+     {
+      "run": "sim2/0",
+      "hud": 29,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 34.79498
+      },
+      "keys": {
+       "peak": 31.1449,
+       "metres": 22.22331
+      }
+     },
+     {
+      "run": "sim2/1",
+      "hud": 30,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 34.79498
+      },
+      "keys": {
+       "peak": 31.1449,
+       "metres": 22.22331
+      }
+     },
+     {
+      "run": "sim2/2",
+      "hud": 29,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 34.79498
+      },
+      "keys": {
+       "peak": 31.1449,
+       "metres": 22.22331
+      }
+     },
+     {
+      "run": "sim3/0",
+      "hud": 30,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 34.79498
+      },
+      "keys": {
+       "peak": 31.1449,
+       "metres": 22.22331
+      }
+     },
+     {
+      "run": "sim3/1",
+      "hud": 31,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 34.79498
+      },
+      "keys": {
+       "peak": 31.1449,
+       "metres": 22.22331
+      }
+     },
+     {
+      "run": "sim4/0",
+      "hud": 29,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 34.79498
+      },
+      "keys": {
+       "peak": 31.1449,
+       "metres": 22.22331
+      }
+     },
+     {
+      "run": "maps/0",
+      "hud": 30,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 34.79498
+      },
+      "keys": {
+       "peak": 31.1449,
+       "metres": 22.22331
+      }
+     }
+    ],
+    "kickdown": [
+     {
+      "run": "ctrlsim1/0",
+      "hud": 41,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 34.99811
+      },
+      "keys": {
+       "peak": 41.8589,
+       "metres": 35.73421
+      }
+     },
+     {
+      "run": "ctrlsim1/1",
+      "hud": 41,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 34.99811
+      },
+      "keys": {
+       "peak": 41.8589,
+       "metres": 35.73421
+      }
+     },
+     {
+      "run": "ctrlsim1/2",
+      "hud": 40,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 34.99811
+      },
+      "keys": {
+       "peak": 41.8589,
+       "metres": 35.73421
+      }
+     },
+     {
+      "run": "ctrlsim2/0",
+      "hud": 41,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 34.99811
+      },
+      "keys": {
+       "peak": 41.8589,
+       "metres": 35.73421
+      }
+     },
+     {
+      "run": "ctrlsim2/1",
+      "hud": 42,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 34.99811
+      },
+      "keys": {
+       "peak": 41.8589,
+       "metres": 35.73421
+      }
+     }
+    ],
+    "distance": [
+     {
+      "role": "fit",
+      "kmh": 30,
+      "metres": 22.239502387305244,
+      "kick": false,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 34.79498
+      },
+      "keys": {
+       "peak": 31.1449,
+       "metres": 22.22331
+      }
+     },
+     {
+      "role": "fit",
+      "kmh": 41,
+      "metres": 35.56982455389163,
+      "kick": true,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 35.09965
+      },
+      "keys": {
+       "peak": 41.8589,
+       "metres": 35.82799
+      }
+     },
+     {
+      "role": "holdout",
+      "kmh": 32,
+      "metres": 24.586427919474357,
+      "kick": false,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 34.79498
+      },
+      "keys": {
+       "peak": 31.1449,
+       "metres": 22.22331
+      }
+     },
+     {
+      "role": "holdout",
+      "kmh": 41,
+      "metres": 35.624267581471294,
+      "kick": true,
+      "flat": {
+       "peak": 44.8795,
+       "metres": 34.99811
+      },
+      "keys": {
+       "peak": 41.8589,
+       "metres": 35.73421
+      }
+     }
+    ],
+    "loaded": [
+     {
+      "ticks": [
+       0,
+       167,
+       460,
+       720
+      ],
+      "original_m": 4.105354583797053,
+      "port_m": 3.638387270613491,
+      "error_m": -0.46696731318356166
+     },
+     {
+      "ticks": [
+       0,
+       190,
+       459,
+       720
+      ],
+      "original_m": 5.818680425611081,
+      "port_m": 5.086937288798288,
+      "error_m": -0.7317431368127929
+     }
+    ]
+   },
+   "reference": "831c470ad5223bead1ba829898965bfb089331547f524cb7c637fc2152538068"
+  }
+ }
+}

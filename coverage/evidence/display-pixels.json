@@ -1,0 +1,92 @@
+{
+ "run": "display-20261226",
+ "targets": {
+  "win64": {
+   "program": "cd31817c18b792ab2639fc0b55ea4d3e9ee7fd58269043b228771081e6f03d05",
+   "results": {
+    "steam": {
+     "left": 6356,
+     "right": 6360,
+     "centre": 12720,
+     "outside": 0,
+     "water": 19591,
+     "text": 2784,
+     "preview": 4550,
+     "road": 14784,
+     "hood": 15133,
+     "texture": 9593
+    },
+    "gog": {
+     "left": 6356,
+     "right": 6360,
+     "centre": 12720,
+     "outside": 0,
+     "water": 19591,
+     "text": 2804,
+     "preview": 4713,
+     "road": 14784,
+     "hood": 15133,
+     "texture": 9593
+    }
+   }
+  },
+  "win32": {
+   "program": "0956e5c2ece52087c1946eed7d099dbda4bd0e340104af80cd829d530e45402c",
+   "results": {
+    "steam": {
+     "left": 6356,
+     "right": 6360,
+     "centre": 12720,
+     "outside": 0,
+     "water": 19591,
+     "text": 2784,
+     "preview": 4550,
+     "road": 14784,
+     "hood": 15133,
+     "texture": 9593
+    },
+    "gog": {
+     "left": 6356,
+     "right": 6360,
+     "centre": 12720,
+     "outside": 0,
+     "water": 19591,
+     "text": 2804,
+     "preview": 4713,
+     "road": 14784,
+     "hood": 15133,
+     "texture": 9593
+    }
+   }
+  },
+  "linux64": {
+   "program": "f4ed8f91c4d46d187ea39707bc0f7cc08f9427eefc1a9c7e8194ea74325814c8",
+   "results": {
+    "steam": {
+     "left": 6357,
+     "right": 6358,
+     "centre": 12720,
+     "outside": 0,
+     "water": 19594,
+     "text": 2784,
+     "preview": 4550,
+     "road": 15196,
+     "hood": 15326,
+     "texture": 9654
+    },
+    "gog": {
+     "left": 6357,
+     "right": 6358,
+     "centre": 12720,
+     "outside": 0,
+     "water": 19594,
+     "text": 2804,
+     "preview": 4713,
+     "road": 15196,
+     "hood": 15326,
+     "texture": 9654
+    }
+   }
+  }
+ }
+}

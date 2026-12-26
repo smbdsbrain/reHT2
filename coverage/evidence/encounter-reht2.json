@@ -1,0 +1,826 @@
+{
+ "run": "encounter-20261225",
+ "programs": {
+  "win64": "3cdf7c6af86bd11584a1e5de07cf79d85fd54413ebef73ed235c89b1391d162c",
+  "win32": "c2e98f736edbc499decb1ed6702b5ee7ff83e1c29f818e909140cccd4af3905a",
+  "linux64": "34b9495cdd08ee622932220d9c39de285023931dfc44c55ee5a10b8e6e73ba2b"
+ },
+ "results": {
+  "steam": {
+   "encounter": {
+    "game": "31fbd1dbbe7706183f09a3688482791255db2bfb557c02675374b96796ce2ebd",
+    "ev": "811cd904268fa1d8534d0d6c4c5a25ad5b31a8424bd662c76131325215b7ce87",
+    "vd": "cdad7fc88b71ffaecdc17dfe411a4e96bbd563e26de32fa00bdaace62b06fe4f",
+    "tech": "5f66dbcb18ab0db444436fb84039c7ab2a73cd8de02aef04e7382a4b677868ff",
+    "physical": [
+     2653,
+     2658,
+     47929351,
+     964825076,
+     965730480,
+     6813,
+     6993,
+     750000000,
+     26
+    ],
+    "frames": [
+     {
+      "tick": 2657,
+      "owner": [
+       64,
+       0,
+       0,
+       301,
+       25,
+       14653,
+       285440625,
+       1000000000,
+       0
+      ],
+      "staff": [
+       72,
+       2537,
+       13889,
+       102,
+       11,
+       14652,
+       298828125,
+       1000000000,
+       625000
+      ],
+      "contact": null,
+      "cash": 1969092771426,
+      "credit": 9999380
+     },
+     {
+      "tick": 2658,
+      "owner": [
+       64,
+       -19,
+       -7035,
+       301,
+       25,
+       14653,
+       285440625,
+       964825076,
+       21031
+      ],
+      "staff": [
+       72,
+       2441,
+       7035,
+       102,
+       11,
+       14652,
+       298828125,
+       965730480,
+       729511
+      ],
+      "contact": {
+       "count": 1,
+       "lost": 0,
+       "active": 1,
+       "tick": 2658,
+       "drivers": [
+        1,
+        18
+       ],
+       "dv_mm_s": [
+        7035,
+        6854
+       ],
+       "impulse_mNs": 47929351,
+       "normal_ppm": [
+        -1000000,
+        0
+       ],
+       "point_mm": [
+        1230,
+        0
+       ],
+       "time_ppm": 667840
+      },
+      "cash": 1969092771409,
+      "credit": 9999277
+     },
+     {
+      "tick": 2658,
+      "owner": [
+       72,
+       2441,
+       7035,
+       102,
+       11,
+       14652,
+       298828125,
+       965730480,
+       729511
+      ],
+      "staff": [
+       64,
+       -19,
+       -7035,
+       301,
+       25,
+       14653,
+       285440625,
+       964825076,
+       21031
+      ],
+      "contact": {
+       "count": 1,
+       "lost": 0,
+       "active": 1,
+       "tick": 2658,
+       "drivers": [
+        1,
+        18
+       ],
+       "dv_mm_s": [
+        7035,
+        6854
+       ],
+       "impulse_mNs": 47929351,
+       "normal_ppm": [
+        -1000000,
+        0
+       ],
+       "point_mm": [
+        1230,
+        0
+       ],
+       "time_ppm": 667840
+      },
+      "cash": 1969092771409,
+      "credit": 9999277
+     },
+     {
+      "tick": 2660,
+      "owner": [
+       64,
+       -137,
+       -7046,
+       301,
+       25,
+       14653,
+       285440625,
+       964825076,
+       147817
+      ],
+      "staff": [
+       72,
+       2323,
+       7046,
+       102,
+       11,
+       14652,
+       298828125,
+       965730480,
+       856297
+      ],
+      "contact": {
+       "count": 1,
+       "lost": 0,
+       "active": 1,
+       "tick": 2658,
+       "drivers": [
+        1,
+        18
+       ],
+       "dv_mm_s": [
+        7035,
+        6854
+       ],
+       "impulse_mNs": 47929351,
+       "normal_ppm": [
+        -1000000,
+        0
+       ],
+       "point_mm": [
+        1230,
+        0
+       ],
+       "time_ppm": 667840
+      },
+      "cash": 1969092771389,
+      "credit": 9999151
+     }
+    ],
+    "pay": [
+     1969898441145,
+     1969898441145,
+     1970055176791
+    ],
+    "pins": [
+     [
+      0,
+      394464,
+      274924
+     ],
+     [
+      240,
+      392937,
+      274924
+     ],
+     [
+      480,
+      391410,
+      274924
+     ],
+     [
+      720,
+      389882,
+      274924
+     ],
+     [
+      960,
+      388355,
+      274924
+     ],
+     [
+      1200,
+      386828,
+      274924
+     ],
+     [
+      1440,
+      385300,
+      274924
+     ],
+     [
+      1680,
+      383886,
+      274924
+     ]
+    ],
+    "slots": {
+     "driver": "\u0418\u0432\u0430\u043d",
+     "options": [
+      2,
+      3,
+      100,
+      70,
+      50,
+      0
+     ],
+     "order": [
+      [
+       "\u0443\u0434\u0430\u0440",
+       4
+      ],
+      [
+       "\u0441\u043a\u043b\u0430\u0434",
+       1
+      ]
+     ],
+     "quick": [
+      0,
+      2,
+      3,
+      3,
+      0,
+      3
+     ],
+     "exits": [
+      "road",
+      "desktop",
+      "menu"
+     ],
+     "clock": [
+      2657,
+      2657,
+      2658,
+      2658
+     ],
+     "unchanged": true
+    },
+    "same": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  "gog": {
+   "encounter": {
+    "game": "4412a5f695dd016c9f92185b7d2d0be8ad3be787bfe2d77908f5b4d171eedd86",
+    "ev": "811cd904268fa1d8534d0d6c4c5a25ad5b31a8424bd662c76131325215b7ce87",
+    "vd": "cdad7fc88b71ffaecdc17dfe411a4e96bbd563e26de32fa00bdaace62b06fe4f",
+    "tech": "5f66dbcb18ab0db444436fb84039c7ab2a73cd8de02aef04e7382a4b677868ff",
+    "physical": [
+     2653,
+     2658,
+     47929351,
+     964825076,
+     965730480,
+     6813,
+     6993,
+     750000000,
+     26
+    ],
+    "frames": [
+     {
+      "tick": 2657,
+      "owner": [
+       64,
+       0,
+       0,
+       301,
+       25,
+       14653,
+       285440625,
+       1000000000,
+       0
+      ],
+      "staff": [
+       72,
+       2537,
+       13889,
+       102,
+       11,
+       14652,
+       298828125,
+       1000000000,
+       625000
+      ],
+      "contact": null,
+      "cash": 1969092771426,
+      "credit": 9999380
+     },
+     {
+      "tick": 2658,
+      "owner": [
+       64,
+       -19,
+       -7035,
+       301,
+       25,
+       14653,
+       285440625,
+       964825076,
+       21031
+      ],
+      "staff": [
+       72,
+       2441,
+       7035,
+       102,
+       11,
+       14652,
+       298828125,
+       965730480,
+       729511
+      ],
+      "contact": {
+       "count": 1,
+       "lost": 0,
+       "active": 1,
+       "tick": 2658,
+       "drivers": [
+        1,
+        18
+       ],
+       "dv_mm_s": [
+        7035,
+        6854
+       ],
+       "impulse_mNs": 47929351,
+       "normal_ppm": [
+        -1000000,
+        0
+       ],
+       "point_mm": [
+        1230,
+        0
+       ],
+       "time_ppm": 667840
+      },
+      "cash": 1969092771409,
+      "credit": 9999277
+     },
+     {
+      "tick": 2658,
+      "owner": [
+       72,
+       2441,
+       7035,
+       102,
+       11,
+       14652,
+       298828125,
+       965730480,
+       729511
+      ],
+      "staff": [
+       64,
+       -19,
+       -7035,
+       301,
+       25,
+       14653,
+       285440625,
+       964825076,
+       21031
+      ],
+      "contact": {
+       "count": 1,
+       "lost": 0,
+       "active": 1,
+       "tick": 2658,
+       "drivers": [
+        1,
+        18
+       ],
+       "dv_mm_s": [
+        7035,
+        6854
+       ],
+       "impulse_mNs": 47929351,
+       "normal_ppm": [
+        -1000000,
+        0
+       ],
+       "point_mm": [
+        1230,
+        0
+       ],
+       "time_ppm": 667840
+      },
+      "cash": 1969092771409,
+      "credit": 9999277
+     },
+     {
+      "tick": 2660,
+      "owner": [
+       64,
+       -137,
+       -7046,
+       301,
+       25,
+       14653,
+       285440625,
+       964825076,
+       147817
+      ],
+      "staff": [
+       72,
+       2323,
+       7046,
+       102,
+       11,
+       14652,
+       298828125,
+       965730480,
+       856297
+      ],
+      "contact": {
+       "count": 1,
+       "lost": 0,
+       "active": 1,
+       "tick": 2658,
+       "drivers": [
+        1,
+        18
+       ],
+       "dv_mm_s": [
+        7035,
+        6854
+       ],
+       "impulse_mNs": 47929351,
+       "normal_ppm": [
+        -1000000,
+        0
+       ],
+       "point_mm": [
+        1230,
+        0
+       ],
+       "time_ppm": 667840
+      },
+      "cash": 1969092771389,
+      "credit": 9999151
+     }
+    ],
+    "pay": [
+     1969898441145,
+     1969898441145,
+     1970055176791
+    ],
+    "pins": [
+     [
+      0,
+      394464,
+      274924
+     ],
+     [
+      240,
+      392937,
+      274924
+     ],
+     [
+      480,
+      391410,
+      274924
+     ],
+     [
+      720,
+      389882,
+      274924
+     ],
+     [
+      960,
+      388355,
+      274924
+     ],
+     [
+      1200,
+      386828,
+      274924
+     ],
+     [
+      1440,
+      385300,
+      274924
+     ],
+     [
+      1680,
+      383886,
+      274924
+     ]
+    ],
+    "slots": {
+     "driver": "\u0418\u0432\u0430\u043d",
+     "options": [
+      2,
+      3,
+      100,
+      70,
+      50,
+      0
+     ],
+     "order": [
+      [
+       "\u0443\u0434\u0430\u0440",
+       4
+      ],
+      [
+       "\u0441\u043a\u043b\u0430\u0434",
+       1
+      ]
+     ],
+     "quick": [
+      0,
+      2,
+      3,
+      3,
+      0,
+      3
+     ],
+     "exits": [
+      "road",
+      "desktop",
+      "menu"
+     ],
+     "clock": [
+      2657,
+      2657,
+      2658,
+      2658
+     ],
+     "unchanged": true
+    },
+    "same": [
+     true,
+     true,
+     true
+    ]
+   }
+  }
+ },
+ "atomic": 216,
+ "encounter": "aefb0eafccdb5e1ae2ae34db4f4bba877b915ec62f2f32e11c22cfbda023858b",
+ "cases": [
+  "pair_zero",
+  "pair_order",
+  "pair_duplicate",
+  "pair_owner",
+  "pair_index",
+  "pair_mass",
+  "pair_invalid",
+  "pair_speed",
+  "pair_many",
+  "pair_empty",
+  "pair_one",
+  "pair_open",
+  "pair_stop",
+  "pair_sedan",
+  "pair_sweep",
+  "pair_follow",
+  "pair_bridge",
+  "pair_under",
+  "pair_all",
+  "pair_time",
+  "pair_tie",
+  "pair_peak",
+  "pair_remove",
+  "pair_tick",
+  "pair_impulse",
+  "pair_position",
+  "pair_contact",
+  "pair_energy",
+  "pair_momentum",
+  "pair_stick",
+  "pair_exchange",
+  "pair_third",
+  "pair_release",
+  "pair_again",
+  "pair_turn",
+  "pair_rest",
+  "pair_push",
+  "cab_gate",
+  "cab_cut",
+  "cab_after",
+  "cab_gate_save",
+  "cab_rival",
+  "cab_foreign",
+  "cab_bill",
+  "cab_pass",
+  "cab_over",
+  "cab_glance",
+  "cab_pre",
+  "cab_specs",
+  "cab_slot",
+  "cab_resist",
+  "cab_pair",
+  "cab_fraction",
+  "cab_two",
+  "cab_delta",
+  "cab_weight",
+  "cab_stop",
+  "cab_length",
+  "cab_gap",
+  "cab_odometer",
+  "cab_wages",
+  "cab_human",
+  "cab_staff",
+  "cab_price",
+  "cab_segment",
+  "cab_later",
+  "cab_once",
+  "cab_swap",
+  "cab_history",
+  "cab_tools",
+  "cab_return",
+  "cab_resume",
+  "loss_two",
+  "loss_save",
+  "loss_again",
+  "loss_player",
+  "loss_amount",
+  "loss_staff",
+  "loss_time",
+  "loss_charge",
+  "save_old",
+  "save_live",
+  "save_again",
+  "save_swap",
+  "save_out",
+  "save_empty",
+  "save_many",
+  "save_loss",
+  "save_future",
+  "save_zero",
+  "save_owner",
+  "save_actor",
+  "save_time",
+  "save_normal",
+  "save_inf",
+  "save_impulse",
+  "save_point",
+  "save_force",
+  "save_other",
+  "save_size",
+  "save_missing",
+  "save_order",
+  "save_foreign",
+  "save_unit",
+  "save_version",
+  "end_long",
+  "end_miles",
+  "end_restore",
+  "end_carry",
+  "end_ready",
+  "end_grid",
+  "end_relay",
+  "live_first",
+  "bind_busy",
+  "bind_pair",
+  "bind_same",
+  "bind_bad",
+  "end_wins",
+  "bind_cash",
+  "bind_wins",
+  "bind_past",
+  "bind_specs",
+  "bind_goods",
+  "bind_future",
+  "end_next",
+  "bind_early",
+  "bind_idle",
+  "bind_wrong",
+  "live_shared",
+  "live_load",
+  "live_dual",
+  "live_pair",
+  "live_force",
+  "live_cargo",
+  "live_hud",
+  "live_cash",
+  "live_private",
+  "live_common",
+  "end_wrong",
+  "end_classic",
+  "end_stale",
+  "end_changed",
+  "end_end",
+  "end_pre",
+  "end_clock",
+  "end_once",
+  "end_cash",
+  "end_account",
+  "end_earned",
+  "end_credit",
+  "book_checksum",
+  "book_null",
+  "book_limit",
+  "book_tail",
+  "book_short",
+  "book_tag",
+  "book_version",
+  "book_current",
+  "book_active",
+  "book_count",
+  "book_name",
+  "book_logo",
+  "book_sound",
+  "book_slots",
+  "book_quick",
+  "book_future",
+  "book_empty",
+  "book_size",
+  "book_payload",
+  "book_rhtc",
+  "book_duplicate",
+  "book_sequence",
+  "book_order",
+  "user_empty",
+  "user_anonymous",
+  "user_missing",
+  "user_blank",
+  "user_control",
+  "user_utf8",
+  "user_surrogate",
+  "user_overlong",
+  "user_partial",
+  "user_chars",
+  "user_limit",
+  "user_duplicate",
+  "user_active",
+  "user_cancel",
+  "user_protect",
+  "user_level",
+  "user_icon",
+  "user_key",
+  "slot_missing",
+  "slot_empty",
+  "slot_capacity",
+  "slot_label",
+  "user_settings",
+  "user_isolate",
+  "user_split",
+  "user_remove",
+  "user_other",
+  "slot_sorted",
+  "slot_duplicate",
+  "slot_replace",
+  "slot_fast",
+  "slot_restore",
+  "exit_empty",
+  "exit_desktop",
+  "exit_twice",
+  "exit_lock",
+  "exit_cancel",
+  "exit_no",
+  "exit_slots",
+  "exit_back",
+  "exit_exists",
+  "exit_save",
+  "exit_once"
+ ],
+ "fleet_programs": {
+  "win64": "11eaf4dafb3375b9ceb2df93540adb915feb0492204bf88a1d408c0422c8effa",
+  "win32": "36eb9245d8d52c5714f6f3cbbcf0f99f62cfab34bc7875cab47d7f8fa564450a",
+  "linux64": "05a4d8f336b1ed2728f5dd45a6a87224d8936f27077f844d5d2f368f559e03a2"
+ },
+ "signature": "3d1190b04e1615d71fb86b51172671044c5c496486357584f7be31e7cb140dce"
+}

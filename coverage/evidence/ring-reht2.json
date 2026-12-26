@@ -1,0 +1,302 @@
+{
+ "run": "ring-20261225",
+ "programs": {
+  "win64": "0d081599f8495f3a4f72afa524072fdb676c16f0c91527834ca4f4187fefb502",
+  "win32": "19c463346080122e643815a57843fa5ffea57b4d631d828bd585aca673e61b62",
+  "linux64": "1539b8fd593ff07f4029fa4ea287e5965cf45df394a7452cac9f26b8a2c4437a"
+ },
+ "results": {
+  "steam": {
+   "ring": {
+    "files": {
+     "dr.b3d": "bf646e1f241b3f2e34f6ae201b0618cc45b0aaf96a5ababcb62afe98feb2a51a",
+     "dr.way": "6a982f7f706bc949dd64d68dc6a1aad8be506407c5f25ac1f6e16f481ae455de"
+    },
+    "chords": 4068782,
+    "faces": 6082,
+    "directions": [
+     {
+      "queries": 130,
+      "length": 4068786,
+      "atlas": "ddeb0570cfb040d2fdfcb1fc22ada7c6e7b5d9492d91e408d66946e28579253d",
+      "gates": [
+       165017,
+       1846589,
+       2850372,
+       3734026,
+       15000
+      ]
+     },
+     {
+      "queries": 130,
+      "length": 4068786,
+      "atlas": "fb45e63bfa2e8911cb1c4c5211737bcd039647a60d0c2e6cad414b86f064810c",
+      "gates": [
+       165017,
+       1796040,
+       2679695,
+       3660477,
+       15000
+      ]
+     }
+    ],
+    "source": {
+     "binary": "31fbd1dbbe7706183f09a3688482791255db2bfb557c02675374b96796ce2ebd",
+     "offsets": [
+      94141,
+      163168,
+      1304231,
+      1507739
+     ]
+    },
+    "roster": "fd7cdd76084fece6f447447c481c5a384d34384b085bf3b12ba3612432634825",
+    "prefix": {
+     "tick": 2000,
+     "save": "8f2d6abb03ddad30419c38371b50300e25fb260ce0851d705ccd94b19df65ccb",
+     "commands": 252,
+     "continued": "407dd9e57bb96f5e93c418be8e5c8780d907b6b89ac6e69451ff98ff198da2d8",
+     "quit": 2121
+    },
+    "closing": [
+     105950,
+     154,
+     "f7bf90d2d99d1ca9d82df99f6d16fce47b17c79686c6b6ef498ae67c43f4a7ea"
+    ],
+    "drives": [
+     {
+      "direction": 1,
+      "splits": [
+       35007,
+       70346,
+       105683
+      ],
+      "finish": [
+       105683,
+       0
+      ],
+      "place": 1,
+      "company": [
+       106104,
+       27000000000,
+       1,
+       1
+      ],
+      "condition": [
+       515807794,
+       603247893,
+       723046740,
+       0,
+       11902563
+      ],
+      "events": "e1c75df49626f18a33d54ccdf87be8aaab8c6bdd7a883e9bba0f21243e577e53"
+     },
+     {
+      "direction": 2,
+      "splits": [
+       35235,
+       70842,
+       106422
+      ],
+      "finish": [
+       106422,
+       106414
+      ],
+      "place": 2,
+      "company": [
+       212947,
+       27000000000,
+       0,
+       0
+      ],
+      "condition": [
+       12773819,
+       202383927,
+       510158594,
+       0,
+       23928482
+      ],
+      "events": "26b6490e343fcb52dc7d7838fcc33bcc39bdd4019da6aa546e68663bc99b5309"
+     },
+     {
+      "direction": 1,
+      "splits": [
+       36005,
+       71698,
+       107396
+      ],
+      "finish": [
+       107396,
+       106998,
+       106867,
+       105541
+      ],
+      "place": 4,
+      "company": null,
+      "condition": [
+       504313462,
+       597640114,
+       715996167,
+       0,
+       12070797
+      ],
+      "events": "6700d19f58f9a584502142a49029ed17257102e0924e90e6ec70e78f3068b5a2"
+     }
+    ],
+    "saves": [
+     "f44d4d18ddc524ad7c334f93c83ef292fff5a8030f7a67be1dd414961ce529ad",
+     "7c9198f5bdd00cd2f4f8a8d404f2fe8b27a2d4c1332baa749e4fab407136b4bc"
+    ]
+   }
+  },
+  "gog": {
+   "ring": {
+    "files": {
+     "dr.b3d": "bf646e1f241b3f2e34f6ae201b0618cc45b0aaf96a5ababcb62afe98feb2a51a",
+     "dr.way": "6a982f7f706bc949dd64d68dc6a1aad8be506407c5f25ac1f6e16f481ae455de"
+    },
+    "chords": 4068782,
+    "faces": 6082,
+    "directions": [
+     {
+      "queries": 130,
+      "length": 4068786,
+      "atlas": "ddeb0570cfb040d2fdfcb1fc22ada7c6e7b5d9492d91e408d66946e28579253d",
+      "gates": [
+       165017,
+       1846589,
+       2850372,
+       3734026,
+       15000
+      ]
+     },
+     {
+      "queries": 130,
+      "length": 4068786,
+      "atlas": "fb45e63bfa2e8911cb1c4c5211737bcd039647a60d0c2e6cad414b86f064810c",
+      "gates": [
+       165017,
+       1796040,
+       2679695,
+       3660477,
+       15000
+      ]
+     }
+    ],
+    "source": {
+     "binary": "4412a5f695dd016c9f92185b7d2d0be8ad3be787bfe2d77908f5b4d171eedd86",
+     "offsets": [
+      93885,
+      163392,
+      1301975,
+      1505387
+     ]
+    },
+    "roster": "fd7cdd76084fece6f447447c481c5a384d34384b085bf3b12ba3612432634825",
+    "prefix": {
+     "tick": 2000,
+     "save": "20e7ac9182a76d1018d5010d183519c3d6c9d47f95d8caee6f95dc362a8067a2",
+     "commands": 252,
+     "continued": "407dd9e57bb96f5e93c418be8e5c8780d907b6b89ac6e69451ff98ff198da2d8",
+     "quit": 2121
+    },
+    "closing": [
+     105950,
+     154,
+     "6ff2223423e3e564a55a56d98b2127dfd1cfb47a6409b920e210edea1aca54ab"
+    ],
+    "drives": [
+     {
+      "direction": 1,
+      "splits": [
+       35007,
+       70346,
+       105683
+      ],
+      "finish": [
+       105683,
+       0
+      ],
+      "place": 1,
+      "company": [
+       106104,
+       27000000000,
+       1,
+       1
+      ],
+      "condition": [
+       515807794,
+       603247893,
+       723046740,
+       0,
+       11902563
+      ],
+      "events": "e1c75df49626f18a33d54ccdf87be8aaab8c6bdd7a883e9bba0f21243e577e53"
+     },
+     {
+      "direction": 2,
+      "splits": [
+       35235,
+       70842,
+       106422
+      ],
+      "finish": [
+       106422,
+       106414
+      ],
+      "place": 2,
+      "company": [
+       212947,
+       27000000000,
+       0,
+       0
+      ],
+      "condition": [
+       12773819,
+       202383927,
+       510158594,
+       0,
+       23928482
+      ],
+      "events": "26b6490e343fcb52dc7d7838fcc33bcc39bdd4019da6aa546e68663bc99b5309"
+     },
+     {
+      "direction": 1,
+      "splits": [
+       36005,
+       71698,
+       107396
+      ],
+      "finish": [
+       107396,
+       106998,
+       106867,
+       105541
+      ],
+      "place": 4,
+      "company": null,
+      "condition": [
+       504313462,
+       597640114,
+       715996167,
+       0,
+       12070797
+      ],
+      "events": "6700d19f58f9a584502142a49029ed17257102e0924e90e6ec70e78f3068b5a2"
+     }
+    ],
+    "saves": [
+     "96995b2704f9ed266c64b2d001021293188faeb28bf06489427dce0e956a03bf",
+     "9fe7ace5945d32546ad3d3a930c8e07238656d39c6f68257907379b9560856fd"
+    ]
+   }
+  }
+ },
+ "atomic": 102,
+ "ring": {
+  "Ms.txt": "9e48eafabecf556b3f7ef7fbec4d0bce5ad9120a00f976966d1c4164d2a5ea23",
+  "evehicles.txt": "811cd904268fa1d8534d0d6c4c5a25ad5b31a8424bd662c76131325215b7ce87",
+  "merchandise.txt": "aefb0eafccdb5e1ae2ae34db4f4bba877b915ec62f2f32e11c22cfbda023858b",
+  "vd.txt": "cdad7fc88b71ffaecdc17dfe411a4e96bbd563e26de32fa00bdaace62b06fe4f"
+ },
+ "signature": "21c6e2391409b5c43147e7049912992f6a84e1aa65dbf59b8852ed51a101d06c"
+}

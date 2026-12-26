@@ -1,0 +1,200 @@
+{
+ "programs": {
+  "win64": "d899e317af336e8aa053bf1aed44bb4551fefcab8ff0135bd67daf5fe99a1616",
+  "win32": "8d067874b0ac5bd03af45556ca8a5be7e67a7b16b5ae1c1fa4dea08d3f0188c9",
+  "linux64": "7aa3ea1e4b28d655e79f26c0c262ffa34ac153def7a7323b3732f2a5dccab7ab"
+ },
+ "goods": "aefb0eafccdb5e1ae2ae34db4f4bba877b915ec62f2f32e11c22cfbda023858b",
+ "results": {
+  "gog": {
+   "paid": {
+    "offer": {
+     "helper": 129,
+     "request": "help",
+     "price_micro": 618295138,
+     "fuel_ul": 59147569
+    },
+    "distance_mm": 53970,
+    "before": {
+     "fuel_ppm": 68049,
+     "litres_ml": 17352,
+     "capacity_ml": 255000,
+     "level": 2,
+     "blink": true,
+     "warning": false,
+     "tyres_ppm": 853776,
+     "brakes_ppm": 892579,
+     "odometer_mm": 4386717
+    },
+    "after": {
+     "fuel_ppm": 300000,
+     "litres_ml": 76500,
+     "capacity_ml": 255000,
+     "level": 4,
+     "blink": false,
+     "warning": false,
+     "tyres_ppm": 1000000,
+     "brakes_ppm": 1000000,
+     "odometer_mm": 4387634
+    },
+    "after_micro": 39381704862,
+    "speed_at_stop": 0,
+    "calls": [
+     {
+      "tick": 39012,
+      "before_ppm": 68041,
+      "after_ppm": 300000,
+      "price_micro": 618295138,
+      "paid_micro": 618295138,
+      "placed": true,
+      "helper": 129
+     },
+     {
+      "tick": 83708,
+      "before_ppm": 0,
+      "after_ppm": 300000,
+      "price_micro": 1153000009,
+      "paid_micro": 1153000009,
+      "placed": true
+     },
+     {
+      "tick": 117827,
+      "before_ppm": 0,
+      "after_ppm": 300000,
+      "price_micro": 1153000009,
+      "paid_micro": 1153000009,
+      "placed": true
+     }
+    ],
+    "tick": 140736,
+    "capacity_ul": 255000015,
+    "opening_micro": 40000000000,
+    "service_micro": 2924295156,
+    "balance_micro": 43666245740,
+    "receipt_micro": 6590540896,
+    "transcript": "41a3dbc223792ea81465a86569a71d173b7ab91af4d7a8e7fd14fefb6c481918",
+    "template": "e814db4140ba1da27bd2f69bf0e8e3583dc936f260349a6006703485abde476d",
+    "commands": "e993d9500a8cb7e80ffee2672bd7f8c054a0273a05b798910d30d1e7bfabe3aa"
+   },
+   "unpaid": {
+    "balance_micro": 43131540869,
+    "tick": 141298,
+    "tests": {
+     "back": [
+      39012,
+      "ok",
+      "unavailable",
+      "57cd99f25122ddafa0f6af6a7fcef1ca54fa1397b73924d234f9070f91a3fdc8"
+     ],
+     "lost": [
+      48084,
+      "lost",
+      "empty",
+      "b907ec193766923d0b20c5a317a01c1cae785b1d7fd78ac7ecb193bd63e8a67d"
+     ],
+     "off": [
+      39012,
+      "ok",
+      "unavailable",
+      "801216aac6c46e1fc24f6ed4a3b883fa54d0ebad6c09214420e65299905f5703"
+     ]
+    }
+   }
+  },
+  "steam": {
+   "paid": {
+    "offer": {
+     "helper": 129,
+     "request": "help",
+     "price_micro": 618295138,
+     "fuel_ul": 59147569
+    },
+    "distance_mm": 53970,
+    "before": {
+     "fuel_ppm": 68049,
+     "litres_ml": 17352,
+     "capacity_ml": 255000,
+     "level": 2,
+     "blink": true,
+     "warning": false,
+     "tyres_ppm": 853776,
+     "brakes_ppm": 892579,
+     "odometer_mm": 4386717
+    },
+    "after": {
+     "fuel_ppm": 300000,
+     "litres_ml": 76500,
+     "capacity_ml": 255000,
+     "level": 4,
+     "blink": false,
+     "warning": false,
+     "tyres_ppm": 1000000,
+     "brakes_ppm": 1000000,
+     "odometer_mm": 4387634
+    },
+    "after_micro": 39381704862,
+    "speed_at_stop": 0,
+    "calls": [
+     {
+      "tick": 39012,
+      "before_ppm": 68041,
+      "after_ppm": 300000,
+      "price_micro": 618295138,
+      "paid_micro": 618295138,
+      "placed": true,
+      "helper": 129
+     },
+     {
+      "tick": 83708,
+      "before_ppm": 0,
+      "after_ppm": 300000,
+      "price_micro": 1153000009,
+      "paid_micro": 1153000009,
+      "placed": true
+     },
+     {
+      "tick": 117827,
+      "before_ppm": 0,
+      "after_ppm": 300000,
+      "price_micro": 1153000009,
+      "paid_micro": 1153000009,
+      "placed": true
+     }
+    ],
+    "tick": 140736,
+    "capacity_ul": 255000015,
+    "opening_micro": 40000000000,
+    "service_micro": 2924295156,
+    "balance_micro": 43666245740,
+    "receipt_micro": 6590540896,
+    "transcript": "41a3dbc223792ea81465a86569a71d173b7ab91af4d7a8e7fd14fefb6c481918",
+    "template": "e814db4140ba1da27bd2f69bf0e8e3583dc936f260349a6006703485abde476d",
+    "commands": "e993d9500a8cb7e80ffee2672bd7f8c054a0273a05b798910d30d1e7bfabe3aa"
+   },
+   "unpaid": {
+    "balance_micro": 43131540869,
+    "tick": 141298,
+    "tests": {
+     "back": [
+      39012,
+      "ok",
+      "unavailable",
+      "57cd99f25122ddafa0f6af6a7fcef1ca54fa1397b73924d234f9070f91a3fdc8"
+     ],
+     "lost": [
+      48084,
+      "lost",
+      "empty",
+      "b907ec193766923d0b20c5a317a01c1cae785b1d7fd78ac7ecb193bd63e8a67d"
+     ],
+     "off": [
+      39012,
+      "ok",
+      "unavailable",
+      "801216aac6c46e1fc24f6ed4a3b883fa54d0ebad6c09214420e65299905f5703"
+     ]
+    }
+   }
+  }
+ }
+}

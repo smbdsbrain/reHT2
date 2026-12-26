@@ -1,0 +1,126 @@
+{
+  "gog": {
+    "snapshot": "7faace40190d08eaaaf1b04bc25670362ee53d265cbfc446901b422c58466469",
+    "trials": [
+      {
+        "group": "rolling",
+        "seconds": 1.0,
+        "repeat": 0,
+        "speed_mm_s": 1808,
+        "ticks": 360,
+        "brake_m": 0.794988,
+        "sha256": "e15b426813754d9bc0848e235a7fa2c91e71be88b996fb964026555098d95173"
+      },
+      {
+        "group": "rolling",
+        "seconds": 1.3,
+        "repeat": 0,
+        "speed_mm_s": 2259,
+        "ticks": 360,
+        "brake_m": 0.952254,
+        "sha256": "75f7b5d06cce21f62586bd248334f90925984ec7c99bfc1c74a6ef24e33ec13a"
+      },
+      {
+        "group": "rolling",
+        "seconds": 1.5,
+        "repeat": 0,
+        "speed_mm_s": 3707,
+        "ticks": 360,
+        "brake_m": 1.701942,
+        "sha256": "52dcd1727f96fc4ab8e3800d85a4b6e57e26b7ffd0a4f91c51b4932ff49afec1"
+      },
+      {
+        "group": "rolling",
+        "seconds": 1.7,
+        "repeat": 0,
+        "speed_mm_s": 4532,
+        "ticks": 360,
+        "brake_m": 2.944052,
+        "sha256": "f962aa55084f26f17432e13e7d5f8b919254902085267dec144c0cf3bf28a744"
+      },
+      {
+        "group": "rolling",
+        "seconds": 1.95,
+        "repeat": 0,
+        "speed_mm_s": 5319,
+        "ticks": 360,
+        "brake_m": 3.776666,
+        "sha256": "5eb161bf16b40e200b7b6d7285cf5397a1ac4600d97cebb2dd5569c43195c44b"
+      }
+    ],
+    "result": {
+      "predicted": [
+        0.72563,
+        1.005088,
+        2.160271,
+        2.99431,
+        3.908883
+      ],
+      "count": 5,
+      "brake_mae": 0.152599,
+      "max_brake": 0.458329
+    }
+  },
+  "steam": {
+    "snapshot": "ca943b6d9761310b89c6bc385c33a5736e287bf480e0d883892f35911fe71e76",
+    "trials": [
+      {
+        "group": "rolling",
+        "seconds": 1.0,
+        "repeat": 0,
+        "speed_mm_s": 1894,
+        "ticks": 360,
+        "brake_m": 0.855673,
+        "sha256": "5cfea128128afc461586f1b4359440dbe273f09db2d2ca5debe298268601e50c"
+      },
+      {
+        "group": "rolling",
+        "seconds": 1.3,
+        "repeat": 0,
+        "speed_mm_s": 2120,
+        "ticks": 360,
+        "brake_m": 0.921156,
+        "sha256": "f01e91b86f34caf7817470d10b5a0ad20383c9380591cdb6ff0176d8ea17dafc"
+      },
+      {
+        "group": "rolling",
+        "seconds": 1.5,
+        "repeat": 0,
+        "speed_mm_s": 2613,
+        "ticks": 360,
+        "brake_m": 1.191195,
+        "sha256": "b0a9372fc6ab3d9fbfbe5f19bc208ffb0798f6dd2b5dc076ed7f0b510db7d656"
+      },
+      {
+        "group": "rolling",
+        "seconds": 1.7,
+        "repeat": 0,
+        "speed_mm_s": 4623,
+        "ticks": 360,
+        "brake_m": 3.033837,
+        "sha256": "5a975c863a795d7042ee07aa7f48c269081d6ea2e7877b6723f042ac0eba2fb6"
+      },
+      {
+        "group": "rolling",
+        "seconds": 1.95,
+        "repeat": 0,
+        "speed_mm_s": 5142,
+        "ticks": 360,
+        "brake_m": 3.500574,
+        "sha256": "8a55996be5f5d2c544b62c4092c26751dfb859f78af347635680efbf5d723796"
+      }
+    ],
+    "result": {
+      "predicted": [
+        0.775974,
+        0.91489,
+        1.251175,
+        3.094123,
+        3.693069
+      ],
+      "count": 5,
+      "brake_mae": 0.079745,
+      "max_brake": 0.192495
+    }
+  }
+}

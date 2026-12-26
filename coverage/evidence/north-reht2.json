@@ -1,0 +1,458 @@
+{
+ "programs": {
+  "win64": "d899e317af336e8aa053bf1aed44bb4551fefcab8ff0135bd67daf5fe99a1616",
+  "win32": "8d067874b0ac5bd03af45556ca8a5be7e67a7b16b5ae1c1fa4dea08d3f0188c9",
+  "linux64": "7aa3ea1e4b28d655e79f26c0c262ffa34ac153def7a7323b3732f2a5dccab7ab"
+ },
+ "reference": "5e5234fe3a37487be6c06d512374557fcff8a40c8a54640627b9ea11c3212822",
+ "results": {
+  "gog": {
+   "wave14route": {
+    "samples": [
+     {
+      "vehicle": 72,
+      "points": [
+       [
+        77302,
+        497868,
+        899975
+       ],
+       [
+        77303,
+        497922,
+        900080
+       ]
+      ],
+      "south": []
+     },
+     {
+      "vehicle": 86,
+      "points": [
+       [
+        76927,
+        497852,
+        899945
+       ],
+       [
+        76928,
+        497907,
+        900052
+       ]
+      ],
+      "south": []
+     },
+     {
+      "vehicle": 94,
+      "points": [
+       [
+        77088,
+        497850,
+        899940
+       ],
+       [
+        77089,
+        497899,
+        900037
+       ]
+      ],
+      "south": []
+     },
+     {
+      "vehicle": 78,
+      "points": [
+       [
+        82955,
+        497830,
+        899901
+       ],
+       [
+        82956,
+        497885,
+        900008
+       ]
+      ],
+      "south": []
+     },
+     {
+      "vehicle": 88,
+      "points": [
+       [
+        88666,
+        497724,
+        899978
+       ],
+       [
+        88667,
+        497766,
+        900060
+       ]
+      ],
+      "south": []
+     }
+    ],
+    "verdict": [
+     {
+      "vehicle": 72,
+      "result": "inside",
+      "gap_ticks": 0
+     },
+     {
+      "vehicle": 86,
+      "result": "inside",
+      "gap_ticks": 0
+     },
+     {
+      "vehicle": 94,
+      "result": "inside",
+      "gap_ticks": 0
+     },
+     {
+      "vehicle": 78,
+      "result": "inside",
+      "gap_ticks": 0
+     },
+     {
+      "vehicle": 88,
+      "result": "inside",
+      "gap_ticks": 0
+     }
+    ]
+   },
+   "ai02": {
+    "samples": [
+     {
+      "vehicle": 72,
+      "points": [
+       [
+        77302,
+        497867,
+        899974
+       ],
+       [
+        77303,
+        497922,
+        900080
+       ]
+      ],
+      "south": []
+     },
+     {
+      "vehicle": 86,
+      "points": [
+       [
+        76927,
+        497852,
+        899945
+       ],
+       [
+        76928,
+        497907,
+        900051
+       ]
+      ],
+      "south": []
+     },
+     {
+      "vehicle": 94,
+      "points": [
+       [
+        77088,
+        497850,
+        899940
+       ],
+       [
+        77089,
+        497899,
+        900037
+       ]
+      ],
+      "south": []
+     },
+     {
+      "vehicle": 70,
+      "points": [
+       [
+        83121,
+        497833,
+        899906
+       ],
+       [
+        83122,
+        497887,
+        900012
+       ]
+      ],
+      "south": []
+     },
+     {
+      "vehicle": 68,
+      "points": [
+       [
+        88668,
+        497725,
+        899982
+       ],
+       [
+        88669,
+        497766,
+        900063
+       ]
+      ],
+      "south": []
+     }
+    ],
+    "verdict": [
+     {
+      "vehicle": 72,
+      "result": "inside",
+      "gap_ticks": 0
+     },
+     {
+      "vehicle": 86,
+      "result": "inside",
+      "gap_ticks": 0
+     },
+     {
+      "vehicle": 94,
+      "result": "inside",
+      "gap_ticks": 0
+     },
+     {
+      "vehicle": 70,
+      "result": "late",
+      "gap_ticks": 5365
+     },
+     {
+      "vehicle": 68,
+      "result": "late",
+      "gap_ticks": 1573
+     }
+    ]
+   }
+  },
+  "steam": {
+   "wave14route": {
+    "samples": [
+     {
+      "vehicle": 72,
+      "points": [
+       [
+        77302,
+        497867,
+        899974
+       ],
+       [
+        77303,
+        497922,
+        900080
+       ]
+      ],
+      "south": []
+     },
+     {
+      "vehicle": 86,
+      "points": [
+       [
+        76927,
+        497852,
+        899945
+       ],
+       [
+        76928,
+        497907,
+        900051
+       ]
+      ],
+      "south": []
+     },
+     {
+      "vehicle": 94,
+      "points": [
+       [
+        77088,
+        497850,
+        899940
+       ],
+       [
+        77089,
+        497899,
+        900037
+       ]
+      ],
+      "south": []
+     },
+     {
+      "vehicle": 80,
+      "points": [
+       [
+        84767,
+        497834,
+        899909
+       ],
+       [
+        84768,
+        497890,
+        900018
+       ]
+      ],
+      "south": []
+     },
+     {
+      "vehicle": 88,
+      "points": [
+       [
+        88666,
+        497725,
+        899978
+       ],
+       [
+        88667,
+        497766,
+        900059
+       ]
+      ],
+      "south": []
+     }
+    ],
+    "verdict": [
+     {
+      "vehicle": 72,
+      "result": "inside",
+      "gap_ticks": 0
+     },
+     {
+      "vehicle": 86,
+      "result": "inside",
+      "gap_ticks": 0
+     },
+     {
+      "vehicle": 94,
+      "result": "inside",
+      "gap_ticks": 0
+     },
+     {
+      "vehicle": 80,
+      "result": "early",
+      "gap_ticks": -13915
+     },
+     {
+      "vehicle": 88,
+      "result": "late",
+      "gap_ticks": 1927
+     }
+    ]
+   },
+   "ai02": {
+    "samples": [
+     {
+      "vehicle": 72,
+      "points": [
+       [
+        77302,
+        497867,
+        899974
+       ],
+       [
+        77303,
+        497922,
+        900080
+       ]
+      ],
+      "south": []
+     },
+     {
+      "vehicle": 86,
+      "points": [
+       [
+        76927,
+        497852,
+        899945
+       ],
+       [
+        76928,
+        497907,
+        900051
+       ]
+      ],
+      "south": []
+     },
+     {
+      "vehicle": 94,
+      "points": [
+       [
+        77088,
+        497850,
+        899940
+       ],
+       [
+        77089,
+        497899,
+        900037
+       ]
+      ],
+      "south": []
+     },
+     {
+      "vehicle": 80,
+      "points": [
+       [
+        84795,
+        497866,
+        899972
+       ],
+       [
+        84796,
+        497922,
+        900081
+       ]
+      ],
+      "south": []
+     },
+     {
+      "vehicle": 92,
+      "points": [
+       [
+        79980,
+        497854,
+        899948
+       ],
+       [
+        79981,
+        497911,
+        900059
+       ]
+      ],
+      "south": []
+     }
+    ],
+    "verdict": [
+     {
+      "vehicle": 72,
+      "result": "late",
+      "gap_ticks": 532
+     },
+     {
+      "vehicle": 86,
+      "result": "late",
+      "gap_ticks": 157
+     },
+     {
+      "vehicle": 94,
+      "result": "late",
+      "gap_ticks": 318
+     },
+     {
+      "vehicle": 80,
+      "result": "early",
+      "gap_ticks": -7653
+     },
+     {
+      "vehicle": 92,
+      "result": "inside",
+      "gap_ticks": 0
+     }
+    ]
+   }
+  }
+ }
+}

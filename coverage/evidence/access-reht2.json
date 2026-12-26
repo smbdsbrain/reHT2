@@ -1,0 +1,2089 @@
+{
+ "run": "access-20261226",
+ "programs": {
+  "win64": "f79d5d112834c64d4ff594fb8eeaf0316c510bb3feeced1b0b1dfc7996a74ef3",
+  "win32": "164c4f7ff35cb0584eb587a5800d9047ff4105302d8a9372c049d83978e21219",
+  "linux64": "b99b1b94d42e57931015a530f86256c449450a886b6c944da0ec7036181c5067"
+ },
+ "atomic": 182,
+ "cases": [
+  "post.fresh",
+  "post.invalid",
+  "post.single",
+  "post.inner",
+  "post.exit",
+  "post.decline",
+  "post.approach",
+  "post.hold",
+  "post.gap",
+  "post.skip",
+  "post.legal",
+  "post.late",
+  "post.loss",
+  "post.expiry",
+  "post.once_legal",
+  "post.after",
+  "post.text",
+  "post.repeat",
+  "post.turn",
+  "post.loop",
+  "post.rescued",
+  "post.wreck",
+  "post.slow",
+  "post.stale",
+  "post.promote",
+  "post.history",
+  "post.clock",
+  "post.quiet",
+  "post.away",
+  "post.late_order",
+  "post.compliance",
+  "post.disabled",
+  "post.clear",
+  "post.cycle",
+  "post.u_turn",
+  "air.alone",
+  "air.sign",
+  "air.garage",
+  "air.paint",
+  "air.brake",
+  "air.cop",
+  "air.fine",
+  "air.forgive",
+  "air.radio",
+  "air.stopped",
+  "air.attack",
+  "air.direct",
+  "air.escape",
+  "air.hide",
+  "air.shelter",
+  "air.stationary",
+  "air.duration",
+  "air.burst",
+  "air.cover",
+  "air.angle",
+  "air.label",
+  "air.renew",
+  "air.cancel",
+  "air.cease",
+  "air.depart",
+  "cargo.exact",
+  "cargo.malformed",
+  "cargo.exit",
+  "cargo.offer",
+  "cargo.bad_room",
+  "cargo.bad_mark",
+  "cargo.empty",
+  "cargo.duplicate",
+  "cargo.loading",
+  "cargo.started",
+  "cargo.cancel",
+  "cargo.reject",
+  "cargo.return",
+  "cargo.permit",
+  "cargo.exit_post",
+  "cargo.intact",
+  "cargo.movement",
+  "cargo.warning",
+  "cargo.fire",
+  "cargo.copy",
+  "cargo.detach",
+  "cargo.hits",
+  "cargo.evidence",
+  "cargo.invoice",
+  "cargo.release",
+  "manifest.second",
+  "manifest.partial",
+  "manifest.timer",
+  "manifest.revoke",
+  "manifest.only",
+  "manifest.first",
+  "manifest.deadline",
+  "manifest.cancel",
+  "manifest.loss",
+  "manifest.robbed",
+  "manifest.legal",
+  "manifest.refresh",
+  "manifest.off_axis",
+  "manifest.behind",
+  "manifest.delivered",
+  "manifest.premium",
+  "manifest.again",
+  "manifest.final",
+  "yard.late",
+  "yard.crate",
+  "yard.gem",
+  "yard.tractor",
+  "yard.no_self",
+  "yard.early",
+  "yard.inspect",
+  "yard.receiver",
+  "yard.elsewhere",
+  "yard.display",
+  "yard.stale",
+  "yard.height",
+  "yard.missing",
+  "yard.same_money",
+  "yard.purchase",
+  "yard.rotate",
+  "room.bad",
+  "room.multiple",
+  "room.title",
+  "room.unrelated",
+  "room.wrong_type",
+  "room.tunnel",
+  "room.portal",
+  "room.bridge",
+  "room.outside",
+  "room.reverse",
+  "room.dry",
+  "room.level",
+  "room.water",
+  "room.bank",
+  "room.edge",
+  "room.other_bank",
+  "panel.sign",
+  "panel.hidden",
+  "panel.hint",
+  "panel.police",
+  "panel.attack",
+  "grid.truncated",
+  "grid.excess",
+  "grid.absent",
+  "grid.endian",
+  "grid.middle",
+  "grid.corner",
+  "grid.split",
+  "grid.edge",
+  "grid.seam",
+  "grid.north",
+  "grid.west",
+  "grid.south",
+  "grid.east",
+  "grid.nan",
+  "grid.point",
+  "grid.budget",
+  "grid.vertex",
+  "grid.diagonal",
+  "grid.lower",
+  "grid.upper",
+  "grid.continuity",
+  "grid.support",
+  "grid.bridge",
+  "grid.mesh",
+  "grid.origin",
+  "grid.lake",
+  "grid.indices",
+  "grid.atlas",
+  "live.empty_sink",
+  "live.empty_funds",
+  "live.dry",
+  "live.sink",
+  "live.funds",
+  "live.release",
+  "live.once",
+  "live.notice",
+  "live.double",
+  "live.tunnel",
+  "live.warning",
+  "live.clock",
+  "live.turn",
+  "live.offer"
+ ],
+ "results": {
+  "steam": {
+   "access": {
+    "source": {
+     "game": "31fbd1dbbe7706183f09a3688482791255db2bfb557c02675374b96796ce2ebd",
+     "labels": "a62e6f0c903837324c30bd644e0ec0d47100f77f7eb2dd983c2f2c686d79ebc2",
+     "permissions": [
+      32768,
+      34,
+      87,
+      99
+     ],
+     "terrain": [
+      3550.0,
+      -4500.0,
+      3000.0,
+      3000.0,
+      474.9,
+      65535,
+      4.0,
+      4.0
+     ],
+     "docks": 195,
+     "min_ticks": 1228,
+     "max_ticks": 2054,
+     "arrivals": "ce86fb09377bf9e35bfe19fcfbeed7c258795cc7c322a389ccad1078a64aac87",
+     "driveway_mm": [
+      -1267,
+      -1267,
+      -1267
+     ],
+     "reloads": [
+      [
+       1001,
+       0,
+       1061,
+       18190872381,
+       1699,
+       3,
+       6800
+      ],
+      [
+       1001,
+       1,
+       1061,
+       12127248254,
+       1699,
+       3,
+       6800
+      ],
+      [
+       1002,
+       0,
+       1061,
+       18190872381,
+       1932,
+       4,
+       6800
+      ],
+      [
+       1002,
+       1,
+       1061,
+       12127248254,
+       1932,
+       4,
+       6800
+      ],
+      [
+       1003,
+       0,
+       1061,
+       18190872381,
+       2122,
+       2,
+       6800
+      ],
+      [
+       1003,
+       1,
+       1061,
+       12127248254,
+       2122,
+       2,
+       6800
+      ],
+      [
+       1004,
+       0,
+       1061,
+       18190872381,
+       2288,
+       1,
+       6800
+      ],
+      [
+       1004,
+       1,
+       1061,
+       12127248254,
+       2288,
+       1,
+       6800
+      ]
+     ],
+     "files": "9a7ad757e972d62e16d94c79e68023e2f95f7d7c4e57c7efbcabdcadf1afd122",
+     "markers": {
+      "room_da_190": 0,
+      "room_db_004": 2,
+      "room_db_018": 3,
+      "room_db_019": 2,
+      "room_db_020": 1
+     },
+     "stores": [
+      [
+       1000,
+       4602500,
+       -5863000,
+       450000
+      ],
+      [
+       1001,
+       4617500,
+       -5863000,
+       450000
+      ],
+      [
+       1002,
+       4632500,
+       -5863000,
+       450000
+      ],
+      [
+       1003,
+       4647500,
+       -5863000,
+       450000
+      ],
+      [
+       1004,
+       4662500,
+       -5863000,
+       450000
+      ]
+     ],
+     "samples": 37249,
+     "vertices": "19b3cc116aadba1b30a2631422c77620cfe6245b634ba5cb0d495e50a8612c3b",
+     "heights": {
+      "node_store_1000": 0,
+      "node_store_1001": 0,
+      "node_store_1002": 0,
+      "node_store_1003": 0,
+      "node_store_1004": 0,
+      "pos_hidden_0100": 0,
+      "pos_hidden_0101": 0,
+      "pos_hidden_0102": 0,
+      "pos_hidden_0103": 0,
+      "pos_hidden_0104": 0,
+      "pos_hidden_0105": 0,
+      "pos_hidden_0107": 0,
+      "pos_hidden_0109": 0,
+      "pos_hidden_0110": 0,
+      "pos_hidden_0111": 0,
+      "pos_hidden_0113": 1,
+      "pos_hidden_0114": -146
+     },
+     "flooded": [
+      "pos_hidden_0105"
+     ],
+     "valley": [
+      8,
+      12,
+      1,
+      447,
+      1,
+      0
+     ],
+     "traces": 4096,
+     "history": "2104855a15ef4f80178c86b58905df000e1549c7d8a174aea7aa040a56bad416",
+     "saves": 65,
+     "offers": 1053,
+     "goods": {
+      "RDIAMOND": 260,
+      "C_DIAMONDS": 124,
+      "C_MAIL": 136
+     },
+     "incoming": 533,
+     "max_mm": 5,
+     "pairs": 54,
+     "routes": 80,
+     "quotes": 120,
+     "market": "36ffcd7bfcc8389115477b5cbcec6ecb98d86175c7bd4b301cceeba5dc3515e1",
+     "orders": "5f17db6af47f55dda294ce2adb33f62c0c07bf5ec3f62444e58e5291dd854a42"
+    },
+    "warn": {
+     "rooms": [
+      "db_018",
+      "db_019"
+     ],
+     "terrain": [
+      0,
+      0
+     ],
+     "markers": [
+      0,
+      3,
+      2
+     ],
+     "entry": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      87,
+      31
+     ],
+     "changes": [
+      [
+       867,
+       "entry_warning"
+      ]
+     ],
+     "air": [],
+     "bill": [],
+     "cash": 40000000000,
+     "actions": []
+    },
+    "air": {
+     "rooms": [
+      "db_018",
+      "db_019",
+      "db_020"
+     ],
+     "terrain": [
+      0,
+      0
+     ],
+     "markers": [
+      3,
+      2,
+      1
+     ],
+     "entry": [
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      32
+     ],
+     "changes": [
+      [
+       867,
+       "entry_warning"
+      ],
+      [
+       2305,
+       "entry_violation"
+      ]
+     ],
+     "air": [
+      "intercept",
+      34,
+      2436,
+      5,
+      4,
+      92307692,
+      0
+     ],
+     "bill": [],
+     "cash": 40000000000,
+     "actions": []
+    },
+    "resume": {
+     "air": [
+      "RHTK",
+      1,
+      1050,
+      31,
+      2600
+     ],
+     "ground": [
+      "RHTK",
+      1,
+      2490,
+      32,
+      2600
+     ],
+     "transit": [
+      "RHTK",
+      1,
+      330,
+      13,
+      1380
+     ]
+    },
+    "ground": {
+     "rooms": [
+      "db_018",
+      "db_019",
+      "db_020"
+     ],
+     "terrain": [
+      0,
+      0
+     ],
+     "markers": [
+      3,
+      2,
+      1
+     ],
+     "entry": [
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      32
+     ],
+     "changes": [
+      [
+       867,
+       "entry_warning"
+      ],
+      [
+       2305,
+       "entry_violation"
+      ]
+     ],
+     "air": [
+      "intercept",
+      34,
+      2436,
+      5,
+      4,
+      92307692,
+      0
+     ],
+     "bill": [],
+     "cash": 40000000000,
+     "actions": []
+    },
+    "turn": {
+     "rooms": [
+      "db_020",
+      "db_019",
+      "db_018"
+     ],
+     "terrain": [
+      0,
+      0
+     ],
+     "markers": [
+      1,
+      2,
+      3
+     ],
+     "entry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      13
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [],
+     "cash": 40000000000,
+     "actions": []
+    },
+    "forest": {
+     "rooms": [
+      "db_005",
+      "db_004"
+     ],
+     "terrain": [
+      0,
+      0
+     ],
+     "markers": [
+      0,
+      0,
+      2
+     ],
+     "entry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      13
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [],
+     "cash": 40000000000,
+     "actions": []
+    },
+    "cover": {
+     "rooms": [
+      "da_190"
+     ],
+     "terrain": [
+      1,
+      0
+     ],
+     "markers": [
+      0,
+      0,
+      0
+     ],
+     "entry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      13
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [],
+     "cash": 40000000000,
+     "actions": []
+    },
+    "emerge": {
+     "rooms": [
+      "da_190",
+      "aa_000"
+     ],
+     "terrain": [
+      0,
+      1
+     ],
+     "markers": [
+      0,
+      0,
+      0
+     ],
+     "entry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      13
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [],
+     "cash": 40000000000,
+     "actions": []
+    },
+    "noentry": {
+     "rooms": [
+      "ar_046"
+     ],
+     "terrain": [
+      0,
+      0
+     ],
+     "markers": [
+      0,
+      0,
+      0
+     ],
+     "entry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      14
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [],
+     "cash": 40000000000,
+     "actions": []
+    },
+    "carry": {
+     "rooms": [
+      "ar_046"
+     ],
+     "terrain": [
+      0,
+      0
+     ],
+     "markers": [
+      0,
+      0,
+      0
+     ],
+     "entry": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [
+      "SUGAR",
+      "1000",
+      6800,
+      419585,
+      12127248254,
+      18190872381
+     ],
+     "cash": 40000000000,
+     "actions": [
+      "ok"
+     ]
+    },
+    "drop": {
+     "rooms": [
+      "ar_046"
+     ],
+     "terrain": [
+      0,
+      0
+     ],
+     "markers": [
+      0,
+      0,
+      0
+     ],
+     "entry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      14
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [],
+     "cash": 39310072468,
+     "actions": [
+      "ok",
+      "forfeited",
+      "ok",
+      "missing"
+     ]
+    },
+    "ore": {
+     "rooms": [
+      "aa_000"
+     ],
+     "terrain": [
+      0,
+      1
+     ],
+     "markers": [
+      0,
+      0,
+      0
+     ],
+     "entry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [
+      "RDIAMOND",
+      "0300",
+      6800,
+      408936,
+      14230880635,
+      21346320953
+     ],
+     "cash": 40000000000,
+     "actions": [
+      "ok"
+     ]
+    },
+    "gems": {
+     "rooms": [
+      "aa_000"
+     ],
+     "terrain": [
+      0,
+      1
+     ],
+     "markers": [
+      0,
+      0,
+      0
+     ],
+     "entry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [
+      "C_DIAMONDS",
+      "0000",
+      680,
+      426286,
+      8113797024,
+      12170695536
+     ],
+     "cash": 40000000000,
+     "actions": [
+      "ok"
+     ]
+    },
+    "stones": {
+     "rooms": [
+      "aa_000"
+     ],
+     "terrain": [
+      0,
+      1
+     ],
+     "markers": [
+      0,
+      0,
+      0
+     ],
+     "entry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [
+      "C_DIAMONDS",
+      "0700",
+      680,
+      249196,
+      6339375148,
+      9509062722
+     ],
+     "cash": 40000000000,
+     "actions": [
+      "ok"
+     ]
+    },
+    "car": {
+     "rooms": [
+      "aa_000"
+     ],
+     "terrain": [
+      0,
+      1
+     ],
+     "markers": [
+      0,
+      0,
+      0
+     ],
+     "entry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [
+      "C_MAIL",
+      "0600",
+      680,
+      307743,
+      3829615964,
+      5744423947
+     ],
+     "cash": 40000000000,
+     "actions": [
+      "ok"
+     ]
+    },
+    "mail": {
+     "rooms": [
+      "aa_000"
+     ],
+     "terrain": [
+      0,
+      1
+     ],
+     "markers": [
+      0,
+      0,
+      0
+     ],
+     "entry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [
+      "C_MAIL",
+      "0900",
+      680,
+      201002,
+      2773124331,
+      4159686496
+     ],
+     "cash": 40000000000,
+     "actions": [
+      "ok"
+     ]
+    },
+    "tractor": {
+     "rooms": [
+      "aa_000"
+     ],
+     "terrain": [
+      0,
+      1
+     ],
+     "markers": [
+      0,
+      0,
+      0
+     ],
+     "entry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      14
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [],
+     "cash": 40000000000,
+     "actions": [
+      "missing"
+     ]
+    },
+    "forfeit": {
+     "rooms": [
+      "aa_000"
+     ],
+     "terrain": [
+      0,
+      1
+     ],
+     "markers": [
+      0,
+      0,
+      0
+     ],
+     "entry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      14
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [],
+     "cash": 26201449351,
+     "actions": [
+      "ok",
+      "forfeited",
+      "ok",
+      "missing"
+     ]
+    },
+    "dead": {
+     "rooms": [
+      "db_018",
+      "db_019",
+      "db_020",
+      "db_021"
+     ],
+     "terrain": [
+      0,
+      0
+     ],
+     "markers": [
+      3,
+      2,
+      1
+     ],
+     "entry": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      13
+     ],
+     "changes": [
+      [
+       867,
+       "entry_warning"
+      ],
+      [
+       2305,
+       "entry_violation"
+      ],
+      [
+       4165,
+       "entry_disabled"
+      ]
+     ],
+     "air": [
+      "ground",
+      0,
+      2436,
+      49,
+      43,
+      992307689,
+      1
+     ],
+     "bill": [],
+     "cash": 40000000000,
+     "actions": []
+    },
+    "transit": {
+     "rooms": [
+      "da_190",
+      "aa_000"
+     ],
+     "terrain": [
+      0,
+      1
+     ],
+     "markers": [
+      0,
+      0,
+      0
+     ],
+     "entry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      13
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [],
+     "cash": 40000000000,
+     "actions": []
+    },
+    "reverse": {
+     "rooms": [
+      "db_000",
+      "aa_000"
+     ],
+     "terrain": [
+      0,
+      1
+     ],
+     "markers": [
+      0,
+      0,
+      0
+     ],
+     "entry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      13
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [],
+     "cash": 40000000000,
+     "actions": []
+    }
+   }
+  },
+  "gog": {
+   "access": {
+    "source": {
+     "game": "4412a5f695dd016c9f92185b7d2d0be8ad3be787bfe2d77908f5b4d171eedd86",
+     "labels": "1df9cdd97b8607624cbbb584a9e741c902e9029cc99e6695a1b767716915e2d7",
+     "permissions": [
+      32768,
+      34,
+      87,
+      99
+     ],
+     "terrain": [
+      3550.0,
+      -4500.0,
+      3000.0,
+      3000.0,
+      474.9,
+      65535,
+      4.0,
+      4.0
+     ],
+     "docks": 195,
+     "min_ticks": 1228,
+     "max_ticks": 2054,
+     "arrivals": "ce86fb09377bf9e35bfe19fcfbeed7c258795cc7c322a389ccad1078a64aac87",
+     "driveway_mm": [
+      -1267,
+      -1267,
+      -1267
+     ],
+     "reloads": [
+      [
+       1001,
+       0,
+       1061,
+       18190872381,
+       1699,
+       3,
+       6800
+      ],
+      [
+       1001,
+       1,
+       1061,
+       12127248254,
+       1699,
+       3,
+       6800
+      ],
+      [
+       1002,
+       0,
+       1061,
+       18190872381,
+       1932,
+       4,
+       6800
+      ],
+      [
+       1002,
+       1,
+       1061,
+       12127248254,
+       1932,
+       4,
+       6800
+      ],
+      [
+       1003,
+       0,
+       1061,
+       18190872381,
+       2122,
+       2,
+       6800
+      ],
+      [
+       1003,
+       1,
+       1061,
+       12127248254,
+       2122,
+       2,
+       6800
+      ],
+      [
+       1004,
+       0,
+       1061,
+       18190872381,
+       2288,
+       1,
+       6800
+      ],
+      [
+       1004,
+       1,
+       1061,
+       12127248254,
+       2288,
+       1,
+       6800
+      ]
+     ],
+     "files": "9a7ad757e972d62e16d94c79e68023e2f95f7d7c4e57c7efbcabdcadf1afd122",
+     "markers": {
+      "room_da_190": 0,
+      "room_db_004": 2,
+      "room_db_018": 3,
+      "room_db_019": 2,
+      "room_db_020": 1
+     },
+     "stores": [
+      [
+       1000,
+       4602500,
+       -5863000,
+       450000
+      ],
+      [
+       1001,
+       4617500,
+       -5863000,
+       450000
+      ],
+      [
+       1002,
+       4632500,
+       -5863000,
+       450000
+      ],
+      [
+       1003,
+       4647500,
+       -5863000,
+       450000
+      ],
+      [
+       1004,
+       4662500,
+       -5863000,
+       450000
+      ]
+     ],
+     "samples": 37249,
+     "vertices": "19b3cc116aadba1b30a2631422c77620cfe6245b634ba5cb0d495e50a8612c3b",
+     "heights": {
+      "node_store_1000": 0,
+      "node_store_1001": 0,
+      "node_store_1002": 0,
+      "node_store_1003": 0,
+      "node_store_1004": 0,
+      "pos_hidden_0100": 0,
+      "pos_hidden_0101": 0,
+      "pos_hidden_0102": 0,
+      "pos_hidden_0103": 0,
+      "pos_hidden_0104": 0,
+      "pos_hidden_0105": 0,
+      "pos_hidden_0107": 0,
+      "pos_hidden_0109": 0,
+      "pos_hidden_0110": 0,
+      "pos_hidden_0111": 0,
+      "pos_hidden_0113": 1,
+      "pos_hidden_0114": -146
+     },
+     "flooded": [
+      "pos_hidden_0105"
+     ],
+     "valley": [
+      8,
+      12,
+      1,
+      447,
+      1,
+      0
+     ],
+     "traces": 4096,
+     "history": "2104855a15ef4f80178c86b58905df000e1549c7d8a174aea7aa040a56bad416",
+     "saves": 68,
+     "offers": 1086,
+     "goods": {
+      "RDIAMOND": 272,
+      "C_DIAMONDS": 148,
+      "C_MAIL": 124
+     },
+     "incoming": 542,
+     "max_mm": 5,
+     "pairs": 53,
+     "routes": 80,
+     "quotes": 120,
+     "market": "36ffcd7bfcc8389115477b5cbcec6ecb98d86175c7bd4b301cceeba5dc3515e1",
+     "orders": "4b96864df4519d587020ad51a7211b35df04773f5060507e5e7cb246828f1026"
+    },
+    "warn": {
+     "rooms": [
+      "db_018",
+      "db_019"
+     ],
+     "terrain": [
+      0,
+      0
+     ],
+     "markers": [
+      0,
+      3,
+      2
+     ],
+     "entry": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      87,
+      31
+     ],
+     "changes": [
+      [
+       867,
+       "entry_warning"
+      ]
+     ],
+     "air": [],
+     "bill": [],
+     "cash": 40000000000,
+     "actions": []
+    },
+    "air": {
+     "rooms": [
+      "db_018",
+      "db_019",
+      "db_020"
+     ],
+     "terrain": [
+      0,
+      0
+     ],
+     "markers": [
+      3,
+      2,
+      1
+     ],
+     "entry": [
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      32
+     ],
+     "changes": [
+      [
+       867,
+       "entry_warning"
+      ],
+      [
+       2305,
+       "entry_violation"
+      ]
+     ],
+     "air": [
+      "intercept",
+      34,
+      2436,
+      5,
+      4,
+      92307692,
+      0
+     ],
+     "bill": [],
+     "cash": 40000000000,
+     "actions": []
+    },
+    "resume": {
+     "air": [
+      "RHTK",
+      1,
+      1050,
+      31,
+      2600
+     ],
+     "ground": [
+      "RHTK",
+      1,
+      2490,
+      32,
+      2600
+     ],
+     "transit": [
+      "RHTK",
+      1,
+      330,
+      13,
+      1380
+     ]
+    },
+    "ground": {
+     "rooms": [
+      "db_018",
+      "db_019",
+      "db_020"
+     ],
+     "terrain": [
+      0,
+      0
+     ],
+     "markers": [
+      3,
+      2,
+      1
+     ],
+     "entry": [
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      32
+     ],
+     "changes": [
+      [
+       867,
+       "entry_warning"
+      ],
+      [
+       2305,
+       "entry_violation"
+      ]
+     ],
+     "air": [
+      "intercept",
+      34,
+      2436,
+      5,
+      4,
+      92307692,
+      0
+     ],
+     "bill": [],
+     "cash": 40000000000,
+     "actions": []
+    },
+    "turn": {
+     "rooms": [
+      "db_020",
+      "db_019",
+      "db_018"
+     ],
+     "terrain": [
+      0,
+      0
+     ],
+     "markers": [
+      1,
+      2,
+      3
+     ],
+     "entry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      13
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [],
+     "cash": 40000000000,
+     "actions": []
+    },
+    "forest": {
+     "rooms": [
+      "db_005",
+      "db_004"
+     ],
+     "terrain": [
+      0,
+      0
+     ],
+     "markers": [
+      0,
+      0,
+      2
+     ],
+     "entry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      13
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [],
+     "cash": 40000000000,
+     "actions": []
+    },
+    "cover": {
+     "rooms": [
+      "da_190"
+     ],
+     "terrain": [
+      1,
+      0
+     ],
+     "markers": [
+      0,
+      0,
+      0
+     ],
+     "entry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      13
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [],
+     "cash": 40000000000,
+     "actions": []
+    },
+    "emerge": {
+     "rooms": [
+      "da_190",
+      "aa_000"
+     ],
+     "terrain": [
+      0,
+      1
+     ],
+     "markers": [
+      0,
+      0,
+      0
+     ],
+     "entry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      13
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [],
+     "cash": 40000000000,
+     "actions": []
+    },
+    "noentry": {
+     "rooms": [
+      "ar_046"
+     ],
+     "terrain": [
+      0,
+      0
+     ],
+     "markers": [
+      0,
+      0,
+      0
+     ],
+     "entry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      14
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [],
+     "cash": 40000000000,
+     "actions": []
+    },
+    "carry": {
+     "rooms": [
+      "ar_046"
+     ],
+     "terrain": [
+      0,
+      0
+     ],
+     "markers": [
+      0,
+      0,
+      0
+     ],
+     "entry": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [
+      "SUGAR",
+      "1000",
+      6800,
+      419585,
+      12127248254,
+      18190872381
+     ],
+     "cash": 40000000000,
+     "actions": [
+      "ok"
+     ]
+    },
+    "drop": {
+     "rooms": [
+      "ar_046"
+     ],
+     "terrain": [
+      0,
+      0
+     ],
+     "markers": [
+      0,
+      0,
+      0
+     ],
+     "entry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      14
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [],
+     "cash": 39310072468,
+     "actions": [
+      "ok",
+      "forfeited",
+      "ok",
+      "missing"
+     ]
+    },
+    "ore": {
+     "rooms": [
+      "aa_000"
+     ],
+     "terrain": [
+      0,
+      1
+     ],
+     "markers": [
+      0,
+      0,
+      0
+     ],
+     "entry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [
+      "RDIAMOND",
+      "0300",
+      6800,
+      408936,
+      14230880635,
+      21346320953
+     ],
+     "cash": 40000000000,
+     "actions": [
+      "ok"
+     ]
+    },
+    "gems": {
+     "rooms": [
+      "aa_000"
+     ],
+     "terrain": [
+      0,
+      1
+     ],
+     "markers": [
+      0,
+      0,
+      0
+     ],
+     "entry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [
+      "C_DIAMONDS",
+      "0000",
+      680,
+      426286,
+      8113797024,
+      12170695536
+     ],
+     "cash": 40000000000,
+     "actions": [
+      "ok"
+     ]
+    },
+    "stones": {
+     "rooms": [
+      "aa_000"
+     ],
+     "terrain": [
+      0,
+      1
+     ],
+     "markers": [
+      0,
+      0,
+      0
+     ],
+     "entry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [
+      "C_DIAMONDS",
+      "0700",
+      680,
+      249196,
+      6339375148,
+      9509062722
+     ],
+     "cash": 40000000000,
+     "actions": [
+      "ok"
+     ]
+    },
+    "car": {
+     "rooms": [
+      "aa_000"
+     ],
+     "terrain": [
+      0,
+      1
+     ],
+     "markers": [
+      0,
+      0,
+      0
+     ],
+     "entry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [
+      "C_MAIL",
+      "0600",
+      680,
+      307743,
+      3829615964,
+      5744423947
+     ],
+     "cash": 40000000000,
+     "actions": [
+      "ok"
+     ]
+    },
+    "mail": {
+     "rooms": [
+      "aa_000"
+     ],
+     "terrain": [
+      0,
+      1
+     ],
+     "markers": [
+      0,
+      0,
+      0
+     ],
+     "entry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [
+      "C_MAIL",
+      "0900",
+      680,
+      201002,
+      2773124331,
+      4159686496
+     ],
+     "cash": 40000000000,
+     "actions": [
+      "ok"
+     ]
+    },
+    "tractor": {
+     "rooms": [
+      "aa_000"
+     ],
+     "terrain": [
+      0,
+      1
+     ],
+     "markers": [
+      0,
+      0,
+      0
+     ],
+     "entry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      14
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [],
+     "cash": 40000000000,
+     "actions": [
+      "missing"
+     ]
+    },
+    "forfeit": {
+     "rooms": [
+      "aa_000"
+     ],
+     "terrain": [
+      0,
+      1
+     ],
+     "markers": [
+      0,
+      0,
+      0
+     ],
+     "entry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      14
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [],
+     "cash": 26201449351,
+     "actions": [
+      "ok",
+      "forfeited",
+      "ok",
+      "missing"
+     ]
+    },
+    "dead": {
+     "rooms": [
+      "db_018",
+      "db_019",
+      "db_020",
+      "db_021"
+     ],
+     "terrain": [
+      0,
+      0
+     ],
+     "markers": [
+      3,
+      2,
+      1
+     ],
+     "entry": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      13
+     ],
+     "changes": [
+      [
+       867,
+       "entry_warning"
+      ],
+      [
+       2305,
+       "entry_violation"
+      ],
+      [
+       4165,
+       "entry_disabled"
+      ]
+     ],
+     "air": [
+      "ground",
+      0,
+      2436,
+      49,
+      43,
+      992307689,
+      1
+     ],
+     "bill": [],
+     "cash": 40000000000,
+     "actions": []
+    },
+    "transit": {
+     "rooms": [
+      "da_190",
+      "aa_000"
+     ],
+     "terrain": [
+      0,
+      1
+     ],
+     "markers": [
+      0,
+      0,
+      0
+     ],
+     "entry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      13
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [],
+     "cash": 40000000000,
+     "actions": []
+    },
+    "reverse": {
+     "rooms": [
+      "db_000",
+      "aa_000"
+     ],
+     "terrain": [
+      0,
+      1
+     ],
+     "markers": [
+      0,
+      0,
+      0
+     ],
+     "entry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      13
+     ],
+     "changes": [],
+     "air": [],
+     "bill": [],
+     "cash": 40000000000,
+     "actions": []
+    }
+   }
+  }
+ },
+ "access": "aefb0eafccdb5e1ae2ae34db4f4bba877b915ec62f2f32e11c22cfbda023858b",
+ "visual_programs": {
+  "win64": {
+   "trip": "923d7c71c211b1b5650f79391919a33e4986f31f957fafc9b2da72e0ff300753"
+  },
+  "win32": {
+   "trip": "a808e9093b312e065353dfe7f4df7576bd8fbc33f20df763958f0efc80e5df31"
+  },
+  "linux64": {
+   "trip": "67c1bde41cfb1aeb79611819083596cb0900c97dd03dac2df562dc64aa3f80ca"
+  }
+ },
+ "fleet_programs": {
+  "win64": "3ac699c5f8958d4d33f93f35e730702c051ef56e192a1e00f8cdeb1a4485879b",
+  "win32": "110437550cb7bb736ab4df1fbb24e5f57c88b9cb620ad8238beb8be5e82fd500",
+  "linux64": "71fcc49c56462251b775e205ae5a8d365977df96cdcbaeca382c026ff4af69d3"
+ },
+ "signature": "5293a13654f2f981621fa66c3845df311aa6f7dda70f5a0920f878bcccc799c3"
+}

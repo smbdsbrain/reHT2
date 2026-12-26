@@ -1,0 +1,861 @@
+{
+ "run": "display-20261226",
+ "programs": {
+  "win64": "59dc8e32a75e79a1116f717cc4b0612792cf71f819c16d85e1a7d1d15ff12eb2",
+  "win32": "0b90d66d01e2501cd0de41359388f2ddfb9e6210165c7c89c8bedcb02161299a",
+  "linux64": "fb4404878637a665265554e449a2b96da234902c2b9613dc55db985a207886fa"
+ },
+ "atomic": 216,
+ "cases": [
+  "settings.base",
+  "settings.lite",
+  "settings.legacy",
+  "settings.modes",
+  "settings.ranges",
+  "settings.size",
+  "settings.fields",
+  "settings.restore",
+  "settings.mismatch",
+  "settings.short",
+  "settings.extra",
+  "settings.corrupt",
+  "settings.mode",
+  "settings.distance",
+  "settings.mirrors",
+  "settings.effects",
+  "settings.memory",
+  "settings.tiny",
+  "video.rows",
+  "video.same",
+  "video.forward",
+  "video.candidate",
+  "video.wrap",
+  "video.prompt",
+  "video.draft",
+  "video.enter",
+  "video.late",
+  "video.counter",
+  "video.final",
+  "video.escape",
+  "video.fail",
+  "video.expiry",
+  "video.skip",
+  "video.no",
+  "video.yes",
+  "video.guard",
+  "video.repeat",
+  "video.lock",
+  "video.reset",
+  "video.widescreen",
+  "adjust.both",
+  "adjust.single",
+  "adjust.none",
+  "adjust.range",
+  "adjust.off",
+  "adjust.trails",
+  "adjust.shine",
+  "adjust.high",
+  "adjust.cycle",
+  "adjust.rollback",
+  "adjust.retain",
+  "adjust.plus",
+  "adjust.minus",
+  "hints.delay",
+  "hints.move",
+  "hints.next",
+  "hints.click",
+  "hints.key",
+  "hints.wheel",
+  "hints.leave",
+  "hints.bar",
+  "hints.zero",
+  "hints.gap",
+  "hints.disabled",
+  "hints.nav",
+  "hints.scale",
+  "hints.ru0",
+  "hints.ru1",
+  "hints.ru2",
+  "hints.ru3",
+  "hints.ru4",
+  "hints.ru5",
+  "hints.ru6",
+  "hints.ru7",
+  "hints.ru8",
+  "hints.en0",
+  "hints.en1",
+  "hints.en2",
+  "hints.en3",
+  "hints.en4",
+  "hints.en5",
+  "hints.en6",
+  "hints.en7",
+  "hints.en8",
+  "glyph.rgb",
+  "glyph.footer",
+  "glyph.bad_footer",
+  "glyph.end",
+  "glyph.extra",
+  "glyph.flip",
+  "glyph.truncated",
+  "glyph.header",
+  "glyph.empty",
+  "glyph.origin",
+  "glyph.width",
+  "glyph.height",
+  "glyph.huge",
+  "glyph.bits",
+  "glyph.encoding",
+  "glyph.palette",
+  "glyph.index",
+  "glyph.base",
+  "glyph.id",
+  "glyph.tail",
+  "glyph.ru",
+  "glyph.latin",
+  "glyph.shape",
+  "glyph.guide",
+  "glyph.lines",
+  "glyph.blank",
+  "glyph.yo",
+  "glyph.ascii",
+  "glyph.unknown",
+  "glyph.mask",
+  "texture.reject",
+  "texture.low",
+  "texture.small",
+  "texture.minimum",
+  "texture.medium",
+  "texture.simple",
+  "texture.none",
+  "texture.two",
+  "texture.four",
+  "texture.sixteen",
+  "texture.thirty",
+  "texture.thirtytwo",
+  "texture.ram",
+  "texture.enough",
+  "texture.unlimited",
+  "texture.exact",
+  "texture.tiny",
+  "texture.bound",
+  "texture.invalid",
+  "texture.zero",
+  "texture.odd",
+  "texture.scale",
+  "texture.opacity",
+  "texture.clear",
+  "texture.palette",
+  "texture.repeat",
+  "trail.reverse",
+  "trail.idle",
+  "trail.off",
+  "trail.slow",
+  "trail.air",
+  "trail.one",
+  "trail.time",
+  "trail.straight",
+  "trail.turn",
+  "trail.short",
+  "trail.join",
+  "trail.impact",
+  "trail.back",
+  "trail.gravity",
+  "trail.expiry",
+  "trail.paused",
+  "trail.shelter",
+  "trail.dry",
+  "trail.wet",
+  "trail.spray",
+  "trail.all",
+  "trail.height",
+  "trail.forward",
+  "trail.repeat",
+  "trail.full",
+  "trail.teleport",
+  "trail.rewind",
+  "trail.pause_live",
+  "trail.rubber",
+  "trail.wind",
+  "render.slope",
+  "render.none",
+  "render.middle",
+  "render.exclude",
+  "render.off",
+  "render.pool",
+  "render.dust",
+  "render.materials",
+  "render.names",
+  "render.chrome",
+  "render.under",
+  "render.rotate",
+  "render.hidden",
+  "render.fog",
+  "render.tiny",
+  "render.outside",
+  "render.overlay",
+  "render.range",
+  "render.reflect",
+  "render.invert",
+  "render.skip",
+  "render.cockpit",
+  "render.hud",
+  "render.night",
+  "render.ports",
+  "render.side",
+  "render.behind",
+  "render.flip",
+  "render.driver",
+  "render.steer",
+  "render.shader",
+  "grid.near",
+  "grid.far",
+  "grid.count",
+  "grid.full",
+  "grid.coarse",
+  "grid.edge",
+  "grid.adjacent",
+  "grid.winding",
+  "grid.corner",
+  "grid.budget",
+  "grid.collision",
+  "grid.shore",
+  "grid.bonnet",
+  "grid.flat",
+  "grid.neighbour"
+ ],
+ "results": {
+  "steam": {
+   "display": {
+    "source": {
+     "game": "31fbd1dbbe7706183f09a3688482791255db2bfb557c02675374b96796ce2ebd",
+     "sizes": [
+      [
+       640,
+       480
+      ],
+      [
+       800,
+       600
+      ],
+      [
+       1024,
+       768
+      ],
+      [
+       1600,
+       1200
+      ]
+     ],
+     "mib": [
+      2,
+      4,
+      8,
+      2,
+      4,
+      16,
+      32,
+      2,
+      60
+     ],
+     "fallback": [
+      1024,
+      768
+     ]
+    },
+    "fonts": [
+     [
+      6,
+      8,
+      1220,
+      2656,
+      192379,
+      58
+     ],
+     [
+      7,
+      12,
+      1563,
+      5359,
+      215650,
+      70
+     ],
+     [
+      6,
+      8,
+      1220,
+      2656,
+      192379,
+      58
+     ],
+     [
+      7,
+      12,
+      1563,
+      5359,
+      215650,
+      70
+     ],
+     [
+      7,
+      12,
+      1563,
+      5359,
+      215650,
+      70
+     ],
+     [
+      7,
+      12,
+      1515,
+      5023,
+      215650,
+      70
+     ],
+     [
+      25,
+      30,
+      2018,
+      15794,
+      706844,
+      170
+     ]
+    ],
+    "hints": [
+     "\u0412\u042b\u0411\u0420\u0410\u0422\u042c \u0420\u0410\u0417\u041c\u0415\u0420 \u0421\u0422\u0420\u0415\u041b\u041a\u0410\u041c\u0418 \u0418 \u041d\u0410\u0416\u0410\u0422\u042c ENTER \u0414\u041b\u042f \u041f\u0420\u041e\u0411\u042b",
+     0,
+     0
+    ],
+    "heights": {
+     "ENV": [
+      37249,
+      431567,
+      524508,
+      "7af534a3f60ed72f20250e31d6237b789e2a76189e8976074b1e4b08eba27bd7"
+     ],
+     "MTR": [
+      37249,
+      431567,
+      524508,
+      "671939cfaa71d255181c7f728691b0abf37b3111935a5ae38ed0ae476842609b"
+     ],
+     "changed": 705
+    },
+    "preview": [
+     [
+      0,
+      1,
+      1600,
+      1200
+     ],
+     [
+      4,
+      0,
+      1600,
+      1200
+     ],
+     [
+      3,
+      0,
+      1024,
+      768
+     ],
+     [
+      3,
+      0,
+      1024,
+      768
+     ],
+     [
+      3,
+      0,
+      1024,
+      768
+     ]
+    ],
+    "saved": [
+     148,
+     2,
+     4,
+     1,
+     320,
+     2,
+     2
+    ],
+    "valley": {
+     "off": {
+      "size": [
+       640,
+       360
+      ],
+      "mode": 0,
+      "range": 210,
+      "mib": 0,
+      "textures": [
+       2204580,
+       2204580,
+       0
+      ],
+      "mirrors": 0,
+      "rear_meshes": 0,
+      "reflections": 0,
+      "surfaces": [
+       0,
+       0,
+       0
+      ],
+      "ground": [
+       4,
+       9,
+       2624
+      ],
+      "particles": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "live": 0
+     },
+     "sides": {
+      "size": [
+       640,
+       360
+      ],
+      "mode": 0,
+      "range": 210,
+      "mib": 2,
+      "textures": [
+       2209700,
+       1226660,
+       2
+      ],
+      "mirrors": 2,
+      "rear_meshes": 127,
+      "reflections": 4,
+      "surfaces": [
+       1,
+       5,
+       3
+      ],
+      "ground": [
+       4,
+       9,
+       2624
+      ],
+      "particles": [
+       0,
+       0,
+       2,
+       0,
+       0
+      ],
+      "live": 2
+     },
+     "low": {
+      "size": [
+       640,
+       360
+      ],
+      "mode": 0,
+      "range": 115,
+      "mib": 2,
+      "textures": [
+       2209700,
+       1226660,
+       2
+      ],
+      "mirrors": 1,
+      "rear_meshes": 79,
+      "reflections": 0,
+      "surfaces": [
+       0,
+       0,
+       0
+      ],
+      "ground": [
+       4,
+       5,
+       2368
+      ],
+      "particles": [
+       0,
+       0,
+       2,
+       0,
+       0
+      ],
+      "live": 2
+     },
+     "far": {
+      "size": [
+       640,
+       360
+      ],
+      "mode": 0,
+      "range": 480,
+      "mib": 0,
+      "textures": [
+       2204580,
+       2204580,
+       0
+      ],
+      "mirrors": 1,
+      "rear_meshes": 95,
+      "reflections": 4,
+      "surfaces": [
+       1,
+       5,
+       3
+      ],
+      "ground": [
+       12,
+       16,
+       7168
+      ],
+      "particles": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "live": 0
+     }
+    },
+    "motion": [
+     4269595,
+     -5525283,
+     451995,
+     2295
+    ]
+   }
+  },
+  "gog": {
+   "display": {
+    "source": {
+     "game": "4412a5f695dd016c9f92185b7d2d0be8ad3be787bfe2d77908f5b4d171eedd86",
+     "sizes": [
+      [
+       640,
+       480
+      ],
+      [
+       800,
+       600
+      ],
+      [
+       1024,
+       768
+      ],
+      [
+       1600,
+       1200
+      ]
+     ],
+     "mib": [
+      2,
+      4,
+      8,
+      2,
+      4,
+      16,
+      32,
+      2,
+      60
+     ],
+     "fallback": [
+      1024,
+      768
+     ]
+    },
+    "fonts": [
+     [
+      6,
+      8,
+      1440,
+      3060,
+      185969,
+      58
+     ],
+     [
+      7,
+      12,
+      1597,
+      5003,
+      214407,
+      70
+     ],
+     [
+      6,
+      8,
+      1440,
+      3060,
+      185969,
+      58
+     ],
+     [
+      7,
+      12,
+      1597,
+      4998,
+      214407,
+      70
+     ],
+     [
+      7,
+      12,
+      1597,
+      5003,
+      214407,
+      70
+     ],
+     [
+      7,
+      12,
+      1597,
+      4998,
+      214407,
+      70
+     ],
+     [
+      25,
+      30,
+      2018,
+      15794,
+      706844,
+      170
+     ]
+    ],
+    "hints": [
+     "CHOOSE RESOLUTION WITH ARROWS AND PRESS ENTER TO TEST",
+     0,
+     0
+    ],
+    "heights": {
+     "ENV": [
+      37249,
+      431567,
+      524508,
+      "7af534a3f60ed72f20250e31d6237b789e2a76189e8976074b1e4b08eba27bd7"
+     ],
+     "MTR": [
+      37249,
+      431567,
+      524508,
+      "671939cfaa71d255181c7f728691b0abf37b3111935a5ae38ed0ae476842609b"
+     ],
+     "changed": 705
+    },
+    "preview": [
+     [
+      0,
+      1,
+      1600,
+      1200
+     ],
+     [
+      4,
+      0,
+      1600,
+      1200
+     ],
+     [
+      3,
+      0,
+      1024,
+      768
+     ],
+     [
+      3,
+      0,
+      1024,
+      768
+     ],
+     [
+      3,
+      0,
+      1024,
+      768
+     ]
+    ],
+    "saved": [
+     148,
+     2,
+     4,
+     1,
+     320,
+     2,
+     2
+    ],
+    "valley": {
+     "off": {
+      "size": [
+       640,
+       360
+      ],
+      "mode": 0,
+      "range": 210,
+      "mib": 0,
+      "textures": [
+       2204580,
+       2204580,
+       0
+      ],
+      "mirrors": 0,
+      "rear_meshes": 0,
+      "reflections": 0,
+      "surfaces": [
+       0,
+       0,
+       0
+      ],
+      "ground": [
+       4,
+       9,
+       2624
+      ],
+      "particles": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "live": 0
+     },
+     "sides": {
+      "size": [
+       640,
+       360
+      ],
+      "mode": 0,
+      "range": 210,
+      "mib": 2,
+      "textures": [
+       2209700,
+       1226660,
+       2
+      ],
+      "mirrors": 2,
+      "rear_meshes": 127,
+      "reflections": 4,
+      "surfaces": [
+       1,
+       5,
+       3
+      ],
+      "ground": [
+       4,
+       9,
+       2624
+      ],
+      "particles": [
+       0,
+       0,
+       2,
+       0,
+       0
+      ],
+      "live": 2
+     },
+     "low": {
+      "size": [
+       640,
+       360
+      ],
+      "mode": 0,
+      "range": 115,
+      "mib": 2,
+      "textures": [
+       2209700,
+       1226660,
+       2
+      ],
+      "mirrors": 1,
+      "rear_meshes": 79,
+      "reflections": 0,
+      "surfaces": [
+       0,
+       0,
+       0
+      ],
+      "ground": [
+       4,
+       5,
+       2368
+      ],
+      "particles": [
+       0,
+       0,
+       2,
+       0,
+       0
+      ],
+      "live": 2
+     },
+     "far": {
+      "size": [
+       640,
+       360
+      ],
+      "mode": 0,
+      "range": 480,
+      "mib": 0,
+      "textures": [
+       2204580,
+       2204580,
+       0
+      ],
+      "mirrors": 1,
+      "rear_meshes": 95,
+      "reflections": 4,
+      "surfaces": [
+       1,
+       5,
+       3
+      ],
+      "ground": [
+       12,
+       16,
+       7168
+      ],
+      "particles": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "live": 0
+     }
+    },
+    "motion": [
+     4269595,
+     -5525283,
+     451995,
+     2295
+    ]
+   }
+  }
+ },
+ "display": "aefb0eafccdb5e1ae2ae34db4f4bba877b915ec62f2f32e11c22cfbda023858b",
+ "visual_programs": {
+  "win64": {
+   "trip": "ebfd07f753f853bd6d312a5688479fdf0c7194006f46d441dcd9b768027d0c20"
+  },
+  "win32": {
+   "trip": "0251b372e83c30b4270fdd265e9cfc64cd4cda0b5904dbc927f04c56f230385d"
+  },
+  "linux64": {
+   "trip": "08d7725352f4081a47866695fccdd9078aa170fabd0a2e63536a641ff393a917"
+  }
+ },
+ "fleet_programs": {
+  "win64": "a58b241e95f573dafd28e1f72c271423224a085fb17937005dd6b3fad12c674e",
+  "win32": "afed24d2a75042d47580eb8ca9169918022c158db3eca2db5de94329962e9472",
+  "linux64": "601341549fec5772d0786ae3f97bc622b856ff74db0bd0969764175371587320"
+ },
+ "signature": "8e025ebf670b92a7e4214bd22e0a37c2c948466e2ddb897190ed7ba3c227a4a0"
+}

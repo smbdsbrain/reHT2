@@ -1,0 +1,39 @@
+key	section	icon
+REF	Сравнение с оригиналом	gauge
+SHELL	Меню и начало игры	menu
+INPUT	Управление	wheel
+CLOCK	Время и события	clock
+DATA	Игровые данные	disc
+WORLD	Карта и дороги	map
+ART	Модели и графика	cube
+FLEET	Автопарк	truck
+DRIVE	Вождение	gauge
+HITCH	Прицепы	trailer
+HIT	Столкновения	alert
+WEATHER	Погода и время суток	sun
+CAM	Кабина и камера	camera
+HUD	Приборы	gauge
+MAP	Карта и пейджер	map
+CUT	Срезки	sign
+FUEL	Заправка	fuel
+SERVICE	Ремонт и улучшения	service
+ORDER	Перевозки	truck
+TRAFFIC	Дорожное движение	signal
+SOUND	Звук	sound
+DETAIL	Двигатель и трансмиссия	gear
+OIL	Нефтебазы	fuel
+RIVAL	Соперники	flag
+CB	Рация	radio
+RING	Кольцевые гонки	flag
+SAVE	Сохранения	save
+VIDEO	Повторы	camera
+ACCESS	Пропуска и охрана	lock
+DEAL	Покупка машин	truck
+HIRE	Наём водителей	people
+LAW	Полиция	siren
+MAFIA	Мафия	alert
+NET	Сетевая игра	network
+FIRM	Компания	case
+SPORT	Соревнования	flag
+FLOW	Карьера и рейсы	route
+AUDIT	Готовность к выпуску	check

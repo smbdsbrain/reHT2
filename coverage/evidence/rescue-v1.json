@@ -1,0 +1,353 @@
+{
+ "programs": {
+  "win64": "d25c7b0245a00eac4c7038bb7af784942c6e0eeb2119405cd0f2ebe79f911a01",
+  "win32": "a5860b7719dda1d20e461b9b21f78c592ffec7bf413f8812b867deafcf334463",
+  "linux64": "bb7a7f57e2ba7916fdcbcb861d251bbb7a7572a38aa42643efe0621d482d47f8"
+ },
+ "inputs": {
+  "reference": "3f0ac7d5f0309282df6e10f8796ba7735b3f4a517c2bd063c97ca36cec9a6644",
+  "goods": "aefb0eafccdb5e1ae2ae34db4f4bba877b915ec62f2f32e11c22cfbda023858b",
+  "tyre_tolerance_ppm": 5
+ },
+ "results": {
+  "steam": {
+   "wave14route": {
+    "short": {
+     "template": "eff542e242dce94f5b19cf5b52ac74715229620a356c586dfe11cc1feeb52f3c",
+     "call": {
+      "tick": 121,
+      "before_ppm": 0,
+      "after_ppm": 300000,
+      "price_micro": 1153000009,
+      "paid_micro": 1153000009,
+      "placed": true
+     },
+     "after": {
+      "fuel_ppm": 300000,
+      "litres_ml": 76500,
+      "capacity_ml": 255000,
+      "level": 4,
+      "blink": false,
+      "warning": false,
+      "tyres_ppm": 1000000,
+      "brakes_ppm": 1000000,
+      "odometer_mm": 0
+     },
+     "moving_mm": 8226,
+     "cancelled_micro": -4469993705,
+     "feedback": "6b4352910c8c7ce670c0271e4663377a101b4493def75aea0cc2e737705640af"
+    },
+    "full": {
+     "start_ppm": 1000000,
+     "end_ppm": 414800,
+     "used_ul": 149225960,
+     "odo_mm": 17215970,
+     "service_micro": 0,
+     "balance_micro": 46590540896,
+     "receipt_micro": 6590540896,
+     "calls": [],
+     "frames": 7139,
+     "trace": "cf077718a2f78fccf0d5e45260d915a6d34841d118785363ee7d6af7575242a3",
+     "controls": "47aa8fc2362694a33bb3bc7a2de5a9a9fd9c059cf401f605947aee56b2785298"
+    },
+    "tyres_ppm": [
+     987406,
+     969942,
+     951914,
+     933974,
+     916469,
+     899369,
+     882658,
+     866166,
+     845798,
+     826471,
+     808431,
+     791198,
+     773639,
+     754124,
+     737239,
+     718278,
+     696927,
+     660250,
+     643015,
+     625352,
+     607794,
+     588368,
+     570523,
+     550330,
+     529566,
+     511636,
+     492833,
+     475224,
+     457702,
+     972043
+    ],
+    "checks": {
+     "ref27": true,
+     "ref28": false,
+     "ref29": true,
+     "price_delta_micro": 0,
+     "empty_window_mm": [
+      15743310,
+      16268995
+     ],
+     "tyres": 30,
+     "tyre_max_ppm": 2
+    }
+   },
+   "ai02": {
+    "short": {
+     "template": "eff542e242dce94f5b19cf5b52ac74715229620a356c586dfe11cc1feeb52f3c",
+     "call": {
+      "tick": 121,
+      "before_ppm": 0,
+      "after_ppm": 300000,
+      "price_micro": 1153000009,
+      "paid_micro": 1153000009,
+      "placed": true
+     },
+     "after": {
+      "fuel_ppm": 300000,
+      "litres_ml": 76500,
+      "capacity_ml": 255000,
+      "level": 4,
+      "blink": false,
+      "warning": false,
+      "tyres_ppm": 1000000,
+      "brakes_ppm": 1000000,
+      "odometer_mm": 0
+     },
+     "moving_mm": 8226,
+     "cancelled_micro": -4469993705,
+     "feedback": "6b4352910c8c7ce670c0271e4663377a101b4493def75aea0cc2e737705640af"
+    },
+    "full": {
+     "start_ppm": 1000000,
+     "end_ppm": 414800,
+     "used_ul": 149225960,
+     "odo_mm": 17215970,
+     "service_micro": 0,
+     "balance_micro": 46590540896,
+     "receipt_micro": 6590540896,
+     "calls": [],
+     "frames": 7140,
+     "trace": "3508e7d18c8598a21bd856925a3b89b02a444e775f1dde29db05a8ee9f432c6e",
+     "controls": "47aa8fc2362694a33bb3bc7a2de5a9a9fd9c059cf401f605947aee56b2785298"
+    },
+    "tyres_ppm": [
+     987525,
+     970154,
+     952482,
+     934314,
+     916635,
+     899483,
+     882761,
+     866069,
+     848043,
+     827781,
+     807612,
+     788033,
+     770874,
+     747928,
+     729722,
+     718520,
+     696917,
+     677272,
+     657887,
+     639850,
+     621582,
+     602914,
+     585255,
+     567760,
+     549681,
+     529080,
+     511142,
+     492931,
+     475307,
+     458103,
+     970374
+    ],
+    "checks": {
+     "ref27": true,
+     "ref28": false,
+     "ref29": true,
+     "price_delta_micro": 0,
+     "empty_window_mm": [
+      15740760,
+      16256888
+     ],
+     "tyres": 31,
+     "tyre_max_ppm": 2
+    }
+   }
+  },
+  "gog": {
+   "wave14route": {
+    "short": {
+     "template": "eff542e242dce94f5b19cf5b52ac74715229620a356c586dfe11cc1feeb52f3c",
+     "call": {
+      "tick": 121,
+      "before_ppm": 0,
+      "after_ppm": 300000,
+      "price_micro": 1153000009,
+      "paid_micro": 1153000009,
+      "placed": true
+     },
+     "after": {
+      "fuel_ppm": 300000,
+      "litres_ml": 76500,
+      "capacity_ml": 255000,
+      "level": 4,
+      "blink": false,
+      "warning": false,
+      "tyres_ppm": 1000000,
+      "brakes_ppm": 1000000,
+      "odometer_mm": 0
+     },
+     "moving_mm": 8226,
+     "cancelled_micro": -4469993705,
+     "feedback": "6b4352910c8c7ce670c0271e4663377a101b4493def75aea0cc2e737705640af"
+    },
+    "full": {
+     "start_ppm": 1000000,
+     "end_ppm": 414800,
+     "used_ul": 149225960,
+     "odo_mm": 17215970,
+     "service_micro": 0,
+     "balance_micro": 46590540896,
+     "receipt_micro": 6590540896,
+     "calls": [],
+     "frames": 7139,
+     "trace": "a5375f3b8b67eb35c887503776d6d5b2751cfcdfcfca27d9fbc4c163daedfa04",
+     "controls": "47aa8fc2362694a33bb3bc7a2de5a9a9fd9c059cf401f605947aee56b2785298"
+    },
+    "tyres_ppm": [
+     987125,
+     969895,
+     952159,
+     934188,
+     916760,
+     899653,
+     882693,
+     866123,
+     845676,
+     826569,
+     807642,
+     790330,
+     772656,
+     754267,
+     737198,
+     716048,
+     698640,
+     668445,
+     648800,
+     631092,
+     613074,
+     601071,
+     578790,
+     559416,
+     541638,
+     519360,
+     971948,
+     954054,
+     935707,
+     918691,
+     899395
+    ],
+    "checks": {
+     "ref27": false,
+     "ref28": false,
+     "ref29": true,
+     "price_delta_micro": -2030797327,
+     "empty_window_mm": null,
+     "tyres": 31,
+     "tyre_max_ppm": 3
+    }
+   },
+   "ai02": {
+    "short": {
+     "template": "eff542e242dce94f5b19cf5b52ac74715229620a356c586dfe11cc1feeb52f3c",
+     "call": {
+      "tick": 121,
+      "before_ppm": 0,
+      "after_ppm": 300000,
+      "price_micro": 1153000009,
+      "paid_micro": 1153000009,
+      "placed": true
+     },
+     "after": {
+      "fuel_ppm": 300000,
+      "litres_ml": 76500,
+      "capacity_ml": 255000,
+      "level": 4,
+      "blink": false,
+      "warning": false,
+      "tyres_ppm": 1000000,
+      "brakes_ppm": 1000000,
+      "odometer_mm": 0
+     },
+     "moving_mm": 8226,
+     "cancelled_micro": -4469993705,
+     "feedback": "6b4352910c8c7ce670c0271e4663377a101b4493def75aea0cc2e737705640af"
+    },
+    "full": {
+     "start_ppm": 1000000,
+     "end_ppm": 414800,
+     "used_ul": 149225960,
+     "odo_mm": 17215970,
+     "service_micro": 0,
+     "balance_micro": 46590540896,
+     "receipt_micro": 6590540896,
+     "calls": [],
+     "frames": 7139,
+     "trace": "7801352cce1c98b5e73cf1411c3bc5b6a3a356cb99f64a7ed027331d2193281e",
+     "controls": "47aa8fc2362694a33bb3bc7a2de5a9a9fd9c059cf401f605947aee56b2785298"
+    },
+    "tyres_ppm": [
+     988921,
+     970530,
+     952833,
+     934625,
+     917102,
+     899305,
+     882550,
+     866079,
+     848043,
+     826419,
+     808170,
+     791104,
+     772680,
+     754223,
+     737318,
+     713890,
+     696152,
+     685715,
+     677386,
+     668054,
+     667456,
+     649287,
+     630447,
+     610156,
+     591762,
+     573026,
+     555147,
+     532986,
+     515386,
+     497777,
+     480053,
+     460312,
+     972620
+    ],
+    "checks": {
+     "ref27": false,
+     "ref28": false,
+     "ref29": true,
+     "price_delta_micro": -4841089,
+     "empty_window_mm": null,
+     "tyres": 33,
+     "tyre_max_ppm": 2
+    }
+   }
+  }
+ }
+}

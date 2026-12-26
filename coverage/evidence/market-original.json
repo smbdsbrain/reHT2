@@ -1,0 +1,835 @@
+{
+ "race": "1038ca7bf6bdde6524d5541fa4f6e12aa4058261595b106df9cbae8a0cc588ef",
+ "runs": {
+  "gog": {
+   "wave14route": {
+    "observations": 1551,
+    "anchors": "3dae6464a2d465abbe0108fd9e320559f2913f3f897b5bae2f7ef04f63d4c97c",
+    "sequence": "663218deb4cb18b2a780f48b01626a2d9023f6f71d3e4640eccbf6b7d2c01ead",
+    "samples": [
+     {
+      "world": 1896,
+      "local": 1896,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 6481,
+      "local": 6481,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 10082,
+      "local": 10082,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 14067,
+      "local": 14067,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 17769,
+      "local": 17769,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 21967,
+      "local": 21967,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 26859,
+      "local": 26859,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 31901,
+      "local": 31901,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 36179,
+      "local": 36179,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 42042,
+      "local": 42042,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 46925,
+      "local": 46925,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 51093,
+      "local": 51093,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 55875,
+      "local": 55875,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 60320,
+      "local": 60320,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 64026,
+      "local": 64026,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 67709,
+      "local": 67709,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 72219,
+      "local": 72219,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 76380,
+      "local": 76380,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 81869,
+      "local": 81869,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 85999,
+      "local": 85999,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 91495,
+      "local": 91495,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 94951,
+      "local": 94951,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 99519,
+      "local": 4568,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 104912,
+      "local": 9961,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 110292,
+      "local": 15341,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 114644,
+      "local": 19693,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 121321,
+      "local": 26371,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 126625,
+      "local": 31674,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 130219,
+      "local": 35268,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 134293,
+      "local": 39342,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 138043,
+      "local": 43092,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 142440,
+      "local": 47489,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 149441,
+      "local": 54491,
+      "available": 9,
+      "changed": 0
+     }
+    ]
+   },
+   "ai02": {
+    "observations": 1645,
+    "anchors": "3dae6464a2d465abbe0108fd9e320559f2913f3f897b5bae2f7ef04f63d4c97c",
+    "sequence": "994ba5d528bcf3df77f350e2dab0cedb0c8b85aac2371764766c7b2d4c95c7b3",
+    "samples": [
+     {
+      "world": 1910,
+      "local": 1910,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 6087,
+      "local": 6087,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 9961,
+      "local": 9961,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 13940,
+      "local": 13940,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 17687,
+      "local": 17687,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 21911,
+      "local": 21911,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 26956,
+      "local": 26956,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 31925,
+      "local": 31925,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 36178,
+      "local": 36178,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 41572,
+      "local": 41572,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 47088,
+      "local": 47088,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 51012,
+      "local": 51012,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 55516,
+      "local": 55516,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 60276,
+      "local": 60276,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 64037,
+      "local": 64037,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 67685,
+      "local": 67685,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 72568,
+      "local": 72568,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 76755,
+      "local": 76755,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 79215,
+      "local": 2460,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 80270,
+      "local": 80270,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 82585,
+      "local": 5830,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 82822,
+      "local": 2552,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 88555,
+      "local": 11799,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 92613,
+      "local": 15858,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 97740,
+      "local": 20984,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 101425,
+      "local": 24670,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 106144,
+      "local": 29389,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 110135,
+      "local": 33379,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 116346,
+      "local": 39591,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 121015,
+      "local": 44260,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 124632,
+      "local": 47877,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 128490,
+      "local": 51735,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 132902,
+      "local": 56147,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 138743,
+      "local": 61987,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 144362,
+      "local": 845,
+      "available": 12,
+      "changed": 0
+     }
+    ]
+   }
+  },
+  "steam": {
+   "wave14route": {
+    "observations": 1504,
+    "anchors": "3dae6464a2d465abbe0108fd9e320559f2913f3f897b5bae2f7ef04f63d4c97c",
+    "sequence": "33e5c408be81952cf03d3e9b498d1e1921947b88a1de5bedbb1b0e87a5b2cd06",
+    "samples": [
+     {
+      "world": 1908,
+      "local": 1908,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 6444,
+      "local": 6444,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 10081,
+      "local": 10081,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 14113,
+      "local": 14113,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 17756,
+      "local": 17756,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 21998,
+      "local": 21998,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 26928,
+      "local": 26928,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 31887,
+      "local": 31887,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 36169,
+      "local": 36169,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 42044,
+      "local": 42044,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 47012,
+      "local": 47012,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 50912,
+      "local": 50912,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 55415,
+      "local": 55415,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 59924,
+      "local": 59924,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 64052,
+      "local": 64052,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 67658,
+      "local": 67658,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 71747,
+      "local": 71747,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 76637,
+      "local": 76637,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 83844,
+      "local": 83844,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 88196,
+      "local": 88196,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 91598,
+      "local": 91598,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 96261,
+      "local": 96261,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 100138,
+      "local": 100138,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 104557,
+      "local": 104557,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 108721,
+      "local": 108721,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 114859,
+      "local": 114859,
+      "available": 12,
+      "changed": 14
+     },
+     {
+      "world": 119409,
+      "local": 119409,
+      "available": 12,
+      "changed": 30
+     },
+     {
+      "world": 123403,
+      "local": 123403,
+      "available": 12,
+      "changed": 32
+     },
+     {
+      "world": 127192,
+      "local": 127192,
+      "available": 12,
+      "changed": 32
+     },
+     {
+      "world": 131228,
+      "local": 131228,
+      "available": 12,
+      "changed": 32
+     },
+     {
+      "world": 135811,
+      "local": 135811,
+      "available": 12,
+      "changed": 34
+     },
+     {
+      "world": 141666,
+      "local": 141666,
+      "available": 12,
+      "changed": 34
+     }
+    ]
+   },
+   "ai02": {
+    "observations": 1551,
+    "anchors": "3dae6464a2d465abbe0108fd9e320559f2913f3f897b5bae2f7ef04f63d4c97c",
+    "sequence": "37015dea8becbc81f57f6efc8a04ee641d319d1208e97cf57eedec11c89351f8",
+    "samples": [
+     {
+      "world": 1904,
+      "local": 1904,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 6383,
+      "local": 6383,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 10016,
+      "local": 10016,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 13975,
+      "local": 13975,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 17713,
+      "local": 17713,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 21996,
+      "local": 21996,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 26910,
+      "local": 26910,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 31919,
+      "local": 31919,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 36227,
+      "local": 36227,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 41562,
+      "local": 41562,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 46668,
+      "local": 46668,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 51134,
+      "local": 51134,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 56564,
+      "local": 56564,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 60786,
+      "local": 60786,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 65302,
+      "local": 65302,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 69635,
+      "local": 69635,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 72674,
+      "local": 3039,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 78225,
+      "local": 8591,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 81768,
+      "local": 12133,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 86067,
+      "local": 16432,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 90424,
+      "local": 20789,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 93902,
+      "local": 24267,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 98872,
+      "local": 29237,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 102369,
+      "local": 32735,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 106981,
+      "local": 37347,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 110701,
+      "local": 41066,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 116860,
+      "local": 47225,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 121355,
+      "local": 51721,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 125287,
+      "local": 55652,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 129122,
+      "local": 59488,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 133219,
+      "local": 63585,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 137276,
+      "local": 67641,
+      "available": 12,
+      "changed": 0
+     },
+     {
+      "world": 143864,
+      "local": 845,
+      "available": 12,
+      "changed": 0
+     }
+    ]
+   }
+  }
+ }
+}

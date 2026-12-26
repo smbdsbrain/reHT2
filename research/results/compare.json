@@ -1,0 +1,233 @@
+{
+  "env_comparison": {
+    ".b3d": {
+      "same_path": 39,
+      "same_sha256": 39
+    },
+    ".raw": {
+      "same_path": 3,
+      "same_sha256": 3
+    },
+    ".res": {
+      "same_path": 117,
+      "same_sha256": 29
+    },
+    ".way": {
+      "same_path": 39,
+      "same_sha256": 39
+    }
+  },
+  "gog": {
+    "b3d_header_matches": 39,
+    "b3d_size": 48397796,
+    "env_counts": {
+      ".b3d": 39,
+      ".raw": 3,
+      ".res": 117,
+      ".way": 39
+    },
+    "exe": {
+      "base": "0x400000",
+      "candidate_pairs": 142,
+      "import_count": 313,
+      "imports": {
+        "ADVAPI32.dll": 4,
+        "COMCTL32.dll": 1,
+        "DDRAW.dll": 2,
+        "DINPUT.dll": 1,
+        "DSOUND.dll": 1,
+        "GDI32.dll": 36,
+        "KERNEL32.dll": 124,
+        "MSVFW32.dll": 4,
+        "OLEAUT32.dll": 2,
+        "SHELL32.dll": 2,
+        "USER32.dll": 114,
+        "WINMM.dll": 5,
+        "WINSPOOL.DRV": 3,
+        "WSOCK32.dll": 8,
+        "ole32.dll": 6
+      },
+      "machine": "0x14c",
+      "matching_pairs": 0,
+      "named_import_markers": {
+        "files": 35,
+        "names_checked": 311,
+        "occurrences": 924,
+        "unique_names": 241
+      },
+      "sections_va": {
+        ".data": [
+          "0x66b000",
+          "0x77ea64"
+        ],
+        ".rdata": [
+          "0x64a000",
+          "0x66a1ac"
+        ],
+        ".rsrc": [
+          "0x77f000",
+          "0x7ba4e0"
+        ],
+        ".text": [
+          "0x401000",
+          "0x649e7a"
+        ]
+      },
+      "sha256": "4412a5f695dd016c9f92185b7d2d0be8ad3be787bfe2d77908f5b4d171eedd86",
+      "size": 2908160,
+      "version_strings": [
+        "v 1.2 02.10.01"
+      ]
+    },
+    "raw_sizes": {
+      "132098": 3
+    },
+    "tech": {
+      "after_table_bytes": 30868,
+      "bytes": 224205,
+      "count": 43,
+      "duplicate_count_matches": true,
+      "gears_u32": {
+        "2": 4,
+        "5": 1,
+        "6": 5,
+        "7": 23,
+        "11": 10
+      },
+      "sha256": "5f66dbcb18ab0db444436fb84039c7ab2a73cd8de02aef04e7382a4b677868ff",
+      "stride": 2416,
+      "zero_unused": true
+    },
+    "way_chunks": {
+      "ATTR": 2259,
+      "FLAG": 762,
+      "GDAT": 39,
+      "GROM": 941,
+      "MNAM": 39,
+      "NNAM": 762,
+      "ORTN": 34,
+      "POSN": 762,
+      "RNAM": 941,
+      "RNOD": 762,
+      "RSEG": 2259,
+      "RTEN": 1145,
+      "VDAT": 2259,
+      "WDTH": 2259
+    }
+  },
+  "kb_vs_gog": {
+    "main_message_ids_present": [
+      13132,
+      26489,
+      50959,
+      50966
+    ],
+    "matching_chunk_inventories": 39,
+    "matching_mass_in_row_order": 43,
+    "vehicles": 80,
+    "way_maps": 39
+  },
+  "steam": {
+    "b3d_header_matches": 39,
+    "b3d_size": 48397796,
+    "env_counts": {
+      ".b3d": 39,
+      ".raw": 3,
+      ".res": 117,
+      ".way": 39
+    },
+    "exe": {
+      "base": "0x400000",
+      "candidate_pairs": 142,
+      "import_count": 316,
+      "imports": {
+        "ADVAPI32.dll": 4,
+        "COMCTL32.dll": 1,
+        "DDRAW.dll": 2,
+        "DINPUT.dll": 1,
+        "DSOUND.dll": 1,
+        "GDI32.dll": 36,
+        "KERNEL32.dll": 126,
+        "MSVFW32.dll": 4,
+        "OLEAUT32.dll": 2,
+        "SHELL32.dll": 2,
+        "USER32.dll": 114,
+        "WINMM.dll": 5,
+        "WINSPOOL.DRV": 3,
+        "WSOCK32.dll": 8,
+        "ht2ach.dll": 1,
+        "ole32.dll": 6
+      },
+      "machine": "0x14c",
+      "matching_pairs": 132,
+      "named_import_markers": {
+        "files": 35,
+        "names_checked": 314,
+        "occurrences": 926,
+        "unique_names": 243
+      },
+      "sections_va": {
+        ".data": [
+          "0x66c000",
+          "0x77fb04"
+        ],
+        ".idata": [
+          "0x7bc000",
+          "0x7bc190"
+        ],
+        ".rdata": [
+          "0x64b000",
+          "0x66b1ee"
+        ],
+        ".rsrc": [
+          "0x780000",
+          "0x7bb4e0"
+        ],
+        ".text": [
+          "0x401000",
+          "0x64a78a"
+        ]
+      },
+      "sha256": "31fbd1dbbe7706183f09a3688482791255db2bfb557c02675374b96796ce2ebd",
+      "size": 2916352,
+      "version_strings": [
+        "v 8.0 30.01.03"
+      ]
+    },
+    "raw_sizes": {
+      "132098": 3
+    },
+    "tech": {
+      "after_table_bytes": 30868,
+      "bytes": 224205,
+      "count": 43,
+      "duplicate_count_matches": true,
+      "gears_u32": {
+        "2": 4,
+        "5": 1,
+        "6": 5,
+        "7": 23,
+        "11": 10
+      },
+      "sha256": "5f66dbcb18ab0db444436fb84039c7ab2a73cd8de02aef04e7382a4b677868ff",
+      "stride": 2416,
+      "zero_unused": true
+    },
+    "way_chunks": {
+      "ATTR": 2259,
+      "FLAG": 762,
+      "GDAT": 39,
+      "GROM": 941,
+      "MNAM": 39,
+      "NNAM": 762,
+      "ORTN": 34,
+      "POSN": 762,
+      "RNAM": 941,
+      "RNOD": 762,
+      "RSEG": 2259,
+      "RTEN": 1145,
+      "VDAT": 2259,
+      "WDTH": 2259
+    }
+  }
+}

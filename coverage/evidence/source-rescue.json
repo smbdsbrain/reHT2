@@ -1,0 +1,167 @@
+{
+ "win64": {
+  "source": {
+   "files": 200,
+   "bytes": 916924,
+   "sha256": "55348bbc14cbe19a5990e07fb83192ddfbe1e24992ecd18c4304af14cb492cdc",
+   "preset": "headless-x64",
+   "synthetic": 347,
+   "installations": 4
+  },
+  "package": {
+   "archive": "reHT2-cli-0.1.0-Windows-x64.zip",
+   "bytes": 1251788,
+   "sha256": "f02a5c7955633f6c4a03c5fd269aae451d697b8c39cff8e1f2313b029e553fc0",
+   "files": [
+    "NOTICE.txt",
+    "README.txt",
+    "bin/reht2_delivery.exe",
+    "bin/reht2_inspect.exe",
+    "bin/reht2_replay.exe",
+    "bin/reht2_trip.exe",
+    "bin/reht2_view.exe",
+    "examples/flat.drive"
+   ],
+   "installs": {
+    "gog": {
+     "dealer_orders": 2,
+     "garage_balance_micro": 49786794979,
+     "radio_balance_micro": 49666794979,
+     "negotiated_balance_micro": 44890540896,
+     "rescue_balance_micro": 43737540887,
+     "parked": 47,
+     "segments": 2259,
+     "triangles": 4569,
+     "crossings": 20,
+     "receipt_tick": 43327,
+     "paid_cents": 31120,
+     "resumed": true
+    },
+    "steam": {
+     "dealer_orders": 2,
+     "garage_balance_micro": 49786794979,
+     "radio_balance_micro": 49666794979,
+     "negotiated_balance_micro": 44890540896,
+     "rescue_balance_micro": 43737540887,
+     "parked": 47,
+     "segments": 2259,
+     "triangles": 4569,
+     "crossings": 20,
+     "receipt_tick": 43327,
+     "paid_cents": 31120,
+     "resumed": true
+    }
+   }
+  }
+ },
+ "win32": {
+  "source": {
+   "files": 200,
+   "bytes": 916924,
+   "sha256": "55348bbc14cbe19a5990e07fb83192ddfbe1e24992ecd18c4304af14cb492cdc",
+   "preset": "headless-x86",
+   "synthetic": 347,
+   "installations": 4
+  },
+  "package": {
+   "archive": "reHT2-cli-0.1.0-Windows-x86.zip",
+   "bytes": 1097593,
+   "sha256": "c0a21a83824e08bd6efcbfc44f39f5c0b92618ac971c2554c8574ea755e8fd62",
+   "files": [
+    "NOTICE.txt",
+    "README.txt",
+    "bin/reht2_delivery.exe",
+    "bin/reht2_inspect.exe",
+    "bin/reht2_replay.exe",
+    "bin/reht2_trip.exe",
+    "bin/reht2_view.exe",
+    "examples/flat.drive"
+   ],
+   "installs": {
+    "gog": {
+     "dealer_orders": 2,
+     "garage_balance_micro": 49786794979,
+     "radio_balance_micro": 49666794979,
+     "negotiated_balance_micro": 44890540896,
+     "rescue_balance_micro": 43737540887,
+     "parked": 47,
+     "segments": 2259,
+     "triangles": 4569,
+     "crossings": 20,
+     "receipt_tick": 43327,
+     "paid_cents": 31120,
+     "resumed": true
+    },
+    "steam": {
+     "dealer_orders": 2,
+     "garage_balance_micro": 49786794979,
+     "radio_balance_micro": 49666794979,
+     "negotiated_balance_micro": 44890540896,
+     "rescue_balance_micro": 43737540887,
+     "parked": 47,
+     "segments": 2259,
+     "triangles": 4569,
+     "crossings": 20,
+     "receipt_tick": 43327,
+     "paid_cents": 31120,
+     "resumed": true
+    }
+   }
+  }
+ },
+ "linux64": {
+  "source": {
+   "files": 200,
+   "bytes": 916924,
+   "sha256": "55348bbc14cbe19a5990e07fb83192ddfbe1e24992ecd18c4304af14cb492cdc",
+   "preset": "headless",
+   "synthetic": 347,
+   "installations": 4
+  },
+  "package": {
+   "archive": "reHT2-cli-0.1.0-Linux-x86_64.zip",
+   "bytes": 861679,
+   "sha256": "3be20da1f8a66a58134970ab7c8f77bb771bf1066adb14407b1c669c0276d74d",
+   "files": [
+    "NOTICE.txt",
+    "README.txt",
+    "bin/reht2_delivery",
+    "bin/reht2_inspect",
+    "bin/reht2_replay",
+    "bin/reht2_trip",
+    "bin/reht2_view",
+    "examples/flat.drive"
+   ],
+   "installs": {
+    "gog": {
+     "dealer_orders": 2,
+     "garage_balance_micro": 49786794979,
+     "radio_balance_micro": 49666794979,
+     "negotiated_balance_micro": 44890540896,
+     "rescue_balance_micro": 43737540887,
+     "parked": 47,
+     "segments": 2259,
+     "triangles": 4569,
+     "crossings": 20,
+     "receipt_tick": 43327,
+     "paid_cents": 31120,
+     "resumed": true
+    },
+    "steam": {
+     "dealer_orders": 2,
+     "garage_balance_micro": 49786794979,
+     "radio_balance_micro": 49666794979,
+     "negotiated_balance_micro": 44890540896,
+     "rescue_balance_micro": 43737540887,
+     "parked": 47,
+     "segments": 2259,
+     "triangles": 4569,
+     "crossings": 20,
+     "receipt_tick": 43327,
+     "paid_cents": 31120,
+     "resumed": true
+    }
+   }
+  }
+ }
+}

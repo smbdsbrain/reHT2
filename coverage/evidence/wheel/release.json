@@ -1,0 +1,170 @@
+[
+ {
+  "session": "steam-wave14blind",
+  "trial": "stop-blind-3-1",
+  "source": "41845f1d126cb3c7bebd5ca0b8bc0ad7277f782b29a94030850afeb8e883dcd4",
+  "origin": "8fa21bd1aa5e700836a9bacf6cb9eeb81a9fe231e159e266aa8aca1868675299",
+  "final": {
+   "kmh": 9,
+   "rpm100": 2,
+   "gear": "N",
+   "remaining": 561
+  },
+  "t_s_and_shift_m": [
+   [
+    -0.39681,
+    0.002316
+   ],
+   [
+    -0.20251,
+    0.001023
+   ],
+   [
+    0.00966,
+    0.0
+   ],
+   [
+    0.10658,
+    0.172398
+   ],
+   [
+    0.20372,
+    0.403484
+   ],
+   [
+    0.30078,
+    0.643805
+   ],
+   [
+    0.57619,
+    1.37494
+   ]
+  ]
+ },
+ {
+  "session": "steam-wave14coastretry4",
+  "trial": "unstable-stop-coast-0-0-0",
+  "source": "6d57cbc9d08a33c0884b75dc06688a337a96ab844822738ddc0bcf2abf3760c4",
+  "origin": "8fa21bd1aa5e700836a9bacf6cb9eeb81a9fe231e159e266aa8aca1868675299",
+  "final": {
+   "kmh": 0,
+   "rpm100": 2,
+   "gear": "N",
+   "remaining": 562
+  },
+  "t_s_and_shift_m": [
+   [
+    -0.3941,
+    0.001544
+   ],
+   [
+    -0.19987,
+    0.000521
+   ],
+   [
+    0.00969,
+    0.0
+   ],
+   [
+    0.10664,
+    0.000273
+   ],
+   [
+    0.20377,
+    0.000503
+   ],
+   [
+    0.30082,
+    0.03715
+   ],
+   [
+    0.36543,
+    0.139259
+   ]
+  ]
+ },
+ {
+  "session": "steam-wave14rollretry4",
+  "trial": "unstable-stop-rolling-0-0-0",
+  "source": "3080795a3c6277b57b10897b884ded1e23d3177e792da3b80fa0ecf9cd54c586",
+  "origin": "8fa21bd1aa5e700836a9bacf6cb9eeb81a9fe231e159e266aa8aca1868675299",
+  "final": {
+   "kmh": 0,
+   "rpm100": 2,
+   "gear": "N",
+   "remaining": 562
+  },
+  "t_s_and_shift_m": [
+   [
+    -0.396,
+    0.001544
+   ],
+   [
+    -0.20184,
+    0.000521
+   ],
+   [
+    0.0092,
+    0.0
+   ],
+   [
+    0.10611,
+    0.000252
+   ],
+   [
+    0.20307,
+    0.064208
+   ],
+   [
+    0.30015,
+    0.23587
+   ],
+   [
+    0.36485,
+    0.336104
+   ]
+  ]
+ },
+ {
+  "session": "steam-wave14rollretry4",
+  "trial": "unstable-stop-rolling-0-1-0",
+  "source": "f506818e83e8cf4d40b635fe5287e2fb11f5004653ba09502c14dada937332ce",
+  "origin": "8fa21bd1aa5e700836a9bacf6cb9eeb81a9fe231e159e266aa8aca1868675299",
+  "final": {
+   "kmh": 0,
+   "rpm100": 2,
+   "gear": "N",
+   "remaining": 562
+  },
+  "t_s_and_shift_m": [
+   [
+    -0.39829,
+    0.001544
+   ],
+   [
+    -0.20465,
+    0.000755
+   ],
+   [
+    0.00856,
+    0.0
+   ],
+   [
+    0.1054,
+    6.1e-05
+   ],
+   [
+    0.20216,
+    0.000273
+   ],
+   [
+    0.299,
+    0.057297
+   ],
+   [
+    0.36356,
+    0.167205
+   ]
+  ]
+ }
+]

@@ -1,0 +1,1535 @@
+{
+ "run": "roadside-20261226",
+ "programs": {
+  "win64": "b17d02b966f70f5b70360507e7c860a512d0499e8c9242a8ea502182eecd146a",
+  "win32": "39647a0232e30e7e7b711eda6491e6ba321095d8800f05292f5d1647c8a24075",
+  "linux64": "3da134acbeb8631ee28eccc1c416ccb4d7e9c2ef3b1bb463839686947096b8d4"
+ },
+ "atomic": 200,
+ "cases": [
+  "pads.layout",
+  "pads.sparse",
+  "pads.nostock",
+  "pads.no_dry",
+  "pads.no_liquid",
+  "pads.no_legal",
+  "pads.duplicate",
+  "pads.past_edge",
+  "pads.last",
+  "pads.empty_name",
+  "pads.type",
+  "pads.inf",
+  "pads.nan",
+  "pads.yaw",
+  "pads.later",
+  "pads.overflow",
+  "pads.zero",
+  "pads.finite",
+  "pads.roles",
+  "pads.target",
+  "pads.legal",
+  "pads.fuel",
+  "pads.serial",
+  "pads.distinct",
+  "pads.seed",
+  "pads.change",
+  "pads.weights",
+  "pads.unknown",
+  "pads.near_buyer",
+  "pads.no_buyer",
+  "pads.other_buyer",
+  "pads.no_town",
+  "near.inside",
+  "near.edge",
+  "near.outside",
+  "near.above",
+  "near.above_edge",
+  "near.trailer",
+  "near.side",
+  "near.height",
+  "near.same",
+  "near.expired",
+  "near.before",
+  "near.zero",
+  "near.inf",
+  "near.empty",
+  "near.occupied",
+  "near.own",
+  "near.repeat",
+  "near.spent",
+  "near.unknown",
+  "near.wrong",
+  "near.marker",
+  "near.park",
+  "near.remote",
+  "near.closer",
+  "near.tie",
+  "near.vertical",
+  "life.first",
+  "life.immediate",
+  "life.clock",
+  "life.back",
+  "life.overflow",
+  "life.wrong",
+  "life.age",
+  "life.live",
+  "life.protected",
+  "life.limit",
+  "life.edge",
+  "life.far",
+  "life.near",
+  "life.vacant",
+  "life.refill",
+  "life.repeat",
+  "life.unique",
+  "life.parked",
+  "life.expired",
+  "life.nearby",
+  "life.recycle",
+  "life.dropped",
+  "life.stale",
+  "life.loaded",
+  "life.permanent",
+  "life.cannot_twice",
+  "life.busy",
+  "life.invalid",
+  "life.model",
+  "life.id",
+  "life.kind",
+  "life.position",
+  "card.offer",
+  "card.small",
+  "card.car",
+  "card.capacity",
+  "card.price",
+  "card.tank",
+  "card.dry",
+  "card.general",
+  "card.waiting",
+  "card.deadline",
+  "card.ticket",
+  "card.origin",
+  "card.receiver",
+  "card.time",
+  "card.slot",
+  "card.integrity",
+  "card.free",
+  "card.paid",
+  "card.stale",
+  "card.once",
+  "card.profile",
+  "card.zero",
+  "card.serial",
+  "card.node",
+  "card.target",
+  "card.end",
+  "card.fuel",
+  "card.goods",
+  "card.marker",
+  "card.empty",
+  "card.trailer",
+  "card.future",
+  "card.radius",
+  "card.z",
+  "card.invalid",
+  "card.stale_time",
+  "card.no_rate",
+  "card.volume",
+  "card.wrong_body",
+  "card.too_far",
+  "route.ok",
+  "route.from",
+  "route.target",
+  "route.edition",
+  "route.cost",
+  "route.store",
+  "route.height",
+  "route.road",
+  "route.off",
+  "route.shoulder",
+  "route.yaw",
+  "route.reverse",
+  "route.cabin",
+  "route.far",
+  "route.fuel",
+  "route.pump",
+  "route.other",
+  "route.node",
+  "route.marker",
+  "route.empty",
+  "route.short",
+  "route.wrong",
+  "route.stop",
+  "route.sold",
+  "route.close",
+  "route.isolated",
+  "route.short_gap",
+  "route.missing",
+  "route.minor",
+  "route.edge10",
+  "route.exact10",
+  "route.outside10",
+  "route.bad_map",
+  "route.mismatch",
+  "route.bad_goal",
+  "route.bad_filter",
+  "drive.accepted",
+  "drive.ticket",
+  "drive.clock",
+  "drive.amount",
+  "drive.income",
+  "drive.no_prize",
+  "drive.nominal",
+  "drive.once",
+  "drive.duplicate",
+  "drive.precheck",
+  "drive.wrong",
+  "drive.origin",
+  "drive.target",
+  "drive.remote",
+  "drive.trailer",
+  "drive.early",
+  "drive.paid",
+  "drive.no_win",
+  "drive.single",
+  "drive.streak",
+  "drive.closed",
+  "drive.balance",
+  "drive.clock_end",
+  "drive.restored",
+  "drive.abandon",
+  "drive.loss",
+  "drive.expiry",
+  "panel.crate",
+  "panel.price",
+  "panel.free",
+  "panel.unhook",
+  "panel.amount",
+  "panel.empty",
+  "panel.loaded"
+ ],
+ "results": {
+  "steam": {
+   "roadside": {
+    "source": {
+     "way": "85b2f8b7566202dd5e7722446c826f8c86acf036849e8ade7bd72ee58a0b7379",
+     "inventory": "815ed9ccbd9b9e1745c8a7586c1f0860cdd63f9964106863ef05ab52134065f5",
+     "blocked": [
+      [
+       123,
+       17
+      ],
+      [
+       132,
+       18
+      ]
+     ],
+     "game": "31fbd1dbbe7706183f09a3688482791255db2bfb557c02675374b96796ce2ebd",
+     "limits": [
+      20.0,
+      30.0,
+      1200.0,
+      900.0,
+      2000.0
+     ],
+     "sites": [
+      62,
+      29,
+      22,
+      76
+     ],
+     "saves": "bb1c7b6f7892491ca346ff45ac63d3b0cb2189733c9fee8e2b66dace0e277e79",
+     "frames": 161,
+     "parked": 6251,
+     "rollers": 365,
+     "ids": 122,
+     "parked_counts": [
+      [
+       37,
+       23
+      ],
+      [
+       38,
+       60
+      ],
+      [
+       40,
+       78
+      ]
+     ],
+     "positions": 133,
+     "models": 58,
+     "aliases": "7b1525958e31387e037de8a659cd943dad48d6d03ff88c4b6d1e7c6fda182f07",
+     "seconds": [
+      [
+       1008669622,
+       1008669622
+      ],
+      [
+       1210271872,
+       1210271872
+      ],
+      [
+       1273465782,
+       1273465782
+      ],
+      [
+       1322950851,
+       1322950851
+      ],
+      [
+       1449609032,
+       1449609032
+      ],
+      [
+       1645807807,
+       1645807807
+      ],
+      [
+       1748959011,
+       1748959011
+      ],
+      [
+       2175755916,
+       2175755916
+      ],
+      [
+       2343372107,
+       2343372107
+      ],
+      [
+       4744343028,
+       4744343028
+      ]
+     ],
+     "routes": [
+      [
+       "crate",
+       7,
+       1,
+       12945220,
+       12945220
+      ],
+      [
+       "crate",
+       9,
+       10,
+       7245874,
+       7245874
+      ],
+      [
+       "crate",
+       92,
+       3,
+       10736895,
+       10736895
+      ],
+      [
+       "crate",
+       212,
+       6,
+       8302550,
+       8302550
+      ],
+      [
+       "crate",
+       377,
+       8,
+       12610596,
+       12610596
+      ],
+      [
+       "crate",
+       381,
+       7,
+       10168760,
+       10168760
+      ],
+      [
+       "crate",
+       501,
+       9,
+       17777498,
+       17777464
+      ],
+      [
+       "crate",
+       564,
+       6,
+       11071019,
+       11071007
+      ],
+      [
+       "crate",
+       567,
+       1,
+       16971247,
+       16971247
+      ],
+      [
+       "crate",
+       581,
+       4,
+       12688047,
+       12688100
+      ],
+      [
+       "loaded",
+       75,
+       20,
+       7758997,
+       7758997
+      ],
+      [
+       "loaded",
+       147,
+       10,
+       36494946,
+       36494946
+      ],
+      [
+       "loaded",
+       165,
+       1,
+       10176545,
+       10176545
+      ],
+      [
+       "loaded",
+       168,
+       21,
+       9309784,
+       9309784
+      ],
+      [
+       "loaded",
+       225,
+       9,
+       16736584,
+       16736584
+      ],
+      [
+       "loaded",
+       372,
+       0,
+       11150839,
+       11150839
+      ],
+      [
+       "loaded",
+       483,
+       25,
+       12660060,
+       12660259
+      ],
+      [
+       "loaded",
+       485,
+       8,
+       9795891,
+       9796090
+      ],
+      [
+       "loaded",
+       502,
+       7,
+       13453531,
+       13453513
+      ],
+      [
+       "loaded",
+       576,
+       10,
+       18025939,
+       18025951
+      ]
+     ],
+     "requests": 1232,
+     "unavailable": [
+      [
+       123,
+       17
+      ],
+      [
+       132,
+       18
+      ]
+     ],
+     "network": "ecd77a46ab412b88a1595bc8e4a17e2b59bf4fe9642b0a959e442a0f6dbea7bd"
+    },
+    "crate": {
+     "panel": [
+      26,
+      20,
+      1
+     ],
+     "inventory": [
+      0,
+      0,
+      10,
+      28,
+      10
+     ],
+     "rig": [
+      0,
+      0,
+      0
+     ],
+     "job": [],
+     "cash": 40000000000,
+     "actions": []
+    },
+    "empty": {
+     "panel": [
+      29,
+      21,
+      3
+     ],
+     "inventory": [
+      0,
+      0,
+      10,
+      28,
+      10
+     ],
+     "rig": [
+      0,
+      0,
+      0
+     ],
+     "job": [],
+     "cash": 40000000000,
+     "actions": []
+    },
+    "loaded": {
+     "panel": [
+      28,
+      21,
+      1
+     ],
+     "inventory": [
+      0,
+      0,
+      10,
+      28,
+      10
+     ],
+     "rig": [
+      0,
+      0,
+      0
+     ],
+     "job": [],
+     "cash": 40000000000,
+     "actions": []
+    },
+    "lorry": {
+     "panel": [
+      28,
+      21,
+      1
+     ],
+     "inventory": [
+      0,
+      0,
+      10,
+      28,
+      10
+     ],
+     "rig": [
+      0,
+      0,
+      0
+     ],
+     "job": [],
+     "cash": 40000000000,
+     "actions": [
+      "incompatible"
+     ]
+    },
+    "tractor": {
+     "panel": [
+      26,
+      20,
+      1
+     ],
+     "inventory": [
+      0,
+      0,
+      10,
+      28,
+      10
+     ],
+     "rig": [
+      0,
+      0,
+      0
+     ],
+     "job": [],
+     "cash": 40000000000,
+     "actions": [
+      "no_body"
+     ]
+    },
+    "package": {
+     "panel": [
+      0,
+      0,
+      0
+     ],
+     "inventory": [
+      1,
+      0,
+      9,
+      28,
+      10
+     ],
+     "rig": [
+      0,
+      0,
+      0
+     ],
+     "job": [
+      "COMPUTER_GAMES",
+      "0100",
+      6800,
+      11900,
+      203654,
+      7091036109
+     ],
+     "cash": 40000000000,
+     "actions": [
+      "collected"
+     ]
+    },
+    "return": {
+     "panel": [
+      27,
+      22,
+      3
+     ],
+     "inventory": [
+      2,
+      1,
+      10,
+      27,
+      10
+     ],
+     "rig": [
+      101000,
+      1,
+      1
+     ],
+     "job": [],
+     "cash": 40000000000,
+     "actions": [
+      "coupled",
+      "released",
+      "coupled"
+     ]
+    },
+    "tanker": {
+     "panel": [
+      27,
+      22,
+      1
+     ],
+     "inventory": [
+      1,
+      0,
+      10,
+      28,
+      9
+     ],
+     "rig": [
+      101036,
+      1,
+      1
+     ],
+     "job": [
+      "FUEL",
+      "1900",
+      16150,
+      26415,
+      45288,
+      1660922708
+     ],
+     "cash": 40000000000,
+     "actions": [
+      "collected"
+     ]
+    },
+    "cancel": {
+     "panel": [
+      29,
+      21,
+      1
+     ],
+     "inventory": [
+      1,
+      1,
+      10,
+      29,
+      9
+     ],
+     "rig": [
+      0,
+      0,
+      0
+     ],
+     "job": [],
+     "cash": 36513597907,
+     "actions": [
+      "collected",
+      "forfeited",
+      "released"
+     ]
+    },
+    "forfeit": {
+     "panel": [
+      13,
+      13,
+      0
+     ],
+     "inventory": [
+      1,
+      0,
+      9,
+      28,
+      10
+     ],
+     "rig": [
+      0,
+      0,
+      0
+     ],
+     "job": [],
+     "cash": 36098269618,
+     "actions": [
+      "collected",
+      "forfeited",
+      "missing"
+     ]
+    },
+    "resume": [
+     [
+      "RHTK",
+      3,
+      12,
+      40
+     ],
+     [
+      "RHTK",
+      3,
+      12,
+      40
+     ],
+     [
+      "RHTK",
+      1,
+      12,
+      40
+     ]
+    ],
+    "tow": {
+     "panel": [
+      27,
+      22,
+      1
+     ],
+     "inventory": [
+      1,
+      0,
+      10,
+      28,
+      9
+     ],
+     "rig": [
+      101029,
+      1,
+      1
+     ],
+     "job": [
+      "C_CAKES",
+      "0600",
+      1215,
+      10480,
+      201785,
+      3269621725
+     ],
+     "cash": 40000000000,
+     "actions": [
+      "collected"
+     ]
+    },
+    "box": {
+     "panel": [
+      0,
+      0,
+      0
+     ],
+     "inventory": [
+      1,
+      0,
+      9,
+      28,
+      10
+     ],
+     "rig": [
+      0,
+      0,
+      0
+     ],
+     "job": [
+      "C_CHOCOLATES",
+      "0800",
+      6800,
+      11900,
+      149235,
+      2013489855
+     ],
+     "cash": 40000000000,
+     "actions": [
+      "collected",
+      "loaded"
+     ]
+    },
+    "detach": {
+     "panel": [
+      27,
+      22,
+      1
+     ],
+     "inventory": [
+      1,
+      1,
+      10,
+      28,
+      9
+     ],
+     "rig": [
+      101029,
+      1,
+      1
+     ],
+     "job": [
+      "C_CAKES",
+      "0600",
+      1215,
+      10480,
+      201785,
+      3269621725
+     ],
+     "cash": 40000000000,
+     "actions": [
+      "collected",
+      "released",
+      "coupled"
+     ]
+    },
+    "uncoupled": {
+     "panel": [
+      30,
+      21,
+      1
+     ],
+     "inventory": [
+      1,
+      1,
+      10,
+      28,
+      9
+     ],
+     "rig": [
+      101029,
+      0,
+      2
+     ],
+     "job": [
+      "C_CAKES",
+      "0600",
+      0,
+      7265,
+      201785,
+      3269621725
+     ],
+     "cash": 40000000000,
+     "actions": [
+      "collected",
+      "released"
+     ]
+    }
+   }
+  },
+  "gog": {
+   "roadside": {
+    "source": {
+     "way": "85b2f8b7566202dd5e7722446c826f8c86acf036849e8ade7bd72ee58a0b7379",
+     "inventory": "815ed9ccbd9b9e1745c8a7586c1f0860cdd63f9964106863ef05ab52134065f5",
+     "blocked": [
+      [
+       123,
+       17
+      ],
+      [
+       132,
+       18
+      ]
+     ],
+     "game": "4412a5f695dd016c9f92185b7d2d0be8ad3be787bfe2d77908f5b4d171eedd86",
+     "limits": [
+      20.0,
+      30.0,
+      1200.0,
+      900.0,
+      2000.0
+     ],
+     "sites": [
+      62,
+      29,
+      22,
+      76
+     ],
+     "saves": "b6eb14a9968d7b5d625b88548858caf04df78d9ae9ded299b53db870ffb926be",
+     "frames": 143,
+     "parked": 5559,
+     "rollers": 318,
+     "ids": 120,
+     "parked_counts": [
+      [
+       37,
+       25
+      ],
+      [
+       38,
+       43
+      ],
+      [
+       40,
+       75
+      ]
+     ],
+     "positions": 127,
+     "models": 56,
+     "aliases": "8aa927ece2e44c123237ef0376c24d89ad3c7e1c6f6498e66f331790835e248f",
+     "seconds": [
+      [
+       1008669622,
+       1008669622
+      ],
+      [
+       1210271872,
+       1210271872
+      ],
+      [
+       1273465782,
+       1273465782
+      ],
+      [
+       1322950851,
+       1322950851
+      ],
+      [
+       1449609032,
+       1449609032
+      ],
+      [
+       1645807807,
+       1645807807
+      ],
+      [
+       1748959011,
+       1748959011
+      ],
+      [
+       2175755916,
+       2175755916
+      ],
+      [
+       2343372107,
+       2343372107
+      ],
+      [
+       4744343028,
+       4744343028
+      ]
+     ],
+     "routes": [
+      [
+       "crate",
+       7,
+       1,
+       12945220,
+       12945220
+      ],
+      [
+       "crate",
+       9,
+       10,
+       7245874,
+       7245874
+      ],
+      [
+       "crate",
+       92,
+       3,
+       10736895,
+       10736895
+      ],
+      [
+       "crate",
+       212,
+       6,
+       8302550,
+       8302550
+      ],
+      [
+       "crate",
+       377,
+       8,
+       12610596,
+       12610596
+      ],
+      [
+       "crate",
+       381,
+       7,
+       10168760,
+       10168760
+      ],
+      [
+       "crate",
+       501,
+       9,
+       17777498,
+       17777464
+      ],
+      [
+       "crate",
+       564,
+       6,
+       11071019,
+       11071007
+      ],
+      [
+       "crate",
+       567,
+       1,
+       16971247,
+       16971247
+      ],
+      [
+       "crate",
+       581,
+       4,
+       12688047,
+       12688100
+      ],
+      [
+       "loaded",
+       75,
+       20,
+       7758997,
+       7758997
+      ],
+      [
+       "loaded",
+       147,
+       10,
+       36494946,
+       36494946
+      ],
+      [
+       "loaded",
+       165,
+       1,
+       10176545,
+       10176545
+      ],
+      [
+       "loaded",
+       168,
+       21,
+       9309784,
+       9309784
+      ],
+      [
+       "loaded",
+       225,
+       9,
+       16736584,
+       16736584
+      ],
+      [
+       "loaded",
+       372,
+       0,
+       11150839,
+       11150839
+      ],
+      [
+       "loaded",
+       483,
+       25,
+       12660060,
+       12660259
+      ],
+      [
+       "loaded",
+       485,
+       8,
+       9795891,
+       9796090
+      ],
+      [
+       "loaded",
+       502,
+       7,
+       13453531,
+       13453513
+      ],
+      [
+       "loaded",
+       576,
+       10,
+       18025939,
+       18025951
+      ]
+     ],
+     "requests": 1232,
+     "unavailable": [
+      [
+       123,
+       17
+      ],
+      [
+       132,
+       18
+      ]
+     ],
+     "network": "ecd77a46ab412b88a1595bc8e4a17e2b59bf4fe9642b0a959e442a0f6dbea7bd"
+    },
+    "crate": {
+     "panel": [
+      26,
+      20,
+      1
+     ],
+     "inventory": [
+      0,
+      0,
+      10,
+      28,
+      10
+     ],
+     "rig": [
+      0,
+      0,
+      0
+     ],
+     "job": [],
+     "cash": 40000000000,
+     "actions": []
+    },
+    "empty": {
+     "panel": [
+      29,
+      21,
+      3
+     ],
+     "inventory": [
+      0,
+      0,
+      10,
+      28,
+      10
+     ],
+     "rig": [
+      0,
+      0,
+      0
+     ],
+     "job": [],
+     "cash": 40000000000,
+     "actions": []
+    },
+    "loaded": {
+     "panel": [
+      28,
+      21,
+      1
+     ],
+     "inventory": [
+      0,
+      0,
+      10,
+      28,
+      10
+     ],
+     "rig": [
+      0,
+      0,
+      0
+     ],
+     "job": [],
+     "cash": 40000000000,
+     "actions": []
+    },
+    "lorry": {
+     "panel": [
+      28,
+      21,
+      1
+     ],
+     "inventory": [
+      0,
+      0,
+      10,
+      28,
+      10
+     ],
+     "rig": [
+      0,
+      0,
+      0
+     ],
+     "job": [],
+     "cash": 40000000000,
+     "actions": [
+      "incompatible"
+     ]
+    },
+    "tractor": {
+     "panel": [
+      26,
+      20,
+      1
+     ],
+     "inventory": [
+      0,
+      0,
+      10,
+      28,
+      10
+     ],
+     "rig": [
+      0,
+      0,
+      0
+     ],
+     "job": [],
+     "cash": 40000000000,
+     "actions": [
+      "no_body"
+     ]
+    },
+    "package": {
+     "panel": [
+      0,
+      0,
+      0
+     ],
+     "inventory": [
+      1,
+      0,
+      9,
+      28,
+      10
+     ],
+     "rig": [
+      0,
+      0,
+      0
+     ],
+     "job": [
+      "COMPUTER_GAMES",
+      "0100",
+      6800,
+      11900,
+      203654,
+      7091036109
+     ],
+     "cash": 40000000000,
+     "actions": [
+      "collected"
+     ]
+    },
+    "return": {
+     "panel": [
+      27,
+      22,
+      3
+     ],
+     "inventory": [
+      2,
+      1,
+      10,
+      27,
+      10
+     ],
+     "rig": [
+      101000,
+      1,
+      1
+     ],
+     "job": [],
+     "cash": 40000000000,
+     "actions": [
+      "coupled",
+      "released",
+      "coupled"
+     ]
+    },
+    "tanker": {
+     "panel": [
+      27,
+      22,
+      1
+     ],
+     "inventory": [
+      1,
+      0,
+      10,
+      28,
+      9
+     ],
+     "rig": [
+      101036,
+      1,
+      1
+     ],
+     "job": [
+      "FUEL",
+      "1900",
+      16150,
+      26415,
+      45288,
+      1660922708
+     ],
+     "cash": 40000000000,
+     "actions": [
+      "collected"
+     ]
+    },
+    "cancel": {
+     "panel": [
+      29,
+      21,
+      1
+     ],
+     "inventory": [
+      1,
+      1,
+      10,
+      29,
+      9
+     ],
+     "rig": [
+      0,
+      0,
+      0
+     ],
+     "job": [],
+     "cash": 36513597907,
+     "actions": [
+      "collected",
+      "forfeited",
+      "released"
+     ]
+    },
+    "forfeit": {
+     "panel": [
+      13,
+      13,
+      0
+     ],
+     "inventory": [
+      1,
+      0,
+      9,
+      28,
+      10
+     ],
+     "rig": [
+      0,
+      0,
+      0
+     ],
+     "job": [],
+     "cash": 36098269618,
+     "actions": [
+      "collected",
+      "forfeited",
+      "missing"
+     ]
+    },
+    "resume": [
+     [
+      "RHTK",
+      3,
+      12,
+      40
+     ],
+     [
+      "RHTK",
+      3,
+      12,
+      40
+     ],
+     [
+      "RHTK",
+      1,
+      12,
+      40
+     ]
+    ],
+    "tow": {
+     "panel": [
+      27,
+      22,
+      1
+     ],
+     "inventory": [
+      1,
+      0,
+      10,
+      28,
+      9
+     ],
+     "rig": [
+      101029,
+      1,
+      1
+     ],
+     "job": [
+      "C_CAKES",
+      "0600",
+      1215,
+      10480,
+      201785,
+      3269621725
+     ],
+     "cash": 40000000000,
+     "actions": [
+      "collected"
+     ]
+    },
+    "box": {
+     "panel": [
+      0,
+      0,
+      0
+     ],
+     "inventory": [
+      1,
+      0,
+      9,
+      28,
+      10
+     ],
+     "rig": [
+      0,
+      0,
+      0
+     ],
+     "job": [
+      "C_CHOCOLATES",
+      "0800",
+      6800,
+      11900,
+      149235,
+      2013489855
+     ],
+     "cash": 40000000000,
+     "actions": [
+      "collected",
+      "loaded"
+     ]
+    },
+    "detach": {
+     "panel": [
+      27,
+      22,
+      1
+     ],
+     "inventory": [
+      1,
+      1,
+      10,
+      28,
+      9
+     ],
+     "rig": [
+      101029,
+      1,
+      1
+     ],
+     "job": [
+      "C_CAKES",
+      "0600",
+      1215,
+      10480,
+      201785,
+      3269621725
+     ],
+     "cash": 40000000000,
+     "actions": [
+      "collected",
+      "released",
+      "coupled"
+     ]
+    },
+    "uncoupled": {
+     "panel": [
+      30,
+      21,
+      1
+     ],
+     "inventory": [
+      1,
+      1,
+      10,
+      28,
+      9
+     ],
+     "rig": [
+      101029,
+      0,
+      2
+     ],
+     "job": [
+      "C_CAKES",
+      "0600",
+      0,
+      7265,
+      201785,
+      3269621725
+     ],
+     "cash": 40000000000,
+     "actions": [
+      "collected",
+      "released"
+     ]
+    }
+   }
+  }
+ },
+ "roadside": "aefb0eafccdb5e1ae2ae34db4f4bba877b915ec62f2f32e11c22cfbda023858b",
+ "visual_programs": {
+  "win64": {
+   "trip": "bec15a30332e399d91691c37979e52af36e214a9236fd385c41523ebd421a339"
+  },
+  "win32": {
+   "trip": "a0c37846643b82c769cc1ba19f89d743d6959b00b3dec0f5c04e8f9295f80e88"
+  },
+  "linux64": {
+   "trip": "a9eb1fede7a4c26f253617dcbc301d89c3f512cbf69ae1266877592b957a5c6c"
+  }
+ },
+ "fleet_programs": {
+  "win64": "10e8270310e86f9102b02827434a4b563d3db84801c5a0c07e1a52e0adc77f50",
+  "win32": "c473198754c1e088c7381ca17d2629c103bc4cf767bc1de2e2c5a3945c9bae73",
+  "linux64": "2cbff3b36c925e58a3ca665f883d1fd7efa771d8d3ef33fde88590a26acb8a91"
+ },
+ "signature": "8046f9c968bcf5d20d6265187456e8a32ad3cf3a37fba9b01082a23dc994ebc0"
+}

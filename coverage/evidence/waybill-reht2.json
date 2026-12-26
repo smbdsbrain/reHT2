@@ -1,0 +1,136 @@
+{
+ "run": "waybill-20261226",
+ "programs": {
+  "win64": {
+   "trip": "6e47efb9156a0c02f379bfb9341a345ae7533cdd5837a1cfe1e175b23ffbd740",
+   "delivery": "7cde7d68b1a3bb15c2d9cb8314007cef934fcce63212dcbfeee9f0865418124e",
+   "test": "47df3c6a30b7eca824dce25b542b9ec6fadb50d69c9d1f622d0c29ad274be085"
+  },
+  "win32": {
+   "trip": "d8294209756d935b9e86ac229319aeb06351954686f10c8a668e7ac2b28232d3",
+   "delivery": "10f558087259ff15c7d8c043b838e410e4b2078c839765a16560f8b34540ae70",
+   "test": "73bdecb0e6e70c3822fa6f3e09d35df1e397e221061039689f881c02ac58710d"
+  },
+  "linux64": {
+   "trip": "5be550fc1723270a0cc408c9809c971c06dc0d2464121d61071c919d578c79d0",
+   "delivery": "5335833eb145db49a8998e3088d72cbfe1b5e9b55af3af9d05c83cea45a6b6d7",
+   "test": "e438ca98bd48c202ab80faf8815c6aa24023e9eb44510fb39214a3d6b0529680"
+  }
+ },
+ "cases": [
+  "data.rows",
+  "data.cuts",
+  "data.errors",
+  "data.tech",
+  "pack.volume",
+  "pack.mass",
+  "pack.remaining",
+  "pack.types",
+  "pack.invalid",
+  "pack.rate",
+  "pack.rival",
+  "road.weights",
+  "road.direction",
+  "road.reverse",
+  "road.bypass",
+  "road.no_entry",
+  "road.seam",
+  "road.ambiguous",
+  "road.gap",
+  "road.missing",
+  "road.legacy",
+  "sheet.volume",
+  "sheet.mass",
+  "sheet.tie",
+  "sheet.max",
+  "sheet.same",
+  "sheet.length",
+  "sheet.units1",
+  "sheet.units4",
+  "sheet.units9",
+  "sheet.distance",
+  "sheet.price",
+  "sheet.minimum",
+  "sheet.nominal",
+  "sheet.bonus",
+  "sheet.behind",
+  "sheet.last",
+  "sheet.overtake",
+  "sheet.locked",
+  "sheet.ontime",
+  "sheet.timeout",
+  "sheet.claim",
+  "sheet.no_damage",
+  "sheet.fragile",
+  "sheet.missing",
+  "sheet.negative",
+  "sheet.preview",
+  "sheet.terms",
+  "sheet.mask",
+  "sheet.item_length",
+  "sheet.damage",
+  "sheet.first",
+  "sheet.paid",
+  "sheet.lost",
+  "sheet.late",
+  "load",
+  "threshold",
+  "damage",
+  "loss",
+  "destroyed",
+  "deadline",
+  "drop",
+  "first",
+  "place",
+  "signed"
+ ],
+ "results": {
+  "steam": {
+   "game": "31fbd1dbbe7706183f09a3688482791255db2bfb557c02675374b96796ce2ebd",
+   "archived": 16,
+   "counts": {
+    "unavailable": 3400,
+    "mass": 654,
+    "volume": 547
+   },
+   "pairs": 4601,
+   "legs": 1320,
+   "boundary": 96,
+   "reference": [
+    1738389,
+    285440625,
+    1712644,
+    45670,
+    2500,
+    659054,
+    9885
+   ],
+   "estimate": "ESTIMATE  $1769.14",
+   "digest": "fec90926c912f5c029bdd6419991df4e8ff5a3dda01ba2b3d25bc109186c1739"
+  },
+  "gog": {
+   "game": "4412a5f695dd016c9f92185b7d2d0be8ad3be787bfe2d77908f5b4d171eedd86",
+   "archived": 23,
+   "counts": {
+    "unavailable": 3400,
+    "mass": 654,
+    "volume": 547
+   },
+   "pairs": 4601,
+   "legs": 1320,
+   "boundary": 96,
+   "reference": [
+    1738389,
+    285440625,
+    1712644,
+    45670,
+    2500,
+    659054,
+    9885
+   ],
+   "estimate": "ESTIMATE  $1769.14",
+   "digest": "fec90926c912f5c029bdd6419991df4e8ff5a3dda01ba2b3d25bc109186c1739"
+  }
+ },
+ "signature": "195afd77b7e138442e1f194fce41c45bd6dbf78764f1e2fc090385c7be3df5e7"
+}

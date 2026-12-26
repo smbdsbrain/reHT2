@@ -1,0 +1,295 @@
+{
+ "orders": "b0ecbd1761de3e922d8b38046adf09d3c71f75e0d0df721b1a0138a01e942ef3",
+ "goods": "aefb0eafccdb5e1ae2ae34db4f4bba877b915ec62f2f32e11c22cfbda023858b",
+ "hz": 120,
+ "runs": {
+  "gog": {
+   "wave14route": {
+    "chain": "0c9953cb092ec0821c604438ceb445215a3d4d5f375da9685948b4d05f78f68c",
+    "samples": 33,
+    "evidence": "da756b023f728f212de2f7b9a09f023f0f97f59d559dba3f9b7bad6faf428f21",
+    "rank": 6,
+    "ahead": 1,
+    "net_cents": 259063,
+    "integrity_ppb": 105165009,
+    "grid": [
+     {
+      "vehicle": 72,
+      "slot": 19,
+      "start": 452,
+      "xyz": [
+       -2225.0,
+       -3998.1018538269095,
+       40.0
+      ],
+      "first_absent": 136599,
+      "last_active": 132849
+     },
+     {
+      "vehicle": 86,
+      "slot": 23,
+      "start": 452,
+      "xyz": [
+       -2895.4414494556336,
+       -4095.4414494556336,
+       20.0
+      ],
+      "first_absent": 140996,
+      "last_active": 136599
+     },
+     {
+      "vehicle": 94,
+      "slot": 25,
+      "start": 452,
+      "xyz": [
+       -2657.2927856350525,
+       -4150.0,
+       20.0
+      ],
+      "first_absent": 140996,
+      "last_active": 136599
+     },
+     {
+      "vehicle": 78,
+      "slot": 20,
+      "start": 12623,
+      "xyz": [
+       -2990.251960081509,
+       -4227.072416416641,
+       20.0
+      ],
+      "first_absent": 136599,
+      "last_active": 132849
+     },
+     {
+      "vehicle": 88,
+      "slot": 24,
+      "start": 16325,
+      "xyz": [
+       -2911.9822009495792,
+       -4408.419875797124,
+       20.0
+      ],
+      "first_absent": 140996,
+      "last_active": 136599
+     }
+    ]
+   },
+   "ai02": {
+    "chain": "3f1bfa558dc9d35db4078a46cdaaa500ca51239480f65027a235ef03da97b8e1",
+    "samples": 35,
+    "evidence": "d43f0841904c7e7dc37f56e9845b4a676fb3c805857c1b029757c3b95b9be66d",
+    "rank": 6,
+    "ahead": 1,
+    "net_cents": 653939,
+    "integrity_ppb": 988557668,
+    "grid": [
+     {
+      "vehicle": 72,
+      "slot": 19,
+      "start": 452,
+      "xyz": [
+       -2225.0,
+       -3998.1017418723586,
+       40.0
+      ],
+      "first_absent": 131444,
+      "last_active": 127032
+     },
+     {
+      "vehicle": 86,
+      "slot": 23,
+      "start": 452,
+      "xyz": [
+       -2895.1451225475057,
+       -4095.1451225475057,
+       20.0
+      ],
+      "first_absent": 131444,
+      "last_active": 127032
+     },
+     {
+      "vehicle": 94,
+      "slot": 25,
+      "start": 452,
+      "xyz": [
+       -2657.2926736805016,
+       -4150.0,
+       20.0
+      ],
+      "first_absent": 131444,
+      "last_active": 127032
+     },
+     {
+      "vehicle": 70,
+      "slot": 18,
+      "start": 12482,
+      "xyz": [
+       -2993.571633971706,
+       -4240.39045139453,
+       20.0
+      ],
+      "first_absent": 131444,
+      "last_active": 127032
+     },
+     {
+      "vehicle": 68,
+      "slot": 18,
+      "start": 16229,
+      "xyz": [
+       -2896.60346923215,
+       -4420.136059244119,
+       20.0
+      ],
+      "first_absent": 131444,
+      "last_active": 127032
+     }
+    ]
+   }
+  },
+  "steam": {
+   "wave14route": {
+    "chain": "e5d8e1267cf14b887922635bfa282bf6ca0f63bb918d028a9024cf79522610ce",
+    "samples": 32,
+    "evidence": "d2b1772ca76c254dc4709241aac698a0e19ac37ef8f4c3dbdca0fd38ce5d26f2",
+    "rank": 5,
+    "ahead": 1,
+    "net_cents": 659054,
+    "integrity_ppb": 1000000000,
+    "grid": [
+     {
+      "vehicle": 72,
+      "slot": 19,
+      "start": 452,
+      "xyz": [
+       -2225.0,
+       -3998.0934477207147,
+       40.0
+      ],
+      "first_absent": 129772,
+      "last_active": 125736
+     },
+     {
+      "vehicle": 86,
+      "slot": 23,
+      "start": 452,
+      "xyz": [
+       -2895.0977700082067,
+       -4095.0977700082067,
+       20.0
+      ],
+      "first_absent": 129772,
+      "last_active": 125736
+     },
+     {
+      "vehicle": 94,
+      "slot": 25,
+      "start": 452,
+      "xyz": [
+       -2657.284379528858,
+       -4150.0,
+       20.0
+      ],
+      "first_absent": 129772,
+      "last_active": 125736
+     },
+     {
+      "vehicle": 80,
+      "slot": 22,
+      "start": 12657,
+      "xyz": [
+       -2989.2713577557133,
+       -4223.649071037314,
+       20.0
+      ],
+      "first_absent": 134355,
+      "last_active": 129772
+     },
+     {
+      "vehicle": 88,
+      "slot": 24,
+      "start": 16300,
+      "xyz": [
+       -2918.091837338398,
+       -4404.313452199531,
+       20.0
+      ],
+      "first_absent": null,
+      "last_active": 140210
+     }
+    ]
+   },
+   "ai02": {
+    "chain": "d94cd58982457eed1fb30007331cbc8baa297e5f7d25570061c04fdb64ec6f8e",
+    "samples": 33,
+    "evidence": "8318083a5c6ced1b2b859c698aa5b12c0ca2164236258adceaefac5eb42f4e6f",
+    "rank": 6,
+    "ahead": 1,
+    "net_cents": 659054,
+    "integrity_ppb": 1000000000,
+    "grid": [
+     {
+      "vehicle": 72,
+      "slot": 19,
+      "start": 450,
+      "xyz": [
+       -2225.0,
+       -3998.2749524728047,
+       40.0
+      ],
+      "first_absent": 131765,
+      "last_active": 127668
+     },
+     {
+      "vehicle": 86,
+      "slot": 23,
+      "start": 450,
+      "xyz": [
+       -2895.3499265441174,
+       -4095.3499265441174,
+       20.0
+      ],
+      "first_absent": 131765,
+      "last_active": 127668
+     },
+     {
+      "vehicle": 94,
+      "slot": 25,
+      "start": 450,
+      "xyz": [
+       -2657.4658842809476,
+       -4150.0,
+       20.0
+      ],
+      "first_absent": 131765,
+      "last_active": 127668
+     },
+     {
+      "vehicle": 80,
+      "slot": 22,
+      "start": 12521,
+      "xyz": [
+       -2995.6465863374056,
+       -4250.7714458925,
+       20.0
+      ],
+      "first_absent": 135822,
+      "last_active": 131765
+     },
+     {
+      "vehicle": 92,
+      "slot": 25,
+      "start": 16259,
+      "xyz": [
+       -2922.6693083629975,
+       -4401.417406723677,
+       20.0
+      ],
+      "first_absent": 131765,
+      "last_active": 127668
+     }
+    ]
+   }
+  }
+ }
+}

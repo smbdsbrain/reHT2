@@ -1,0 +1,191 @@
+{
+ "win64": {
+  "source": {
+   "files": 211,
+   "bytes": 1049460,
+   "sha256": "9bc293b93eb7515986baf6c5c1811334f2f9a719318c6d774e4c333b7aeff6c7",
+   "preset": "headless-x64",
+   "synthetic": 456,
+   "installations": 4
+  },
+  "package": {
+   "archive": "reHT2-cli-0.1.0-Windows-x64.zip",
+   "bytes": 1331848,
+   "sha256": "f7c17a887c1d86314c8421048e5f4bb58379a0894a416115089bde441b1ff965",
+   "files": [
+    "NOTICE.txt",
+    "README.txt",
+    "bin/reht2_delivery.exe",
+    "bin/reht2_inspect.exe",
+    "bin/reht2_replay.exe",
+    "bin/reht2_trip.exe",
+    "bin/reht2_view.exe",
+    "examples/flat.drive"
+   ],
+   "installs": {
+    "gog": {
+     "dealer_orders": 2,
+     "garage_balance_micro": 49786794979,
+     "radio_balance_micro": 49666794979,
+     "negotiated_balance_micro": 44890540896,
+     "motorist_balance_micro": 43666245740,
+     "rescue_balance_micro": 41431540869,
+     "continued_balance_micro": 46705352177,
+     "continued_odometer_mm": 34433542,
+     "radar_balance_micro": 45187540887,
+     "parked": 47,
+     "segments": 2259,
+     "triangles": 4569,
+     "crossings": 20,
+     "receipt_tick": 43327,
+     "paid_cents": 31120,
+     "resumed": true
+    },
+    "steam": {
+     "dealer_orders": 2,
+     "garage_balance_micro": 49786794979,
+     "radio_balance_micro": 49666794979,
+     "negotiated_balance_micro": 44890540896,
+     "motorist_balance_micro": 43666245740,
+     "rescue_balance_micro": 41431540869,
+     "continued_balance_micro": 46705352177,
+     "continued_odometer_mm": 34433542,
+     "radar_balance_micro": 45187540887,
+     "parked": 47,
+     "segments": 2259,
+     "triangles": 4569,
+     "crossings": 20,
+     "receipt_tick": 43327,
+     "paid_cents": 31120,
+     "resumed": true
+    }
+   }
+  }
+ },
+ "win32": {
+  "source": {
+   "files": 211,
+   "bytes": 1049460,
+   "sha256": "9bc293b93eb7515986baf6c5c1811334f2f9a719318c6d774e4c333b7aeff6c7",
+   "preset": "headless-x86",
+   "synthetic": 456,
+   "installations": 4
+  },
+  "package": {
+   "archive": "reHT2-cli-0.1.0-Windows-x86.zip",
+   "bytes": 1204313,
+   "sha256": "62529783bb3b07bc3ea7000a4a98f484ef6fbf08f45dc0f56c8b5bb4817dd963",
+   "files": [
+    "NOTICE.txt",
+    "README.txt",
+    "bin/reht2_delivery.exe",
+    "bin/reht2_inspect.exe",
+    "bin/reht2_replay.exe",
+    "bin/reht2_trip.exe",
+    "bin/reht2_view.exe",
+    "examples/flat.drive"
+   ],
+   "installs": {
+    "gog": {
+     "dealer_orders": 2,
+     "garage_balance_micro": 49786794979,
+     "radio_balance_micro": 49666794979,
+     "negotiated_balance_micro": 44890540896,
+     "motorist_balance_micro": 43666245740,
+     "rescue_balance_micro": 41431540869,
+     "continued_balance_micro": 46705352177,
+     "continued_odometer_mm": 34433542,
+     "radar_balance_micro": 45187540887,
+     "parked": 47,
+     "segments": 2259,
+     "triangles": 4569,
+     "crossings": 20,
+     "receipt_tick": 43327,
+     "paid_cents": 31120,
+     "resumed": true
+    },
+    "steam": {
+     "dealer_orders": 2,
+     "garage_balance_micro": 49786794979,
+     "radio_balance_micro": 49666794979,
+     "negotiated_balance_micro": 44890540896,
+     "motorist_balance_micro": 43666245740,
+     "rescue_balance_micro": 41431540869,
+     "continued_balance_micro": 46705352177,
+     "continued_odometer_mm": 34433542,
+     "radar_balance_micro": 45187540887,
+     "parked": 47,
+     "segments": 2259,
+     "triangles": 4569,
+     "crossings": 20,
+     "receipt_tick": 43327,
+     "paid_cents": 31120,
+     "resumed": true
+    }
+   }
+  }
+ },
+ "linux64": {
+  "source": {
+   "files": 211,
+   "bytes": 1049460,
+   "sha256": "9bc293b93eb7515986baf6c5c1811334f2f9a719318c6d774e4c333b7aeff6c7",
+   "preset": "headless",
+   "synthetic": 456,
+   "installations": 4
+  },
+  "package": {
+   "archive": "reHT2-cli-0.1.0-Linux-x86_64.zip",
+   "bytes": 924265,
+   "sha256": "07d4dc224fe71ec4ee9d200fd9447fc619281f4642b39f0f4117c8eb8089f3c5",
+   "files": [
+    "NOTICE.txt",
+    "README.txt",
+    "bin/reht2_delivery",
+    "bin/reht2_inspect",
+    "bin/reht2_replay",
+    "bin/reht2_trip",
+    "bin/reht2_view",
+    "examples/flat.drive"
+   ],
+   "installs": {
+    "gog": {
+     "dealer_orders": 2,
+     "garage_balance_micro": 49786794979,
+     "radio_balance_micro": 49666794979,
+     "negotiated_balance_micro": 44890540896,
+     "motorist_balance_micro": 43666245740,
+     "rescue_balance_micro": 41431540869,
+     "continued_balance_micro": 46705352177,
+     "continued_odometer_mm": 34433542,
+     "radar_balance_micro": 45187540887,
+     "parked": 47,
+     "segments": 2259,
+     "triangles": 4569,
+     "crossings": 20,
+     "receipt_tick": 43327,
+     "paid_cents": 31120,
+     "resumed": true
+    },
+    "steam": {
+     "dealer_orders": 2,
+     "garage_balance_micro": 49786794979,
+     "radio_balance_micro": 49666794979,
+     "negotiated_balance_micro": 44890540896,
+     "motorist_balance_micro": 43666245740,
+     "rescue_balance_micro": 41431540869,
+     "continued_balance_micro": 46705352177,
+     "continued_odometer_mm": 34433542,
+     "radar_balance_micro": 45187540887,
+     "parked": 47,
+     "segments": 2259,
+     "triangles": 4569,
+     "crossings": 20,
+     "receipt_tick": 43327,
+     "paid_cents": 31120,
+     "resumed": true
+    }
+   }
+  }
+ }
+}

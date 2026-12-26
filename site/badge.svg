@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 442 136" fill-rule="evenodd">
+  <title>reHT2</title>
+  <defs>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#fff5c3"/><stop offset=".07" stop-color="#ffce6d"/><stop offset=".17" stop-color="#fff3ac"/>
+      <stop offset=".36" stop-color="#eaaa40"/><stop offset=".5" stop-color="#c57822"/><stop offset=".51" stop-color="#8f450c"/>
+      <stop offset=".6" stop-color="#ce7b18"/><stop offset=".79" stop-color="#ffbe40"/><stop offset=".95" stop-color="#ffe999"/><stop offset="1" stop-color="#bf6715"/>
+    </linearGradient>
+    <linearGradient id="chrome" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".16" stop-color="#b3c5cc"/><stop offset=".34" stop-color="#ecf1f3"/><stop offset=".49" stop-color="#9fadb9"/>
+      <stop offset=".5" stop-color="#43494c"/><stop offset=".62" stop-color="#6e7578"/><stop offset=".84" stop-color="#f8f6e8"/><stop offset="1" stop-color="#acaaa0"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#ffeeb2"/><stop offset=".35" stop-color="#be7835"/><stop offset=".49" stop-color="#fff3cc"/><stop offset=".85" stop-color="#562500"/><stop offset="1" stop-color="#ffca66"/>
+    </linearGradient>
+    <path id="re" d="M10 44H35V54Q43 42 57 42H66V65H49Q35 65 35 82V114H10ZM90 42H119Q139 42 139 62V86H89V91Q89 97 96 97H137V114H87Q64 114 64 92V65Q64 42 90 42ZM89 71H115V65Q115 59 109 59H96Q89 59 89 65Z"/>
+    <path id="ht" d="M149 11H179V50H207V11H237V114H207V74H179V114H149ZM244 11H331V35H303V114H272V35H244Z"/>
+    <path id="two" d="M336 11H396Q423 11 423 33V50Q423 66 402 73L373 84Q367 86 367 91H422V114H335V88Q335 72 352 65L386 51Q393 48 393 43V39Q393 34 386 34H336Z"/>
+    <g id="mark"><use href="#re"/><use href="#ht"/><use href="#two"/></g>
+  </defs>
+  <g transform="translate(22 3) skewX(-11)" stroke-linejoin="round">
+    <use href="#mark" y="6" fill="#060707" stroke="#060707" stroke-width="9"/>
+    <use href="#mark" y="5" fill="#533a20" stroke="#322111" stroke-width="6"/>
+    <use href="#mark" y="3" fill="#805630" stroke="url(#edge)" stroke-width="4"/>
+    <use href="#mark" fill="#11161a" stroke="#101214" stroke-width="6"/>
+    <use href="#re" stroke="#f8f6e9" stroke-width="2.6" fill="url(#chrome)"/>
+    <use href="#ht" stroke="#fff0b0" stroke-width="2.6" fill="url(#gold)"/>
+    <use href="#two" stroke="#fff0b0" stroke-width="2.6" fill="url(#gold)"/>
+    <use href="#mark" stroke="#552e10" stroke-opacity=".55" fill="none" stroke-width="1.25"/>
+    <path d="M14 46H33M90 44H122M151 13H177M209 13H235M246 13H328M338 13H399" stroke="#fffde0" fill="none" stroke-width="2.8"/>
+    <path fill="url(#gold)" stroke="#fac16f" stroke-width=".8" d="M10 11H140V17H10ZM10 22H140V27H10ZM10 32H140V35H10Z"/>
+  </g>
+</svg>

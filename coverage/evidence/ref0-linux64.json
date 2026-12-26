@@ -1,0 +1,1511 @@
+{
+ "source": "reht2_replay/flat-v1",
+ "platform": "linux64",
+ "program": "036fe90f938cac8eb0d61b9027be65dad695fce45f917dc4f20c2896260e7995",
+ "delivery": "2c2ead4e47b279aed9aa3ed57719ce53445c3b2816ff54c24691ff36df1044fc",
+ "margin_kmh": 1,
+ "results": {
+  "gog": {
+   "edition": "gog",
+   "inputs": {
+    "king.exe": "4412a5f695dd016c9f92185b7d2d0be8ad3be787bfe2d77908f5b4d171eedd86",
+    "vehicle.tech": "5f66dbcb18ab0db444436fb84039c7ab2a73cd8de02aef04e7382a4b677868ff",
+    "merchandise.sch": "903de213dea56ac803300c7400104499ba7105b79fb24bedfee2ca9b84091f3d",
+    "mess.txt": "1df9cdd97b8607624cbbb584a9e741c902e9029cc99e6695a1b767716915e2d7"
+   },
+   "courier": {
+    "profile": "courier-v1",
+    "status": "paid",
+    "from": "0800",
+    "to": "1101",
+    "kg": 500,
+    "deadline_tick": 87120,
+    "quote_cents": 31120,
+    "paid_cents": 31120,
+    "balance_cents": 131120
+   },
+   "aa": {
+    "arcade.kickdown": {
+     "band": [
+      40,
+      41
+     ],
+     "first": [
+      41,
+      41,
+      41
+     ],
+     "repeat": [
+      41,
+      40
+     ],
+     "stable": true
+    },
+    "arcade.up": {
+     "band": [
+      29,
+      31
+     ],
+     "first": [
+      30,
+      29,
+      30
+     ],
+     "repeat": [
+      31,
+      31
+     ],
+     "stable": true
+    },
+    "sim.kickdown": {
+     "band": [
+      40,
+      42
+     ],
+     "first": [
+      41,
+      41,
+      41
+     ],
+     "repeat": [
+      40,
+      42
+     ],
+     "stable": true
+    },
+    "sim.up": {
+     "band": [
+      28,
+      31
+     ],
+     "first": [
+      30,
+      28,
+      30
+     ],
+     "repeat": [
+      30,
+      31,
+      30,
+      31
+     ],
+     "stable": true
+    }
+   },
+   "runs": {
+    "ctrlarcade1/0": {
+     "plan": "45031f705e02e9c85f918350a87ca031868bf2ad301efe29c83c10b837d7eefe",
+     "trace": "7fe348891a6463930a004d91e07a91270fb14a5c8b6b3e8b3882db39cb60c743",
+     "edges": [
+      61,
+      427,
+      431,
+      823,
+      925
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "arcade.kickdown",
+     "hud_peak": 41,
+     "port_peak": 44.8795,
+     "delta": 3.8795,
+     "port_at_hud_changes": 43.3447,
+     "peak_tick": 427,
+     "first_outside": 388,
+     "port_moving": 62,
+     "port_stopped": 639,
+     "hud_first_gear_us": [
+      133013,
+      203781
+     ],
+     "hud_first_speed_us": [
+      1133029,
+      1203941
+     ]
+    },
+    "ctrlarcade1/1": {
+     "plan": "2c41f58154225d587b4cfc7fcf011f740c638f520a86e5978635fe2232a7f96d",
+     "trace": "d22a5f1bf35e1207967846b5e1aef4697db5ece9fcfcb59838a63a6c6229b0ac",
+     "edges": [
+      61,
+      427,
+      432,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "arcade.kickdown",
+     "hud_peak": 41,
+     "port_peak": 44.8795,
+     "delta": 3.8795,
+     "port_at_hud_changes": 39.5276,
+     "peak_tick": 427,
+     "first_outside": 388,
+     "port_moving": 62,
+     "port_stopped": 640,
+     "hud_first_gear_us": [
+      1431875,
+      1504654
+     ],
+     "hud_first_speed_us": [
+      1431875,
+      1504654
+     ]
+    },
+    "ctrlarcade1/2": {
+     "plan": "45031f705e02e9c85f918350a87ca031868bf2ad301efe29c83c10b837d7eefe",
+     "trace": "7fe348891a6463930a004d91e07a91270fb14a5c8b6b3e8b3882db39cb60c743",
+     "edges": [
+      61,
+      427,
+      431,
+      823,
+      925
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "arcade.kickdown",
+     "hud_peak": 41,
+     "port_peak": 44.8795,
+     "delta": 3.8795,
+     "port_at_hud_changes": 38.7829,
+     "peak_tick": 427,
+     "first_outside": 388,
+     "port_moving": 62,
+     "port_stopped": 639,
+     "hud_first_gear_us": [
+      1332184,
+      1405533
+     ],
+     "hud_first_speed_us": [
+      1332184,
+      1405533
+     ]
+    },
+    "ctrlarcade2/0": {
+     "plan": "45031f705e02e9c85f918350a87ca031868bf2ad301efe29c83c10b837d7eefe",
+     "trace": "7fe348891a6463930a004d91e07a91270fb14a5c8b6b3e8b3882db39cb60c743",
+     "edges": [
+      61,
+      427,
+      431,
+      823,
+      925
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "arcade.kickdown",
+     "hud_peak": 41,
+     "port_peak": 44.8795,
+     "delta": 3.8795,
+     "port_at_hud_changes": 43.3447,
+     "peak_tick": 427,
+     "first_outside": 388,
+     "port_moving": 62,
+     "port_stopped": 639,
+     "hud_first_gear_us": [
+      132739,
+      203585
+     ],
+     "hud_first_speed_us": [
+      1132722,
+      1203376
+     ]
+    },
+    "ctrlarcade2/1": {
+     "plan": "3992148906c46aa9105a79fd741c49df335e3209f7ad40ebc3c2ebb16ad3f5c6",
+     "trace": "495c4571c2be115990ec815f2f71b61e4bcb1fe009a7320526399ea9efa9b261",
+     "edges": [
+      61,
+      427,
+      431,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "arcade.kickdown",
+     "hud_peak": 40,
+     "port_peak": 44.8795,
+     "delta": 4.8795,
+     "port_at_hud_changes": 39.4477,
+     "peak_tick": 427,
+     "first_outside": 388,
+     "port_moving": 62,
+     "port_stopped": 639,
+     "hud_first_gear_us": [
+      283117,
+      352890
+     ],
+     "hud_first_speed_us": [
+      283117,
+      352890
+     ]
+    },
+    "arc1/0": {
+     "plan": "8e0017f6f5ef8ceaa97c4870b6390b2514896b1a6312e851d5ddbdabd6b86ced",
+     "trace": "34fadc0ad6530fe0deb77ae7876a4bcce45bf4e9735953fb869eeeed6b7881c9",
+     "edges": [
+      61,
+      427,
+      429,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "arcade.up",
+     "hud_peak": 30,
+     "port_peak": 44.8795,
+     "delta": 14.8795,
+     "port_at_hud_changes": 44.3871,
+     "peak_tick": 427,
+     "first_outside": 257,
+     "port_moving": 62,
+     "port_stopped": 637,
+     "hud_first_gear_us": [
+      932936,
+      1004068
+     ],
+     "hud_first_speed_us": [
+      932936,
+      1004068
+     ]
+    },
+    "arc1/1": {
+     "plan": "8e0017f6f5ef8ceaa97c4870b6390b2514896b1a6312e851d5ddbdabd6b86ced",
+     "trace": "34fadc0ad6530fe0deb77ae7876a4bcce45bf4e9735953fb869eeeed6b7881c9",
+     "edges": [
+      61,
+      427,
+      429,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "arcade.up",
+     "hud_peak": 29,
+     "port_peak": 44.8795,
+     "delta": 15.8795,
+     "port_at_hud_changes": 39.5276,
+     "peak_tick": 427,
+     "first_outside": 257,
+     "port_moving": 62,
+     "port_stopped": 637,
+     "hud_first_gear_us": [
+      429342,
+      500856
+     ],
+     "hud_first_speed_us": [
+      429342,
+      500856
+     ]
+    },
+    "arc1/2": {
+     "plan": "7996fcc0d96d59215895b48c2664764c0378d37b2fc38848b4cf0cc7030a484d",
+     "trace": "dd8ae70c8f72717366e53d4589ffe4d96dff37898ab3dfa7f638c402730b6911",
+     "edges": [
+      61,
+      427,
+      429,
+      823,
+      925
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "arcade.up",
+     "hud_peak": 30,
+     "port_peak": 44.8795,
+     "delta": 14.8795,
+     "port_at_hud_changes": 38.7829,
+     "peak_tick": 427,
+     "first_outside": 257,
+     "port_moving": 62,
+     "port_stopped": 637,
+     "hud_first_gear_us": [
+      382891,
+      452966
+     ],
+     "hud_first_speed_us": [
+      382891,
+      452966
+     ]
+    },
+    "arc2/0": {
+     "plan": "8e0017f6f5ef8ceaa97c4870b6390b2514896b1a6312e851d5ddbdabd6b86ced",
+     "trace": "34fadc0ad6530fe0deb77ae7876a4bcce45bf4e9735953fb869eeeed6b7881c9",
+     "edges": [
+      61,
+      427,
+      429,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "arcade.up",
+     "hud_peak": 31,
+     "port_peak": 44.8795,
+     "delta": 13.8795,
+     "port_at_hud_changes": 42.9212,
+     "peak_tick": 427,
+     "first_outside": 257,
+     "port_moving": 62,
+     "port_stopped": 637,
+     "hud_first_gear_us": [
+      132781,
+      203372
+     ],
+     "hud_first_speed_us": [
+      1082795,
+      1153012
+     ]
+    },
+    "arc2/1": {
+     "plan": "8e0017f6f5ef8ceaa97c4870b6390b2514896b1a6312e851d5ddbdabd6b86ced",
+     "trace": "34fadc0ad6530fe0deb77ae7876a4bcce45bf4e9735953fb869eeeed6b7881c9",
+     "edges": [
+      61,
+      427,
+      429,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "arcade.up",
+     "hud_peak": 31,
+     "port_peak": 44.8795,
+     "delta": 13.8795,
+     "port_at_hud_changes": 40.3231,
+     "peak_tick": 427,
+     "first_outside": 257,
+     "port_moving": 62,
+     "port_stopped": 637,
+     "hud_first_gear_us": [
+      282943,
+      352960
+     ],
+     "hud_first_speed_us": [
+      1232961,
+      1303472
+     ]
+    },
+    "ctrlsim1/0": {
+     "plan": "3992148906c46aa9105a79fd741c49df335e3209f7ad40ebc3c2ebb16ad3f5c6",
+     "trace": "495c4571c2be115990ec815f2f71b61e4bcb1fe009a7320526399ea9efa9b261",
+     "edges": [
+      61,
+      427,
+      431,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "sim.kickdown",
+     "hud_peak": 41,
+     "port_peak": 44.8795,
+     "delta": 3.8795,
+     "port_at_hud_changes": 43.3447,
+     "peak_tick": 427,
+     "first_outside": 401,
+     "port_moving": 62,
+     "port_stopped": 639,
+     "hud_first_gear_us": [
+      83063,
+      152835
+     ],
+     "hud_first_speed_us": [
+      1083076,
+      1153063
+     ]
+    },
+    "ctrlsim1/1": {
+     "plan": "3992148906c46aa9105a79fd741c49df335e3209f7ad40ebc3c2ebb16ad3f5c6",
+     "trace": "495c4571c2be115990ec815f2f71b61e4bcb1fe009a7320526399ea9efa9b261",
+     "edges": [
+      61,
+      427,
+      431,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "sim.kickdown",
+     "hud_peak": 41,
+     "port_peak": 44.8795,
+     "delta": 3.8795,
+     "port_at_hud_changes": 40.7466,
+     "peak_tick": 427,
+     "first_outside": 401,
+     "port_moving": 62,
+     "port_stopped": 639,
+     "hud_first_gear_us": [
+      282942,
+      353446
+     ],
+     "hud_first_speed_us": [
+      282942,
+      353446
+     ]
+    },
+    "ctrlsim1/2": {
+     "plan": "3992148906c46aa9105a79fd741c49df335e3209f7ad40ebc3c2ebb16ad3f5c6",
+     "trace": "495c4571c2be115990ec815f2f71b61e4bcb1fe009a7320526399ea9efa9b261",
+     "edges": [
+      61,
+      427,
+      431,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "sim.kickdown",
+     "hud_peak": 41,
+     "port_peak": 44.8795,
+     "delta": 3.8795,
+     "port_at_hud_changes": 39.4477,
+     "peak_tick": 427,
+     "first_outside": 401,
+     "port_moving": 62,
+     "port_stopped": 639,
+     "hud_first_gear_us": [
+      283358,
+      353377
+     ],
+     "hud_first_speed_us": [
+      283358,
+      353377
+     ]
+    },
+    "ctrlsim2/0": {
+     "plan": "45031f705e02e9c85f918350a87ca031868bf2ad301efe29c83c10b837d7eefe",
+     "trace": "7fe348891a6463930a004d91e07a91270fb14a5c8b6b3e8b3882db39cb60c743",
+     "edges": [
+      61,
+      427,
+      431,
+      823,
+      925
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "sim.kickdown",
+     "hud_peak": 40,
+     "port_peak": 44.8795,
+     "delta": 4.8795,
+     "port_at_hud_changes": 44.6438,
+     "peak_tick": 427,
+     "first_outside": 401,
+     "port_moving": 62,
+     "port_stopped": 639,
+     "hud_first_gear_us": [
+      83338,
+      152834
+     ],
+     "hud_first_speed_us": [
+      1083307,
+      1152674
+     ]
+    },
+    "ctrlsim2/1": {
+     "plan": "3992148906c46aa9105a79fd741c49df335e3209f7ad40ebc3c2ebb16ad3f5c6",
+     "trace": "495c4571c2be115990ec815f2f71b61e4bcb1fe009a7320526399ea9efa9b261",
+     "edges": [
+      61,
+      427,
+      431,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "sim.kickdown",
+     "hud_peak": 42,
+     "port_peak": 44.8795,
+     "delta": 2.8795,
+     "port_at_hud_changes": 42.0456,
+     "peak_tick": 427,
+     "first_outside": 401,
+     "port_moving": 62,
+     "port_stopped": 639,
+     "hud_first_gear_us": [
+      282439,
+      353846
+     ],
+     "hud_first_speed_us": [
+      282439,
+      353846
+     ]
+    },
+    "sim2/0": {
+     "plan": "7996fcc0d96d59215895b48c2664764c0378d37b2fc38848b4cf0cc7030a484d",
+     "trace": "dd8ae70c8f72717366e53d4589ffe4d96dff37898ab3dfa7f638c402730b6911",
+     "edges": [
+      61,
+      427,
+      429,
+      823,
+      925
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "sim.up",
+     "hud_peak": 30,
+     "port_peak": 44.8795,
+     "delta": 14.8795,
+     "port_at_hud_changes": 44.6534,
+     "peak_tick": 427,
+     "first_outside": 257,
+     "port_moving": 62,
+     "port_stopped": 637,
+     "hud_first_gear_us": [
+      32761,
+      104256
+     ],
+     "hud_first_speed_us": [
+      982755,
+      1054097
+     ]
+    },
+    "sim2/1": {
+     "plan": "8e0017f6f5ef8ceaa97c4870b6390b2514896b1a6312e851d5ddbdabd6b86ced",
+     "trace": "34fadc0ad6530fe0deb77ae7876a4bcce45bf4e9735953fb869eeeed6b7881c9",
+     "edges": [
+      61,
+      427,
+      429,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "sim.up",
+     "hud_peak": 28,
+     "port_peak": 44.8795,
+     "delta": 16.8795,
+     "port_at_hud_changes": 39.9022,
+     "peak_tick": 427,
+     "first_outside": 257,
+     "port_moving": 62,
+     "port_stopped": 637,
+     "hud_first_gear_us": [
+      480675,
+      553652
+     ],
+     "hud_first_speed_us": [
+      480675,
+      553652
+     ]
+    },
+    "sim2/2": {
+     "plan": "8e0017f6f5ef8ceaa97c4870b6390b2514896b1a6312e851d5ddbdabd6b86ced",
+     "trace": "34fadc0ad6530fe0deb77ae7876a4bcce45bf4e9735953fb869eeeed6b7881c9",
+     "edges": [
+      61,
+      427,
+      429,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "sim.up",
+     "hud_peak": 30,
+     "port_peak": 44.8795,
+     "delta": 14.8795,
+     "port_at_hud_changes": 39.5276,
+     "peak_tick": 427,
+     "first_outside": 257,
+     "port_moving": 62,
+     "port_stopped": 637,
+     "hud_first_gear_us": [
+      433594,
+      505275
+     ],
+     "hud_first_speed_us": [
+      433594,
+      505275
+     ]
+    },
+    "sim3/0": {
+     "plan": "8e0017f6f5ef8ceaa97c4870b6390b2514896b1a6312e851d5ddbdabd6b86ced",
+     "trace": "34fadc0ad6530fe0deb77ae7876a4bcce45bf4e9735953fb869eeeed6b7881c9",
+     "edges": [
+      61,
+      427,
+      429,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "sim.up",
+     "hud_peak": 30,
+     "port_peak": 44.8795,
+     "delta": 14.8795,
+     "port_at_hud_changes": 44.2203,
+     "peak_tick": 427,
+     "first_outside": 257,
+     "port_moving": 62,
+     "port_stopped": 637,
+     "hud_first_gear_us": [
+      81922,
+      154005
+     ],
+     "hud_first_speed_us": [
+      1081925,
+      1153798
+     ]
+    },
+    "sim3/1": {
+     "plan": "8e0017f6f5ef8ceaa97c4870b6390b2514896b1a6312e851d5ddbdabd6b86ced",
+     "trace": "34fadc0ad6530fe0deb77ae7876a4bcce45bf4e9735953fb869eeeed6b7881c9",
+     "edges": [
+      61,
+      427,
+      429,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "sim.up",
+     "hud_peak": 31,
+     "port_peak": 44.8795,
+     "delta": 13.8795,
+     "port_at_hud_changes": 44.4368,
+     "peak_tick": 427,
+     "first_outside": 257,
+     "port_moving": 62,
+     "port_stopped": 637,
+     "hud_first_gear_us": [
+      232540,
+      303825
+     ],
+     "hud_first_speed_us": [
+      1232534,
+      1304068
+     ]
+    },
+    "sim4/0": {
+     "plan": "8e0017f6f5ef8ceaa97c4870b6390b2514896b1a6312e851d5ddbdabd6b86ced",
+     "trace": "34fadc0ad6530fe0deb77ae7876a4bcce45bf4e9735953fb869eeeed6b7881c9",
+     "edges": [
+      61,
+      427,
+      429,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "sim.up",
+     "hud_peak": 30,
+     "port_peak": 44.8795,
+     "delta": 14.8795,
+     "port_at_hud_changes": 44.6534,
+     "peak_tick": 427,
+     "first_outside": 257,
+     "port_moving": 62,
+     "port_stopped": 637,
+     "hud_first_gear_us": [
+      83285,
+      153023
+     ],
+     "hud_first_speed_us": [
+      1033282,
+      1103008
+     ]
+    },
+    "maps/0": {
+     "plan": "8e0017f6f5ef8ceaa97c4870b6390b2514896b1a6312e851d5ddbdabd6b86ced",
+     "trace": "34fadc0ad6530fe0deb77ae7876a4bcce45bf4e9735953fb869eeeed6b7881c9",
+     "edges": [
+      61,
+      427,
+      429,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "sim.up",
+     "hud_peak": 31,
+     "port_peak": 44.8795,
+     "delta": 13.8795,
+     "port_at_hud_changes": 42.9212,
+     "peak_tick": 427,
+     "first_outside": 257,
+     "port_moving": 62,
+     "port_stopped": 637,
+     "hud_first_gear_us": [
+      132709,
+      203023
+     ],
+     "hud_first_speed_us": [
+      2082621,
+      2152834
+     ]
+    }
+   },
+   "reference": "d44da7948634d34bc9816e464418f3bd53b2a89dd733a2e9605f9e07fa1d59b2"
+  },
+  "steam": {
+   "edition": "steam",
+   "inputs": {
+    "king.exe": "31fbd1dbbe7706183f09a3688482791255db2bfb557c02675374b96796ce2ebd",
+    "vehicle.tech": "5f66dbcb18ab0db444436fb84039c7ab2a73cd8de02aef04e7382a4b677868ff",
+    "merchandise.sch": "2ec2a93ea1c12f2b2d185550458a0688bd542eb751ed45394cc8fdbe264e1f2f",
+    "mess.txt": "a62e6f0c903837324c30bd644e0ec0d47100f77f7eb2dd983c2f2c686d79ebc2"
+   },
+   "courier": {
+    "profile": "courier-v1",
+    "status": "paid",
+    "from": "0800",
+    "to": "1101",
+    "kg": 500,
+    "deadline_tick": 87120,
+    "quote_cents": 31120,
+    "paid_cents": 31120,
+    "balance_cents": 131120
+   },
+   "aa": {
+    "arcade.kickdown": {
+     "band": [
+      40,
+      41
+     ],
+     "first": [
+      40,
+      41,
+      40
+     ],
+     "repeat": [
+      41,
+      40
+     ],
+     "stable": true
+    },
+    "arcade.up": {
+     "band": [
+      29,
+      30
+     ],
+     "first": [
+      29,
+      29,
+      30
+     ],
+     "repeat": [
+      30,
+      30
+     ],
+     "stable": true
+    },
+    "sim.kickdown": {
+     "band": [
+      40,
+      42
+     ],
+     "first": [
+      41,
+      41,
+      40
+     ],
+     "repeat": [
+      41,
+      42
+     ],
+     "stable": true
+    },
+    "sim.up": {
+     "band": [
+      29,
+      31
+     ],
+     "first": [
+      29,
+      30,
+      29
+     ],
+     "repeat": [
+      30,
+      31,
+      29,
+      30
+     ],
+     "stable": true
+    }
+   },
+   "runs": {
+    "ctrlarcade1/0": {
+     "plan": "3992148906c46aa9105a79fd741c49df335e3209f7ad40ebc3c2ebb16ad3f5c6",
+     "trace": "495c4571c2be115990ec815f2f71b61e4bcb1fe009a7320526399ea9efa9b261",
+     "edges": [
+      61,
+      427,
+      431,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "arcade.kickdown",
+     "hud_peak": 40,
+     "port_peak": 44.8795,
+     "delta": 4.8795,
+     "port_at_hud_changes": 44.4273,
+     "peak_tick": 427,
+     "first_outside": 388,
+     "port_moving": 62,
+     "port_stopped": 639,
+     "hud_first_gear_us": [
+      82824,
+      153352
+     ],
+     "hud_first_speed_us": [
+      1082839,
+      1153203
+     ]
+    },
+    "ctrlarcade1/1": {
+     "plan": "6a066fe042440f411d4c4d1fe3ced6e6ed3a3a7e43fef632911d297dc2e2c0a9",
+     "trace": "bef164f0a9e4663173637d5e57634cb5428cd3a027056d6965eb43337198ba9c",
+     "edges": [
+      61,
+      427,
+      432,
+      823,
+      925
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "arcade.kickdown",
+     "hud_peak": 41,
+     "port_peak": 44.8795,
+     "delta": 3.8795,
+     "port_at_hud_changes": 39.1606,
+     "peak_tick": 427,
+     "first_outside": 388,
+     "port_moving": 62,
+     "port_stopped": 640,
+     "hud_first_gear_us": [
+      433321,
+      504153
+     ],
+     "hud_first_speed_us": [
+      433321,
+      504153
+     ]
+    },
+    "ctrlarcade1/2": {
+     "plan": "2c41f58154225d587b4cfc7fcf011f740c638f520a86e5978635fe2232a7f96d",
+     "trace": "d22a5f1bf35e1207967846b5e1aef4697db5ece9fcfcb59838a63a6c6229b0ac",
+     "edges": [
+      61,
+      427,
+      432,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "arcade.kickdown",
+     "hud_peak": 40,
+     "port_peak": 44.8795,
+     "delta": 4.8795,
+     "port_at_hud_changes": 39.1606,
+     "peak_tick": 427,
+     "first_outside": 388,
+     "port_moving": 62,
+     "port_stopped": 640,
+     "hud_first_gear_us": [
+      381185,
+      453980
+     ],
+     "hud_first_speed_us": [
+      381185,
+      453980
+     ]
+    },
+    "ctrlarcade2/0": {
+     "plan": "3992148906c46aa9105a79fd741c49df335e3209f7ad40ebc3c2ebb16ad3f5c6",
+     "trace": "495c4571c2be115990ec815f2f71b61e4bcb1fe009a7320526399ea9efa9b261",
+     "edges": [
+      61,
+      427,
+      431,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "arcade.kickdown",
+     "hud_peak": 41,
+     "port_peak": 44.8795,
+     "delta": 3.8795,
+     "port_at_hud_changes": 44.6438,
+     "peak_tick": 427,
+     "first_outside": 388,
+     "port_moving": 62,
+     "port_stopped": 639,
+     "hud_first_gear_us": [
+      82414,
+      152834
+     ],
+     "hud_first_speed_us": [
+      1082502,
+      1153196
+     ]
+    },
+    "ctrlarcade2/1": {
+     "plan": "3992148906c46aa9105a79fd741c49df335e3209f7ad40ebc3c2ebb16ad3f5c6",
+     "trace": "495c4571c2be115990ec815f2f71b61e4bcb1fe009a7320526399ea9efa9b261",
+     "edges": [
+      61,
+      427,
+      431,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "arcade.kickdown",
+     "hud_peak": 40,
+     "port_peak": 44.8795,
+     "delta": 4.8795,
+     "port_at_hud_changes": 39.4477,
+     "peak_tick": 427,
+     "first_outside": 388,
+     "port_moving": 62,
+     "port_stopped": 639,
+     "hud_first_gear_us": [
+      332805,
+      403177
+     ],
+     "hud_first_speed_us": [
+      332805,
+      403177
+     ]
+    },
+    "arc1/0": {
+     "plan": "7996fcc0d96d59215895b48c2664764c0378d37b2fc38848b4cf0cc7030a484d",
+     "trace": "dd8ae70c8f72717366e53d4589ffe4d96dff37898ab3dfa7f638c402730b6911",
+     "edges": [
+      61,
+      427,
+      429,
+      823,
+      925
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "arcade.up",
+     "hud_peak": 29,
+     "port_peak": 44.8795,
+     "delta": 15.8795,
+     "port_at_hud_changes": 44.3871,
+     "peak_tick": 427,
+     "first_outside": 247,
+     "port_moving": 62,
+     "port_stopped": 637,
+     "hud_first_gear_us": [
+      932466,
+      1003316
+     ],
+     "hud_first_speed_us": [
+      932466,
+      1003316
+     ]
+    },
+    "arc1/1": {
+     "plan": "8e0017f6f5ef8ceaa97c4870b6390b2514896b1a6312e851d5ddbdabd6b86ced",
+     "trace": "34fadc0ad6530fe0deb77ae7876a4bcce45bf4e9735953fb869eeeed6b7881c9",
+     "edges": [
+      61,
+      427,
+      429,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "arcade.up",
+     "hud_peak": 29,
+     "port_peak": 44.8795,
+     "delta": 15.8795,
+     "port_at_hud_changes": 39.1606,
+     "peak_tick": 427,
+     "first_outside": 247,
+     "port_moving": 62,
+     "port_stopped": 637,
+     "hud_first_gear_us": [
+      380976,
+      453445
+     ],
+     "hud_first_speed_us": [
+      1330980,
+      1404622
+     ]
+    },
+    "arc1/2": {
+     "plan": "7996fcc0d96d59215895b48c2664764c0378d37b2fc38848b4cf0cc7030a484d",
+     "trace": "dd8ae70c8f72717366e53d4589ffe4d96dff37898ab3dfa7f638c402730b6911",
+     "edges": [
+      61,
+      427,
+      429,
+      823,
+      925
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "arcade.up",
+     "hud_peak": 30,
+     "port_peak": 44.8795,
+     "delta": 14.8795,
+     "port_at_hud_changes": 39.1606,
+     "peak_tick": 427,
+     "first_outside": 247,
+     "port_moving": 62,
+     "port_stopped": 637,
+     "hud_first_gear_us": [
+      332140,
+      404793
+     ],
+     "hud_first_speed_us": [
+      1332142,
+      1403711
+     ]
+    },
+    "arc2/0": {
+     "plan": "7996fcc0d96d59215895b48c2664764c0378d37b2fc38848b4cf0cc7030a484d",
+     "trace": "dd8ae70c8f72717366e53d4589ffe4d96dff37898ab3dfa7f638c402730b6911",
+     "edges": [
+      61,
+      427,
+      429,
+      823,
+      925
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "arcade.up",
+     "hud_peak": 30,
+     "port_peak": 44.8795,
+     "delta": 14.8795,
+     "port_at_hud_changes": 44.3871,
+     "peak_tick": 427,
+     "first_outside": 247,
+     "port_moving": 62,
+     "port_stopped": 637,
+     "hud_first_gear_us": [
+      932634,
+      1003995
+     ],
+     "hud_first_speed_us": [
+      932634,
+      1003995
+     ]
+    },
+    "arc2/1": {
+     "plan": "8e0017f6f5ef8ceaa97c4870b6390b2514896b1a6312e851d5ddbdabd6b86ced",
+     "trace": "34fadc0ad6530fe0deb77ae7876a4bcce45bf4e9735953fb869eeeed6b7881c9",
+     "edges": [
+      61,
+      427,
+      429,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "arcade.up",
+     "hud_peak": 30,
+     "port_peak": 44.8795,
+     "delta": 14.8795,
+     "port_at_hud_changes": 39.0243,
+     "peak_tick": 427,
+     "first_outside": 247,
+     "port_moving": 62,
+     "port_stopped": 637,
+     "hud_first_gear_us": [
+      282624,
+      354345
+     ],
+     "hud_first_speed_us": [
+      1282632,
+      1353334
+     ]
+    },
+    "ctrlsim1/0": {
+     "plan": "3992148906c46aa9105a79fd741c49df335e3209f7ad40ebc3c2ebb16ad3f5c6",
+     "trace": "495c4571c2be115990ec815f2f71b61e4bcb1fe009a7320526399ea9efa9b261",
+     "edges": [
+      61,
+      427,
+      431,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "sim.kickdown",
+     "hud_peak": 41,
+     "port_peak": 44.8795,
+     "delta": 3.8795,
+     "port_at_hud_changes": 44.4273,
+     "peak_tick": 427,
+     "first_outside": 401,
+     "port_moving": 62,
+     "port_stopped": 639,
+     "hud_first_gear_us": [
+      83305,
+      152570
+     ],
+     "hud_first_speed_us": [
+      1083300,
+      1153060
+     ]
+    },
+    "ctrlsim1/1": {
+     "plan": "45031f705e02e9c85f918350a87ca031868bf2ad301efe29c83c10b837d7eefe",
+     "trace": "7fe348891a6463930a004d91e07a91270fb14a5c8b6b3e8b3882db39cb60c743",
+     "edges": [
+      61,
+      427,
+      431,
+      823,
+      925
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "sim.kickdown",
+     "hud_peak": 41,
+     "port_peak": 44.8795,
+     "delta": 3.8795,
+     "port_at_hud_changes": 40.7466,
+     "peak_tick": 427,
+     "first_outside": 401,
+     "port_moving": 62,
+     "port_stopped": 639,
+     "hud_first_gear_us": [
+      283366,
+      352450
+     ],
+     "hud_first_speed_us": [
+      283366,
+      352450
+     ]
+    },
+    "ctrlsim1/2": {
+     "plan": "3992148906c46aa9105a79fd741c49df335e3209f7ad40ebc3c2ebb16ad3f5c6",
+     "trace": "495c4571c2be115990ec815f2f71b61e4bcb1fe009a7320526399ea9efa9b261",
+     "edges": [
+      61,
+      427,
+      431,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "sim.kickdown",
+     "hud_peak": 40,
+     "port_peak": 44.8795,
+     "delta": 4.8795,
+     "port_at_hud_changes": 39.4477,
+     "peak_tick": 427,
+     "first_outside": 401,
+     "port_moving": 62,
+     "port_stopped": 639,
+     "hud_first_gear_us": [
+      331625,
+      403840
+     ],
+     "hud_first_speed_us": [
+      331625,
+      403840
+     ]
+    },
+    "ctrlsim2/0": {
+     "plan": "3992148906c46aa9105a79fd741c49df335e3209f7ad40ebc3c2ebb16ad3f5c6",
+     "trace": "495c4571c2be115990ec815f2f71b61e4bcb1fe009a7320526399ea9efa9b261",
+     "edges": [
+      61,
+      427,
+      431,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "sim.kickdown",
+     "hud_peak": 41,
+     "port_peak": 44.8795,
+     "delta": 3.8795,
+     "port_at_hud_changes": 44.6438,
+     "peak_tick": 427,
+     "first_outside": 401,
+     "port_moving": 62,
+     "port_stopped": 639,
+     "hud_first_gear_us": [
+      32711,
+      102995
+     ],
+     "hud_first_speed_us": [
+      1032720,
+      1103262
+     ]
+    },
+    "ctrlsim2/1": {
+     "plan": "3992148906c46aa9105a79fd741c49df335e3209f7ad40ebc3c2ebb16ad3f5c6",
+     "trace": "495c4571c2be115990ec815f2f71b61e4bcb1fe009a7320526399ea9efa9b261",
+     "edges": [
+      61,
+      427,
+      431,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "sim.kickdown",
+     "hud_peak": 42,
+     "port_peak": 44.8795,
+     "delta": 2.8795,
+     "port_at_hud_changes": 42.0456,
+     "peak_tick": 427,
+     "first_outside": 401,
+     "port_moving": 62,
+     "port_stopped": 639,
+     "hud_first_gear_us": [
+      283466,
+      352919
+     ],
+     "hud_first_speed_us": [
+      283466,
+      352919
+     ]
+    },
+    "sim2/0": {
+     "plan": "8e0017f6f5ef8ceaa97c4870b6390b2514896b1a6312e851d5ddbdabd6b86ced",
+     "trace": "34fadc0ad6530fe0deb77ae7876a4bcce45bf4e9735953fb869eeeed6b7881c9",
+     "edges": [
+      61,
+      427,
+      429,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "sim.up",
+     "hud_peak": 29,
+     "port_peak": 44.8795,
+     "delta": 15.8795,
+     "port_at_hud_changes": 43.9596,
+     "peak_tick": 427,
+     "first_outside": 257,
+     "port_moving": 62,
+     "port_stopped": 637,
+     "hud_first_gear_us": [
+      931939,
+      1004161
+     ],
+     "hud_first_speed_us": [
+      931939,
+      1004161
+     ]
+    },
+    "sim2/1": {
+     "plan": "8e0017f6f5ef8ceaa97c4870b6390b2514896b1a6312e851d5ddbdabd6b86ced",
+     "trace": "34fadc0ad6530fe0deb77ae7876a4bcce45bf4e9735953fb869eeeed6b7881c9",
+     "edges": [
+      61,
+      427,
+      429,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "sim.up",
+     "hud_peak": 30,
+     "port_peak": 44.8795,
+     "delta": 14.8795,
+     "port_at_hud_changes": 39.5276,
+     "peak_tick": 427,
+     "first_outside": 257,
+     "port_moving": 62,
+     "port_stopped": 637,
+     "hud_first_gear_us": [
+      332569,
+      404533
+     ],
+     "hud_first_speed_us": [
+      1332550,
+      1406364
+     ]
+    },
+    "sim2/2": {
+     "plan": "8e0017f6f5ef8ceaa97c4870b6390b2514896b1a6312e851d5ddbdabd6b86ced",
+     "trace": "34fadc0ad6530fe0deb77ae7876a4bcce45bf4e9735953fb869eeeed6b7881c9",
+     "edges": [
+      61,
+      427,
+      429,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "sim.up",
+     "hud_peak": 29,
+     "port_peak": 44.8795,
+     "delta": 15.8795,
+     "port_at_hud_changes": 39.5276,
+     "peak_tick": 427,
+     "first_outside": 257,
+     "port_moving": 62,
+     "port_stopped": 637,
+     "hud_first_gear_us": [
+      432940,
+      503184
+     ],
+     "hud_first_speed_us": [
+      432940,
+      503184
+     ]
+    },
+    "sim3/0": {
+     "plan": "8e0017f6f5ef8ceaa97c4870b6390b2514896b1a6312e851d5ddbdabd6b86ced",
+     "trace": "34fadc0ad6530fe0deb77ae7876a4bcce45bf4e9735953fb869eeeed6b7881c9",
+     "edges": [
+      61,
+      427,
+      429,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "sim.up",
+     "hud_peak": 30,
+     "port_peak": 44.8795,
+     "delta": 14.8795,
+     "port_at_hud_changes": 44.4368,
+     "peak_tick": 427,
+     "first_outside": 257,
+     "port_moving": 62,
+     "port_stopped": 637,
+     "hud_first_gear_us": [
+      82549,
+      153587
+     ],
+     "hud_first_speed_us": [
+      1032535,
+      1103994
+     ]
+    },
+    "sim3/1": {
+     "plan": "8e0017f6f5ef8ceaa97c4870b6390b2514896b1a6312e851d5ddbdabd6b86ced",
+     "trace": "34fadc0ad6530fe0deb77ae7876a4bcce45bf4e9735953fb869eeeed6b7881c9",
+     "edges": [
+      61,
+      427,
+      429,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "sim.up",
+     "hud_peak": 31,
+     "port_peak": 44.8795,
+     "delta": 13.8795,
+     "port_at_hud_changes": 39.1606,
+     "peak_tick": 427,
+     "first_outside": 257,
+     "port_moving": 62,
+     "port_stopped": 637,
+     "hud_first_gear_us": [
+      432723,
+      504747
+     ],
+     "hud_first_speed_us": [
+      432723,
+      504747
+     ]
+    },
+    "sim4/0": {
+     "plan": "8e0017f6f5ef8ceaa97c4870b6390b2514896b1a6312e851d5ddbdabd6b86ced",
+     "trace": "34fadc0ad6530fe0deb77ae7876a4bcce45bf4e9735953fb869eeeed6b7881c9",
+     "edges": [
+      61,
+      427,
+      429,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "sim.up",
+     "hud_peak": 29,
+     "port_peak": 44.8795,
+     "delta": 15.8795,
+     "port_at_hud_changes": 44.3871,
+     "peak_tick": 427,
+     "first_outside": 257,
+     "port_moving": 62,
+     "port_stopped": 637,
+     "hud_first_gear_us": [
+      983254,
+      1053577
+     ],
+     "hud_first_speed_us": [
+      983254,
+      1053577
+     ]
+    },
+    "maps/0": {
+     "plan": "8e0017f6f5ef8ceaa97c4870b6390b2514896b1a6312e851d5ddbdabd6b86ced",
+     "trace": "34fadc0ad6530fe0deb77ae7876a4bcce45bf4e9735953fb869eeeed6b7881c9",
+     "edges": [
+      61,
+      427,
+      429,
+      823,
+      924
+     ],
+     "irregular_equal": true,
+     "shifted_first": 62,
+     "condition": "sim.up",
+     "hud_peak": 30,
+     "port_peak": 44.8795,
+     "delta": 14.8795,
+     "port_at_hud_changes": 44.4368,
+     "peak_tick": 427,
+     "first_outside": 257,
+     "port_moving": 62,
+     "port_stopped": 637,
+     "hud_first_gear_us": [
+      32867,
+      103805
+     ],
+     "hud_first_speed_us": [
+      1032855,
+      1103229
+     ]
+    }
+   },
+   "reference": "e3cdfe39e59b1d465ef1c3a3f9b8bb88b8a1dcfdbace50c26b81534aefeb61ab"
+  }
+ }
+}

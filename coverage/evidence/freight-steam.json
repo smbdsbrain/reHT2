@@ -1,0 +1,333 @@
+{
+ "source": "king.exe/wine-sim-0302-0900",
+ "edition": "steam",
+ "inputs": {
+  "king.exe": "31fbd1dbbe7706183f09a3688482791255db2bfb557c02675374b96796ce2ebd",
+  "vehicle.tech": "5f66dbcb18ab0db444436fb84039c7ab2a73cd8de02aef04e7382a4b677868ff",
+  "merchandise.sch": "2ec2a93ea1c12f2b2d185550458a0688bd542eb751ed45394cc8fdbe264e1f2f",
+  "mess.txt": "a62e6f0c903837324c30bd644e0ec0d47100f77f7eb2dd983c2f2c686d79ebc2",
+  "TRUCK.INI": "a9cc9e0b794697096ab6742e32df3c68b4a8e7d988a1ed6ca276dda6b47f3921"
+ },
+ "unchanged": 320,
+ "saves": {
+  "load": {
+   "sha256": "892ef83b0f46aa378f9dc41542a240404f2c764d79b5684376896723f7fee905",
+   "count": 1,
+   "cash": 40000.0,
+   "clock": 15.76722429371075,
+   "cargo": 26,
+   "source": 3,
+   "target": 9,
+   "quantity": 285.4406245693563,
+   "rate": 6590.5408957072705,
+   "integrity": 1.0,
+   "duration": 1738.3889117611104,
+   "remaining": 1734.4131550718473,
+   "metres": 17353.889117611103
+  },
+  "before": {
+   "sha256": "1544f107227f53f5cfc77f42553556b3238177ca85d5bf3b337329e00a52187f",
+   "count": 1,
+   "cash": 37630.12662018444,
+   "clock": 1176.4960809866586,
+   "cargo": 26,
+   "source": 3,
+   "target": 9,
+   "quantity": 285.4406245693563,
+   "rate": 6590.5408957072705,
+   "integrity": 0.41005695291166655,
+   "duration": 1738.3889117611104,
+   "remaining": 573.6842983788993,
+   "metres": 17353.889117611103
+  },
+  "idle": {
+   "sha256": "be5bcfecb278f42be5fc272d46da89d2ac0e2d228ca67c964346a3b9609e5ff3",
+   "count": 1,
+   "cash": 37630.12662018444,
+   "clock": 1206.0638915291609,
+   "cargo": 26,
+   "source": 3,
+   "target": 9,
+   "quantity": 285.4406245693563,
+   "rate": 6590.5408957072705,
+   "integrity": 0.41005695291166655,
+   "duration": 1738.3889117611104,
+   "remaining": 544.1164878363969,
+   "metres": 17353.889117611103
+  },
+  "paid": {
+   "sha256": "04ea678b9e2b0089ddb646919f14a84b7d3fc0cd6a9abf50eec764fae85bc502",
+   "count": 0,
+   "cash": 41583.6258092887,
+   "clock": 1219.745414191614
+  },
+  "again": {
+   "sha256": "7fd967a07b0e532f91f2e9f5a51ca57846efde933f1bdf7d9659edb4ef58f559",
+   "count": 0,
+   "cash": 41583.6258092887,
+   "clock": 1225.1679153063794
+  },
+  "minus-idle": {
+   "sha256": "d3a0811f39763f3ccf4a2d8689f35b7109d6bed55961a1cb4ee15d58c1bc56e7",
+   "count": 1,
+   "cash": 37630.12662018444,
+   "clock": 1202.9650350989016,
+   "cargo": 26,
+   "source": 3,
+   "target": 9,
+   "quantity": 285.4406245693563,
+   "rate": 6590.5408957072705,
+   "integrity": 0.41005695291166655,
+   "duration": 1738.3889117611104,
+   "remaining": 547.2153442666563,
+   "metres": 17353.889117611103
+  },
+  "minus-paid": {
+   "sha256": "5b95cc8528d051a0d5f1c7cd0f8e880c6b7960c2ff2ea330ccf7514f9224cc34",
+   "count": 0,
+   "cash": 33160.132915507114,
+   "clock": 1212.635010293082
+  },
+  "minus-again": {
+   "sha256": "e2996a0b0f5420b992a72a27fe7251f9724701e17300a46e399365412b8080a5",
+   "count": 0,
+   "cash": 33160.132915507114,
+   "clock": 1217.0654640138182
+  },
+  "first": {
+   "sha256": "30925d7cefd8acf38fcaed17cfc40fbdac6b87f05ea15b2dbc8e1924d5cfd6d9",
+   "count": 0,
+   "cash": 41583.6258092887,
+   "clock": 1221.6278280968443
+  }
+ },
+ "route": {
+  "sha256": "122841d6e59b2425e7019727fe7fe74fe6ac7363f90e39b6d079bf66a8c6b88b",
+  "poses": 21675,
+  "saves": 32,
+  "presses": 4332,
+  "legs": [
+   [
+    0,
+    645,
+    645
+   ],
+   [
+    648,
+    2205,
+    2205
+   ],
+   [
+    1864,
+    16751,
+    16731
+   ],
+   [
+    16660,
+    18140,
+    18140
+   ]
+  ]
+ },
+ "gate": {
+  "sha256": "e80727797fd50f6077df19a4dca4aa6d57ab3092b444298ac47a6f2b0d552c54",
+  "samples": 115,
+  "initial": [
+   2375.211669921875,
+   -550.2214965820312,
+   212.44784545898438,
+   0.05863578242860819
+  ],
+  "stopped": [
+   2379.310546875,
+   -549.990966796875,
+   212.45187377929688,
+   0.058850403110360786
+  ],
+  "last_active": {
+   "t": 2.156431552999493,
+   "pose": [
+    2379.29443359375,
+    -549.98046875,
+    212.4352569580078,
+    0.05834107077342621
+   ],
+   "key": "Down",
+   "kmh": 10,
+   "rpm100": 17,
+   "gear": "1",
+   "remaining": 541
+  },
+  "first_zero": {
+   "t": 2.2045649909996428,
+   "pose": [
+    2379.345458984375,
+    -549.9813842773438,
+    212.43270874023438,
+    0.058568547212381424
+   ],
+   "key": "Down",
+   "kmh": 3,
+   "rpm100": 12,
+   "gear": "1",
+   "remaining": 0
+  },
+  "elapsed_s": 2.2045643550000023,
+  "keys": [
+   [
+    0.0,
+    "Up"
+   ],
+   [
+    1.39462,
+    "Down"
+   ],
+   [
+    3.83022,
+    null
+   ]
+  ]
+ },
+ "panel": {
+  "receipt_sha256": "629baf7f8ef437e0b54c4713d0a3d5b827564fb211e6dd532d225bbb759e6ded",
+  "maximum": 9885,
+  "rival_arrived": 1,
+  "receipt": {
+   "gross": 6590,
+   "loss": 2637,
+   "damage_pct": 58,
+   "total": 3953
+  }
+ },
+ "replay": {
+  "gate": {
+   "sha256": "5e52f0e7b9ff32d7d219b85323a9c5d6c2185589ce2ea8522c80536cfca82568",
+   "samples": 117,
+   "initial": [
+    2374.402587890625,
+    -550.3192749023438,
+    212.4478759765625,
+    0.06373991782508706
+   ],
+   "stopped": [
+    2380.210205078125,
+    -549.9606323242188,
+    212.44296264648438,
+    0.06312407746066505
+   ],
+   "last_active": {
+    "t": 2.8691187720005473,
+    "pose": [
+     2380.25927734375,
+     -549.9575805664062,
+     212.4416046142578,
+     0.06318203926094736
+    ],
+    "key": "Down",
+    "kmh": 13,
+    "rpm100": 18,
+    "gear": "1",
+    "remaining": 534
+   },
+   "first_zero": {
+    "t": 2.918550179000704,
+    "pose": [
+     2380.25341796875,
+     -549.9578247070312,
+     212.44268798828125,
+     0.06316887167965468
+    ],
+    "key": "Down",
+    "kmh": 0,
+    "rpm100": 6,
+    "gear": "N",
+    "remaining": 0
+   },
+   "elapsed_s": 2.9185498480001115,
+   "keys": [
+    [
+     0.0,
+     "Up"
+    ],
+    [
+     1.58245,
+     "Down"
+    ],
+    [
+     3.8266,
+     null
+    ]
+   ]
+  },
+  "receipt": "4bbe91d82b4303957ddabbb2733f96dedb8bcb72ebc3591a9d868afbbdbd1987",
+  "saves": {
+   "before": "aea6141e7cf856446775b24ad920ab19a052bf63c4fcdfe357aebfe368d93e37",
+   "idle": "664b751e6589ed6446f3481341c8c3bcba1406e560b97bac67fabdc673e3caf3",
+   "paid": "2e5c0458854aade764098d82e39dcc0f95ef37993ed6ee00050e8d29cbe0fb93",
+   "again": "ca1ebc9e89cafce957d404fbd1f5e64473d46978d94aa15cdb9c1423060c6b54",
+   "minus-idle": "79bd211e443ada709bc45a15fcf5773af79466d58c90dfda7e8f70abb2806823",
+   "minus-paid": "bfd89229d8c60281565a6549522a9d816084046435a074414d028a8285b20003",
+   "minus-again": "5de1ddf9dfed153019dfb59638a22fb3edde0f0d3261460bcdde977519921d43"
+  },
+  "paid": 41583.6258092887,
+  "cancelled": 33160.132915507114
+ },
+ "pedals": [
+  {
+   "sha256": "28ea1e33f314c87e478939ca67eb4242b0c0921b4d415cd9ce185f2156dd9a27",
+   "role": "fit",
+   "kick": false,
+   "edges": [
+    61,
+    427,
+    429,
+    823,
+    924
+   ],
+   "peak": 30,
+   "metres": 22.239502387305244
+  },
+  {
+   "sha256": "a79b4cb5ea3b19497e39caf3decfd38a162ecc7942dcf6e2049fb390a973af5f",
+   "role": "fit",
+   "kick": true,
+   "edges": [
+    61,
+    427,
+    432,
+    823,
+    924
+   ],
+   "peak": 41,
+   "metres": 35.56982455389163
+  },
+  {
+   "sha256": "7352c7829fb623c07bea3f4defa14f6104a7e85a1a477784ffed54e90ddeeb16",
+   "role": "holdout",
+   "kick": false,
+   "edges": [
+    61,
+    427,
+    429,
+    823,
+    924
+   ],
+   "peak": 32,
+   "metres": 24.586427919474357
+  },
+  {
+   "sha256": "cf0e52d4c86b1336c824e5a24f2ec0e6b3456e63e524010696e0d05b171e3c8b",
+   "role": "holdout",
+   "kick": true,
+   "edges": [
+    61,
+    427,
+    431,
+    823,
+    924
+   ],
+   "peak": 41,
+   "metres": 35.624267581471294
+  }
+ ]
+}

@@ -1,0 +1,179 @@
+{
+ "readers": {
+  "linux64": {
+   "films": {
+    "gog": {
+     "linux64": {
+      "contact": 54,
+      "count": 278,
+      "end": 1105,
+      "file": "d4d0f8778a20ea048184a1035176d6382b82a00b6a3eb65f12abdddb89b4e05b",
+      "program": "4c30268a9eddb9f037196c67613883680f1165ef3e151589d6b10fe892ec7c11",
+      "state": "4352c2f7326b1491e6aa31bbec6323f1660e724ac90abf8da3d124bb45c9b0e8"
+     },
+     "win32": {
+      "contact": 54,
+      "count": 278,
+      "end": 1105,
+      "file": "d4d0f8778a20ea048184a1035176d6382b82a00b6a3eb65f12abdddb89b4e05b",
+      "program": "01b6f5cfba6ba6fe773f1bc7c1a6008b059ce8e6d15c8baf8969ecabe854ad25",
+      "state": "4352c2f7326b1491e6aa31bbec6323f1660e724ac90abf8da3d124bb45c9b0e8"
+     },
+     "win64": {
+      "contact": 54,
+      "count": 278,
+      "end": 1105,
+      "file": "d4d0f8778a20ea048184a1035176d6382b82a00b6a3eb65f12abdddb89b4e05b",
+      "program": "f3c9b71f28a52842ae077f019ac5c47c1df67a352a8387d83bbc8e65791d129b",
+      "state": "4352c2f7326b1491e6aa31bbec6323f1660e724ac90abf8da3d124bb45c9b0e8"
+     }
+    },
+    "steam": {
+     "linux64": {
+      "contact": 54,
+      "count": 278,
+      "end": 1105,
+      "file": "80ef90ab38e54ceacf17e085fb6d7a0fca552cf92a36fe69af3d35f4ee245ad0",
+      "program": "4c30268a9eddb9f037196c67613883680f1165ef3e151589d6b10fe892ec7c11",
+      "state": "4352c2f7326b1491e6aa31bbec6323f1660e724ac90abf8da3d124bb45c9b0e8"
+     },
+     "win32": {
+      "contact": 54,
+      "count": 278,
+      "end": 1105,
+      "file": "80ef90ab38e54ceacf17e085fb6d7a0fca552cf92a36fe69af3d35f4ee245ad0",
+      "program": "01b6f5cfba6ba6fe773f1bc7c1a6008b059ce8e6d15c8baf8969ecabe854ad25",
+      "state": "4352c2f7326b1491e6aa31bbec6323f1660e724ac90abf8da3d124bb45c9b0e8"
+     },
+     "win64": {
+      "contact": 54,
+      "count": 278,
+      "end": 1105,
+      "file": "80ef90ab38e54ceacf17e085fb6d7a0fca552cf92a36fe69af3d35f4ee245ad0",
+      "program": "f3c9b71f28a52842ae077f019ac5c47c1df67a352a8387d83bbc8e65791d129b",
+      "state": "4352c2f7326b1491e6aa31bbec6323f1660e724ac90abf8da3d124bb45c9b0e8"
+     }
+    }
+   },
+   "foreign": 2,
+   "program": "4c30268a9eddb9f037196c67613883680f1165ef3e151589d6b10fe892ec7c11"
+  },
+  "win32": {
+   "films": {
+    "gog": {
+     "linux64": {
+      "contact": 54,
+      "count": 278,
+      "end": 1105,
+      "file": "d4d0f8778a20ea048184a1035176d6382b82a00b6a3eb65f12abdddb89b4e05b",
+      "program": "4c30268a9eddb9f037196c67613883680f1165ef3e151589d6b10fe892ec7c11",
+      "state": "4352c2f7326b1491e6aa31bbec6323f1660e724ac90abf8da3d124bb45c9b0e8"
+     },
+     "win32": {
+      "contact": 54,
+      "count": 278,
+      "end": 1105,
+      "file": "d4d0f8778a20ea048184a1035176d6382b82a00b6a3eb65f12abdddb89b4e05b",
+      "program": "01b6f5cfba6ba6fe773f1bc7c1a6008b059ce8e6d15c8baf8969ecabe854ad25",
+      "state": "4352c2f7326b1491e6aa31bbec6323f1660e724ac90abf8da3d124bb45c9b0e8"
+     },
+     "win64": {
+      "contact": 54,
+      "count": 278,
+      "end": 1105,
+      "file": "d4d0f8778a20ea048184a1035176d6382b82a00b6a3eb65f12abdddb89b4e05b",
+      "program": "f3c9b71f28a52842ae077f019ac5c47c1df67a352a8387d83bbc8e65791d129b",
+      "state": "4352c2f7326b1491e6aa31bbec6323f1660e724ac90abf8da3d124bb45c9b0e8"
+     }
+    },
+    "steam": {
+     "linux64": {
+      "contact": 54,
+      "count": 278,
+      "end": 1105,
+      "file": "80ef90ab38e54ceacf17e085fb6d7a0fca552cf92a36fe69af3d35f4ee245ad0",
+      "program": "4c30268a9eddb9f037196c67613883680f1165ef3e151589d6b10fe892ec7c11",
+      "state": "4352c2f7326b1491e6aa31bbec6323f1660e724ac90abf8da3d124bb45c9b0e8"
+     },
+     "win32": {
+      "contact": 54,
+      "count": 278,
+      "end": 1105,
+      "file": "80ef90ab38e54ceacf17e085fb6d7a0fca552cf92a36fe69af3d35f4ee245ad0",
+      "program": "01b6f5cfba6ba6fe773f1bc7c1a6008b059ce8e6d15c8baf8969ecabe854ad25",
+      "state": "4352c2f7326b1491e6aa31bbec6323f1660e724ac90abf8da3d124bb45c9b0e8"
+     },
+     "win64": {
+      "contact": 54,
+      "count": 278,
+      "end": 1105,
+      "file": "80ef90ab38e54ceacf17e085fb6d7a0fca552cf92a36fe69af3d35f4ee245ad0",
+      "program": "f3c9b71f28a52842ae077f019ac5c47c1df67a352a8387d83bbc8e65791d129b",
+      "state": "4352c2f7326b1491e6aa31bbec6323f1660e724ac90abf8da3d124bb45c9b0e8"
+     }
+    }
+   },
+   "foreign": 2,
+   "program": "01b6f5cfba6ba6fe773f1bc7c1a6008b059ce8e6d15c8baf8969ecabe854ad25"
+  },
+  "win64": {
+   "films": {
+    "gog": {
+     "linux64": {
+      "contact": 54,
+      "count": 278,
+      "end": 1105,
+      "file": "d4d0f8778a20ea048184a1035176d6382b82a00b6a3eb65f12abdddb89b4e05b",
+      "program": "4c30268a9eddb9f037196c67613883680f1165ef3e151589d6b10fe892ec7c11",
+      "state": "4352c2f7326b1491e6aa31bbec6323f1660e724ac90abf8da3d124bb45c9b0e8"
+     },
+     "win32": {
+      "contact": 54,
+      "count": 278,
+      "end": 1105,
+      "file": "d4d0f8778a20ea048184a1035176d6382b82a00b6a3eb65f12abdddb89b4e05b",
+      "program": "01b6f5cfba6ba6fe773f1bc7c1a6008b059ce8e6d15c8baf8969ecabe854ad25",
+      "state": "4352c2f7326b1491e6aa31bbec6323f1660e724ac90abf8da3d124bb45c9b0e8"
+     },
+     "win64": {
+      "contact": 54,
+      "count": 278,
+      "end": 1105,
+      "file": "d4d0f8778a20ea048184a1035176d6382b82a00b6a3eb65f12abdddb89b4e05b",
+      "program": "f3c9b71f28a52842ae077f019ac5c47c1df67a352a8387d83bbc8e65791d129b",
+      "state": "4352c2f7326b1491e6aa31bbec6323f1660e724ac90abf8da3d124bb45c9b0e8"
+     }
+    },
+    "steam": {
+     "linux64": {
+      "contact": 54,
+      "count": 278,
+      "end": 1105,
+      "file": "80ef90ab38e54ceacf17e085fb6d7a0fca552cf92a36fe69af3d35f4ee245ad0",
+      "program": "4c30268a9eddb9f037196c67613883680f1165ef3e151589d6b10fe892ec7c11",
+      "state": "4352c2f7326b1491e6aa31bbec6323f1660e724ac90abf8da3d124bb45c9b0e8"
+     },
+     "win32": {
+      "contact": 54,
+      "count": 278,
+      "end": 1105,
+      "file": "80ef90ab38e54ceacf17e085fb6d7a0fca552cf92a36fe69af3d35f4ee245ad0",
+      "program": "01b6f5cfba6ba6fe773f1bc7c1a6008b059ce8e6d15c8baf8969ecabe854ad25",
+      "state": "4352c2f7326b1491e6aa31bbec6323f1660e724ac90abf8da3d124bb45c9b0e8"
+     },
+     "win64": {
+      "contact": 54,
+      "count": 278,
+      "end": 1105,
+      "file": "80ef90ab38e54ceacf17e085fb6d7a0fca552cf92a36fe69af3d35f4ee245ad0",
+      "program": "f3c9b71f28a52842ae077f019ac5c47c1df67a352a8387d83bbc8e65791d129b",
+      "state": "4352c2f7326b1491e6aa31bbec6323f1660e724ac90abf8da3d124bb45c9b0e8"
+     }
+    }
+   },
+   "foreign": 2,
+   "program": "f3c9b71f28a52842ae077f019ac5c47c1df67a352a8387d83bbc8e65791d129b"
+  }
+ },
+ "run": "video-20261226"
+}

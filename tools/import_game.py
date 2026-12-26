@@ -1,0 +1,206 @@
+"""Импорт собственных игровых данных reHT2. Python 3.9+, без внешних модулей."""
+import argparse
+from dataclasses import dataclass
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import struct
+import tempfile
+
+
+DIRECTORIES = {"COMMON", "ENV", "MENV", "MTB", "MTR"}
+EXTENSIONS = {".b3d", ".res", ".way", ".raw", ".cnf", ".sch", ".ovl"}
+ROOT_FILES = """vehicle.tech merchandise.sch evehicles.sch etrashboxes.sch restable.sch
+vd.sch names.sch ms.sch weather.ini truck.ini menu.fon large.fon menublk.fon
+matrix.fon matrix1.fon matrix2.fon icon.fon load.res""".split()
+REQUIRED = {"vehicle.tech", "merchandise.sch", "common/trucks.b3d",
+            "common/common.res", "env/bf.way", "env/bf.b3d", "env/bf.res"}
+BLOCK = 2048
+LIMIT = 2 * 1024**3
+
+
+@dataclass(frozen=True)
+class Entry:
+    name: str
+    size: int
+    source: Path
+    offset: int = 0
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def supported(folder, name):
+    if not folder:
+        return name.lower() in ROOT_FILES
+    if not re.fullmatch(r"[a-zA-Z0-9_][a-zA-Z0-9_-]*\.[a-zA-Z0-9]+", name):
+        return False
+    return (folder.upper() in DIRECTORIES and Path(name).suffix.lower() in EXTENSIONS
+            and not re.fullmatch(r"CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9]", Path(name).stem.upper()))
+
+
+def local_file(p):
+    info = p.lstat()
+    require(not stat.S_ISLNK(info.st_mode) and not getattr(info, "st_file_attributes", 0) & 1024,
+            f"Ссылка вместо игрового файла или папки — {p}")
+    return info
+
+
+def directory(root, folder=""):
+    for path in root.iterdir():
+        if not folder and path.name.upper() in DIRECTORIES:
+            require(stat.S_ISDIR(local_file(path).st_mode), f"Ожидался каталог {path}")
+            yield from directory(path, path.name)
+        elif supported(folder, path.name):
+            info = local_file(path)
+            require(stat.S_ISREG(info.st_mode), f"Ожидался обычный файл {path}")
+            yield Entry((folder + "/" if folder else "") + path.name, info.st_size, path)
+
+
+def u32(record, i):
+    return struct.unpack_from("<I", record, i)[0]
+
+
+def joliet(source):
+    # The Russian 8.0 CD uses truncated DOS aliases in the primary volume.
+    # Read its Joliet tree directly. No mount, autorun, installer or SDK.
+    limit = source.stat().st_size
+    with source.open("rb") as stream:
+        def read(at, size):
+            require(at <= limit and 0 <= size <= limit - at, "Блок вне образа диска")
+            stream.seek(at)
+            data = stream.read(size)
+            require(len(data) == size, "Образ обрезан")
+            return data
+
+        def records(entry, folder=""):
+            offset, length = u32(entry, 2) * BLOCK, u32(entry, 10)
+            require(0 < length <= 2**20, "Неверная длина оглавления")
+            data = read(offset, length)
+            i = 0
+            while i < length:
+                size = data[i]
+                if not size:
+                    i += BLOCK - i % BLOCK
+                    continue
+                row = data[i:i+size]
+                require(len(row) == size and size >= 34 and 33 + row[32] <= size, "Ошибка каталога ISO")
+                i += size
+                raw = row[33:33+row[32]]
+                if raw in (b"\x00", b"\x01"):
+                    continue
+                name = raw.decode("utf-16be").removesuffix(";1")
+                if row[25] & 2:
+                    if not folder and name.upper() in DIRECTORIES:
+                        yield from records(row, name)
+                elif supported(folder, name):
+                    at, size = u32(row, 2) * BLOCK, u32(row, 10)
+                    require(not (row[25] & 128 or row[1] or row[26] or row[27]) and at + size <= limit,
+                            f"Неподдерживаемые блоки ISO у {name}")
+                    yield Entry((folder + "/" if folder else "") + name, size, source, at)
+
+        for i in range(16, 48):
+            block = read(i * BLOCK, BLOCK)
+            require(block[1:7] == b"CD001\x01", "Ожидается ISO 9660 с Joliet")
+            if block[0] == 255:
+                break
+            if block[0] == 2 and block[88:91] in (b"%/@", b"%/C", b"%/E"):
+                require(block[128:130] == b"\x00\x08", "Нестандартный размер сектора")
+                yield from records(block[156:190])
+                return
+        raise ValueError("Нет оглавления Joliet. Укажите установленный каталог или смонтированный диск.")
+
+
+def inventory(root):
+    entries = {}
+    for item in (directory(root) if root.is_dir() else joliet(root)):
+        key = item.name.lower()
+        require(key not in entries, f"Две версии файла {key}")
+        require(0 < item.size <= 256 * 1024**2 and len(entries) < 4096, f"Неверный размер или число файлов у {key}")
+        entries[key] = item
+    missing = REQUIRED - entries.keys()
+    require(not missing, "Не найдены игровые данные — " + ", ".join(sorted(missing)))
+    require(sum(item.size for item in entries.values()) <= LIMIT, "Объём данных больше 2 ГиБ")
+    return entries
+
+
+def copy_item(item, root):
+    dest = root / item.name
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    total = item.size
+    digest = hashlib.sha256()
+    with item.source.open("rb") as src, dest.open("xb") as out:
+        src.seek(item.offset)
+        while total:
+            chunk = src.read(min(total, 1024**2))
+            require(chunk, f"Преждевременный конец {item.name}")
+            digest.update(chunk)
+            out.write(chunk)
+            total -= len(chunk)
+    return digest.hexdigest()
+
+
+def install(root, dest, edition, dry_run=False):
+    root, dest = root.resolve(strict=True), dest.absolute()
+    require(not dest.is_symlink() and not dest.exists(), f"Каталог назначения уже существует — {dest}")
+    require(root not in dest.resolve().parents and dest.resolve() != root, "Выберите папку вне установки игры")
+    entries = inventory(root)
+    if not dry_run:
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
+            stage = Path(tmp) / "game"
+            files = {item.name: copy_item(item, stage) for item in sorted(entries.values(), key=lambda e:e.offset)}
+            report = {"edition": edition, "files": files}
+            (stage / "reht2-local.json").write_text(json.dumps(report, sort_keys=True, indent=2)+"\n", encoding="utf8")
+            require(not dest.exists() and not dest.is_symlink(), "Место назначения уже занято")
+            stage.rename(dest)
+    return len(entries), sum(f.size for f in entries.values())
+
+
+def verify(dest, edition):
+    report = json.loads((dest / "reht2-local.json").read_text(encoding="utf8"))
+    require(report["edition"] == edition, "Другая редакция в манифесте")
+    items = inventory(dest)
+    require(set(report["files"]) == {item.name for item in items.values()}, "Список файлов изменился")
+    for item in items.values():
+        digest = hashlib.sha256()
+        with item.source.open("rb") as stream:
+            for chunk in iter(lambda: stream.read(1024**2), b""):
+                digest.update(chunk)
+        require(digest.hexdigest() == report["files"][item.name], f"Изменился {item.name}")
+    return len(items), sum(f.size for f in items.values())
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("edition", choices=["steam", "gog", "cd"])
+    parser.add_argument("source", type=Path, nargs="?", help="Папка игры или ISO диска с Joliet")
+    parser.add_argument("--out", type=Path, help="Новая папка, по умолчанию .local/game/РЕДАКЦИЯ")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--verify", action="store_true", help="Сверить импорт с локальной описью")
+    action.add_argument("--dry-run", action="store_true", help="Только проверить состав источника")
+    args = parser.parse_args()
+    dest = args.out or Path(".local") / "game" / args.edition
+    try:
+        if args.verify:
+            require(args.source is None, "Для проверки укажите --out без источника")
+            count, size = verify(dest, args.edition)
+        else:
+            hint = "HT2_" + args.edition.upper()
+            source = args.source or os.getenv(hint)
+            require(source, f"Укажите источник или задайте {hint}")
+            count, size = install(Path(source), dest, args.edition, args.dry_run)
+        print(f"{args.edition} / {count} файлов / {size:,} байт")
+        if not args.dry_run:
+            print(f'Проверка движком — reht2_inspect "{dest}"')
+    except (ValueError, KeyError, TypeError, OSError, struct.error) as error:
+        parser.error(str(error))
+
+
+if __name__ == "__main__":
+    main()

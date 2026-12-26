@@ -1,0 +1,1868 @@
+{
+ "run": "crossing-20261226",
+ "programs": {
+  "win64": "3ad78e13c33e69aae9fc36beb28f6d91233d9a9835069dfdbe720f32ccf04079",
+  "win32": "d6af1546049423f80e8547179a95b56a36184426bc28a7c630b0903339d258d0",
+  "linux64": "1356d733725f813c14111548c64ea8f01a145d5dbda03cdad95998efffad2b5e"
+ },
+ "atomic": 161,
+ "cases": [
+  "via.paid",
+  "via.towns",
+  "via.order",
+  "via.storm",
+  "via.weather",
+  "via.time",
+  "via.target",
+  "via.bend",
+  "via.place",
+  "via.rival",
+  "via.receiver",
+  "via.receipt",
+  "via.load",
+  "via.branch",
+  "via.notice",
+  "via.roads",
+  "via.panel",
+  "via.chart",
+  "via.pin",
+  "via.contact",
+  "via.loss",
+  "via.lag",
+  "via.odometer",
+  "via.reveal",
+  "via.edition",
+  "via.tamper",
+  "normal.paid",
+  "normal.towns",
+  "normal.order",
+  "normal.storm",
+  "normal.weather",
+  "normal.time",
+  "normal.target",
+  "normal.bend",
+  "normal.place",
+  "normal.rival",
+  "normal.receiver",
+  "normal.receipt",
+  "normal.load",
+  "normal.branch",
+  "normal.notice",
+  "normal.roads",
+  "normal.panel",
+  "normal.chart",
+  "normal.pin",
+  "normal.contact",
+  "normal.loss",
+  "normal.lag",
+  "normal.odometer",
+  "normal.reveal",
+  "normal.edition",
+  "normal.tamper",
+  "compare.seed",
+  "compare.gate",
+  "compare.clock",
+  "compare.distance",
+  "compare.tariff",
+  "compare.due",
+  "compare.pay",
+  "compare.route",
+  "compare.ordinary",
+  "police.rank",
+  "police.call",
+  "police.refused",
+  "police.free",
+  "police.sequence",
+  "police.pending",
+  "police.warn",
+  "police.air",
+  "police.stop",
+  "police.amount",
+  "police.account",
+  "police.once",
+  "police.signals",
+  "police.hazard",
+  "police.history",
+  "police.repeat",
+  "police.silent",
+  "police.first",
+  "police.second",
+  "police.prize",
+  "police.deadline",
+  "exact.due",
+  "exact.phase",
+  "exact.end",
+  "exact.position",
+  "exact.rival",
+  "exact.fine",
+  "exact.net",
+  "exact.cargo",
+  "exact.cost",
+  "exact.once",
+  "exact.arrival",
+  "exact.message",
+  "exact.refusal",
+  "exact.weather",
+  "exact.again",
+  "exact.hud",
+  "late.due",
+  "late.phase",
+  "late.end",
+  "late.position",
+  "late.rival",
+  "late.fine",
+  "late.net",
+  "late.cargo",
+  "late.cost",
+  "late.once",
+  "late.arrival",
+  "late.message",
+  "late.refusal",
+  "late.weather",
+  "late.again",
+  "late.hud",
+  "cancel.due",
+  "cancel.phase",
+  "cancel.end",
+  "cancel.position",
+  "cancel.rival",
+  "cancel.fine",
+  "cancel.net",
+  "cancel.cargo",
+  "cancel.cost",
+  "cancel.once",
+  "cancel.arrival",
+  "cancel.message",
+  "cancel.refusal",
+  "cancel.weather",
+  "cancel.again",
+  "cancel.hud",
+  "panel.cut_film",
+  "panel.cut_title",
+  "panel.cut_role",
+  "panel.cut_hint",
+  "panel.cut_amount",
+  "panel.end_film",
+  "panel.end_title",
+  "panel.end_role",
+  "panel.end_hint",
+  "panel.end_amount",
+  "panel.bad_film",
+  "panel.bad_title",
+  "panel.bad_role",
+  "panel.bad_hint",
+  "panel.bad_amount",
+  "panel.cut_blocks",
+  "memory.clear",
+  "memory.back",
+  "memory.partial",
+  "memory.jump",
+  "memory.others",
+  "memory.wet",
+  "memory.two",
+  "memory.leg",
+  "memory.funds",
+  "memory.lost",
+  "memory.paid",
+  "memory.cap",
+  "memory.retain",
+  "memory.queue",
+  "memory.reset"
+ ],
+ "results": {
+  "steam": {
+   "crossing": {
+    "map": "18687b7a58070e7bb0caa141ecc113d6a340b9b01f0f206bc02f132c7fc57d6c",
+    "stock": "8375d0972b50ffb42ca9a4dc81f09098f599018de3a5bb96cec036750d5f8f09",
+    "physics": "onboard",
+    "lines": [
+     1851,
+     1852,
+     159
+    ],
+    "diary": {
+     "regions": 1,
+     "night_rain_ticks": 160,
+     "contacts": 1,
+     "opened": 1,
+     "signals": 0,
+     "unread": 0,
+     "missed": 0,
+     "events": [
+      [
+       1,
+       "region",
+       1966174
+      ],
+      [
+       1,
+       "night_rain",
+       1
+      ],
+      [
+       158,
+       "fleet_contact",
+       0
+      ]
+     ]
+    },
+    "runs": [
+     {
+      "tick": 3453,
+      "x": 352.514,
+      "peak": 0.0133815,
+      "m": 352.515,
+      "limit": 12000,
+      "goal": 1,
+      "cash": 40190418461,
+      "integrity": 985514,
+      "police": 0,
+      "rank": 2,
+      "score": 190418461,
+      "diary": {
+       "regions": 4,
+       "night_rain_ticks": 3453,
+       "contacts": 1,
+       "opened": 1,
+       "signals": 2,
+       "unread": 4,
+       "missed": 0,
+       "events": [
+        [
+         1,
+         "region",
+         1
+        ],
+        [
+         1,
+         "night_rain",
+         1
+        ],
+        [
+         1,
+         "rank",
+         2
+        ],
+        [
+         1,
+         "loaded",
+         0
+        ],
+        [
+         1051,
+         "region",
+         2
+        ],
+        [
+         1759,
+         "region",
+         3
+        ],
+        [
+         2467,
+         "region",
+         4
+        ],
+        [
+         2494,
+         "shortcut",
+         1
+        ],
+        [
+         3178,
+         "integrity",
+         99
+        ],
+        [
+         3178,
+         "contact",
+         0
+        ],
+        [
+         3246,
+         "rival_arrived",
+         0
+        ],
+        [
+         3453,
+         "arrived",
+         0
+        ],
+        [
+         3453,
+         "delivered",
+         0
+        ],
+        [
+         3453,
+         "paid",
+         190418461
+        ]
+       ]
+      }
+     },
+     {
+      "tick": 3565,
+      "x": 352.514,
+      "peak": 39.9751,
+      "m": 366.08,
+      "limit": 12000,
+      "goal": 1,
+      "cash": 40198865168,
+      "integrity": 1000000,
+      "police": 0,
+      "rank": 2,
+      "score": 198865168,
+      "diary": {
+       "regions": 4,
+       "night_rain_ticks": 3565,
+       "contacts": 0,
+       "opened": 0,
+       "signals": 1,
+       "unread": 2,
+       "missed": 0,
+       "events": [
+        [
+         1,
+         "region",
+         1
+        ],
+        [
+         1,
+         "night_rain",
+         1
+        ],
+        [
+         1,
+         "rank",
+         2
+        ],
+        [
+         1,
+         "loaded",
+         0
+        ],
+        [
+         1083,
+         "region",
+         2
+        ],
+        [
+         1860,
+         "region",
+         3
+        ],
+        [
+         2638,
+         "region",
+         4
+        ],
+        [
+         3335,
+         "rival_arrived",
+         0
+        ],
+        [
+         3565,
+         "arrived",
+         0
+        ],
+        [
+         3565,
+         "delivered",
+         0
+        ],
+        [
+         3565,
+         "paid",
+         198865168
+        ]
+       ]
+      }
+     },
+     {
+      "tick": 2171,
+      "x": 352.603,
+      "peak": 0,
+      "m": 352.603,
+      "limit": 12000,
+      "goal": 1,
+      "cash": 39461257134,
+      "integrity": 1000000,
+      "police": 830000000,
+      "rank": 1,
+      "score": 291257134,
+      "diary": {
+       "regions": 4,
+       "night_rain_ticks": 2171,
+       "contacts": 0,
+       "opened": 1,
+       "signals": 6,
+       "unread": 6,
+       "missed": 0,
+       "events": [
+        [
+         1,
+         "region",
+         1
+        ],
+        [
+         1,
+         "night_rain",
+         1
+        ],
+        [
+         1,
+         "rank",
+         1
+        ],
+        [
+         1,
+         "loaded",
+         0
+        ],
+        [
+         2,
+         "rank",
+         2
+        ],
+        [
+         2,
+         "cb_call",
+         2
+        ],
+        [
+         2,
+         "cb_refused",
+         2
+        ],
+        [
+         89,
+         "pending",
+         830000000
+        ],
+        [
+         89,
+         "pursuit",
+         1
+        ],
+        [
+         90,
+         "pursuit",
+         2
+        ],
+        [
+         105,
+         "pending",
+         0
+        ],
+        [
+         105,
+         "released",
+         0
+        ],
+        [
+         105,
+         "fine",
+         830000000
+        ],
+        [
+         1011,
+         "region",
+         2
+        ],
+        [
+         1462,
+         "region",
+         3
+        ],
+        [
+         1850,
+         "region",
+         4
+        ],
+        [
+         1863,
+         "shortcut",
+         1
+        ],
+        [
+         1988,
+         "rank",
+         1
+        ],
+        [
+         2171,
+         "arrived",
+         0
+        ],
+        [
+         2171,
+         "delivered",
+         0
+        ],
+        [
+         2171,
+         "paid",
+         291257134
+        ]
+       ]
+      }
+     },
+     {
+      "tick": 6030,
+      "x": 352.632,
+      "peak": 0,
+      "m": 352.632,
+      "limit": 12000,
+      "goal": 1,
+      "cash": 39364171423,
+      "integrity": 1000000,
+      "police": 830000000,
+      "rank": 2,
+      "score": 194171423,
+      "diary": {
+       "regions": 4,
+       "night_rain_ticks": 6030,
+       "contacts": 0,
+       "opened": 1,
+       "signals": 7,
+       "unread": 7,
+       "missed": 0,
+       "events": [
+        [
+         1,
+         "region",
+         1
+        ],
+        [
+         1,
+         "night_rain",
+         1
+        ],
+        [
+         1,
+         "rank",
+         1
+        ],
+        [
+         1,
+         "loaded",
+         0
+        ],
+        [
+         2,
+         "rank",
+         2
+        ],
+        [
+         2,
+         "cb_call",
+         2
+        ],
+        [
+         2,
+         "cb_refused",
+         2
+        ],
+        [
+         89,
+         "pending",
+         830000000
+        ],
+        [
+         89,
+         "pursuit",
+         1
+        ],
+        [
+         90,
+         "pursuit",
+         2
+        ],
+        [
+         105,
+         "pending",
+         0
+        ],
+        [
+         105,
+         "released",
+         0
+        ],
+        [
+         105,
+         "fine",
+         830000000
+        ],
+        [
+         3226,
+         "rival_arrived",
+         0
+        ],
+        [
+         4869,
+         "region",
+         2
+        ],
+        [
+         5320,
+         "region",
+         3
+        ],
+        [
+         5709,
+         "region",
+         4
+        ],
+        [
+         5722,
+         "shortcut",
+         1
+        ],
+        [
+         6030,
+         "arrived",
+         0
+        ],
+        [
+         6030,
+         "delivered",
+         0
+        ],
+        [
+         6030,
+         "paid",
+         194171423
+        ]
+       ]
+      }
+     },
+     {
+      "tick": 12000,
+      "x": 352.632,
+      "peak": 0,
+      "m": 352.632,
+      "limit": 12000,
+      "goal": 1,
+      "cash": 39364171423,
+      "integrity": 1000000,
+      "police": 830000000,
+      "rank": 2,
+      "score": 194171423,
+      "diary": {
+       "regions": 4,
+       "night_rain_ticks": 12000,
+       "contacts": 0,
+       "opened": 1,
+       "signals": 7,
+       "unread": 7,
+       "missed": 0,
+       "events": [
+        [
+         1,
+         "region",
+         1
+        ],
+        [
+         1,
+         "night_rain",
+         1
+        ],
+        [
+         1,
+         "rank",
+         1
+        ],
+        [
+         1,
+         "loaded",
+         0
+        ],
+        [
+         2,
+         "rank",
+         2
+        ],
+        [
+         2,
+         "cb_call",
+         2
+        ],
+        [
+         2,
+         "cb_refused",
+         2
+        ],
+        [
+         89,
+         "pending",
+         830000000
+        ],
+        [
+         89,
+         "pursuit",
+         1
+        ],
+        [
+         90,
+         "pursuit",
+         2
+        ],
+        [
+         105,
+         "pending",
+         0
+        ],
+        [
+         105,
+         "released",
+         0
+        ],
+        [
+         105,
+         "fine",
+         830000000
+        ],
+        [
+         3226,
+         "rival_arrived",
+         0
+        ],
+        [
+         10839,
+         "region",
+         2
+        ],
+        [
+         11290,
+         "region",
+         3
+        ],
+        [
+         11679,
+         "region",
+         4
+        ],
+        [
+         11692,
+         "shortcut",
+         1
+        ],
+        [
+         12000,
+         "arrived",
+         0
+        ],
+        [
+         12000,
+         "delivered",
+         0
+        ],
+        [
+         12000,
+         "paid",
+         194171423
+        ]
+       ]
+      }
+     },
+     {
+      "tick": 12001,
+      "x": 352.365,
+      "peak": 0,
+      "m": 352.365,
+      "limit": 12000,
+      "goal": 0,
+      "cash": 38586904811,
+      "integrity": 1000000,
+      "police": 830000000,
+      "rank": 2,
+      "score": -583095189,
+      "diary": {
+       "regions": 4,
+       "night_rain_ticks": 12001,
+       "contacts": 0,
+       "opened": 1,
+       "signals": 7,
+       "unread": 7,
+       "missed": 0,
+       "events": [
+        [
+         1,
+         "region",
+         1
+        ],
+        [
+         1,
+         "night_rain",
+         1
+        ],
+        [
+         1,
+         "rank",
+         1
+        ],
+        [
+         1,
+         "loaded",
+         0
+        ],
+        [
+         2,
+         "rank",
+         2
+        ],
+        [
+         2,
+         "cb_call",
+         2
+        ],
+        [
+         2,
+         "cb_refused",
+         2
+        ],
+        [
+         89,
+         "pending",
+         830000000
+        ],
+        [
+         89,
+         "pursuit",
+         1
+        ],
+        [
+         90,
+         "pursuit",
+         2
+        ],
+        [
+         105,
+         "pending",
+         0
+        ],
+        [
+         105,
+         "released",
+         0
+        ],
+        [
+         105,
+         "fine",
+         830000000
+        ],
+        [
+         3226,
+         "rival_arrived",
+         0
+        ],
+        [
+         10840,
+         "region",
+         2
+        ],
+        [
+         11291,
+         "region",
+         3
+        ],
+        [
+         11680,
+         "region",
+         4
+        ],
+        [
+         11693,
+         "shortcut",
+         1
+        ],
+        [
+         12001,
+         "expired",
+         -583095189
+        ]
+       ]
+      }
+     },
+     {
+      "tick": 11997,
+      "x": 351.564,
+      "peak": 0,
+      "m": 351.564,
+      "limit": 12000,
+      "goal": 0,
+      "cash": 38586904811,
+      "integrity": 1000000,
+      "police": 830000000,
+      "rank": 2,
+      "score": -583095189,
+      "diary": {
+       "regions": 4,
+       "night_rain_ticks": 11997,
+       "contacts": 0,
+       "opened": 1,
+       "signals": 7,
+       "unread": 7,
+       "missed": 0,
+       "events": [
+        [
+         1,
+         "region",
+         1
+        ],
+        [
+         1,
+         "night_rain",
+         1
+        ],
+        [
+         1,
+         "rank",
+         1
+        ],
+        [
+         1,
+         "loaded",
+         0
+        ],
+        [
+         2,
+         "rank",
+         2
+        ],
+        [
+         2,
+         "cb_call",
+         2
+        ],
+        [
+         2,
+         "cb_refused",
+         2
+        ],
+        [
+         89,
+         "pending",
+         830000000
+        ],
+        [
+         89,
+         "pursuit",
+         1
+        ],
+        [
+         90,
+         "pursuit",
+         2
+        ],
+        [
+         105,
+         "pending",
+         0
+        ],
+        [
+         105,
+         "released",
+         0
+        ],
+        [
+         105,
+         "fine",
+         830000000
+        ],
+        [
+         3226,
+         "rival_arrived",
+         0
+        ],
+        [
+         10839,
+         "region",
+         2
+        ],
+        [
+         11290,
+         "region",
+         3
+        ],
+        [
+         11679,
+         "region",
+         4
+        ],
+        [
+         11692,
+         "shortcut",
+         1
+        ],
+        [
+         11997,
+         "forfeited",
+         -583095189
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "gog": {
+   "crossing": {
+    "map": "ad2bc34b4329529206f01110a0f4d5d17735b8b8cb420d4afa2d9a0066ed6e39",
+    "stock": "8375d0972b50ffb42ca9a4dc81f09098f599018de3a5bb96cec036750d5f8f09",
+    "physics": "onboard",
+    "lines": [
+     1851,
+     1852,
+     159
+    ],
+    "diary": {
+     "regions": 1,
+     "night_rain_ticks": 160,
+     "contacts": 1,
+     "opened": 1,
+     "signals": 0,
+     "unread": 0,
+     "missed": 0,
+     "events": [
+      [
+       1,
+       "region",
+       1966174
+      ],
+      [
+       1,
+       "night_rain",
+       1
+      ],
+      [
+       158,
+       "fleet_contact",
+       0
+      ]
+     ]
+    },
+    "runs": [
+     {
+      "tick": 3453,
+      "x": 352.514,
+      "peak": 0.0133815,
+      "m": 352.515,
+      "limit": 12000,
+      "goal": 1,
+      "cash": 40190418461,
+      "integrity": 985514,
+      "police": 0,
+      "rank": 2,
+      "score": 190418461,
+      "diary": {
+       "regions": 4,
+       "night_rain_ticks": 3453,
+       "contacts": 1,
+       "opened": 1,
+       "signals": 2,
+       "unread": 4,
+       "missed": 0,
+       "events": [
+        [
+         1,
+         "region",
+         1
+        ],
+        [
+         1,
+         "night_rain",
+         1
+        ],
+        [
+         1,
+         "rank",
+         2
+        ],
+        [
+         1,
+         "loaded",
+         0
+        ],
+        [
+         1051,
+         "region",
+         2
+        ],
+        [
+         1759,
+         "region",
+         3
+        ],
+        [
+         2467,
+         "region",
+         4
+        ],
+        [
+         2494,
+         "shortcut",
+         1
+        ],
+        [
+         3178,
+         "integrity",
+         99
+        ],
+        [
+         3178,
+         "contact",
+         0
+        ],
+        [
+         3246,
+         "rival_arrived",
+         0
+        ],
+        [
+         3453,
+         "arrived",
+         0
+        ],
+        [
+         3453,
+         "delivered",
+         0
+        ],
+        [
+         3453,
+         "paid",
+         190418461
+        ]
+       ]
+      }
+     },
+     {
+      "tick": 3565,
+      "x": 352.514,
+      "peak": 39.9751,
+      "m": 366.08,
+      "limit": 12000,
+      "goal": 1,
+      "cash": 40198865168,
+      "integrity": 1000000,
+      "police": 0,
+      "rank": 2,
+      "score": 198865168,
+      "diary": {
+       "regions": 4,
+       "night_rain_ticks": 3565,
+       "contacts": 0,
+       "opened": 0,
+       "signals": 1,
+       "unread": 2,
+       "missed": 0,
+       "events": [
+        [
+         1,
+         "region",
+         1
+        ],
+        [
+         1,
+         "night_rain",
+         1
+        ],
+        [
+         1,
+         "rank",
+         2
+        ],
+        [
+         1,
+         "loaded",
+         0
+        ],
+        [
+         1083,
+         "region",
+         2
+        ],
+        [
+         1860,
+         "region",
+         3
+        ],
+        [
+         2638,
+         "region",
+         4
+        ],
+        [
+         3335,
+         "rival_arrived",
+         0
+        ],
+        [
+         3565,
+         "arrived",
+         0
+        ],
+        [
+         3565,
+         "delivered",
+         0
+        ],
+        [
+         3565,
+         "paid",
+         198865168
+        ]
+       ]
+      }
+     },
+     {
+      "tick": 2171,
+      "x": 352.603,
+      "peak": 0,
+      "m": 352.603,
+      "limit": 12000,
+      "goal": 1,
+      "cash": 39461257134,
+      "integrity": 1000000,
+      "police": 830000000,
+      "rank": 1,
+      "score": 291257134,
+      "diary": {
+       "regions": 4,
+       "night_rain_ticks": 2171,
+       "contacts": 0,
+       "opened": 1,
+       "signals": 6,
+       "unread": 6,
+       "missed": 0,
+       "events": [
+        [
+         1,
+         "region",
+         1
+        ],
+        [
+         1,
+         "night_rain",
+         1
+        ],
+        [
+         1,
+         "rank",
+         1
+        ],
+        [
+         1,
+         "loaded",
+         0
+        ],
+        [
+         2,
+         "rank",
+         2
+        ],
+        [
+         2,
+         "cb_call",
+         2
+        ],
+        [
+         2,
+         "cb_refused",
+         2
+        ],
+        [
+         89,
+         "pending",
+         830000000
+        ],
+        [
+         89,
+         "pursuit",
+         1
+        ],
+        [
+         90,
+         "pursuit",
+         2
+        ],
+        [
+         105,
+         "pending",
+         0
+        ],
+        [
+         105,
+         "released",
+         0
+        ],
+        [
+         105,
+         "fine",
+         830000000
+        ],
+        [
+         1011,
+         "region",
+         2
+        ],
+        [
+         1462,
+         "region",
+         3
+        ],
+        [
+         1850,
+         "region",
+         4
+        ],
+        [
+         1863,
+         "shortcut",
+         1
+        ],
+        [
+         1988,
+         "rank",
+         1
+        ],
+        [
+         2171,
+         "arrived",
+         0
+        ],
+        [
+         2171,
+         "delivered",
+         0
+        ],
+        [
+         2171,
+         "paid",
+         291257134
+        ]
+       ]
+      }
+     },
+     {
+      "tick": 6030,
+      "x": 352.632,
+      "peak": 0,
+      "m": 352.632,
+      "limit": 12000,
+      "goal": 1,
+      "cash": 39364171423,
+      "integrity": 1000000,
+      "police": 830000000,
+      "rank": 2,
+      "score": 194171423,
+      "diary": {
+       "regions": 4,
+       "night_rain_ticks": 6030,
+       "contacts": 0,
+       "opened": 1,
+       "signals": 7,
+       "unread": 7,
+       "missed": 0,
+       "events": [
+        [
+         1,
+         "region",
+         1
+        ],
+        [
+         1,
+         "night_rain",
+         1
+        ],
+        [
+         1,
+         "rank",
+         1
+        ],
+        [
+         1,
+         "loaded",
+         0
+        ],
+        [
+         2,
+         "rank",
+         2
+        ],
+        [
+         2,
+         "cb_call",
+         2
+        ],
+        [
+         2,
+         "cb_refused",
+         2
+        ],
+        [
+         89,
+         "pending",
+         830000000
+        ],
+        [
+         89,
+         "pursuit",
+         1
+        ],
+        [
+         90,
+         "pursuit",
+         2
+        ],
+        [
+         105,
+         "pending",
+         0
+        ],
+        [
+         105,
+         "released",
+         0
+        ],
+        [
+         105,
+         "fine",
+         830000000
+        ],
+        [
+         3226,
+         "rival_arrived",
+         0
+        ],
+        [
+         4869,
+         "region",
+         2
+        ],
+        [
+         5320,
+         "region",
+         3
+        ],
+        [
+         5709,
+         "region",
+         4
+        ],
+        [
+         5722,
+         "shortcut",
+         1
+        ],
+        [
+         6030,
+         "arrived",
+         0
+        ],
+        [
+         6030,
+         "delivered",
+         0
+        ],
+        [
+         6030,
+         "paid",
+         194171423
+        ]
+       ]
+      }
+     },
+     {
+      "tick": 12000,
+      "x": 352.632,
+      "peak": 0,
+      "m": 352.632,
+      "limit": 12000,
+      "goal": 1,
+      "cash": 39364171423,
+      "integrity": 1000000,
+      "police": 830000000,
+      "rank": 2,
+      "score": 194171423,
+      "diary": {
+       "regions": 4,
+       "night_rain_ticks": 12000,
+       "contacts": 0,
+       "opened": 1,
+       "signals": 7,
+       "unread": 7,
+       "missed": 0,
+       "events": [
+        [
+         1,
+         "region",
+         1
+        ],
+        [
+         1,
+         "night_rain",
+         1
+        ],
+        [
+         1,
+         "rank",
+         1
+        ],
+        [
+         1,
+         "loaded",
+         0
+        ],
+        [
+         2,
+         "rank",
+         2
+        ],
+        [
+         2,
+         "cb_call",
+         2
+        ],
+        [
+         2,
+         "cb_refused",
+         2
+        ],
+        [
+         89,
+         "pending",
+         830000000
+        ],
+        [
+         89,
+         "pursuit",
+         1
+        ],
+        [
+         90,
+         "pursuit",
+         2
+        ],
+        [
+         105,
+         "pending",
+         0
+        ],
+        [
+         105,
+         "released",
+         0
+        ],
+        [
+         105,
+         "fine",
+         830000000
+        ],
+        [
+         3226,
+         "rival_arrived",
+         0
+        ],
+        [
+         10839,
+         "region",
+         2
+        ],
+        [
+         11290,
+         "region",
+         3
+        ],
+        [
+         11679,
+         "region",
+         4
+        ],
+        [
+         11692,
+         "shortcut",
+         1
+        ],
+        [
+         12000,
+         "arrived",
+         0
+        ],
+        [
+         12000,
+         "delivered",
+         0
+        ],
+        [
+         12000,
+         "paid",
+         194171423
+        ]
+       ]
+      }
+     },
+     {
+      "tick": 12001,
+      "x": 352.365,
+      "peak": 0,
+      "m": 352.365,
+      "limit": 12000,
+      "goal": 0,
+      "cash": 38586904811,
+      "integrity": 1000000,
+      "police": 830000000,
+      "rank": 2,
+      "score": -583095189,
+      "diary": {
+       "regions": 4,
+       "night_rain_ticks": 12001,
+       "contacts": 0,
+       "opened": 1,
+       "signals": 7,
+       "unread": 7,
+       "missed": 0,
+       "events": [
+        [
+         1,
+         "region",
+         1
+        ],
+        [
+         1,
+         "night_rain",
+         1
+        ],
+        [
+         1,
+         "rank",
+         1
+        ],
+        [
+         1,
+         "loaded",
+         0
+        ],
+        [
+         2,
+         "rank",
+         2
+        ],
+        [
+         2,
+         "cb_call",
+         2
+        ],
+        [
+         2,
+         "cb_refused",
+         2
+        ],
+        [
+         89,
+         "pending",
+         830000000
+        ],
+        [
+         89,
+         "pursuit",
+         1
+        ],
+        [
+         90,
+         "pursuit",
+         2
+        ],
+        [
+         105,
+         "pending",
+         0
+        ],
+        [
+         105,
+         "released",
+         0
+        ],
+        [
+         105,
+         "fine",
+         830000000
+        ],
+        [
+         3226,
+         "rival_arrived",
+         0
+        ],
+        [
+         10840,
+         "region",
+         2
+        ],
+        [
+         11291,
+         "region",
+         3
+        ],
+        [
+         11680,
+         "region",
+         4
+        ],
+        [
+         11693,
+         "shortcut",
+         1
+        ],
+        [
+         12001,
+         "expired",
+         -583095189
+        ]
+       ]
+      }
+     },
+     {
+      "tick": 11997,
+      "x": 351.564,
+      "peak": 0,
+      "m": 351.564,
+      "limit": 12000,
+      "goal": 0,
+      "cash": 38586904811,
+      "integrity": 1000000,
+      "police": 830000000,
+      "rank": 2,
+      "score": -583095189,
+      "diary": {
+       "regions": 4,
+       "night_rain_ticks": 11997,
+       "contacts": 0,
+       "opened": 1,
+       "signals": 7,
+       "unread": 7,
+       "missed": 0,
+       "events": [
+        [
+         1,
+         "region",
+         1
+        ],
+        [
+         1,
+         "night_rain",
+         1
+        ],
+        [
+         1,
+         "rank",
+         1
+        ],
+        [
+         1,
+         "loaded",
+         0
+        ],
+        [
+         2,
+         "rank",
+         2
+        ],
+        [
+         2,
+         "cb_call",
+         2
+        ],
+        [
+         2,
+         "cb_refused",
+         2
+        ],
+        [
+         89,
+         "pending",
+         830000000
+        ],
+        [
+         89,
+         "pursuit",
+         1
+        ],
+        [
+         90,
+         "pursuit",
+         2
+        ],
+        [
+         105,
+         "pending",
+         0
+        ],
+        [
+         105,
+         "released",
+         0
+        ],
+        [
+         105,
+         "fine",
+         830000000
+        ],
+        [
+         3226,
+         "rival_arrived",
+         0
+        ],
+        [
+         10839,
+         "region",
+         2
+        ],
+        [
+         11290,
+         "region",
+         3
+        ],
+        [
+         11679,
+         "region",
+         4
+        ],
+        [
+         11692,
+         "shortcut",
+         1
+        ],
+        [
+         11997,
+         "forfeited",
+         -583095189
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "crossing": "aefb0eafccdb5e1ae2ae34db4f4bba877b915ec62f2f32e11c22cfbda023858b",
+ "visual_programs": {
+  "win64": {
+   "trip": "172419c950ee6e2e93d8f863050d9bf0be3c91b4dcad3facf2ac35aa475be095"
+  },
+  "win32": {
+   "trip": "418f07332c3092787e3cfc26f266a9a972a43af1b1b03ac2d27675bdc22df508"
+  },
+  "linux64": {
+   "trip": "fb5e68dbce86489f91ff914da1cb64905e993799583016d9b0a28468aaf319ad"
+  }
+ },
+ "fleet_programs": {
+  "win64": "fb5a2dbde9ba82e769e4e0471c00c034d201bea3b9bb5a8c388ef823aa13b15f",
+  "win32": "5d6ebe1ec11937b81c18de9a9ad7ee1b0ff2ba6f1daeb303eb4ddcb1938772a3",
+  "linux64": "a69775b308ef1f2ef804d2d646c5a2c7cb17aae51a9ce5a369320032fe9fff8f"
+ },
+ "signature": "b0aa1e3d1b25b50a6bd5585a58b316f3c55fe50af980ea5be06c352f256afd51"
+}

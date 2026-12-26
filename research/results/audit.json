@@ -1,0 +1,570 @@
+{
+  "ht2-rev": {
+    "addresses": {
+      "by_image": {
+        "bss": 1968,
+        "data": 3306,
+        "rdata": 1268
+      },
+      "outside": 0,
+      "top_types": [
+        [
+          "AsmLabel",
+          3688
+        ],
+        [
+          "float",
+          1805
+        ],
+        [
+          "double",
+          1395
+        ],
+        [
+          "int",
+          1379
+        ],
+        [
+          "char",
+          1376
+        ],
+        [
+          "BYTE*",
+          918
+        ],
+        [
+          "DWORD",
+          373
+        ],
+        [
+          "BYTE",
+          339
+        ],
+        [
+          "void*",
+          127
+        ],
+        [
+          "Vec3",
+          115
+        ]
+      ],
+      "unique": 6542
+    },
+    "files_with_marker": {
+      "CallC": 45,
+      "CallStd": 25,
+      "CallThis": 48,
+      "CallVirt": 48,
+      "FUN": 52,
+      "X87": 2,
+      "alias": 56,
+      "asm": 0,
+      "assert_offset": 3,
+      "assert_size": 5,
+      "cdecl": 68,
+      "com_slot": 7,
+      "cpp": 70,
+      "dword_cast": 44,
+      "fast_byte_self": 55,
+      "fast_defs": 62,
+      "fast_dummy": 60,
+      "fastcall": 64,
+      "field": 54,
+      "file_calls": 26,
+      "indirect_nonvirtual": 51,
+      "king.h": 67,
+      "lines": 76,
+      "pack": 3,
+      "ptr_words": 71,
+      "raw_member": 25,
+      "register": 8,
+      "stdcall": 43,
+      "stdcall_ptr": 22,
+      "thiscall": 4,
+      "timer_api": 14,
+      "variable": 64,
+      "win_ini": 12,
+      "windows.h": 67,
+      "x86_intrinsic": 3,
+      "x87.h": 54,
+      "x87_helpers": 46
+    },
+    "image": {
+      "kd": 1934,
+      "ptr_fields": 13004,
+      "trap": 212
+    },
+    "largest": {
+      "CallVirt": [
+        [
+          "truck/game_shell.cpp",
+          225
+        ],
+        [
+          "engine/mfc.cpp",
+          194
+        ],
+        [
+          "truck/vehicle.cpp",
+          138
+        ],
+        [
+          "ai/ai_world.cpp",
+          119
+        ],
+        [
+          "engine/framework.cpp",
+          100
+        ]
+      ],
+      "field": [
+        [
+          "truck/vehicle.cpp",
+          4417
+        ],
+        [
+          "ai/ai_world.cpp",
+          3470
+        ],
+        [
+          "truck/effects.cpp",
+          2654
+        ],
+        [
+          "truck/game_shell.cpp",
+          2099
+        ],
+        [
+          "engine/framework.cpp",
+          2071
+        ]
+      ],
+      "lines": [
+        [
+          "engine/data_image.cpp",
+          39892
+        ],
+        [
+          "ai/ai_world.cpp",
+          25398
+        ],
+        [
+          "truck/vehicle.cpp",
+          16157
+        ],
+        [
+          "truck/effects.cpp",
+          12936
+        ],
+        [
+          "truck/game_shell.cpp",
+          12002
+        ]
+      ],
+      "register": [
+        [
+          "truck/hitch_solver.cpp",
+          4476
+        ],
+        [
+          "truck/copter_step.cpp",
+          3289
+        ],
+        [
+          "engine/spans.cpp",
+          122
+        ],
+        [
+          "terrain/grid_support.cpp",
+          30
+        ],
+        [
+          "truck/world.cpp",
+          13
+        ]
+      ],
+      "variable": [
+        [
+          "truck/game_shell.cpp",
+          1433
+        ],
+        [
+          "truck/vehicle.cpp",
+          1346
+        ],
+        [
+          "truck/effects.cpp",
+          1041
+        ],
+        [
+          "truck/helicopter.cpp",
+          881
+        ],
+        [
+          "ai/ai_world.cpp",
+          740
+        ]
+      ],
+      "x87_helpers": [
+        [
+          "truck/vehicle.cpp",
+          127
+        ],
+        [
+          "ai/ai_world.cpp",
+          118
+        ],
+        [
+          "truck/copter_step.cpp",
+          116
+        ],
+        [
+          "truck/vehicle_physics.cpp",
+          100
+        ],
+        [
+          "truck/effects.cpp",
+          48
+        ]
+      ]
+    },
+    "make": {
+      "objects": 70,
+      "symmetric_difference": [],
+      "system_libs": [
+        "WSOCK32.lib",
+        "winmm.lib",
+        "DINPUT.lib",
+        "DDRAW.lib",
+        "MSVFW32.lib",
+        "DSOUND.lib",
+        "KERNEL32.lib",
+        "USER32.lib",
+        "GDI32.lib",
+        "WINSPOOL.lib",
+        "ADVAPI32.lib",
+        "SHELL32.lib",
+        "COMCTL32.lib",
+        "ole32.lib",
+        "OLEAUT32.lib"
+      ]
+    },
+    "modules": {
+      "ai": {
+        "CallC": 307,
+        "CallStd": 3,
+        "CallThis": 166,
+        "CallVirt": 128,
+        "FUN": 1352,
+        "alias": 938,
+        "cdecl": 1918,
+        "cpp": 10,
+        "dword_cast": 100,
+        "fast_byte_self": 321,
+        "fast_defs": 462,
+        "fast_dummy": 389,
+        "fastcall": 832,
+        "field": 4630,
+        "file_calls": 12,
+        "indirect_nonvirtual": 476,
+        "king.h": 10,
+        "lines": 37986,
+        "ptr_words": 10782,
+        "raw_member": 245,
+        "stdcall": 39,
+        "timer_api": 4,
+        "variable": 1007,
+        "windows.h": 10,
+        "x87.h": 9,
+        "x87_helpers": 141
+      },
+      "common": {
+        "CallC": 18,
+        "CallThis": 14,
+        "CallVirt": 21,
+        "FUN": 67,
+        "alias": 40,
+        "assert_offset": 28,
+        "assert_size": 3,
+        "cdecl": 54,
+        "cpp": 1,
+        "file_calls": 2,
+        "indirect_nonvirtual": 32,
+        "lines": 831,
+        "ptr_words": 67,
+        "raw_member": 46,
+        "stdcall": 1,
+        "stdcall_ptr": 1,
+        "thiscall": 2,
+        "variable": 43,
+        "x87.h": 1,
+        "x87_helpers": 37
+      },
+      "engine": {
+        "CallC": 249,
+        "CallStd": 42,
+        "CallThis": 215,
+        "CallVirt": 471,
+        "FUN": 984,
+        "alias": 2825,
+        "assert_offset": 3,
+        "assert_size": 2,
+        "cdecl": 980,
+        "com_slot": 3,
+        "cpp": 19,
+        "dword_cast": 81,
+        "fast_byte_self": 1171,
+        "fast_defs": 1259,
+        "fast_dummy": 992,
+        "fastcall": 1831,
+        "field": 9101,
+        "file_calls": 131,
+        "indirect_nonvirtual": 506,
+        "king.h": 17,
+        "lines": 84613,
+        "pack": 2,
+        "ptr_words": 10443,
+        "raw_member": 8,
+        "register": 128,
+        "stdcall": 198,
+        "stdcall_ptr": 73,
+        "thiscall": 1,
+        "timer_api": 8,
+        "variable": 2120,
+        "win_ini": 20,
+        "windows.h": 17,
+        "x86_intrinsic": 1,
+        "x87.h": 9,
+        "x87_helpers": 122
+      },
+      "marine": {
+        "CallC": 15,
+        "CallStd": 8,
+        "CallThis": 3,
+        "CallVirt": 29,
+        "FUN": 26,
+        "X87": 2,
+        "alias": 8,
+        "cdecl": 80,
+        "cpp": 6,
+        "dword_cast": 32,
+        "fast_byte_self": 109,
+        "fast_defs": 109,
+        "fast_dummy": 109,
+        "fastcall": 168,
+        "field": 1155,
+        "indirect_nonvirtual": 26,
+        "king.h": 6,
+        "lines": 2727,
+        "ptr_words": 1677,
+        "timer_api": 11,
+        "variable": 250,
+        "windows.h": 6,
+        "x87.h": 6,
+        "x87_helpers": 30
+      },
+      "script": {
+        "CallC": 99,
+        "CallStd": 1,
+        "CallThis": 232,
+        "CallVirt": 114,
+        "FUN": 683,
+        "alias": 351,
+        "cdecl": 466,
+        "cpp": 5,
+        "dword_cast": 39,
+        "fast_byte_self": 271,
+        "fast_defs": 316,
+        "fast_dummy": 235,
+        "fastcall": 482,
+        "field": 1305,
+        "file_calls": 29,
+        "indirect_nonvirtual": 332,
+        "king.h": 5,
+        "lines": 13737,
+        "ptr_words": 4011,
+        "raw_member": 88,
+        "stdcall": 16,
+        "variable": 521,
+        "windows.h": 5,
+        "x87.h": 3,
+        "x87_helpers": 13
+      },
+      "sound": {
+        "CallC": 7,
+        "CallStd": 5,
+        "CallThis": 6,
+        "CallVirt": 28,
+        "FUN": 65,
+        "alias": 65,
+        "cdecl": 149,
+        "com_slot": 1,
+        "cpp": 3,
+        "dword_cast": 3,
+        "fast_byte_self": 75,
+        "fast_defs": 75,
+        "fast_dummy": 54,
+        "fastcall": 94,
+        "field": 365,
+        "indirect_nonvirtual": 18,
+        "king.h": 3,
+        "lines": 3170,
+        "ptr_words": 742,
+        "stdcall": 26,
+        "stdcall_ptr": 18,
+        "timer_api": 3,
+        "variable": 222,
+        "win_ini": 4,
+        "windows.h": 3,
+        "x86_intrinsic": 11,
+        "x87.h": 2,
+        "x87_helpers": 3
+      },
+      "terrain": {
+        "CallC": 22,
+        "CallStd": 10,
+        "CallThis": 25,
+        "CallVirt": 43,
+        "FUN": 98,
+        "alias": 74,
+        "cdecl": 194,
+        "cpp": 6,
+        "dword_cast": 37,
+        "fast_byte_self": 121,
+        "fast_defs": 125,
+        "fast_dummy": 116,
+        "fastcall": 240,
+        "field": 1993,
+        "indirect_nonvirtual": 57,
+        "king.h": 6,
+        "lines": 8467,
+        "ptr_words": 2729,
+        "register": 30,
+        "stdcall": 9,
+        "stdcall_ptr": 3,
+        "thiscall": 1,
+        "timer_api": 6,
+        "variable": 613,
+        "windows.h": 6,
+        "x87.h": 5,
+        "x87_helpers": 35
+      },
+      "truck": {
+        "CallC": 372,
+        "CallStd": 45,
+        "CallThis": 431,
+        "CallVirt": 734,
+        "FUN": 1763,
+        "alias": 1843,
+        "assert_offset": 6,
+        "assert_size": 3,
+        "cdecl": 2016,
+        "com_slot": 4,
+        "cpp": 20,
+        "dword_cast": 979,
+        "fast_byte_self": 1486,
+        "fast_defs": 1539,
+        "fast_dummy": 1165,
+        "fastcall": 3051,
+        "field": 18640,
+        "file_calls": 106,
+        "indirect_nonvirtual": 848,
+        "king.h": 20,
+        "lines": 89902,
+        "pack": 1,
+        "ptr_words": 22126,
+        "raw_member": 115,
+        "register": 7782,
+        "stdcall": 63,
+        "stdcall_ptr": 30,
+        "thiscall": 1,
+        "timer_api": 5,
+        "variable": 7386,
+        "win_ini": 50,
+        "windows.h": 20,
+        "x86_intrinsic": 3,
+        "x87.h": 19,
+        "x87_helpers": 650
+      }
+    },
+    "special_lines": {
+      "engine/data_image.cpp": 39892,
+      "truck/copter_step.cpp": 2568,
+      "truck/hitch_solver.cpp": 2305
+    },
+    "totals": {
+      "CallC": 1089,
+      "CallStd": 114,
+      "CallThis": 1092,
+      "CallVirt": 1568,
+      "FUN": 5038,
+      "X87": 2,
+      "alias": 6144,
+      "asm": 0,
+      "assert_offset": 37,
+      "assert_size": 8,
+      "cdecl": 5857,
+      "com_slot": 8,
+      "cpp": 70,
+      "dword_cast": 1271,
+      "fast_byte_self": 3554,
+      "fast_defs": 3885,
+      "fast_dummy": 3060,
+      "fastcall": 6698,
+      "field": 37189,
+      "file_calls": 280,
+      "indirect_nonvirtual": 2295,
+      "king.h": 67,
+      "lines": 241433,
+      "pack": 3,
+      "ptr_words": 52577,
+      "raw_member": 502,
+      "register": 7940,
+      "stdcall": 352,
+      "stdcall_ptr": 125,
+      "thiscall": 5,
+      "timer_api": 37,
+      "variable": 12162,
+      "win_ini": 74,
+      "windows.h": 67,
+      "x86_intrinsic": 15,
+      "x87.h": 54,
+      "x87_helpers": 1031
+    },
+    "units": {
+      "basis": {
+        "$Id": 21,
+        "__FILE__": 10,
+        "data": 24,
+        "library": 10
+      },
+      "game_bytes": 2208961,
+      "game_intervals": 55,
+      "game_labels_including_comments": 5542,
+      "gaps_or_overlaps": 0,
+      "intervals_without_labels": [
+        [
+          "0x60cfa0",
+          "0x60d320"
+        ],
+        [
+          "0x60d320",
+          "0x60d750"
+        ]
+      ],
+      "symbols_by_module": {
+        "crt": 80,
+        "iostream": 11,
+        "mfc": 33
+      }
+    }
+  },
+  "references": {
+    "golden_files": 32,
+    "golden_test_attributes": 8952,
+    "ksy": 8,
+    "sim_files": 62,
+    "sim_files_with_Mem": 51
+  }
+}

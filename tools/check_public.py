@@ -1,0 +1,105 @@
+"""Проверка содержимого Git и локальный снимок для просмотра перед публикацией."""
+import argparse
+from hashlib import sha256
+from pathlib import Path, PurePosixPath
+import re
+import subprocess
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+ROOT = Path(__file__).resolve().parents[1]
+# Only these assets have a recorded origin in PROVENANCE.md.
+ASSETS = {
+    "site/assets/cyrillic.woff2": "3757007b20abb7bde46ad84500a9edc36095c7819b996f74f72a72a71edac4a8",
+    "site/assets/latin.woff2": "3f9911e99640d103b5c696981bb31913f21a452d181b3e84704f5f56195e4fa5",
+    "site/assets/pass.webp": "b70390fc45c7cc3e9164a6c1867f74484472fff4bd8ceefdb86c2390c87824c6",
+}
+SPECIAL = {".gitignore", ".gitattributes", "LICENSE", "research/reference/Containerfile",
+           "CMakeLists.txt", "tests/CMakeLists.txt", "examples/flat.drive", "coverage/dashboard.html.in",
+           "packaging/NOTICE.txt", "packaging/README.txt", "packaging/SOURCE.txt", "site/assets/OFL.txt",
+           "research/results/probe-gcc.txt", "research/results/probe-objects.txt",
+           "research/results/probe-x64.txt", "research/results/probe-x86.txt"}
+DIRS = set(".github apps cmake coverage docs include research site src tests tools".split())
+TEXT = set(".md .cpp .hpp .cmake .py .sh .ps1 .json .tsv .svg .html .js .css .yml".split())
+BAD = re.compile(
+    rb"[A-Z]:[\\/]+Users[\\/]+(?!Public\b|Default\b|<|\$|%)\w+"
+    rb"|/(?:home|Users)/[a-z0-9_-]+/"
+    rb"|\\\\(?:\d{1,3}\.){3}\d{1,3}\\"
+    rb"|-----BEGIN (?:\w+ )?PRIVATE KEY-----"
+    rb"|(?:gh[pousr]_|github_pat_)[a-z0-9_]{25,}"
+    rb"|\b(?:AKIA|ASIA)[A-Z0-9]{16}\b", re.I)
+
+
+def check(name, data):
+    path = PurePosixPath(name)
+    if (path.is_absolute() or ".." in path.parts or path.as_posix() != name
+            or not re.fullmatch(r"[\w./-]+", name)):
+        raise ValueError(f"небезопасный путь {name}")
+    if name in ASSETS:
+        if sha256(data).hexdigest() != ASSETS[name]:
+            raise ValueError(f"изменён файл оформления {name}")
+        return
+    if name not in SPECIAL and not (
+        path.suffix in TEXT and (path.parts[0] in DIRS or
+                                 len(path.parts) == 1 and (path.suffix == ".md" or name == "CMakePresets.json"))
+        and not any(part.startswith(".") for part in path.parts if part != ".github")
+        and path.name.lower() not in ("reht2-local.json", "cmakeuserpresets.json")
+    ):
+        raise ValueError(f"файл вне списка публикации {name}")
+    if b"\0" in data:
+        raise ValueError(f"бинарные данные в {name}")
+    data.decode("utf8")
+    match = BAD.search(data)
+    if match:
+        # Never echo the matching token.
+        line = data.count(b"\n", 0, match.start()) + 1
+        raise ValueError(f"проверьте локальный путь или секрет в {name}, строка {line}")
+
+
+def candidates():
+    listing = subprocess.check_output(
+        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"], cwd=ROOT)
+    names = sorted(filter(None, listing.decode("utf8").split("\0")))
+    if len({s.casefold() for s in names}) != len(names):
+        raise ValueError("коллизия имён")
+    required = {*ASSETS, *SPECIAL, "README.md", "coverage/results.tsv", "coverage/scenarios.tsv",
+                "tools/import_game.py", "tools/build_site.py", "tools/check_public.py"}
+    if required.difference(names):
+        raise ValueError(f"не хватает файлов {sorted(required.difference(names))}")
+    files = {}
+    for name in names:
+        path = ROOT / name
+        if path.resolve() != path or not path.is_file() or path.stat().st_size > 64 * 1024**2:
+            raise ValueError(f"недопустимый вход {name}")
+        data = path.read_bytes()
+        check(name, data)
+        files[name] = data if name in ASSETS else data.replace(b"\r\n", b"\n")
+    return files
+
+
+def snapshot(files, dest):
+    if ROOT / ".local" not in dest.resolve().parents or dest.suffix != ".zip":
+        raise ValueError("снимок сохраняется только как .local/…/*.zip")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with ZipFile(dest, "x") as archive:
+        for name, data in files.items():
+            entry = ZipInfo("reHT2/" + name)
+            entry.create_system = 3
+            entry.external_attr = (0o100755 if name.endswith(".sh") else 0o100644) << 16
+            archive.writestr(entry, data, compress_type=ZIP_DEFLATED)
+    with ZipFile(dest) as archive:
+        if archive.testzip() or len(files) != len(archive.infolist()):
+            raise ValueError("ошибка проверки снимка")
+    print(dest, sha256(dest.read_bytes()).hexdigest())
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--archive", type=Path, help="Новый локальный ZIP проверенных файлов")
+    args = parser.parse_args()
+    try:
+        entries = candidates()
+        print(f"Проверено {len(entries)} файлов, {sum(map(len, entries.values())):,} байт")
+        if args.archive:
+            snapshot(entries, args.archive)
+    except (ValueError, OSError) as exc:
+        parser.error(str(exc))

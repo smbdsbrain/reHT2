@@ -1,0 +1,183 @@
+{
+ "reference": "1038ca7bf6bdde6524d5541fa4f6e12aa4058261595b106df9cbae8a0cc588ef",
+ "primary": "steam",
+ "programs": {
+  "win64": "aeb05019f603140747d2537d96f0d51005a57fb657060e7bd6ba7b2445598890",
+  "win32": "150c35807f806ba54b4f31b4625bef18a92c81cd23c19a5c032b9af55775a148",
+  "linux64": "5d9abf38a47fea61d4ef26749f7ff444f6c04799f505bab2e0e901382d3daae6"
+ },
+ "results": {
+  "steam": {
+   "wave14route": {
+    "tick": 141505,
+    "rank": 5,
+    "ahead": 1,
+    "net_cents": 659054,
+    "integrity_ppb": 1000000000,
+    "finish": [
+     128046,
+     128599,
+     128239,
+     136818,
+     141753
+    ],
+    "collisions": 0,
+    "replay": true,
+    "standings_sha256": "17aa8fbfaf5c8c97c9cd0803e397dde99bd3c2c91a4aa0a992a723dad30f15ff",
+    "outcome": true,
+    "delta_cents": 0,
+    "interval_delta_ticks": [
+     0,
+     0,
+     0,
+     2463,
+     0
+    ],
+    "intervals_ok": 4
+   },
+   "ai02": {
+    "tick": 141505,
+    "rank": 6,
+    "ahead": 1,
+    "net_cents": 659054,
+    "integrity_ppb": 1000000000,
+    "finish": [
+     128044,
+     128596,
+     128237,
+     136818,
+     138675
+    ],
+    "collisions": 0,
+    "replay": true,
+    "standings_sha256": "410362fff34786f945553071b8e58d4d3cefe82e692da17f15858d10ad671d73",
+    "outcome": true,
+    "delta_cents": 0,
+    "interval_delta_ticks": [
+     0,
+     0,
+     0,
+     996,
+     6910
+    ],
+    "intervals_ok": 3
+   }
+  },
+  "gog": {
+   "wave14route": {
+    "tick": 141505,
+    "rank": 6,
+    "ahead": 1,
+    "net_cents": 659054,
+    "integrity_ppb": 1000000000,
+    "finish": [
+     128047,
+     128600,
+     128240,
+     130325,
+     133834
+    ],
+    "collisions": 0,
+    "replay": true,
+    "standings_sha256": "f052b148ea46bf52a48b5762689945e0860625a6d374a56b2d336367655881c6",
+    "outcome": false,
+    "delta_cents": 399991,
+    "interval_delta_ticks": [
+     -4803,
+     -8000,
+     -8360,
+     -2525,
+     -2766
+    ],
+    "intervals_ok": 0
+   },
+   "ai02": {
+    "tick": 141505,
+    "rank": 5,
+    "ahead": 1,
+    "net_cents": 659054,
+    "integrity_ppb": 1000000000,
+    "finish": [
+     128046,
+     128598,
+     128239,
+     130583,
+     141773
+    ],
+    "collisions": 0,
+    "replay": true,
+    "standings_sha256": "9843ed19b069db58dc3c2ac9b50129b6daac90a2fbc0a0405e33e47f254e6468",
+    "outcome": false,
+    "delta_cents": 5115,
+    "interval_delta_ticks": [
+     0,
+     0,
+     0,
+     0,
+     10329
+    ],
+    "intervals_ok": 4
+   }
+  }
+ },
+ "walls": {
+  "steam": {
+   "tick": 3155,
+   "point_mm": [
+    -2825880,
+    -4548010
+   ],
+   "impulse_ns": 110707,
+   "delta_mm_s": 16249,
+   "integrity_ppb": 918753462,
+   "solo_cents": 988581
+  },
+  "gog": {
+   "tick": 3155,
+   "point_mm": [
+    -2825880,
+    -4548010
+   ],
+   "impulse_ns": 110707,
+   "delta_mm_s": 16249,
+   "integrity_ppb": 918753462,
+   "solo_cents": 988581
+  }
+ },
+ "automatic": {
+  "steam": {
+   "slots": [
+    18,
+    19,
+    23,
+    22,
+    25
+   ],
+   "finish": [
+    138500,
+    138243,
+    122650,
+    122343,
+    115165
+   ],
+   "rank": 6
+  },
+  "gog": {
+   "slots": [
+    18,
+    19,
+    23,
+    22,
+    25
+   ],
+   "finish": [
+    138500,
+    138243,
+    122650,
+    122343,
+    115165
+   ],
+   "rank": 6
+  }
+ }
+}

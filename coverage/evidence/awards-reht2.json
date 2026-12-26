@@ -1,0 +1,331 @@
+{
+ "reference": "1038ca7bf6bdde6524d5541fa4f6e12aa4058261595b106df9cbae8a0cc588ef",
+ "dispatch_reference": "c71495b16ef2f362a3afc06557d26a9709b98b49a5444e304bfbab9a2c524ae4",
+ "awards_reference": "c46200bc3869306689e78f5c4a4bf2c1f6d7da4a04aeacdc6330e52371d2839b",
+ "primary": "steam",
+ "programs": {
+  "win64": "fc4f3d969e4e1b98135813d73c79df0dc8e5b29fd5f7b77b12ccd668529520bd",
+  "win32": "e3fdd4368823ef31a109452ff287b2361518cde477c2174b1e2b9a7514855e7b",
+  "linux64": "62627163c1bf7404dd5499a73bfea7333e3235a5436aca5e297348c4938f14d6"
+ },
+ "results": {
+  "steam": {
+   "wave14route": {
+    "tick": 141505,
+    "rank": 5,
+    "ahead": 1,
+    "net_cents": 659054,
+    "first_delivery": {
+     "driver": 1,
+     "tick": 128046,
+     "licence_until": 176166,
+     "active": 1
+    },
+    "rival_micro": [
+     12175844121,
+     8550148316,
+     7879123660,
+     9282502506,
+     8464429719
+    ],
+    "integrity_ppb": 1000000000,
+    "finish": [
+     128046,
+     128599,
+     128239,
+     133794,
+     141753
+    ],
+    "collisions": 0,
+    "replay": true,
+    "standings_sha256": "c91537fee8b767f53de51fcff98fd8c0ec23c8d6951add022cc0d9d3817bd49e",
+    "dispatch": {
+     "load_tick": 1456,
+     "starts": [
+      1,
+      1,
+      1,
+      9164,
+      12704
+     ],
+     "counts": [
+      3,
+      3,
+      3,
+      4,
+      5
+     ],
+     "match": true
+    },
+    "winner": 72,
+    "award_match": false,
+    "outcome": true,
+    "delta_cents": 0,
+    "interval_delta_ticks": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "intervals_ok": 5
+   },
+   "ai02": {
+    "tick": 141505,
+    "rank": 6,
+    "ahead": 1,
+    "net_cents": 659054,
+    "first_delivery": {
+     "driver": 1,
+     "tick": 128044,
+     "licence_until": 176164,
+     "active": 1
+    },
+    "rival_micro": [
+     12175844121,
+     8550148316,
+     7879123660,
+     9282502506,
+     7879123660
+    ],
+    "integrity_ppb": 1000000000,
+    "finish": [
+     128044,
+     128596,
+     128237,
+     133821,
+     134045
+    ],
+    "collisions": 0,
+    "replay": true,
+    "standings_sha256": "ac007638eea7040af6c964adac08b0d3efc6f00eed4696ba38c95fa2bbeca90b",
+    "dispatch": {
+     "load_tick": 1454,
+     "starts": [
+      1,
+      1,
+      1,
+      9166,
+      12706
+     ],
+     "counts": [
+      3,
+      3,
+      3,
+      4,
+      5
+     ],
+     "match": true
+    },
+    "winner": 72,
+    "award_match": false,
+    "outcome": true,
+    "delta_cents": 0,
+    "interval_delta_ticks": [
+     0,
+     0,
+     0,
+     0,
+     2280
+    ],
+    "intervals_ok": 4
+   }
+  },
+  "gog": {
+   "wave14route": {
+    "tick": 141505,
+    "rank": 6,
+    "ahead": 1,
+    "net_cents": 659054,
+    "first_delivery": {
+     "driver": 1,
+     "tick": 128047,
+     "licence_until": 176167,
+     "active": 1
+    },
+    "rival_micro": [
+     12175844121,
+     8550148316,
+     7879123660,
+     10714742671,
+     8464429719
+    ],
+    "integrity_ppb": 1000000000,
+    "finish": [
+     128047,
+     128600,
+     128240,
+     130325,
+     133834
+    ],
+    "collisions": 0,
+    "replay": true,
+    "standings_sha256": "f052b148ea46bf52a48b5762689945e0860625a6d374a56b2d336367655881c6",
+    "dispatch": {
+     "load_tick": 1444,
+     "starts": [
+      1,
+      1,
+      1,
+      9176,
+      12716
+     ],
+     "counts": [
+      3,
+      3,
+      3,
+      4,
+      5
+     ],
+     "match": true
+    },
+    "winner": 72,
+    "award_match": true,
+    "outcome": false,
+    "delta_cents": 399991,
+    "interval_delta_ticks": [
+     -4803,
+     -8000,
+     -8360,
+     -2525,
+     -2766
+    ],
+    "intervals_ok": 0
+   },
+   "ai02": {
+    "tick": 141505,
+    "rank": 5,
+    "ahead": 1,
+    "net_cents": 659054,
+    "first_delivery": {
+     "driver": 1,
+     "tick": 128046,
+     "licence_until": 176166,
+     "active": 1
+    },
+    "rival_micro": [
+     12175844121,
+     8550148316,
+     7879123660,
+     7239847024,
+     7239847024
+    ],
+    "integrity_ppb": 1000000000,
+    "finish": [
+     128046,
+     128598,
+     128239,
+     130583,
+     141773
+    ],
+    "collisions": 0,
+    "replay": true,
+    "standings_sha256": "9843ed19b069db58dc3c2ac9b50129b6daac90a2fbc0a0405e33e47f254e6468",
+    "dispatch": {
+     "load_tick": 1458,
+     "starts": [
+      1,
+      1,
+      1,
+      9162,
+      12702
+     ],
+     "counts": [
+      3,
+      3,
+      3,
+      4,
+      5
+     ],
+     "match": true
+    },
+    "winner": 72,
+    "award_match": false,
+    "outcome": false,
+    "delta_cents": 5115,
+    "interval_delta_ticks": [
+     0,
+     0,
+     0,
+     0,
+     10329
+    ],
+    "intervals_ok": 4
+   }
+  }
+ },
+ "walls": {
+  "steam": {
+   "tick": 3155,
+   "point_mm": [
+    -2825880,
+    -4548010
+   ],
+   "impulse_ns": 110707,
+   "delta_mm_s": 16249,
+   "integrity_ppb": 918753462,
+   "solo_cents": 988581
+  },
+  "gog": {
+   "tick": 3155,
+   "point_mm": [
+    -2825880,
+    -4548010
+   ],
+   "impulse_ns": 110707,
+   "delta_mm_s": 16249,
+   "integrity_ppb": 918753462,
+   "solo_cents": 988581
+  }
+ },
+ "automatic": {
+  "steam": {
+   "slots": [
+    18,
+    19,
+    23,
+    22,
+    25
+   ],
+   "starts": [
+    1,
+    1,
+    1,
+    7080,
+    10620
+   ],
+   "finish": [
+    132047,
+    131790,
+    112047,
+    133217,
+    133453
+   ],
+   "rank": 6
+  },
+  "gog": {
+   "slots": [
+    18,
+    19,
+    23,
+    22,
+    25
+   ],
+   "starts": [
+    1,
+    1,
+    1,
+    7080,
+    10620
+   ],
+   "finish": [
+    132047,
+    131790,
+    112047,
+    133217,
+    133453
+   ],
+   "rank": 6
+  }
+ }
+}

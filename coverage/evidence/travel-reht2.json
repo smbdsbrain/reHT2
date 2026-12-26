@@ -1,0 +1,1008 @@
+{
+ "run": "travel-20261225",
+ "programs": {
+  "win64": "7738daabfdd296370362d5dead4ae541ed5a670ae4397d85d211d8cbabb5a473",
+  "win32": "f2d719b720707f688ab691609b42889b88cf20d297589de21e22336f062a86c5",
+  "linux64": "94c77749d3323b994b8e78db880a8e837b30e8bf1acf9c39befa2d1e1ed78c0f"
+ },
+ "results": {
+  "steam": {
+   "map": {
+    "bounds": [
+     [
+      -4750000,
+      -5912106,
+      -4000
+     ],
+     [
+      4957354,
+      5000000,
+      540000
+     ]
+    ],
+    "counts": [
+     34,
+     22,
+     17,
+     26,
+     8,
+     16,
+     58,
+     2
+    ],
+    "nodes": "57e111477c4654dee5d3398d7ef9fce6fd5f581401b1c44a272d1a9b636d2424",
+    "steps": 27,
+    "signals": 57,
+    "messages": {
+     "PLAYER_ROBBED_BY_MAFIA": "8b0411abb6cf252b5464df54996d3783195fa53486dbada39288fd99b96780c4",
+     "PLAYER_ROBBED_BY_POLICE": "6e5072b67f96c7a335527a75f0697041da80480e51be8cf475f47e333f4bbc3f",
+     "ATTACKED_BY_MAFIA": "fef9051acda064ed7ec8522630ee34c4691186045b5cdc892d85e20bd0357ecf",
+     "LOAD_SEIZED": "8454a17d57791bab7482f81cfca55a03d0ba789b2b7525c7a06f3c8029c83aca",
+     "ORDER_EXPIRED": "4c4632b2f478e0768b81da7429bb828f0ef8450d4cde39c44bc418f6abea1a12",
+     "FORFEIT": "afe20b296a45e8f2c82167d566d2849ba82d425014b6e543fad8afa81b4320fd",
+     "ORDER_LOST": "f84ca2c21e55ada19aa71399da42347d9d7c0fad8fcc93d4a416ce215804029a",
+     "NOT_ENOUGH_SPACE": "411a60babea89f5972629a598fee23130e4e330bfec328dc39e254b33ff9ec7e",
+     "NOT_ENOUGH_MONEY": "3bbef7fe71540131e557a7d23132c76950a477960f8fb675f68ff7510e1daa98",
+     "MONEY_PAID": "c9da34bdf125b9798bfd719ce93c16e1c88af0ac8df53511bc59137e2e9b3367",
+     "YOU_MADE": "5adab6a26458598b8701ee41050918664ddda9b5211370b81c6e8de0a08c5760",
+     "X_DAMAGED": "aed3085f28e77631c2caeda0c197bf8f2324b457bcfd2fd66f6c0a4804f79554",
+     "X_INTEGRITY": "0499df34f9a28751e121024eec44ff81801bc25bbb1df66bb07995445b25bfe2",
+     "EMPLOYEES_QUIT": "7f6abfdfc6925240d647de873d82b591106b083429bced57daf29956fb39ec7b",
+     "EMPLOYEE_QUIT": "27003b62a0b26df86f5f2a940470eae1f915f0d39a1d936ab037faff6e52db7f",
+     "YOU_ARE_0": "89f7215da4a7a838f0400de9f3be9ad7da88520230c79f905a0690c6c0d14fe8",
+     "YOU_ARE_1": "0e8c46acf7eefee390199074029ba7b5e87e9dae7900c381afcf662871fa7606",
+     "YOU_ARE_2": "a70a2250cea1353fda7360c64f742798d43be4c68f17b7f90d50cde33db7082c",
+     "YOU_ARE_3": "584bed494765327e653ce7fa7076893c2e34ad308ad9489a4072a1834bd5b97e",
+     "YOU_ARE_4": "8e239e8d02496c389f5386a1aaecd5ee4cc3062394a3eac2113f48eb85081aa0",
+     "YOU_ARE_5": "6401de82478caf59f05b987c24e727db3fe7d666b0a5f27668472f61d30b5d0f",
+     "YOU_ARE_6": "ba06fa39834c0ed28889f23e360639283562518605bc0da874e25e90a6cfcc17",
+     "YOU_ARE_7": "1d7afd88ff22b383c98e8283c8cbacca69d1fbfd4f0b6e01aaea15ee98c3fed2",
+     "YOU_ARE_8": "af1df30786340137d77d23ddf1b71a8b9972b2b036f947ddb5993a5f8f44fedb",
+     "YOU_ARE_9": "92743727cdfc275a08c528baec41a8ee20fa5a50db1ad6c68ba6fe1e5718683b",
+     "YOU_CAME_0": "b8636e50f837c8290ed4ad95b668c8ea3f325f61e25a8123c3ba485abd328a3e",
+     "YOU_CAME_1": "88b9eb7f612183e7929a943f18ab0768b41417238c9faf4a989e62ca8383a3e8",
+     "YOU_CAME_2": "7d3db9c9e4283dbbdc9c1e0b3d66cb992b9bf9c1120cc6017552df2d3214e24a",
+     "YOU_CAME_3": "85daa69a380953e24abb981585e4257a0fb9e068019ae541d034e438eaecd124",
+     "YOU_CAME_4": "35a4d71d5a4f783a60e2ee63c0a3f610dd92db7ed803b2d1b2f7ae721780239e",
+     "YOU_CAME_5": "7bccebbd64875516658f0aa4eef7105c1590599a1717a54c71c25010d20f191b",
+     "YOU_CAME_6": "d8f633b40d00a4b44957b109bbef74675f58df5d18bd498c5002300a372868ff",
+     "YOU_CAME_7": "4e366e29919113bf443540056300b23699aa4621a8007e90d1f77784db6e3249",
+     "YOU_CAME_8": "29f64b2025bec58f0e1c3e78b18e8b55cc7e3dbceee80a2242f8f8a55315b1e8",
+     "YOU_CAME_9": "67262ee9ea77c042816ace0342f46ee932a2978a7790b3e61d4517123b0620c0",
+     "COMPETITOR_ARRIVED": "0398fa3af8d85fc8f2b8a8818faae056b9331c2463f048887885c7d9ec458680",
+     "LICENCES_EXPIRED": "3853fa7322cef61ebac0bad990c52859d3c63f262ee84047a3f17e416726910f",
+     "NO_LICENCES": "1c69f5751204e5bf1110288786eed4f5fd3e12ae3f7210a037a42042940d5ef5",
+     "NO_MONEY_TO_HIRE": "c55cd8f8e16a84887fb50c8ffbeeabe6c271f1610be2722f30fe20b4b274391d",
+     "NO_MONEY_FOR_ADVANCE": "665c9d560bb5c77873a3aacfdcb748739face84572260acee91825a801b51ee6",
+     "RACES_TO_TAKE_PLACE_IN": "ab5627b74b5cf6a0315c9b69782b9cbad09d7da2a4b6821890702244228838dd",
+     "DISQUALIFIED": "f34535184479e752323bc52c89cb12f20a47d248f76bdae7394c776dc1924db5",
+     "VIOLATION_WRONG_SIDE": "1b24f415978621a4771b3294ba93489b6039606302b1d511e8d9d0bdc4a12e04",
+     "VIOLATION_REVERSE_GEAR": "a942ff9912e3fbec9ee1eb647d5fa51920b35edf735eb261c8128f9be0f090c4",
+     "VIOLATION_ILLEGAL_PARKING": "ce11c4d9e40c2d4d1bfd61aafc031fe2a6b3bb853f7b8bba618825c4094938e8",
+     "VIOLATION_CROSSING_FULL_LINE": "51485ae84523bd40695e006ba61adf0261c46631f312386a6fb1bb90af5d75e9",
+     "VIOLATION_CHANGING_LANE": "948d189e87d7d6eea43e15882d1b6b146f55609e36807cf4f9c98bccd31849ac",
+     "VIOLATION_NEGLIGENCE": "c3fd29298e5e86f52b2274ccc302fea397a4b1a377f4ab2ac03780de9260a98e",
+     "FINE_IM": "46201c3675fdfca31797e1b02d8e0f045e74b3cb37cec449f87f242fa682636a",
+     "FINE_STOLEN": "f566f80b5c327aebd8e283eb55bc8cd7fe7bd07e94898cc3b8c4460ca85177f6",
+     "FINE_SPEEDING": "dd5f43a87303b6a2f37c866a57f334af01c7167eba5d57d0c814ea2d1e6fd02d",
+     "FINE_RED_LIGHT": "549208e62eb6b47ce69692e15af0f5b62580ade8d1c8a358653e339367ede8c3",
+     "FINE_BRIBERY": "a20d5c34010300e7f1be3b12be0962ae6d4b574c6762fd7b12a97b1397486680",
+     "FINE_ACCIDENT": "003ec731b260ab668bf61030a60cc1db723a44b2efede035aec249b33d8c14c3",
+     "NEED_A_PETROL_SEMITRAILER": "dac8be8a381050468d286456f9878bd384b023aa075198082e8ee912972be8d2",
+     "LOAD_AT_AN_OIL_TANK": "25a4d5f4e06b144c9785aac1c476abab9aab2811eea75c420604812cd44ceff7"
+    },
+    "trace": "80cb2728c5b89b4734ec2fd519bddd63274a63bd571b322bd60dc7c88819826c"
+   },
+   "source": {
+    "observed": {
+     "OBST_DA_1": 4,
+     "OBST_AB_2": 13,
+     "OBST_AB_3": 21,
+     "OBST_AC_3": 9
+    },
+    "switch": 176224,
+    "refresh": 541312,
+    "source": "6b6430764aa8e5f087bf409612d76b400abd0539ce464e6efa29a63120e62a0c"
+   },
+   "rocks": {
+    "atlas": [
+     {
+      "site": 1,
+      "link": 46,
+      "flags": 97,
+      "frames": [
+       {
+        "rock": 96,
+        "road": 0,
+        "signs_mm": []
+       },
+       {
+        "rock": 20,
+        "road": 0,
+        "signs_mm": []
+       }
+      ]
+     },
+     {
+      "site": 2,
+      "link": 65,
+      "flags": 97,
+      "frames": [
+       {
+        "rock": 96,
+        "road": 0,
+        "signs_mm": []
+       },
+       {
+        "rock": 20,
+        "road": 0,
+        "signs_mm": []
+       }
+      ]
+     },
+     {
+      "site": 3,
+      "link": 118,
+      "flags": 97,
+      "frames": [
+       {
+        "rock": 96,
+        "road": 0,
+        "signs_mm": []
+       },
+       {
+        "rock": 20,
+        "road": 0,
+        "signs_mm": []
+       }
+      ]
+     },
+     {
+      "site": 4,
+      "link": 100,
+      "flags": 97,
+      "frames": [
+       {
+        "rock": 96,
+        "road": 0,
+        "signs_mm": []
+       },
+       {
+        "rock": 20,
+        "road": 0,
+        "signs_mm": []
+       }
+      ]
+     },
+     {
+      "site": 5,
+      "link": 122,
+      "flags": 97,
+      "frames": [
+       {
+        "rock": 48,
+        "road": 0,
+        "signs_mm": []
+       },
+       {
+        "rock": 20,
+        "road": 0,
+        "signs_mm": []
+       }
+      ]
+     },
+     {
+      "site": 6,
+      "link": 181,
+      "flags": 1,
+      "frames": [
+       {
+        "rock": 80,
+        "road": 64,
+        "signs_mm": []
+       },
+       {
+        "rock": 80,
+        "road": 64,
+        "signs_mm": [
+         [
+          -93000,
+          -2110000,
+          175000
+         ],
+         [
+          141000,
+          -1798000,
+          160500
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "site": 7,
+      "link": 193,
+      "flags": 97,
+      "frames": [
+       {
+        "rock": 80,
+        "road": 80,
+        "signs_mm": []
+       },
+       {
+        "rock": 80,
+        "road": 80,
+        "signs_mm": []
+       }
+      ]
+     },
+     {
+      "site": 8,
+      "link": 204,
+      "flags": 97,
+      "frames": [
+       {
+        "rock": 80,
+        "road": 80,
+        "signs_mm": []
+       },
+       {
+        "rock": 80,
+        "road": 80,
+        "signs_mm": []
+       }
+      ]
+     },
+     {
+      "site": 15,
+      "link": 1898,
+      "flags": 97,
+      "frames": [
+       {
+        "rock": 48,
+        "road": 0,
+        "signs_mm": []
+       },
+       {
+        "rock": 20,
+        "road": 0,
+        "signs_mm": []
+       }
+      ]
+     },
+     {
+      "site": 16,
+      "link": 1954,
+      "flags": 97,
+      "frames": [
+       {
+        "rock": 96,
+        "road": 0,
+        "signs_mm": []
+       },
+       {
+        "rock": 20,
+        "road": 0,
+        "signs_mm": []
+       }
+      ]
+     },
+     {
+      "site": 17,
+      "link": 1995,
+      "flags": 97,
+      "frames": [
+       {
+        "rock": 48,
+        "road": 0,
+        "signs_mm": []
+       },
+       {
+        "rock": 20,
+        "road": 0,
+        "signs_mm": []
+       }
+      ]
+     }
+    ],
+    "tests": 66,
+    "hits": [
+     {
+      "site": 1,
+      "direction": 1,
+      "mm": 11129,
+      "loss": 12728,
+      "integrity": 872721456
+     },
+     {
+      "site": 1,
+      "direction": -1,
+      "mm": 11131,
+      "loss": 12728,
+      "integrity": 872721464
+     },
+     {
+      "site": 2,
+      "direction": 1,
+      "mm": 11129,
+      "loss": 12728,
+      "integrity": 872721399
+     },
+     {
+      "site": 2,
+      "direction": -1,
+      "mm": 11132,
+      "loss": 12728,
+      "integrity": 872721408
+     },
+     {
+      "site": 3,
+      "direction": 1,
+      "mm": 11128,
+      "loss": 12728,
+      "integrity": 872720825
+     },
+     {
+      "site": 3,
+      "direction": -1,
+      "mm": 11133,
+      "loss": 12728,
+      "integrity": 872720809
+     },
+     {
+      "site": 4,
+      "direction": 1,
+      "mm": 11128,
+      "loss": 12728,
+      "integrity": 872720614
+     },
+     {
+      "site": 4,
+      "direction": -1,
+      "mm": 11133,
+      "loss": 12728,
+      "integrity": 872720632
+     },
+     {
+      "site": 5,
+      "direction": 1,
+      "mm": 11131,
+      "loss": 12728,
+      "integrity": 872721427
+     },
+     {
+      "site": 5,
+      "direction": -1,
+      "mm": 11129,
+      "loss": 12728,
+      "integrity": 872721418
+     },
+     {
+      "site": 6,
+      "direction": 1,
+      "mm": 28460,
+      "loss": 9056,
+      "integrity": 909436813
+     },
+     {
+      "site": 6,
+      "direction": -1,
+      "mm": 41789,
+      "loss": 8424,
+      "integrity": 915755809
+     },
+     {
+      "site": 7,
+      "direction": 1,
+      "mm": 24931,
+      "loss": 15782,
+      "integrity": 842180852
+     },
+     {
+      "site": 7,
+      "direction": -1,
+      "mm": 63534,
+      "loss": 8856,
+      "integrity": 911444629
+     },
+     {
+      "site": 8,
+      "direction": 1,
+      "mm": 21105,
+      "loss": 3778,
+      "integrity": 962224679
+     },
+     {
+      "site": 8,
+      "direction": -1,
+      "mm": 28789,
+      "loss": 9074,
+      "integrity": 909255737
+     },
+     {
+      "site": 15,
+      "direction": 1,
+      "mm": 11132,
+      "loss": 12728,
+      "integrity": 872721204
+     },
+     {
+      "site": 15,
+      "direction": -1,
+      "mm": 11129,
+      "loss": 12728,
+      "integrity": 872721192
+     },
+     {
+      "site": 16,
+      "direction": 1,
+      "mm": 8764,
+      "loss": 14351,
+      "integrity": 856494057
+     },
+     {
+      "site": 16,
+      "direction": -1,
+      "mm": 8786,
+      "loss": 14449,
+      "integrity": 855505943
+     },
+     {
+      "site": 17,
+      "direction": 1,
+      "mm": 11129,
+      "loss": 12728,
+      "integrity": 872721236
+     },
+     {
+      "site": 17,
+      "direction": -1,
+      "mm": 11132,
+      "loss": 12728,
+      "integrity": 872721247
+     }
+    ],
+    "trace": "01d4ba9f3640f7abf7ff123f54c0a73bcbb8e591b79560a1db1d5dee56b0ad5b",
+    "snapshot": "a5079c19a6f0a607e95f88eb6f9dbd692617a9f516da04c2f3e7ef214586c9fa",
+    "clock": "afd3a7f4405e0bdbadd3eb87fa538152cc7b0f54d24070d22114268a82aada4d",
+    "alternatives": 208
+   },
+   "driving": {
+    "forks": [
+     [
+      158,
+      162
+     ],
+     [
+      158,
+      157
+     ],
+     [
+      171,
+      175
+     ],
+     [
+      171,
+      170
+     ]
+    ],
+    "halt": [
+     93074,
+     113812
+    ],
+    "trace": "ab9ae41c14adb3fcc3101e31cbc7d52ba2eda048b631e04c9f6f221ce74dbb77"
+   },
+   "order": {
+    "ticks": 1250,
+    "alert": 120,
+    "expiry": 600,
+    "read": 650,
+    "reason": "FORFEIT",
+    "signals": 3,
+    "history": "40da00e0f08e9410bc31266db71d670242335b1adfb1a384156c164d669aa0e5"
+   }
+  },
+  "gog": {
+   "map": {
+    "bounds": [
+     [
+      -4750000,
+      -5912106,
+      -4000
+     ],
+     [
+      4957354,
+      5000000,
+      540000
+     ]
+    ],
+    "counts": [
+     34,
+     22,
+     17,
+     26,
+     8,
+     16,
+     58,
+     2
+    ],
+    "nodes": "57e111477c4654dee5d3398d7ef9fce6fd5f581401b1c44a272d1a9b636d2424",
+    "steps": 27,
+    "signals": 57,
+    "messages": {
+     "PLAYER_ROBBED_BY_MAFIA": "8b0411abb6cf252b5464df54996d3783195fa53486dbada39288fd99b96780c4",
+     "PLAYER_ROBBED_BY_POLICE": "6e5072b67f96c7a335527a75f0697041da80480e51be8cf475f47e333f4bbc3f",
+     "ATTACKED_BY_MAFIA": "fef9051acda064ed7ec8522630ee34c4691186045b5cdc892d85e20bd0357ecf",
+     "LOAD_SEIZED": "8454a17d57791bab7482f81cfca55a03d0ba789b2b7525c7a06f3c8029c83aca",
+     "ORDER_EXPIRED": "4c4632b2f478e0768b81da7429bb828f0ef8450d4cde39c44bc418f6abea1a12",
+     "FORFEIT": "afe20b296a45e8f2c82167d566d2849ba82d425014b6e543fad8afa81b4320fd",
+     "ORDER_LOST": "f84ca2c21e55ada19aa71399da42347d9d7c0fad8fcc93d4a416ce215804029a",
+     "NOT_ENOUGH_SPACE": "411a60babea89f5972629a598fee23130e4e330bfec328dc39e254b33ff9ec7e",
+     "NOT_ENOUGH_MONEY": "3bbef7fe71540131e557a7d23132c76950a477960f8fb675f68ff7510e1daa98",
+     "MONEY_PAID": "c9da34bdf125b9798bfd719ce93c16e1c88af0ac8df53511bc59137e2e9b3367",
+     "YOU_MADE": "5adab6a26458598b8701ee41050918664ddda9b5211370b81c6e8de0a08c5760",
+     "X_DAMAGED": "aed3085f28e77631c2caeda0c197bf8f2324b457bcfd2fd66f6c0a4804f79554",
+     "X_INTEGRITY": "0499df34f9a28751e121024eec44ff81801bc25bbb1df66bb07995445b25bfe2",
+     "EMPLOYEES_QUIT": "7f6abfdfc6925240d647de873d82b591106b083429bced57daf29956fb39ec7b",
+     "EMPLOYEE_QUIT": "27003b62a0b26df86f5f2a940470eae1f915f0d39a1d936ab037faff6e52db7f",
+     "YOU_ARE_0": "89f7215da4a7a838f0400de9f3be9ad7da88520230c79f905a0690c6c0d14fe8",
+     "YOU_ARE_1": "0e8c46acf7eefee390199074029ba7b5e87e9dae7900c381afcf662871fa7606",
+     "YOU_ARE_2": "a70a2250cea1353fda7360c64f742798d43be4c68f17b7f90d50cde33db7082c",
+     "YOU_ARE_3": "584bed494765327e653ce7fa7076893c2e34ad308ad9489a4072a1834bd5b97e",
+     "YOU_ARE_4": "8e239e8d02496c389f5386a1aaecd5ee4cc3062394a3eac2113f48eb85081aa0",
+     "YOU_ARE_5": "6401de82478caf59f05b987c24e727db3fe7d666b0a5f27668472f61d30b5d0f",
+     "YOU_ARE_6": "ba06fa39834c0ed28889f23e360639283562518605bc0da874e25e90a6cfcc17",
+     "YOU_ARE_7": "1d7afd88ff22b383c98e8283c8cbacca69d1fbfd4f0b6e01aaea15ee98c3fed2",
+     "YOU_ARE_8": "af1df30786340137d77d23ddf1b71a8b9972b2b036f947ddb5993a5f8f44fedb",
+     "YOU_ARE_9": "92743727cdfc275a08c528baec41a8ee20fa5a50db1ad6c68ba6fe1e5718683b",
+     "YOU_CAME_0": "b8636e50f837c8290ed4ad95b668c8ea3f325f61e25a8123c3ba485abd328a3e",
+     "YOU_CAME_1": "88b9eb7f612183e7929a943f18ab0768b41417238c9faf4a989e62ca8383a3e8",
+     "YOU_CAME_2": "7d3db9c9e4283dbbdc9c1e0b3d66cb992b9bf9c1120cc6017552df2d3214e24a",
+     "YOU_CAME_3": "85daa69a380953e24abb981585e4257a0fb9e068019ae541d034e438eaecd124",
+     "YOU_CAME_4": "35a4d71d5a4f783a60e2ee63c0a3f610dd92db7ed803b2d1b2f7ae721780239e",
+     "YOU_CAME_5": "7bccebbd64875516658f0aa4eef7105c1590599a1717a54c71c25010d20f191b",
+     "YOU_CAME_6": "d8f633b40d00a4b44957b109bbef74675f58df5d18bd498c5002300a372868ff",
+     "YOU_CAME_7": "4e366e29919113bf443540056300b23699aa4621a8007e90d1f77784db6e3249",
+     "YOU_CAME_8": "29f64b2025bec58f0e1c3e78b18e8b55cc7e3dbceee80a2242f8f8a55315b1e8",
+     "YOU_CAME_9": "67262ee9ea77c042816ace0342f46ee932a2978a7790b3e61d4517123b0620c0",
+     "COMPETITOR_ARRIVED": "0398fa3af8d85fc8f2b8a8818faae056b9331c2463f048887885c7d9ec458680",
+     "LICENCES_EXPIRED": "3853fa7322cef61ebac0bad990c52859d3c63f262ee84047a3f17e416726910f",
+     "NO_LICENCES": "1c69f5751204e5bf1110288786eed4f5fd3e12ae3f7210a037a42042940d5ef5",
+     "NO_MONEY_TO_HIRE": "c55cd8f8e16a84887fb50c8ffbeeabe6c271f1610be2722f30fe20b4b274391d",
+     "NO_MONEY_FOR_ADVANCE": "665c9d560bb5c77873a3aacfdcb748739face84572260acee91825a801b51ee6",
+     "RACES_TO_TAKE_PLACE_IN": "ab5627b74b5cf6a0315c9b69782b9cbad09d7da2a4b6821890702244228838dd",
+     "DISQUALIFIED": "f34535184479e752323bc52c89cb12f20a47d248f76bdae7394c776dc1924db5",
+     "VIOLATION_WRONG_SIDE": "1b24f415978621a4771b3294ba93489b6039606302b1d511e8d9d0bdc4a12e04",
+     "VIOLATION_REVERSE_GEAR": "a942ff9912e3fbec9ee1eb647d5fa51920b35edf735eb261c8128f9be0f090c4",
+     "VIOLATION_ILLEGAL_PARKING": "ce11c4d9e40c2d4d1bfd61aafc031fe2a6b3bb853f7b8bba618825c4094938e8",
+     "VIOLATION_CROSSING_FULL_LINE": "51485ae84523bd40695e006ba61adf0261c46631f312386a6fb1bb90af5d75e9",
+     "VIOLATION_CHANGING_LANE": "948d189e87d7d6eea43e15882d1b6b146f55609e36807cf4f9c98bccd31849ac",
+     "VIOLATION_NEGLIGENCE": "c3fd29298e5e86f52b2274ccc302fea397a4b1a377f4ab2ac03780de9260a98e",
+     "FINE_IM": "46201c3675fdfca31797e1b02d8e0f045e74b3cb37cec449f87f242fa682636a",
+     "FINE_STOLEN": "f566f80b5c327aebd8e283eb55bc8cd7fe7bd07e94898cc3b8c4460ca85177f6",
+     "FINE_SPEEDING": "dd5f43a87303b6a2f37c866a57f334af01c7167eba5d57d0c814ea2d1e6fd02d",
+     "FINE_RED_LIGHT": "549208e62eb6b47ce69692e15af0f5b62580ade8d1c8a358653e339367ede8c3",
+     "FINE_BRIBERY": "a20d5c34010300e7f1be3b12be0962ae6d4b574c6762fd7b12a97b1397486680",
+     "FINE_ACCIDENT": "003ec731b260ab668bf61030a60cc1db723a44b2efede035aec249b33d8c14c3",
+     "NEED_A_PETROL_SEMITRAILER": "dac8be8a381050468d286456f9878bd384b023aa075198082e8ee912972be8d2",
+     "LOAD_AT_AN_OIL_TANK": "25a4d5f4e06b144c9785aac1c476abab9aab2811eea75c420604812cd44ceff7"
+    },
+    "trace": "80cb2728c5b89b4734ec2fd519bddd63274a63bd571b322bd60dc7c88819826c"
+   },
+   "source": {
+    "observed": {
+     "OBST_DA_1": 4,
+     "OBST_DA_2": 12,
+     "OBST_AB_2": 9,
+     "OBST_AB_4": 3,
+     "OBST_AB_5": 6,
+     "OBST_AC_3": 1
+    },
+    "switch": 176448,
+    "refresh": 541552,
+    "source": "6b6430764aa8e5f087bf409612d76b400abd0539ce464e6efa29a63120e62a0c"
+   },
+   "rocks": {
+    "atlas": [
+     {
+      "site": 1,
+      "link": 46,
+      "flags": 97,
+      "frames": [
+       {
+        "rock": 96,
+        "road": 0,
+        "signs_mm": []
+       },
+       {
+        "rock": 20,
+        "road": 0,
+        "signs_mm": []
+       }
+      ]
+     },
+     {
+      "site": 2,
+      "link": 65,
+      "flags": 97,
+      "frames": [
+       {
+        "rock": 96,
+        "road": 0,
+        "signs_mm": []
+       },
+       {
+        "rock": 20,
+        "road": 0,
+        "signs_mm": []
+       }
+      ]
+     },
+     {
+      "site": 3,
+      "link": 118,
+      "flags": 97,
+      "frames": [
+       {
+        "rock": 96,
+        "road": 0,
+        "signs_mm": []
+       },
+       {
+        "rock": 20,
+        "road": 0,
+        "signs_mm": []
+       }
+      ]
+     },
+     {
+      "site": 4,
+      "link": 100,
+      "flags": 97,
+      "frames": [
+       {
+        "rock": 96,
+        "road": 0,
+        "signs_mm": []
+       },
+       {
+        "rock": 20,
+        "road": 0,
+        "signs_mm": []
+       }
+      ]
+     },
+     {
+      "site": 5,
+      "link": 122,
+      "flags": 97,
+      "frames": [
+       {
+        "rock": 48,
+        "road": 0,
+        "signs_mm": []
+       },
+       {
+        "rock": 20,
+        "road": 0,
+        "signs_mm": []
+       }
+      ]
+     },
+     {
+      "site": 6,
+      "link": 181,
+      "flags": 1,
+      "frames": [
+       {
+        "rock": 80,
+        "road": 64,
+        "signs_mm": []
+       },
+       {
+        "rock": 80,
+        "road": 64,
+        "signs_mm": [
+         [
+          -93000,
+          -2110000,
+          175000
+         ],
+         [
+          141000,
+          -1798000,
+          160500
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "site": 7,
+      "link": 193,
+      "flags": 97,
+      "frames": [
+       {
+        "rock": 80,
+        "road": 80,
+        "signs_mm": []
+       },
+       {
+        "rock": 80,
+        "road": 80,
+        "signs_mm": []
+       }
+      ]
+     },
+     {
+      "site": 8,
+      "link": 204,
+      "flags": 97,
+      "frames": [
+       {
+        "rock": 80,
+        "road": 80,
+        "signs_mm": []
+       },
+       {
+        "rock": 80,
+        "road": 80,
+        "signs_mm": []
+       }
+      ]
+     },
+     {
+      "site": 15,
+      "link": 1898,
+      "flags": 97,
+      "frames": [
+       {
+        "rock": 48,
+        "road": 0,
+        "signs_mm": []
+       },
+       {
+        "rock": 20,
+        "road": 0,
+        "signs_mm": []
+       }
+      ]
+     },
+     {
+      "site": 16,
+      "link": 1954,
+      "flags": 97,
+      "frames": [
+       {
+        "rock": 96,
+        "road": 0,
+        "signs_mm": []
+       },
+       {
+        "rock": 20,
+        "road": 0,
+        "signs_mm": []
+       }
+      ]
+     },
+     {
+      "site": 17,
+      "link": 1995,
+      "flags": 97,
+      "frames": [
+       {
+        "rock": 48,
+        "road": 0,
+        "signs_mm": []
+       },
+       {
+        "rock": 20,
+        "road": 0,
+        "signs_mm": []
+       }
+      ]
+     }
+    ],
+    "tests": 66,
+    "hits": [
+     {
+      "site": 1,
+      "direction": 1,
+      "mm": 11129,
+      "loss": 12728,
+      "integrity": 872721456
+     },
+     {
+      "site": 1,
+      "direction": -1,
+      "mm": 11131,
+      "loss": 12728,
+      "integrity": 872721464
+     },
+     {
+      "site": 2,
+      "direction": 1,
+      "mm": 11129,
+      "loss": 12728,
+      "integrity": 872721399
+     },
+     {
+      "site": 2,
+      "direction": -1,
+      "mm": 11132,
+      "loss": 12728,
+      "integrity": 872721408
+     },
+     {
+      "site": 3,
+      "direction": 1,
+      "mm": 11128,
+      "loss": 12728,
+      "integrity": 872720825
+     },
+     {
+      "site": 3,
+      "direction": -1,
+      "mm": 11133,
+      "loss": 12728,
+      "integrity": 872720809
+     },
+     {
+      "site": 4,
+      "direction": 1,
+      "mm": 11128,
+      "loss": 12728,
+      "integrity": 872720614
+     },
+     {
+      "site": 4,
+      "direction": -1,
+      "mm": 11133,
+      "loss": 12728,
+      "integrity": 872720632
+     },
+     {
+      "site": 5,
+      "direction": 1,
+      "mm": 11131,
+      "loss": 12728,
+      "integrity": 872721427
+     },
+     {
+      "site": 5,
+      "direction": -1,
+      "mm": 11129,
+      "loss": 12728,
+      "integrity": 872721418
+     },
+     {
+      "site": 6,
+      "direction": 1,
+      "mm": 28460,
+      "loss": 9056,
+      "integrity": 909436813
+     },
+     {
+      "site": 6,
+      "direction": -1,
+      "mm": 41789,
+      "loss": 8424,
+      "integrity": 915755809
+     },
+     {
+      "site": 7,
+      "direction": 1,
+      "mm": 24931,
+      "loss": 15782,
+      "integrity": 842180852
+     },
+     {
+      "site": 7,
+      "direction": -1,
+      "mm": 63534,
+      "loss": 8856,
+      "integrity": 911444629
+     },
+     {
+      "site": 8,
+      "direction": 1,
+      "mm": 21105,
+      "loss": 3778,
+      "integrity": 962224679
+     },
+     {
+      "site": 8,
+      "direction": -1,
+      "mm": 28789,
+      "loss": 9074,
+      "integrity": 909255737
+     },
+     {
+      "site": 15,
+      "direction": 1,
+      "mm": 11132,
+      "loss": 12728,
+      "integrity": 872721204
+     },
+     {
+      "site": 15,
+      "direction": -1,
+      "mm": 11129,
+      "loss": 12728,
+      "integrity": 872721192
+     },
+     {
+      "site": 16,
+      "direction": 1,
+      "mm": 8764,
+      "loss": 14351,
+      "integrity": 856494057
+     },
+     {
+      "site": 16,
+      "direction": -1,
+      "mm": 8786,
+      "loss": 14449,
+      "integrity": 855505943
+     },
+     {
+      "site": 17,
+      "direction": 1,
+      "mm": 11129,
+      "loss": 12728,
+      "integrity": 872721236
+     },
+     {
+      "site": 17,
+      "direction": -1,
+      "mm": 11132,
+      "loss": 12728,
+      "integrity": 872721247
+     }
+    ],
+    "trace": "01d4ba9f3640f7abf7ff123f54c0a73bcbb8e591b79560a1db1d5dee56b0ad5b",
+    "snapshot": "6a4f55a28736556ed242d0ff1754f75e73d031af12e12423bbfce58934b2cfbd",
+    "clock": "afd3a7f4405e0bdbadd3eb87fa538152cc7b0f54d24070d22114268a82aada4d",
+    "alternatives": 208
+   },
+   "driving": {
+    "forks": [
+     [
+      158,
+      162
+     ],
+     [
+      158,
+      157
+     ],
+     [
+      171,
+      175
+     ],
+     [
+      171,
+      170
+     ]
+    ],
+    "halt": [
+     93074,
+     113812
+    ],
+    "trace": "ab9ae41c14adb3fcc3101e31cbc7d52ba2eda048b631e04c9f6f221ce74dbb77"
+   },
+   "order": {
+    "ticks": 1250,
+    "alert": 120,
+    "expiry": 600,
+    "read": 650,
+    "reason": "FORFEIT",
+    "signals": 3,
+    "history": "40da00e0f08e9410bc31266db71d670242335b1adfb1a384156c164d669aa0e5"
+   }
+  }
+ },
+ "atomic": 86,
+ "messages": "9e48eafabecf556b3f7ef7fbec4d0bce5ad9120a00f976966d1c4164d2a5ea23",
+ "vehicles": "811cd904268fa1d8534d0d6c4c5a25ad5b31a8424bd662c76131325215b7ce87",
+ "signature": "5c47857846c01cc2eb6435877696eb9facee9dfb89cf68a5c9b9be91fa9efc7c"
+}

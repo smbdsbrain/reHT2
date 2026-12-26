@@ -1,0 +1,3388 @@
+{
+ "run": "roam-20261225",
+ "programs": {
+  "win64": "73520d4b509a93de7b75dac454348de96ddae5afa47a530d77dcfd8d32f4d3be",
+  "win32": "24d0fe66855a610b55dc5753efbe62613285d06a8291115ae733c2ee22a4176c",
+  "linux64": "15eff2f52e342b74bcf985542d5babeab38493634079ad9809d3d4a9262761d1"
+ },
+ "atomic": 189,
+ "cases": [
+  "exit_forward",
+  "exit_reverse",
+  "exit_touch",
+  "exit_start",
+  "exit_along",
+  "exit_still",
+  "exit_near",
+  "exit_low",
+  "exit_high",
+  "exit_bottom",
+  "exit_top",
+  "exit_climb",
+  "exit_skip",
+  "exit_left",
+  "exit_right",
+  "exit_tip",
+  "exit_oblique",
+  "exit_empty",
+  "exit_short",
+  "exit_faster",
+  "exit_first",
+  "exit_later",
+  "exit_peer",
+  "exit_deck",
+  "exit_rotate",
+  "ground_slope",
+  "ground_tip",
+  "ground_edge",
+  "ground_hole",
+  "ground_behind",
+  "ground_rise",
+  "ground_steep",
+  "ground_fall",
+  "ground_void",
+  "ground_id",
+  "ground_plane",
+  "ground_layers",
+  "ground_lower",
+  "ground_empty",
+  "ground_missing",
+  "ground_invalid",
+  "ground_line",
+  "ground_winding",
+  "ground_peer",
+  "ground_prefer",
+  "ground_guide",
+  "ground_adjacent",
+  "ground_remote",
+  "ground_island",
+  "wall_soft",
+  "wall_light",
+  "wall_medium",
+  "wall_strong",
+  "wall_heavy",
+  "wall_backing",
+  "wall_locked",
+  "wall_add",
+  "wall_limit",
+  "wall_max",
+  "wall_below",
+  "wall_above",
+  "wall_lower",
+  "wall_upper",
+  "wall_sweep",
+  "wall_clear",
+  "wall_cross",
+  "wall_peer",
+  "trail_direct",
+  "trail_return",
+  "trail_island",
+  "trail_gap",
+  "trail_absent",
+  "trail_unknown",
+  "trail_empty",
+  "trail_point",
+  "trail_small",
+  "trail_big",
+  "trail_closed",
+  "trail_hidden",
+  "trail_tunnel",
+  "trail_wrong",
+  "trail_right",
+  "trail_oneway",
+  "trail_ramp",
+  "trail_block",
+  "trail_loop",
+  "trail_spawn",
+  "trail_choice",
+  "trail_other",
+  "trail_parallel",
+  "trail_region",
+  "steer_empty",
+  "steer_left",
+  "steer_right",
+  "steer_start",
+  "steer_fast",
+  "steer_stop",
+  "steer_rolling",
+  "steer_far",
+  "steer_limit",
+  "steer_restart",
+  "steer_back",
+  "chart_empty",
+  "chart_off",
+  "chart_local",
+  "chart_filter",
+  "chart_world",
+  "chart_edge",
+  "chart_target",
+  "chart_arrow",
+  "chart_pose",
+  "chart_aspect",
+  "chart_unlit",
+  "chart_depth",
+  "chart_mesh",
+  "trip_climb",
+  "trip_descend",
+  "trip_bank",
+  "trip_reverse",
+  "trip_fall",
+  "trip_stale",
+  "trip_empty",
+  "trip_swap",
+  "trip_solid",
+  "trip_void",
+  "trip_block",
+  "trip_motion",
+  "steer_joint",
+  "steer_curve",
+  "steer_cross",
+  "load_short",
+  "load_prefix",
+  "load_path",
+  "load_dot",
+  "load_long",
+  "load_quality",
+  "load_level",
+  "load_shallow",
+  "load_deep",
+  "load_event",
+  "load_missing",
+  "look_floor",
+  "look_max",
+  "look_keys",
+  "look_repair",
+  "lane_empty",
+  "lane_before",
+  "lane_after",
+  "lane_height",
+  "lane_bend",
+  "lane_offset",
+  "lane_cubic",
+  "lane_poly",
+  "lane_still",
+  "dent_fl",
+  "dent_fc",
+  "dent_fr",
+  "dent_l",
+  "dent_r",
+  "dent_bl",
+  "dent_bc",
+  "dent_br",
+  "spin_fl",
+  "spin_fc",
+  "spin_fr",
+  "spin_l",
+  "spin_r",
+  "spin_bl",
+  "spin_bc",
+  "spin_br",
+  "switch_0",
+  "switch_1",
+  "switch_2",
+  "switch_3",
+  "switch_4",
+  "switch_5",
+  "switch_6",
+  "switch_7",
+  "switch_8",
+  "switch_9",
+  "switch_10",
+  "switch_11",
+  "switch_12",
+  "switch_13",
+  "switch_14",
+  "switch_15",
+  "switch_16",
+  "switch_17",
+  "switch_18"
+ ],
+ "results": {
+  "steam": {
+   "roam": {
+    "game": "31fbd1dbbe7706183f09a3688482791255db2bfb557c02675374b96796ce2ebd",
+    "tech": "5f66dbcb18ab0db444436fb84039c7ab2a73cd8de02aef04e7382a4b677868ff",
+    "survey": {
+     "sources": "f79a70dec8dccdeeb9da21736c06a31955a8ef62adbde9a43e9f79bca93f18aa",
+     "graph": [
+      2002,
+      16,
+      289
+     ],
+     "sizes": [
+      1911,
+      36,
+      8,
+      5,
+      5,
+      5,
+      4,
+      4,
+      4,
+      4,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2
+     ],
+     "open_ends": [
+      [
+       "room_ak_083",
+       3068,
+       1
+      ],
+      [
+       "room_ak_083",
+       3368,
+       0
+      ],
+      [
+       "room_ak_085",
+       4060,
+       1
+      ],
+      [
+       "room_ak_085",
+       4264,
+       0
+      ],
+      [
+       "room_ak_093",
+       7520,
+       1
+      ],
+      [
+       "room_ak_093",
+       7724,
+       0
+      ],
+      [
+       "room_ak_095",
+       8416,
+       1
+      ],
+      [
+       "room_ak_095",
+       8620,
+       0
+      ],
+      [
+       "room_ak_097",
+       9312,
+       1
+      ],
+      [
+       "room_ak_097",
+       9516,
+       0
+      ],
+      [
+       "room_as_006",
+       2004,
+       0
+      ],
+      [
+       "room_as_007",
+       2572,
+       0
+      ],
+      [
+       "room_as_007",
+       2704,
+       0
+      ],
+      [
+       "room_as_007",
+       2704,
+       1
+      ],
+      [
+       "room_as_007",
+       2908,
+       0
+      ],
+      [
+       "room_as_007",
+       2908,
+       1
+      ],
+      [
+       "room_as_023",
+       6740,
+       1
+      ],
+      [
+       "room_as_023",
+       6944,
+       0
+      ],
+      [
+       "room_as_027",
+       9472,
+       1
+      ],
+      [
+       "room_as_027",
+       9676,
+       0
+      ],
+      [
+       "room_av_010",
+       2788,
+       0
+      ],
+      [
+       "room_bg05",
+       3532,
+       1
+      ],
+      [
+       "room_bg05",
+       3696,
+       1
+      ],
+      [
+       "room_bg05",
+       3860,
+       0
+      ],
+      [
+       "room_bg05",
+       4024,
+       0
+      ],
+      [
+       "room_cb15f",
+       14180,
+       0
+      ],
+      [
+       "room_cb15f",
+       14344,
+       1
+      ],
+      [
+       "room_cb15f",
+       14508,
+       0
+      ],
+      [
+       "room_cb15f",
+       14740,
+       1
+      ],
+      [
+       "room_cb15f",
+       14856,
+       0
+      ],
+      [
+       "room_cb15f",
+       15020,
+       1
+      ],
+      [
+       "room_cb15f",
+       15184,
+       0
+      ],
+      [
+       "room_cb15f",
+       15416,
+       1
+      ],
+      [
+       "room_cb15f",
+       15532,
+       0
+      ],
+      [
+       "room_cb15f",
+       15696,
+       1
+      ],
+      [
+       "room_cb15f",
+       15860,
+       0
+      ],
+      [
+       "room_cb15f",
+       16092,
+       1
+      ],
+      [
+       "room_cb15f",
+       16208,
+       0
+      ],
+      [
+       "room_cb15f",
+       16372,
+       1
+      ],
+      [
+       "room_cb15f",
+       16536,
+       0
+      ],
+      [
+       "room_cb15f",
+       16768,
+       1
+      ],
+      [
+       "room_cc09",
+       12108,
+       0
+      ]
+     ],
+     "places": [
+      579,
+      34,
+      22,
+      17,
+      26,
+      8,
+      16,
+      58,
+      2
+     ],
+     "positions": "aa0070ea9e3e83d00d80bf09580bb548fee42e92ca7c84eda7ae8c1c06f11227",
+     "windows": "89238f1ee78997d823f4cda72c4a36d3f98a2449b69ae904620c0e8bb0361f06",
+     "masks": "a00ace443916a96325620cecd944f7c21c40e745f8d0cd9b6b3a93762a7609a8",
+     "guides": [
+      "room_aa_000",
+      "room_cb15"
+     ],
+     "totals": {
+      "active": 1035,
+      "instances": 112,
+      "tunnels": 171,
+      "portals": 2215,
+      "faces": 95855,
+      "planes": 222,
+      "walls": 23963,
+      "hit_road": 1025,
+      "hit_obj": 1033,
+      "cross_region": 98,
+      "segments": 2259,
+      "full": 2114,
+      "empty": 14,
+      "center": 6632,
+      "supported": 19888
+     },
+     "gaps": {
+      "room_ab_121.0": [
+       3,
+       7,
+       6
+      ],
+      "room_ab_232.0": [
+       3,
+       7,
+       6
+      ],
+      "room_ab_281.0": [
+       3,
+       7,
+       6
+      ],
+      "room_ab_251.0": [
+       3,
+       7,
+       6
+      ],
+      "room_ab_392.0": [
+       6,
+       7,
+       3
+      ],
+      "room_ab_311.0": [
+       3,
+       7,
+       6
+      ],
+      "room_ab_271.0": [
+       3,
+       7,
+       6
+      ],
+      "room_ab_371.0": [
+       6,
+       7,
+       3
+      ],
+      "room_ab_361.0": [
+       3,
+       7,
+       6
+      ],
+      "room_ac_026.1": [
+       7,
+       1,
+       7
+      ],
+      "room_ac_025.0": [
+       7,
+       0,
+       7
+      ],
+      "room_ac_025.1": [
+       7,
+       7,
+       0
+      ],
+      "room_ac_025.2": [
+       7,
+       7,
+       0
+      ],
+      "room_ac_025.3": [
+       7,
+       0,
+       7
+      ],
+      "room_ac_022.0": [
+       7,
+       0,
+       7
+      ],
+      "room_ac_022.1": [
+       7,
+       7,
+       0
+      ],
+      "room_ac_022.2": [
+       7,
+       7,
+       0
+      ],
+      "room_ac_022.3": [
+       7,
+       0,
+       7
+      ],
+      "room_ac_021.0": [
+       7,
+       0,
+       7
+      ],
+      "room_ac_023.0": [
+       7,
+       0,
+       7
+      ],
+      "room_ae_036.0": [
+       7,
+       0,
+       7
+      ],
+      "room_ae_036.1": [
+       7,
+       0,
+       7
+      ],
+      "room_ae_034.0": [
+       0,
+       6,
+       7
+      ],
+      "room_ae_033.0": [
+       0,
+       7,
+       0
+      ],
+      "room_ae_033.1": [
+       0,
+       0,
+       0
+      ],
+      "room_ae_032.0": [
+       7,
+       7,
+       0
+      ],
+      "room_ae_038.0": [
+       7,
+       3,
+       0
+      ],
+      "room_ae_026.0": [
+       7,
+       0,
+       7
+      ],
+      "room_ae_026.1": [
+       7,
+       0,
+       7
+      ],
+      "room_ae_024.0": [
+       0,
+       1,
+       7
+      ],
+      "room_ae_023.0": [
+       0,
+       7,
+       0
+      ],
+      "room_ae_023.1": [
+       0,
+       0,
+       0
+      ],
+      "room_ae_022.0": [
+       7,
+       0,
+       0
+      ],
+      "room_ae_028.0": [
+       7,
+       3,
+       0
+      ],
+      "room_af_020.3": [
+       7,
+       0,
+       7
+      ],
+      "room_af_019.0": [
+       7,
+       1,
+       7
+      ],
+      "room_af_017.0": [
+       6,
+       6,
+       7
+      ],
+      "room_af_016.0": [
+       7,
+       0,
+       6
+      ],
+      "room_af_015.0": [
+       7,
+       0,
+       0
+      ],
+      "room_af_015.1": [
+       0,
+       7,
+       7
+      ],
+      "room_ag_023.0": [
+       0,
+       0,
+       0
+      ],
+      "room_ag_021.0": [
+       7,
+       0,
+       0
+      ],
+      "room_ag_022.0": [
+       0,
+       0,
+       0
+      ],
+      "room_ag_022.1": [
+       0,
+       0,
+       0
+      ],
+      "room_ag_024.0": [
+       0,
+       7,
+       0
+      ],
+      "room_ag_025.0": [
+       0,
+       7,
+       0
+      ],
+      "room_ag_026.0": [
+       0,
+       0,
+       0
+      ],
+      "room_ag_027.0": [
+       0,
+       0,
+       0
+      ],
+      "room_ag_027.1": [
+       0,
+       0,
+       0
+      ],
+      "room_ag_028.0": [
+       7,
+       0,
+       0
+      ],
+      "room_ah_023.0": [
+       0,
+       0,
+       0
+      ],
+      "room_ah_021.0": [
+       0,
+       0,
+       7
+      ],
+      "room_ah_022.0": [
+       0,
+       0,
+       0
+      ],
+      "room_ah_022.1": [
+       0,
+       0,
+       0
+      ],
+      "room_ah_024.0": [
+       0,
+       7,
+       0
+      ],
+      "room_ah_025.0": [
+       0,
+       7,
+       0
+      ],
+      "room_ah_026.0": [
+       0,
+       0,
+       0
+      ],
+      "room_ah_027.0": [
+       0,
+       0,
+       0
+      ],
+      "room_ah_027.1": [
+       0,
+       0,
+       0
+      ],
+      "room_ah_028.0": [
+       0,
+       0,
+       7
+      ],
+      "room_ar_046.2": [
+       7,
+       7,
+       3
+      ],
+      "room_ar_046.3": [
+       3,
+       3,
+       3
+      ],
+      "room_ar_046.4": [
+       3,
+       3,
+       3
+      ],
+      "room_ar_046.5": [
+       3,
+       3,
+       3
+      ],
+      "room_ar_046.6": [
+       3,
+       3,
+       3
+      ],
+      "room_ar_046.7": [
+       3,
+       7,
+       7
+      ],
+      "room_av_010.3": [
+       0,
+       0,
+       7
+      ],
+      "room_av_011.0": [
+       7,
+       0,
+       7
+      ],
+      "room_av_014.0": [
+       7,
+       0,
+       7
+      ],
+      "room_bb18.0": [
+       7,
+       3,
+       7
+      ],
+      "room_bb19.0": [
+       7,
+       0,
+       7
+      ],
+      "room_bc02.3": [
+       7,
+       6,
+       7
+      ],
+      "room_bc02.4": [
+       7,
+       3,
+       7
+      ],
+      "room_bd02.1": [
+       7,
+       6,
+       6
+      ],
+      "room_bd02.2": [
+       6,
+       4,
+       6
+      ],
+      "room_bd02.3": [
+       6,
+       6,
+       7
+      ],
+      "room_bd02.6": [
+       3,
+       3,
+       7
+      ],
+      "room_bd02.7": [
+       3,
+       1,
+       3
+      ],
+      "room_bd02.8": [
+       7,
+       3,
+       3
+      ],
+      "room_bd08.0": [
+       7,
+       5,
+       7
+      ],
+      "room_bd08.1": [
+       7,
+       5,
+       5
+      ],
+      "room_bd08.3": [
+       5,
+       7,
+       7
+      ],
+      "room_bd09.0": [
+       7,
+       5,
+       7
+      ],
+      "room_bd09.1": [
+       7,
+       5,
+       7
+      ],
+      "room_be01.0": [
+       7,
+       5,
+       7
+      ],
+      "room_be01.1": [
+       7,
+       5,
+       7
+      ],
+      "room_be08.0": [
+       7,
+       5,
+       7
+      ],
+      "room_be08.1": [
+       5,
+       5,
+       7
+      ],
+      "room_be08.2": [
+       7,
+       0,
+       7
+      ],
+      "room_be09.0": [
+       7,
+       5,
+       7
+      ],
+      "room_be09.1": [
+       7,
+       5,
+       7
+      ],
+      "room_be07.2": [
+       7,
+       7,
+       5
+      ],
+      "room_bf00.0": [
+       7,
+       5,
+       5
+      ],
+      "room_bf00.1": [
+       7,
+       5,
+       5
+      ],
+      "room_bf01.0": [
+       5,
+       5,
+       7
+      ],
+      "room_bf01.1": [
+       5,
+       5,
+       7
+      ],
+      "room_bf01.2": [
+       7,
+       0,
+       7
+      ],
+      "room_bf04.1": [
+       7,
+       6,
+       7
+      ],
+      "room_bf10.0": [
+       5,
+       5,
+       7
+      ],
+      "room_bf10.1": [
+       5,
+       7,
+       7
+      ],
+      "room_bf10.2": [
+       7,
+       0,
+       7
+      ],
+      "room_bf11.0": [
+       5,
+       5,
+       7
+      ],
+      "room_bf11.1": [
+       5,
+       5,
+       7
+      ],
+      "room_bf16.0": [
+       7,
+       5,
+       7
+      ],
+      "room_bf16.1": [
+       7,
+       5,
+       7
+      ],
+      "room_bg00.0": [
+       7,
+       5,
+       7
+      ],
+      "room_bg00.1": [
+       7,
+       5,
+       7
+      ],
+      "room_ca07.7": [
+       7,
+       7,
+       6
+      ],
+      "room_cb00.3": [
+       7,
+       7,
+       5
+      ],
+      "room_cb07.0": [
+       5,
+       7,
+       7
+      ],
+      "room_cc14.1": [
+       5,
+       7,
+       7
+      ],
+      "room_cc06.2": [
+       7,
+       7,
+       5
+      ],
+      "room_cc06.4": [
+       5,
+       7,
+       7
+      ],
+      "room_cc06.6": [
+       5,
+       7,
+       7
+      ],
+      "room_cc07.1": [
+       7,
+       7,
+       6
+      ],
+      "room_cc08.9": [
+       5,
+       6,
+       7
+      ],
+      "room_cc08.11": [
+       7,
+       7,
+       0
+      ],
+      "room_cc08.12": [
+       6,
+       7,
+       7
+      ],
+      "room_cc09.4": [
+       7,
+       5,
+       7
+      ],
+      "room_cc10.0": [
+       7,
+       7,
+       3
+      ],
+      "room_cc10.1": [
+       7,
+       7,
+       6
+      ],
+      "room_cc10.4": [
+       7,
+       6,
+       7
+      ],
+      "room_cc11.0": [
+       7,
+       7,
+       5
+      ],
+      "room_cc11.2": [
+       5,
+       7,
+       7
+      ],
+      "room_da_123.0": [
+       3,
+       7,
+       6
+      ],
+      "room_da_173.0": [
+       6,
+       7,
+       3
+      ],
+      "room_da_171.0": [
+       6,
+       7,
+       3
+      ],
+      "room_da_172.0": [
+       3,
+       7,
+       6
+      ],
+      "room_da_143.0": [
+       6,
+       7,
+       3
+      ],
+      "room_da_133.0": [
+       6,
+       7,
+       3
+      ],
+      "room_da_162.0": [
+       3,
+       7,
+       6
+      ],
+      "room_da_141.0": [
+       6,
+       7,
+       3
+      ],
+      "room_da_151.0": [
+       6,
+       7,
+       3
+      ],
+      "room_da_200.0": [
+       3,
+       7,
+       6
+      ],
+      "room_da_362.0": [
+       6,
+       7,
+       3
+      ],
+      "room_da_242.0": [
+       3,
+       7,
+       6
+      ],
+      "room_da_211.0": [
+       3,
+       7,
+       6
+      ],
+      "room_da_321.0": [
+       6,
+       7,
+       3
+      ],
+      "room_da_311.0": [
+       3,
+       7,
+       6
+      ],
+      "room_da_251.0": [
+       3,
+       7,
+       6
+      ],
+      "room_da_281.0": [
+       3,
+       7,
+       6
+      ],
+      "room_dq_011.1": [
+       7,
+       7,
+       6
+      ],
+      "room_dq_011.2": [
+       6,
+       7,
+       7
+      ],
+      "room_dq_001.0": [
+       6,
+       7,
+       7
+      ],
+      "room_dr_095.0": [
+       3,
+       7,
+       7
+      ]
+     }
+    },
+    "cli": {
+     "bridge": {
+      "rooms": [
+       "room_be08",
+       "room_be09",
+       "room_bf00",
+       "room_bf01",
+       "room_bf02",
+       "room_bf03"
+      ],
+      "peak_rooms": 4,
+      "peak_modules": 2,
+      "module_loads": 3,
+      "module_drops": 1,
+      "refreshes": 6,
+      "faces": 1380,
+      "terrain": 1,
+      "map": 1,
+      "marks": 159,
+      "roads": 1851,
+      "event": 0,
+      "changes": 0,
+      "tunnel": 0,
+      "arrived": 1,
+      "dents": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "body": 1604,
+      "hits": 0,
+      "contacts": 4,
+      "crossings": 5,
+      "ticks": 5458,
+      "stopped": true,
+      "position_dm": [
+       1081,
+       36131,
+       29
+      ],
+      "weather": []
+     },
+     "bridge_back": {
+      "rooms": [
+       "room_bf03",
+       "room_bf02",
+       "room_bf01",
+       "room_bf00",
+       "room_be09",
+       "room_be08"
+      ],
+      "peak_rooms": 7,
+      "peak_modules": 2,
+      "module_loads": 3,
+      "module_drops": 0,
+      "refreshes": 6,
+      "faces": 2295,
+      "terrain": 1,
+      "map": 0,
+      "marks": 0,
+      "roads": 0,
+      "event": 0,
+      "changes": 0,
+      "tunnel": 0,
+      "arrived": 1,
+      "dents": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "body": 1604,
+      "hits": 0,
+      "contacts": 4,
+      "crossings": 5,
+      "ticks": 5452,
+      "stopped": true,
+      "position_dm": [
+       -4067,
+       36382,
+       34
+      ],
+      "weather": []
+     },
+     "tunnel": {
+      "rooms": [
+       "room_ab_121",
+       "room_ab_012",
+       "room_ab_123"
+      ],
+      "peak_rooms": 7,
+      "peak_modules": 1,
+      "module_loads": 2,
+      "module_drops": 0,
+      "refreshes": 3,
+      "faces": 987,
+      "terrain": 10,
+      "map": 2,
+      "marks": 46,
+      "roads": 1851,
+      "event": 0,
+      "changes": 0,
+      "tunnel": 1,
+      "arrived": 1,
+      "dents": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "body": 1604,
+      "hits": 0,
+      "contacts": 4,
+      "crossings": 2,
+      "ticks": 1870,
+      "stopped": true,
+      "position_dm": [
+       6500,
+       -24478,
+       2454
+      ],
+      "weather": [
+       5,
+       1,
+       0
+      ]
+     },
+     "tunnel_back": {
+      "rooms": [
+       "room_ab_123",
+       "room_ab_012",
+       "room_ab_121"
+      ],
+      "peak_rooms": 7,
+      "peak_modules": 1,
+      "module_loads": 2,
+      "module_drops": 0,
+      "refreshes": 3,
+      "faces": 800,
+      "terrain": 10,
+      "map": 2,
+      "marks": 47,
+      "roads": 1851,
+      "event": 0,
+      "changes": 0,
+      "tunnel": 1,
+      "arrived": 1,
+      "dents": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "body": 1604,
+      "hits": 0,
+      "contacts": 4,
+      "crossings": 2,
+      "ticks": 1683,
+      "stopped": true,
+      "position_dm": [
+       6007,
+       -23507,
+       2361
+      ],
+      "weather": [
+       5,
+       1,
+       0
+      ]
+     },
+     "station": {
+      "rooms": [
+       "room_ag_009",
+       "room_ag_010",
+       "room_ag_011"
+      ],
+      "peak_rooms": 8,
+      "peak_modules": 1,
+      "module_loads": 2,
+      "module_drops": 0,
+      "refreshes": 3,
+      "faces": 6233,
+      "terrain": 1,
+      "map": 0,
+      "marks": 0,
+      "roads": 0,
+      "event": 0,
+      "changes": 0,
+      "tunnel": 0,
+      "arrived": 1,
+      "dents": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "body": 1604,
+      "hits": 0,
+      "contacts": 4,
+      "crossings": 2,
+      "ticks": 2667,
+      "stopped": true,
+      "position_dm": [
+       -3675,
+       13235,
+       59
+      ],
+      "weather": []
+     },
+     "station_back": {
+      "rooms": [
+       "room_ag_011",
+       "room_ag_010",
+       "room_ag_009"
+      ],
+      "peak_rooms": 8,
+      "peak_modules": 1,
+      "module_loads": 2,
+      "module_drops": 0,
+      "refreshes": 3,
+      "faces": 6191,
+      "terrain": 1,
+      "map": 0,
+      "marks": 0,
+      "roads": 0,
+      "event": 0,
+      "changes": 0,
+      "tunnel": 0,
+      "arrived": 1,
+      "dents": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "body": 1604,
+      "hits": 0,
+      "contacts": 4,
+      "crossings": 2,
+      "ticks": 2745,
+      "stopped": true,
+      "position_dm": [
+       -3536,
+       15815,
+       59
+      ],
+      "weather": []
+     },
+     "shuttle": {
+      "rooms": [
+       "room_be09",
+       "room_bf00",
+       "room_be09",
+       "room_bf00",
+       "room_be09",
+       "room_bf00",
+       "room_be09",
+       "room_bf00",
+       "room_be09",
+       "room_bf00",
+       "room_be09",
+       "room_bf00",
+       "room_be09",
+       "room_bf00"
+      ],
+      "peak_rooms": 6,
+      "peak_modules": 2,
+      "module_loads": 3,
+      "module_drops": 0,
+      "refreshes": 14,
+      "faces": 2482,
+      "terrain": 1,
+      "map": 0,
+      "marks": 0,
+      "roads": 0,
+      "event": 0,
+      "changes": 0,
+      "tunnel": 0,
+      "arrived": 0,
+      "dents": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "body": 1604,
+      "hits": 0,
+      "contacts": 4,
+      "crossings": 13,
+      "ticks": 8000,
+      "stopped": true,
+      "position_dm": [
+       -1952,
+       36135,
+       39
+      ],
+      "weather": []
+     },
+     "wall": {
+      "rooms": [
+       "room_be09"
+      ],
+      "peak_rooms": 6,
+      "peak_modules": 2,
+      "module_loads": 3,
+      "module_drops": 0,
+      "refreshes": 2,
+      "faces": 2527,
+      "terrain": 1,
+      "map": 0,
+      "marks": 0,
+      "roads": 0,
+      "event": 0,
+      "changes": 0,
+      "tunnel": 0,
+      "arrived": 0,
+      "dents": [
+       0,
+       0,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "body": 1580,
+      "hits": 1,
+      "contacts": 4,
+      "crossings": 0,
+      "ticks": 600,
+      "stopped": true,
+      "position_dm": [
+       -2753,
+       36096,
+       39
+      ],
+      "weather": []
+     },
+     "clear": {
+      "rooms": [
+       "room_ac_016"
+      ],
+      "peak_rooms": 5,
+      "peak_modules": 1,
+      "module_loads": 2,
+      "module_drops": 0,
+      "refreshes": 1,
+      "faces": 1022,
+      "terrain": 1,
+      "map": 0,
+      "marks": 0,
+      "roads": 0,
+      "event": 0,
+      "changes": 0,
+      "tunnel": 0,
+      "arrived": 0,
+      "dents": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "body": 1604,
+      "hits": 0,
+      "contacts": 4,
+      "crossings": 0,
+      "ticks": 3,
+      "stopped": false,
+      "position_dm": [
+       346,
+       -18501,
+       1715
+      ],
+      "weather": []
+     },
+     "fall": {
+      "rooms": [
+       "room_ac_016"
+      ],
+      "peak_rooms": 5,
+      "peak_modules": 1,
+      "module_loads": 2,
+      "module_drops": 0,
+      "refreshes": 2,
+      "faces": 1034,
+      "terrain": 1,
+      "map": 0,
+      "marks": 0,
+      "roads": 0,
+      "event": 6,
+      "changes": 1,
+      "tunnel": 0,
+      "arrived": 0,
+      "dents": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "body": 1604,
+      "hits": 1,
+      "contacts": 4,
+      "crossings": 0,
+      "ticks": 3,
+      "stopped": true,
+      "position_dm": [
+       346,
+       -18501,
+       1715
+      ],
+      "weather": []
+     },
+     "reopen": {
+      "rooms": [
+       "room_ac_016"
+      ],
+      "peak_rooms": 5,
+      "peak_modules": 1,
+      "module_loads": 2,
+      "module_drops": 0,
+      "refreshes": 3,
+      "faces": 1022,
+      "terrain": 1,
+      "map": 0,
+      "marks": 0,
+      "roads": 0,
+      "event": 0,
+      "changes": 2,
+      "tunnel": 0,
+      "arrived": 0,
+      "dents": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "body": 1604,
+      "hits": 1,
+      "contacts": 4,
+      "crossings": 0,
+      "ticks": 3,
+      "stopped": true,
+      "position_dm": [
+       346,
+       -18501,
+       1715
+      ],
+      "weather": []
+     },
+     "forced": {
+      "rooms": [
+       "room_ab_121"
+      ],
+      "peak_rooms": 7,
+      "peak_modules": 1,
+      "module_loads": 2,
+      "module_drops": 0,
+      "refreshes": 1,
+      "faces": 800,
+      "terrain": 10,
+      "map": 0,
+      "marks": 0,
+      "roads": 0,
+      "event": 0,
+      "changes": 0,
+      "tunnel": 1,
+      "arrived": 0,
+      "dents": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "body": 1604,
+      "hits": 0,
+      "contacts": 4,
+      "crossings": 0,
+      "ticks": 128,
+      "stopped": false,
+      "position_dm": [
+       5787,
+       -23287,
+       2324
+      ],
+      "weather": [
+       2,
+       0,
+       1000000
+      ]
+     },
+     "terrain": {
+      "rooms": [
+       "room_aa_000"
+      ],
+      "peak_rooms": 5,
+      "peak_modules": 3,
+      "module_loads": 4,
+      "module_drops": 0,
+      "refreshes": 1,
+      "faces": 10257,
+      "terrain": 1,
+      "map": 0,
+      "marks": 0,
+      "roads": 0,
+      "event": 0,
+      "changes": 0,
+      "tunnel": 0,
+      "arrived": 0,
+      "dents": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "body": 1604,
+      "hits": 0,
+      "contacts": 4,
+      "crossings": 0,
+      "ticks": 120,
+      "stopped": false,
+      "position_dm": [
+       42663,
+       -55254,
+       4519
+      ],
+      "weather": []
+     }
+    }
+   }
+  },
+  "gog": {
+   "roam": {
+    "game": "4412a5f695dd016c9f92185b7d2d0be8ad3be787bfe2d77908f5b4d171eedd86",
+    "tech": "5f66dbcb18ab0db444436fb84039c7ab2a73cd8de02aef04e7382a4b677868ff",
+    "survey": {
+     "sources": "f79a70dec8dccdeeb9da21736c06a31955a8ef62adbde9a43e9f79bca93f18aa",
+     "graph": [
+      2002,
+      16,
+      289
+     ],
+     "sizes": [
+      1911,
+      36,
+      8,
+      5,
+      5,
+      5,
+      4,
+      4,
+      4,
+      4,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2
+     ],
+     "open_ends": [
+      [
+       "room_ak_083",
+       3068,
+       1
+      ],
+      [
+       "room_ak_083",
+       3368,
+       0
+      ],
+      [
+       "room_ak_085",
+       4060,
+       1
+      ],
+      [
+       "room_ak_085",
+       4264,
+       0
+      ],
+      [
+       "room_ak_093",
+       7520,
+       1
+      ],
+      [
+       "room_ak_093",
+       7724,
+       0
+      ],
+      [
+       "room_ak_095",
+       8416,
+       1
+      ],
+      [
+       "room_ak_095",
+       8620,
+       0
+      ],
+      [
+       "room_ak_097",
+       9312,
+       1
+      ],
+      [
+       "room_ak_097",
+       9516,
+       0
+      ],
+      [
+       "room_as_006",
+       2004,
+       0
+      ],
+      [
+       "room_as_007",
+       2572,
+       0
+      ],
+      [
+       "room_as_007",
+       2704,
+       0
+      ],
+      [
+       "room_as_007",
+       2704,
+       1
+      ],
+      [
+       "room_as_007",
+       2908,
+       0
+      ],
+      [
+       "room_as_007",
+       2908,
+       1
+      ],
+      [
+       "room_as_023",
+       6740,
+       1
+      ],
+      [
+       "room_as_023",
+       6944,
+       0
+      ],
+      [
+       "room_as_027",
+       9472,
+       1
+      ],
+      [
+       "room_as_027",
+       9676,
+       0
+      ],
+      [
+       "room_av_010",
+       2788,
+       0
+      ],
+      [
+       "room_bg05",
+       3532,
+       1
+      ],
+      [
+       "room_bg05",
+       3696,
+       1
+      ],
+      [
+       "room_bg05",
+       3860,
+       0
+      ],
+      [
+       "room_bg05",
+       4024,
+       0
+      ],
+      [
+       "room_cb15f",
+       14180,
+       0
+      ],
+      [
+       "room_cb15f",
+       14344,
+       1
+      ],
+      [
+       "room_cb15f",
+       14508,
+       0
+      ],
+      [
+       "room_cb15f",
+       14740,
+       1
+      ],
+      [
+       "room_cb15f",
+       14856,
+       0
+      ],
+      [
+       "room_cb15f",
+       15020,
+       1
+      ],
+      [
+       "room_cb15f",
+       15184,
+       0
+      ],
+      [
+       "room_cb15f",
+       15416,
+       1
+      ],
+      [
+       "room_cb15f",
+       15532,
+       0
+      ],
+      [
+       "room_cb15f",
+       15696,
+       1
+      ],
+      [
+       "room_cb15f",
+       15860,
+       0
+      ],
+      [
+       "room_cb15f",
+       16092,
+       1
+      ],
+      [
+       "room_cb15f",
+       16208,
+       0
+      ],
+      [
+       "room_cb15f",
+       16372,
+       1
+      ],
+      [
+       "room_cb15f",
+       16536,
+       0
+      ],
+      [
+       "room_cb15f",
+       16768,
+       1
+      ],
+      [
+       "room_cc09",
+       12108,
+       0
+      ]
+     ],
+     "places": [
+      579,
+      34,
+      22,
+      17,
+      26,
+      8,
+      16,
+      58,
+      2
+     ],
+     "positions": "aa0070ea9e3e83d00d80bf09580bb548fee42e92ca7c84eda7ae8c1c06f11227",
+     "windows": "89238f1ee78997d823f4cda72c4a36d3f98a2449b69ae904620c0e8bb0361f06",
+     "masks": "a00ace443916a96325620cecd944f7c21c40e745f8d0cd9b6b3a93762a7609a8",
+     "guides": [
+      "room_aa_000",
+      "room_cb15"
+     ],
+     "totals": {
+      "active": 1035,
+      "instances": 112,
+      "tunnels": 171,
+      "portals": 2215,
+      "faces": 95855,
+      "planes": 222,
+      "walls": 23963,
+      "hit_road": 1025,
+      "hit_obj": 1033,
+      "cross_region": 98,
+      "segments": 2259,
+      "full": 2114,
+      "empty": 14,
+      "center": 6632,
+      "supported": 19888
+     },
+     "gaps": {
+      "room_ab_121.0": [
+       3,
+       7,
+       6
+      ],
+      "room_ab_232.0": [
+       3,
+       7,
+       6
+      ],
+      "room_ab_281.0": [
+       3,
+       7,
+       6
+      ],
+      "room_ab_251.0": [
+       3,
+       7,
+       6
+      ],
+      "room_ab_392.0": [
+       6,
+       7,
+       3
+      ],
+      "room_ab_311.0": [
+       3,
+       7,
+       6
+      ],
+      "room_ab_271.0": [
+       3,
+       7,
+       6
+      ],
+      "room_ab_371.0": [
+       6,
+       7,
+       3
+      ],
+      "room_ab_361.0": [
+       3,
+       7,
+       6
+      ],
+      "room_ac_026.1": [
+       7,
+       1,
+       7
+      ],
+      "room_ac_025.0": [
+       7,
+       0,
+       7
+      ],
+      "room_ac_025.1": [
+       7,
+       7,
+       0
+      ],
+      "room_ac_025.2": [
+       7,
+       7,
+       0
+      ],
+      "room_ac_025.3": [
+       7,
+       0,
+       7
+      ],
+      "room_ac_022.0": [
+       7,
+       0,
+       7
+      ],
+      "room_ac_022.1": [
+       7,
+       7,
+       0
+      ],
+      "room_ac_022.2": [
+       7,
+       7,
+       0
+      ],
+      "room_ac_022.3": [
+       7,
+       0,
+       7
+      ],
+      "room_ac_021.0": [
+       7,
+       0,
+       7
+      ],
+      "room_ac_023.0": [
+       7,
+       0,
+       7
+      ],
+      "room_ae_036.0": [
+       7,
+       0,
+       7
+      ],
+      "room_ae_036.1": [
+       7,
+       0,
+       7
+      ],
+      "room_ae_034.0": [
+       0,
+       6,
+       7
+      ],
+      "room_ae_033.0": [
+       0,
+       7,
+       0
+      ],
+      "room_ae_033.1": [
+       0,
+       0,
+       0
+      ],
+      "room_ae_032.0": [
+       7,
+       7,
+       0
+      ],
+      "room_ae_038.0": [
+       7,
+       3,
+       0
+      ],
+      "room_ae_026.0": [
+       7,
+       0,
+       7
+      ],
+      "room_ae_026.1": [
+       7,
+       0,
+       7
+      ],
+      "room_ae_024.0": [
+       0,
+       1,
+       7
+      ],
+      "room_ae_023.0": [
+       0,
+       7,
+       0
+      ],
+      "room_ae_023.1": [
+       0,
+       0,
+       0
+      ],
+      "room_ae_022.0": [
+       7,
+       0,
+       0
+      ],
+      "room_ae_028.0": [
+       7,
+       3,
+       0
+      ],
+      "room_af_020.3": [
+       7,
+       0,
+       7
+      ],
+      "room_af_019.0": [
+       7,
+       1,
+       7
+      ],
+      "room_af_017.0": [
+       6,
+       6,
+       7
+      ],
+      "room_af_016.0": [
+       7,
+       0,
+       6
+      ],
+      "room_af_015.0": [
+       7,
+       0,
+       0
+      ],
+      "room_af_015.1": [
+       0,
+       7,
+       7
+      ],
+      "room_ag_023.0": [
+       0,
+       0,
+       0
+      ],
+      "room_ag_021.0": [
+       7,
+       0,
+       0
+      ],
+      "room_ag_022.0": [
+       0,
+       0,
+       0
+      ],
+      "room_ag_022.1": [
+       0,
+       0,
+       0
+      ],
+      "room_ag_024.0": [
+       0,
+       7,
+       0
+      ],
+      "room_ag_025.0": [
+       0,
+       7,
+       0
+      ],
+      "room_ag_026.0": [
+       0,
+       0,
+       0
+      ],
+      "room_ag_027.0": [
+       0,
+       0,
+       0
+      ],
+      "room_ag_027.1": [
+       0,
+       0,
+       0
+      ],
+      "room_ag_028.0": [
+       7,
+       0,
+       0
+      ],
+      "room_ah_023.0": [
+       0,
+       0,
+       0
+      ],
+      "room_ah_021.0": [
+       0,
+       0,
+       7
+      ],
+      "room_ah_022.0": [
+       0,
+       0,
+       0
+      ],
+      "room_ah_022.1": [
+       0,
+       0,
+       0
+      ],
+      "room_ah_024.0": [
+       0,
+       7,
+       0
+      ],
+      "room_ah_025.0": [
+       0,
+       7,
+       0
+      ],
+      "room_ah_026.0": [
+       0,
+       0,
+       0
+      ],
+      "room_ah_027.0": [
+       0,
+       0,
+       0
+      ],
+      "room_ah_027.1": [
+       0,
+       0,
+       0
+      ],
+      "room_ah_028.0": [
+       0,
+       0,
+       7
+      ],
+      "room_ar_046.2": [
+       7,
+       7,
+       3
+      ],
+      "room_ar_046.3": [
+       3,
+       3,
+       3
+      ],
+      "room_ar_046.4": [
+       3,
+       3,
+       3
+      ],
+      "room_ar_046.5": [
+       3,
+       3,
+       3
+      ],
+      "room_ar_046.6": [
+       3,
+       3,
+       3
+      ],
+      "room_ar_046.7": [
+       3,
+       7,
+       7
+      ],
+      "room_av_010.3": [
+       0,
+       0,
+       7
+      ],
+      "room_av_011.0": [
+       7,
+       0,
+       7
+      ],
+      "room_av_014.0": [
+       7,
+       0,
+       7
+      ],
+      "room_bb18.0": [
+       7,
+       3,
+       7
+      ],
+      "room_bb19.0": [
+       7,
+       0,
+       7
+      ],
+      "room_bc02.3": [
+       7,
+       6,
+       7
+      ],
+      "room_bc02.4": [
+       7,
+       3,
+       7
+      ],
+      "room_bd02.1": [
+       7,
+       6,
+       6
+      ],
+      "room_bd02.2": [
+       6,
+       4,
+       6
+      ],
+      "room_bd02.3": [
+       6,
+       6,
+       7
+      ],
+      "room_bd02.6": [
+       3,
+       3,
+       7
+      ],
+      "room_bd02.7": [
+       3,
+       1,
+       3
+      ],
+      "room_bd02.8": [
+       7,
+       3,
+       3
+      ],
+      "room_bd08.0": [
+       7,
+       5,
+       7
+      ],
+      "room_bd08.1": [
+       7,
+       5,
+       5
+      ],
+      "room_bd08.3": [
+       5,
+       7,
+       7
+      ],
+      "room_bd09.0": [
+       7,
+       5,
+       7
+      ],
+      "room_bd09.1": [
+       7,
+       5,
+       7
+      ],
+      "room_be01.0": [
+       7,
+       5,
+       7
+      ],
+      "room_be01.1": [
+       7,
+       5,
+       7
+      ],
+      "room_be08.0": [
+       7,
+       5,
+       7
+      ],
+      "room_be08.1": [
+       5,
+       5,
+       7
+      ],
+      "room_be08.2": [
+       7,
+       0,
+       7
+      ],
+      "room_be09.0": [
+       7,
+       5,
+       7
+      ],
+      "room_be09.1": [
+       7,
+       5,
+       7
+      ],
+      "room_be07.2": [
+       7,
+       7,
+       5
+      ],
+      "room_bf00.0": [
+       7,
+       5,
+       5
+      ],
+      "room_bf00.1": [
+       7,
+       5,
+       5
+      ],
+      "room_bf01.0": [
+       5,
+       5,
+       7
+      ],
+      "room_bf01.1": [
+       5,
+       5,
+       7
+      ],
+      "room_bf01.2": [
+       7,
+       0,
+       7
+      ],
+      "room_bf04.1": [
+       7,
+       6,
+       7
+      ],
+      "room_bf10.0": [
+       5,
+       5,
+       7
+      ],
+      "room_bf10.1": [
+       5,
+       7,
+       7
+      ],
+      "room_bf10.2": [
+       7,
+       0,
+       7
+      ],
+      "room_bf11.0": [
+       5,
+       5,
+       7
+      ],
+      "room_bf11.1": [
+       5,
+       5,
+       7
+      ],
+      "room_bf16.0": [
+       7,
+       5,
+       7
+      ],
+      "room_bf16.1": [
+       7,
+       5,
+       7
+      ],
+      "room_bg00.0": [
+       7,
+       5,
+       7
+      ],
+      "room_bg00.1": [
+       7,
+       5,
+       7
+      ],
+      "room_ca07.7": [
+       7,
+       7,
+       6
+      ],
+      "room_cb00.3": [
+       7,
+       7,
+       5
+      ],
+      "room_cb07.0": [
+       5,
+       7,
+       7
+      ],
+      "room_cc14.1": [
+       5,
+       7,
+       7
+      ],
+      "room_cc06.2": [
+       7,
+       7,
+       5
+      ],
+      "room_cc06.4": [
+       5,
+       7,
+       7
+      ],
+      "room_cc06.6": [
+       5,
+       7,
+       7
+      ],
+      "room_cc07.1": [
+       7,
+       7,
+       6
+      ],
+      "room_cc08.9": [
+       5,
+       6,
+       7
+      ],
+      "room_cc08.11": [
+       7,
+       7,
+       0
+      ],
+      "room_cc08.12": [
+       6,
+       7,
+       7
+      ],
+      "room_cc09.4": [
+       7,
+       5,
+       7
+      ],
+      "room_cc10.0": [
+       7,
+       7,
+       3
+      ],
+      "room_cc10.1": [
+       7,
+       7,
+       6
+      ],
+      "room_cc10.4": [
+       7,
+       6,
+       7
+      ],
+      "room_cc11.0": [
+       7,
+       7,
+       5
+      ],
+      "room_cc11.2": [
+       5,
+       7,
+       7
+      ],
+      "room_da_123.0": [
+       3,
+       7,
+       6
+      ],
+      "room_da_173.0": [
+       6,
+       7,
+       3
+      ],
+      "room_da_171.0": [
+       6,
+       7,
+       3
+      ],
+      "room_da_172.0": [
+       3,
+       7,
+       6
+      ],
+      "room_da_143.0": [
+       6,
+       7,
+       3
+      ],
+      "room_da_133.0": [
+       6,
+       7,
+       3
+      ],
+      "room_da_162.0": [
+       3,
+       7,
+       6
+      ],
+      "room_da_141.0": [
+       6,
+       7,
+       3
+      ],
+      "room_da_151.0": [
+       6,
+       7,
+       3
+      ],
+      "room_da_200.0": [
+       3,
+       7,
+       6
+      ],
+      "room_da_362.0": [
+       6,
+       7,
+       3
+      ],
+      "room_da_242.0": [
+       3,
+       7,
+       6
+      ],
+      "room_da_211.0": [
+       3,
+       7,
+       6
+      ],
+      "room_da_321.0": [
+       6,
+       7,
+       3
+      ],
+      "room_da_311.0": [
+       3,
+       7,
+       6
+      ],
+      "room_da_251.0": [
+       3,
+       7,
+       6
+      ],
+      "room_da_281.0": [
+       3,
+       7,
+       6
+      ],
+      "room_dq_011.1": [
+       7,
+       7,
+       6
+      ],
+      "room_dq_011.2": [
+       6,
+       7,
+       7
+      ],
+      "room_dq_001.0": [
+       6,
+       7,
+       7
+      ],
+      "room_dr_095.0": [
+       3,
+       7,
+       7
+      ]
+     }
+    },
+    "cli": {
+     "bridge": {
+      "rooms": [
+       "room_be08",
+       "room_be09",
+       "room_bf00",
+       "room_bf01",
+       "room_bf02",
+       "room_bf03"
+      ],
+      "peak_rooms": 4,
+      "peak_modules": 2,
+      "module_loads": 3,
+      "module_drops": 1,
+      "refreshes": 6,
+      "faces": 1380,
+      "terrain": 1,
+      "map": 1,
+      "marks": 159,
+      "roads": 1851,
+      "event": 0,
+      "changes": 0,
+      "tunnel": 0,
+      "arrived": 1,
+      "dents": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "body": 1604,
+      "hits": 0,
+      "contacts": 4,
+      "crossings": 5,
+      "ticks": 5458,
+      "stopped": true,
+      "position_dm": [
+       1081,
+       36131,
+       29
+      ],
+      "weather": []
+     },
+     "bridge_back": {
+      "rooms": [
+       "room_bf03",
+       "room_bf02",
+       "room_bf01",
+       "room_bf00",
+       "room_be09",
+       "room_be08"
+      ],
+      "peak_rooms": 7,
+      "peak_modules": 2,
+      "module_loads": 3,
+      "module_drops": 0,
+      "refreshes": 6,
+      "faces": 2295,
+      "terrain": 1,
+      "map": 0,
+      "marks": 0,
+      "roads": 0,
+      "event": 0,
+      "changes": 0,
+      "tunnel": 0,
+      "arrived": 1,
+      "dents": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "body": 1604,
+      "hits": 0,
+      "contacts": 4,
+      "crossings": 5,
+      "ticks": 5452,
+      "stopped": true,
+      "position_dm": [
+       -4067,
+       36382,
+       34
+      ],
+      "weather": []
+     },
+     "tunnel": {
+      "rooms": [
+       "room_ab_121",
+       "room_ab_012",
+       "room_ab_123"
+      ],
+      "peak_rooms": 7,
+      "peak_modules": 1,
+      "module_loads": 2,
+      "module_drops": 0,
+      "refreshes": 3,
+      "faces": 987,
+      "terrain": 10,
+      "map": 2,
+      "marks": 46,
+      "roads": 1851,
+      "event": 0,
+      "changes": 0,
+      "tunnel": 1,
+      "arrived": 1,
+      "dents": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "body": 1604,
+      "hits": 0,
+      "contacts": 4,
+      "crossings": 2,
+      "ticks": 1870,
+      "stopped": true,
+      "position_dm": [
+       6500,
+       -24478,
+       2454
+      ],
+      "weather": [
+       5,
+       1,
+       0
+      ]
+     },
+     "tunnel_back": {
+      "rooms": [
+       "room_ab_123",
+       "room_ab_012",
+       "room_ab_121"
+      ],
+      "peak_rooms": 7,
+      "peak_modules": 1,
+      "module_loads": 2,
+      "module_drops": 0,
+      "refreshes": 3,
+      "faces": 800,
+      "terrain": 10,
+      "map": 2,
+      "marks": 47,
+      "roads": 1851,
+      "event": 0,
+      "changes": 0,
+      "tunnel": 1,
+      "arrived": 1,
+      "dents": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "body": 1604,
+      "hits": 0,
+      "contacts": 4,
+      "crossings": 2,
+      "ticks": 1683,
+      "stopped": true,
+      "position_dm": [
+       6007,
+       -23507,
+       2361
+      ],
+      "weather": [
+       5,
+       1,
+       0
+      ]
+     },
+     "station": {
+      "rooms": [
+       "room_ag_009",
+       "room_ag_010",
+       "room_ag_011"
+      ],
+      "peak_rooms": 8,
+      "peak_modules": 1,
+      "module_loads": 2,
+      "module_drops": 0,
+      "refreshes": 3,
+      "faces": 6233,
+      "terrain": 1,
+      "map": 0,
+      "marks": 0,
+      "roads": 0,
+      "event": 0,
+      "changes": 0,
+      "tunnel": 0,
+      "arrived": 1,
+      "dents": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "body": 1604,
+      "hits": 0,
+      "contacts": 4,
+      "crossings": 2,
+      "ticks": 2667,
+      "stopped": true,
+      "position_dm": [
+       -3675,
+       13235,
+       59
+      ],
+      "weather": []
+     },
+     "station_back": {
+      "rooms": [
+       "room_ag_011",
+       "room_ag_010",
+       "room_ag_009"
+      ],
+      "peak_rooms": 8,
+      "peak_modules": 1,
+      "module_loads": 2,
+      "module_drops": 0,
+      "refreshes": 3,
+      "faces": 6191,
+      "terrain": 1,
+      "map": 0,
+      "marks": 0,
+      "roads": 0,
+      "event": 0,
+      "changes": 0,
+      "tunnel": 0,
+      "arrived": 1,
+      "dents": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "body": 1604,
+      "hits": 0,
+      "contacts": 4,
+      "crossings": 2,
+      "ticks": 2745,
+      "stopped": true,
+      "position_dm": [
+       -3536,
+       15815,
+       59
+      ],
+      "weather": []
+     },
+     "shuttle": {
+      "rooms": [
+       "room_be09",
+       "room_bf00",
+       "room_be09",
+       "room_bf00",
+       "room_be09",
+       "room_bf00",
+       "room_be09",
+       "room_bf00",
+       "room_be09",
+       "room_bf00",
+       "room_be09",
+       "room_bf00",
+       "room_be09",
+       "room_bf00"
+      ],
+      "peak_rooms": 6,
+      "peak_modules": 2,
+      "module_loads": 3,
+      "module_drops": 0,
+      "refreshes": 14,
+      "faces": 2482,
+      "terrain": 1,
+      "map": 0,
+      "marks": 0,
+      "roads": 0,
+      "event": 0,
+      "changes": 0,
+      "tunnel": 0,
+      "arrived": 0,
+      "dents": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "body": 1604,
+      "hits": 0,
+      "contacts": 4,
+      "crossings": 13,
+      "ticks": 8000,
+      "stopped": true,
+      "position_dm": [
+       -1952,
+       36135,
+       39
+      ],
+      "weather": []
+     },
+     "wall": {
+      "rooms": [
+       "room_be09"
+      ],
+      "peak_rooms": 6,
+      "peak_modules": 2,
+      "module_loads": 3,
+      "module_drops": 0,
+      "refreshes": 2,
+      "faces": 2527,
+      "terrain": 1,
+      "map": 0,
+      "marks": 0,
+      "roads": 0,
+      "event": 0,
+      "changes": 0,
+      "tunnel": 0,
+      "arrived": 0,
+      "dents": [
+       0,
+       0,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "body": 1580,
+      "hits": 1,
+      "contacts": 4,
+      "crossings": 0,
+      "ticks": 600,
+      "stopped": true,
+      "position_dm": [
+       -2753,
+       36096,
+       39
+      ],
+      "weather": []
+     },
+     "clear": {
+      "rooms": [
+       "room_ac_016"
+      ],
+      "peak_rooms": 5,
+      "peak_modules": 1,
+      "module_loads": 2,
+      "module_drops": 0,
+      "refreshes": 1,
+      "faces": 1022,
+      "terrain": 1,
+      "map": 0,
+      "marks": 0,
+      "roads": 0,
+      "event": 0,
+      "changes": 0,
+      "tunnel": 0,
+      "arrived": 0,
+      "dents": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "body": 1604,
+      "hits": 0,
+      "contacts": 4,
+      "crossings": 0,
+      "ticks": 3,
+      "stopped": false,
+      "position_dm": [
+       346,
+       -18501,
+       1715
+      ],
+      "weather": []
+     },
+     "fall": {
+      "rooms": [
+       "room_ac_016"
+      ],
+      "peak_rooms": 5,
+      "peak_modules": 1,
+      "module_loads": 2,
+      "module_drops": 0,
+      "refreshes": 2,
+      "faces": 1034,
+      "terrain": 1,
+      "map": 0,
+      "marks": 0,
+      "roads": 0,
+      "event": 6,
+      "changes": 1,
+      "tunnel": 0,
+      "arrived": 0,
+      "dents": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "body": 1604,
+      "hits": 1,
+      "contacts": 4,
+      "crossings": 0,
+      "ticks": 3,
+      "stopped": true,
+      "position_dm": [
+       346,
+       -18501,
+       1715
+      ],
+      "weather": []
+     },
+     "reopen": {
+      "rooms": [
+       "room_ac_016"
+      ],
+      "peak_rooms": 5,
+      "peak_modules": 1,
+      "module_loads": 2,
+      "module_drops": 0,
+      "refreshes": 3,
+      "faces": 1022,
+      "terrain": 1,
+      "map": 0,
+      "marks": 0,
+      "roads": 0,
+      "event": 0,
+      "changes": 2,
+      "tunnel": 0,
+      "arrived": 0,
+      "dents": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "body": 1604,
+      "hits": 1,
+      "contacts": 4,
+      "crossings": 0,
+      "ticks": 3,
+      "stopped": true,
+      "position_dm": [
+       346,
+       -18501,
+       1715
+      ],
+      "weather": []
+     },
+     "forced": {
+      "rooms": [
+       "room_ab_121"
+      ],
+      "peak_rooms": 7,
+      "peak_modules": 1,
+      "module_loads": 2,
+      "module_drops": 0,
+      "refreshes": 1,
+      "faces": 800,
+      "terrain": 10,
+      "map": 0,
+      "marks": 0,
+      "roads": 0,
+      "event": 0,
+      "changes": 0,
+      "tunnel": 1,
+      "arrived": 0,
+      "dents": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "body": 1604,
+      "hits": 0,
+      "contacts": 4,
+      "crossings": 0,
+      "ticks": 128,
+      "stopped": false,
+      "position_dm": [
+       5787,
+       -23287,
+       2324
+      ],
+      "weather": [
+       2,
+       0,
+       1000000
+      ]
+     },
+     "terrain": {
+      "rooms": [
+       "room_aa_000"
+      ],
+      "peak_rooms": 5,
+      "peak_modules": 3,
+      "module_loads": 4,
+      "module_drops": 0,
+      "refreshes": 1,
+      "faces": 10257,
+      "terrain": 1,
+      "map": 0,
+      "marks": 0,
+      "roads": 0,
+      "event": 0,
+      "changes": 0,
+      "tunnel": 0,
+      "arrived": 0,
+      "dents": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "body": 1604,
+      "hits": 0,
+      "contacts": 4,
+      "crossings": 0,
+      "ticks": 120,
+      "stopped": false,
+      "position_dm": [
+       42663,
+       -55254,
+       4519
+      ],
+      "weather": []
+     }
+    }
+   }
+  }
+ },
+ "roam": "aefb0eafccdb5e1ae2ae34db4f4bba877b915ec62f2f32e11c22cfbda023858b",
+ "visual_programs": {
+  "win64": {
+   "trip": "8692d131b633b0578c4cf87cbc47fef6b7de72212c951b5ea539709678e38433"
+  },
+  "win32": {
+   "trip": "1e2544e95636357e7da686cb000281255a8dd70e0445c89442ccb25c74994b3b"
+  },
+  "linux64": {
+   "trip": "953d50c8da854b85d92cf87a32d1ae38c926ebc20da36b59125b2ce592593dc6"
+  }
+ },
+ "fleet_programs": {
+  "win64": "0483248767e7e53e4fbcadf074f0f208729628ef8f9cead37dd948499cea362a",
+  "win32": "d4bc6b107425bc2f70409f04b825d48147907403d391b74fe7bab6f7a452e71f",
+  "linux64": "010cd5ce71ebc7c2aea6f45473a0dc88ad9edaa4ce0771051d118e0170ff3258"
+ },
+ "signature": "f16428365d02c9c3a1e6194b82163cbe900362e6dcbf71312321db86e48de861"
+}

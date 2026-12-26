@@ -1,0 +1,1371 @@
+{
+ "source": "waybill-v1/keys-v2/steering-v1",
+ "binaries": {
+  "win32": {
+   "program": "1cf25f47c82ec2fd6732a84f58da2d107af4a0231343dd38802df4b60384db0f",
+   "replay": "cca05cb6da239e031eef9b6494c9b35adb5de0cdfd7bfe4068bb6d123387e3ab"
+  },
+  "win64": {
+   "program": "e1e1411782dac8ac41acdedc6ef4ae74697b21f15e61e907243944f84b262257",
+   "replay": "98776440a9ab0e7487da4cd33ea3100399e19f117687a909d982af9c47a5fedf"
+  },
+  "linux64": {
+   "program": "eb49ac31b019942d77daee99b44b6bf16f92509b1ef49a0f04cb94d66d840ca8",
+   "replay": "d9783395b40995a266084feb559042d8e3f88b6d9a19cbe6b813ce734025fb48"
+  }
+ },
+ "results": {
+  "gog": {
+   "way": {
+    "profile": "waybill-v1",
+    "status": "paid",
+    "dataset": "e43c1a10ae7e5ac",
+    "edition": "31bd4ef6b3fad4e7",
+    "from": "0302",
+    "to": "0900",
+    "cargo": "AUTO_MECCANO",
+    "truck": 21,
+    "way_metres": 17353.8891176665,
+    "kg": 1713,
+    "on_board_kg": 0,
+    "received_kg": 1713,
+    "length_mm": 17353889,
+    "duration_s": 1738.38891176665,
+    "deadline_tick": 208606,
+    "maximum": 9885,
+    "rate": 6590.54089618158,
+    "tick": 141505,
+    "events": [
+     [
+      0,
+      "offered"
+     ],
+     [
+      1,
+      "accepted"
+     ],
+     [
+      1,
+      "loaded"
+     ],
+     [
+      141505,
+      "arrived"
+     ],
+     [
+      141505,
+      "delivered"
+     ],
+     [
+      141505,
+      "paid"
+     ]
+    ],
+    "paid_cents": 259063,
+    "balance_cents": 3915684,
+    "contract_mm": 0,
+    "speed_m_s": 2.018592,
+    "progress_mm": 17346395,
+    "opening_micro": 36566202664,
+    "transaction_micro": 2590634117,
+    "balance_micro": 39156836781,
+    "receipt": {
+     "gross": 6590,
+     "loss": 3999,
+     "damage_pct": 89,
+     "total": 2591
+    },
+    "delta_cents": 0,
+    "key_ticks": {
+     "release": 45234,
+     "up": 49378,
+     "kickdown": 28035,
+     "down": 18858
+    },
+    "replay": {
+     "packets": 10082,
+     "sha256": "045dd3fc9d46642e76860a3ac5ae4159e251b61e6b5a38f09b09268b339593e2"
+    },
+    "motion": {
+     "samples": 11794,
+     "longest_step_mm": 2003,
+     "xyz_mm": [
+      2370006,
+      -547986,
+      210000
+     ],
+     "controls": {
+      "profile": "steering-v1",
+      "centre": 91490,
+      "left": 24906,
+      "right": 25109,
+      "peak_offset_mm": 4804,
+      "peak_at_mm": 10725169,
+      "maximum_jump_mm": 4318,
+      "odometer_mm": 17215970,
+      "yaw_urad": 105174
+     },
+     "warehouse": {
+      "key": "4f7a7009e05e910c",
+      "store": 900,
+      "centre": [
+       2377.5,
+       -545,
+       210
+      ],
+      "axis": [
+       1,
+       0
+      ],
+      "extent": [
+       7.5,
+       5,
+       2
+      ]
+     }
+    }
+   },
+   "invoice": {
+    "profile": "waybill-v1",
+    "status": "paid",
+    "dataset": "e43c1a10ae7e5ac",
+    "edition": "31bd4ef6b3fad4e7",
+    "from": "0302",
+    "to": "0900",
+    "cargo": "AUTO_MECCANO",
+    "truck": 21,
+    "way_metres": 17353.8891176665,
+    "kg": 1713,
+    "on_board_kg": 0,
+    "received_kg": 1713,
+    "length_mm": 17353889,
+    "duration_s": 1738.3889,
+    "deadline_tick": 208606,
+    "maximum": 9885,
+    "rate": 6590.54085558665,
+    "tick": 141505,
+    "events": [
+     [
+      0,
+      "offered"
+     ],
+     [
+      1,
+      "accepted"
+     ],
+     [
+      1,
+      "loaded"
+     ],
+     [
+      141505,
+      "arrived"
+     ],
+     [
+      141505,
+      "delivered"
+     ],
+     [
+      141505,
+      "paid"
+     ]
+    ],
+    "paid_cents": 259063,
+    "balance_cents": 3915684,
+    "contract_mm": 17353889,
+    "speed_m_s": 2.018592,
+    "progress_mm": 17346395,
+    "opening_micro": 36566202664,
+    "transaction_micro": 2590634076,
+    "balance_micro": 39156836740,
+    "receipt": {
+     "gross": 6590,
+     "loss": 3999,
+     "damage_pct": 89,
+     "total": 2591
+    },
+    "delta_cents": 0,
+    "key_ticks": {
+     "release": 45234,
+     "up": 49378,
+     "kickdown": 28035,
+     "down": 18858
+    },
+    "motion": {
+     "samples": 11794,
+     "longest_step_mm": 2003,
+     "xyz_mm": [
+      2370006,
+      -547986,
+      210000
+     ],
+     "controls": {
+      "profile": "steering-v1",
+      "centre": 91490,
+      "left": 24906,
+      "right": 25109,
+      "peak_offset_mm": 4804,
+      "peak_at_mm": 10725169,
+      "maximum_jump_mm": 4318,
+      "odometer_mm": 17215970,
+      "yaw_urad": 105174
+     },
+     "warehouse": {
+      "key": "4f7a7009e05e910c",
+      "store": 900,
+      "centre": [
+       2377.5,
+       -545,
+       210
+      ],
+      "axis": [
+       1,
+       0
+      ],
+      "extent": [
+       7.5,
+       5,
+       2
+      ]
+     }
+    }
+   },
+   "drop": {
+    "profile": "waybill-v1",
+    "status": "failed",
+    "dataset": "e43c1a10ae7e5ac",
+    "edition": "31bd4ef6b3fad4e7",
+    "from": "0302",
+    "to": "0900",
+    "cargo": "AUTO_MECCANO",
+    "truck": 21,
+    "way_metres": 17353.8891176665,
+    "kg": 1713,
+    "on_board_kg": 0,
+    "received_kg": 0,
+    "length_mm": 17353889,
+    "duration_s": 1738.38891176665,
+    "deadline_tick": 208606,
+    "maximum": 9885,
+    "rate": 6590.54089618158,
+    "tick": 600,
+    "events": [
+     [
+      0,
+      "offered"
+     ],
+     [
+      1,
+      "accepted"
+     ],
+     [
+      1,
+      "loaded"
+     ],
+     [
+      600,
+      "forfeited"
+     ]
+    ],
+    "paid_cents": -446999,
+    "balance_cents": 3209621,
+    "contract_mm": 0,
+    "speed_m_s": 7.643001,
+    "progress_mm": 27790,
+    "opening_micro": 36566202664,
+    "transaction_micro": -4469993708,
+    "balance_micro": 32096208956,
+    "receipt": null,
+    "delta_cents": 0,
+    "key_ticks": {
+     "release": 96,
+     "up": 455,
+     "kickdown": 0,
+     "down": 49
+    },
+    "replay": {
+     "packets": 16,
+     "sha256": "3e13f000bac0898127f2a887eeea53c29081295dff0906815f73faeaf84af8fd"
+    }
+   },
+   "missing": "invalid_waybill",
+   "net_cents": 259063,
+   "forfeited_cents": -446999,
+   "feedback": {
+    "commands": [
+     "Num+",
+     "120 Ctrl+Up Right",
+     "60 Up Centre",
+     "95 Up Left",
+     "Num-"
+    ],
+    "frames": [
+     {
+      "tick": 0,
+      "xyz": [
+       -2992.5,
+       -4615,
+       20
+      ],
+      "yaw": 0,
+      "wheel": 0,
+      "yaw_rate": 0,
+      "speed_m_s": 0,
+      "gear": 1,
+      "offset_m": 0,
+      "progress_mm": 0,
+      "on_board_kg": 0
+     },
+     {
+      "tick": 1,
+      "xyz": [
+       -2992.5,
+       -4615,
+       20
+      ],
+      "yaw": 0,
+      "wheel": 0,
+      "yaw_rate": 0,
+      "speed_m_s": 0,
+      "gear": 1,
+      "offset_m": 0,
+      "progress_mm": 0,
+      "on_board_kg": 1713
+     },
+     {
+      "tick": 121,
+      "xyz": [
+       -2990.7362803,
+       -4615.71133511,
+       20
+      ],
+      "yaw": -0.1330072276,
+      "wheel": -0.392392399,
+      "yaw_rate": -0.473411089,
+      "speed_m_s": 4.67829,
+      "gear": 3,
+      "offset_m": -0.71133511,
+      "progress_mm": 1764,
+      "on_board_kg": 1713
+     },
+     {
+      "tick": 181,
+      "xyz": [
+       -2988.13112085,
+       -4616.76583965,
+       20
+      ],
+      "yaw": -0.240536003,
+      "wheel": -0.027501673,
+      "yaw_rate": -0.053867401,
+      "speed_m_s": 6.20323,
+      "gear": 4,
+      "offset_m": -1.76583965,
+      "progress_mm": 4369,
+      "on_board_kg": 1713
+     },
+     {
+      "tick": 276,
+      "xyz": [
+       -2982.51051304,
+       -4617.21265695,
+       20
+      ],
+      "yaw": -0.0939629924,
+      "wheel": 0.230726325,
+      "yaw_rate": 0.462590436,
+      "speed_m_s": 7.918249,
+      "gear": 4,
+      "offset_m": -2.21265695,
+      "progress_mm": 9989,
+      "on_board_kg": 1713
+     }
+    ]
+   },
+   "previous": {
+    "reference": "ad17df4021bdae12fdc511a7b75b31abdaa127e5e7a029b34611423ea8cb95d0",
+    "paid": 449575,
+    "balance": 4096614,
+    "delta": 0
+   },
+   "gates": [
+    {
+     "ticks": [
+      0,
+      133,
+      460,
+      720
+     ],
+     "original_m": 2.239473038922048,
+     "port_m": 2.145379947680155,
+     "error_m": -0.09409309124189313
+    },
+    {
+     "ticks": [
+      0,
+      186,
+      461,
+      720
+     ],
+     "original_m": 5.911953750442351,
+     "port_m": 5.552803371479321,
+     "error_m": -0.35915037896303037
+    },
+    {
+     "ticks": [
+      0,
+      199,
+      462,
+      720
+     ],
+     "original_m": 6.716199476159236,
+     "port_m": 6.660407525510923,
+     "error_m": -0.055791950648313104
+    }
+   ],
+   "braking": {
+    "predicted": [
+     [
+      0.481569,
+      1.399145
+     ],
+     [
+      0.481569,
+      1.399145
+     ],
+     [
+      0.481569,
+      1.399145
+     ],
+     [
+      1.214353,
+      3.014082
+     ],
+     [
+      1.23993,
+      3.014082
+     ],
+     [
+      1.214353,
+      3.014082
+     ],
+     [
+      2.838227,
+      6.619066
+     ],
+     [
+      2.838227,
+      6.619066
+     ],
+     [
+      2.838227,
+      6.619066
+     ],
+     [
+      5.423883,
+      11.021639
+     ],
+     [
+      5.371917,
+      10.942221
+     ],
+     [
+      5.372329,
+      11.021639
+     ],
+     [
+      0.795048,
+      2.13133
+     ],
+     [
+      0.795048,
+      2.13133
+     ],
+     [
+      0.795048,
+      2.13133
+     ],
+     [
+      1.738042,
+      4.187167
+     ],
+     [
+      1.738042,
+      4.187167
+     ],
+     [
+      1.738042,
+      4.187167
+     ],
+     [
+      2.365884,
+      5.624027
+     ],
+     [
+      2.365884,
+      5.624027
+     ],
+     [
+      2.365884,
+      5.624027
+     ],
+     [
+      3.615849,
+      8.116908
+     ],
+     [
+      3.615849,
+      8.116908
+     ],
+     [
+      3.615849,
+      8.116908
+     ],
+     [
+      0.574593,
+      1.620251
+     ],
+     [
+      0.574593,
+      1.620251
+     ],
+     [
+      0.574593,
+      1.620251
+     ],
+     [
+      1.377565,
+      3.383465
+     ],
+     [
+      1.377565,
+      3.383465
+     ],
+     [
+      1.377565,
+      3.383465
+     ],
+     [
+      2.180443,
+      5.1185
+     ],
+     [
+      2.145244,
+      5.1185
+     ],
+     [
+      2.145244,
+      5.1185
+     ],
+     [
+      3.088757,
+      7.143151
+     ],
+     [
+      3.130736,
+      7.143151
+     ],
+     [
+      3.088757,
+      7.143151
+     ],
+     [
+      4.464405,
+      9.576469
+     ],
+     [
+      4.464405,
+      9.576469
+     ],
+     [
+      4.464405,
+      9.576469
+     ],
+     [
+      4.760978,
+      10.060867
+     ],
+     [
+      4.760978,
+      10.060867
+     ],
+     [
+      4.760978,
+      10.060867
+     ]
+    ],
+    "fit": {
+     "down_mae": 0.134155,
+     "brake_mae": 0.134445,
+     "rest_mae": 0.169389,
+     "count": 12,
+     "max_brake": 0.493199,
+     "max_rest": 0.469622
+    },
+    "check": {
+     "down_mae": 0.157735,
+     "brake_mae": 0.088805,
+     "rest_mae": 0.207332,
+     "count": 12,
+     "max_brake": 0.225765,
+     "max_rest": 0.683536
+    },
+    "blind": {
+     "down_mae": 0.181265,
+     "brake_mae": 0.114123,
+     "rest_mae": 0.2032,
+     "count": 18,
+     "max_brake": 0.37806,
+     "max_rest": 0.578761
+    },
+    "coast": {
+     "predicted": [
+      0.792453,
+      0.787466,
+      0.806228,
+      1.44877,
+      1.359228,
+      1.407792,
+      2.919349,
+      2.792089,
+      2.524145,
+      3.627204,
+      3.806951,
+      3.258664,
+      4.334721,
+      4.022124,
+      3.705105
+     ],
+     "count": 15,
+     "brake_mae": 0.077597,
+     "max_brake": 0.18191
+    },
+    "rolling": {
+     "predicted": [
+      0.809371,
+      0.835434,
+      0.786221,
+      1.035808,
+      0.985635,
+      1.00175,
+      1.290736,
+      1.28046,
+      2.11584,
+      3.103235,
+      2.872374,
+      3.088883,
+      3.724402,
+      3.660665,
+      3.788667
+     ],
+     "count": 15,
+     "brake_mae": 0.078168,
+     "max_brake": 0.300336
+    }
+   },
+   "tolerances": {
+    "direct": {
+     "n": 42,
+     "mae": 0.112695,
+     "p95": 0.319498,
+     "maximum": 0.493199,
+     "limits": [
+      0.25,
+      0.65,
+      1.0
+     ],
+     "accepted": true
+    },
+    "rolling": {
+     "n": 30,
+     "mae": 0.077882,
+     "p95": 0.260698,
+     "maximum": 0.300336,
+     "limits": [
+      0.15,
+      0.4,
+      0.65
+     ],
+     "accepted": true
+    }
+   },
+   "reference": "da756b023f728f212de2f7b9a09f023f0f97f59d559dba3f9b7bad6faf428f21"
+  },
+  "steam": {
+   "way": {
+    "profile": "waybill-v1",
+    "status": "paid",
+    "dataset": "e43c1a10ae7e5ac",
+    "edition": "f73026510539210e",
+    "from": "0302",
+    "to": "0900",
+    "cargo": "AUTO_MECCANO",
+    "truck": 21,
+    "way_metres": 17353.8891176665,
+    "kg": 1713,
+    "on_board_kg": 0,
+    "received_kg": 1713,
+    "length_mm": 17353889,
+    "duration_s": 1738.38891176665,
+    "deadline_tick": 208606,
+    "maximum": 9885,
+    "rate": 6590.54089618158,
+    "tick": 141505,
+    "events": [
+     [
+      0,
+      "offered"
+     ],
+     [
+      1,
+      "accepted"
+     ],
+     [
+      1,
+      "loaded"
+     ],
+     [
+      141505,
+      "arrived"
+     ],
+     [
+      141505,
+      "delivered"
+     ],
+     [
+      141505,
+      "paid"
+     ]
+    ],
+    "paid_cents": 659054,
+    "balance_cents": 4518754,
+    "contract_mm": 0,
+    "speed_m_s": 2.018592,
+    "progress_mm": 17346395,
+    "opening_micro": 38596999991,
+    "transaction_micro": 6590540896,
+    "balance_micro": 45187540887,
+    "receipt": {
+     "gross": 6590,
+     "loss": 0,
+     "damage_pct": 0,
+     "total": 6590
+    },
+    "delta_cents": 0,
+    "key_ticks": {
+     "release": 45234,
+     "up": 49378,
+     "kickdown": 28035,
+     "down": 18858
+    },
+    "replay": {
+     "packets": 10082,
+     "sha256": "045dd3fc9d46642e76860a3ac5ae4159e251b61e6b5a38f09b09268b339593e2"
+    },
+    "motion": {
+     "samples": 11794,
+     "longest_step_mm": 2003,
+     "xyz_mm": [
+      2370006,
+      -547986,
+      210000
+     ],
+     "controls": {
+      "profile": "steering-v1",
+      "centre": 91490,
+      "left": 24906,
+      "right": 25109,
+      "peak_offset_mm": 4804,
+      "peak_at_mm": 10725169,
+      "maximum_jump_mm": 4318,
+      "odometer_mm": 17215970,
+      "yaw_urad": 105174
+     },
+     "warehouse": {
+      "key": "4f7a7009e05e910c",
+      "store": 900,
+      "centre": [
+       2377.5,
+       -545,
+       210
+      ],
+      "axis": [
+       1,
+       0
+      ],
+      "extent": [
+       7.5,
+       5,
+       2
+      ]
+     }
+    }
+   },
+   "invoice": {
+    "profile": "waybill-v1",
+    "status": "paid",
+    "dataset": "e43c1a10ae7e5ac",
+    "edition": "f73026510539210e",
+    "from": "0302",
+    "to": "0900",
+    "cargo": "AUTO_MECCANO",
+    "truck": 21,
+    "way_metres": 17353.8891176665,
+    "kg": 1713,
+    "on_board_kg": 0,
+    "received_kg": 1713,
+    "length_mm": 17353889,
+    "duration_s": 1738.3889,
+    "deadline_tick": 208606,
+    "maximum": 9885,
+    "rate": 6590.54085558665,
+    "tick": 141505,
+    "events": [
+     [
+      0,
+      "offered"
+     ],
+     [
+      1,
+      "accepted"
+     ],
+     [
+      1,
+      "loaded"
+     ],
+     [
+      141505,
+      "arrived"
+     ],
+     [
+      141505,
+      "delivered"
+     ],
+     [
+      141505,
+      "paid"
+     ]
+    ],
+    "paid_cents": 659054,
+    "balance_cents": 4518754,
+    "contract_mm": 17353889,
+    "speed_m_s": 2.018592,
+    "progress_mm": 17346395,
+    "opening_micro": 38596999991,
+    "transaction_micro": 6590540856,
+    "balance_micro": 45187540847,
+    "receipt": {
+     "gross": 6590,
+     "loss": 0,
+     "damage_pct": 0,
+     "total": 6590
+    },
+    "delta_cents": 0,
+    "key_ticks": {
+     "release": 45234,
+     "up": 49378,
+     "kickdown": 28035,
+     "down": 18858
+    },
+    "motion": {
+     "samples": 11794,
+     "longest_step_mm": 2003,
+     "xyz_mm": [
+      2370006,
+      -547986,
+      210000
+     ],
+     "controls": {
+      "profile": "steering-v1",
+      "centre": 91490,
+      "left": 24906,
+      "right": 25109,
+      "peak_offset_mm": 4804,
+      "peak_at_mm": 10725169,
+      "maximum_jump_mm": 4318,
+      "odometer_mm": 17215970,
+      "yaw_urad": 105174
+     },
+     "warehouse": {
+      "key": "4f7a7009e05e910c",
+      "store": 900,
+      "centre": [
+       2377.5,
+       -545,
+       210
+      ],
+      "axis": [
+       1,
+       0
+      ],
+      "extent": [
+       7.5,
+       5,
+       2
+      ]
+     }
+    }
+   },
+   "drop": {
+    "profile": "waybill-v1",
+    "status": "failed",
+    "dataset": "e43c1a10ae7e5ac",
+    "edition": "f73026510539210e",
+    "from": "0302",
+    "to": "0900",
+    "cargo": "AUTO_MECCANO",
+    "truck": 21,
+    "way_metres": 17353.8891176665,
+    "kg": 1713,
+    "on_board_kg": 0,
+    "received_kg": 0,
+    "length_mm": 17353889,
+    "duration_s": 1738.38891176665,
+    "deadline_tick": 208606,
+    "maximum": 9885,
+    "rate": 6590.54089618158,
+    "tick": 600,
+    "events": [
+     [
+      0,
+      "offered"
+     ],
+     [
+      1,
+      "accepted"
+     ],
+     [
+      1,
+      "loaded"
+     ],
+     [
+      600,
+      "forfeited"
+     ]
+    ],
+    "paid_cents": -446999,
+    "balance_cents": 3412701,
+    "contract_mm": 0,
+    "speed_m_s": 7.643001,
+    "progress_mm": 27790,
+    "opening_micro": 38596999991,
+    "transaction_micro": -4469993708,
+    "balance_micro": 34127006283,
+    "receipt": null,
+    "delta_cents": 0,
+    "key_ticks": {
+     "release": 96,
+     "up": 455,
+     "kickdown": 0,
+     "down": 49
+    },
+    "replay": {
+     "packets": 16,
+     "sha256": "3e13f000bac0898127f2a887eeea53c29081295dff0906815f73faeaf84af8fd"
+    }
+   },
+   "missing": "invalid_waybill",
+   "net_cents": 659054,
+   "forfeited_cents": -446999,
+   "feedback": {
+    "commands": [
+     "Num+",
+     "120 Ctrl+Up Right",
+     "60 Up Centre",
+     "95 Up Left",
+     "Num-"
+    ],
+    "frames": [
+     {
+      "tick": 0,
+      "xyz": [
+       -2992.5,
+       -4615,
+       20
+      ],
+      "yaw": 0,
+      "wheel": 0,
+      "yaw_rate": 0,
+      "speed_m_s": 0,
+      "gear": 1,
+      "offset_m": 0,
+      "progress_mm": 0,
+      "on_board_kg": 0
+     },
+     {
+      "tick": 1,
+      "xyz": [
+       -2992.5,
+       -4615,
+       20
+      ],
+      "yaw": 0,
+      "wheel": 0,
+      "yaw_rate": 0,
+      "speed_m_s": 0,
+      "gear": 1,
+      "offset_m": 0,
+      "progress_mm": 0,
+      "on_board_kg": 1713
+     },
+     {
+      "tick": 121,
+      "xyz": [
+       -2990.7362803,
+       -4615.71133511,
+       20
+      ],
+      "yaw": -0.1330072276,
+      "wheel": -0.392392399,
+      "yaw_rate": -0.473411089,
+      "speed_m_s": 4.67829,
+      "gear": 3,
+      "offset_m": -0.71133511,
+      "progress_mm": 1764,
+      "on_board_kg": 1713
+     },
+     {
+      "tick": 181,
+      "xyz": [
+       -2988.13112085,
+       -4616.76583965,
+       20
+      ],
+      "yaw": -0.240536003,
+      "wheel": -0.027501673,
+      "yaw_rate": -0.053867401,
+      "speed_m_s": 6.20323,
+      "gear": 4,
+      "offset_m": -1.76583965,
+      "progress_mm": 4369,
+      "on_board_kg": 1713
+     },
+     {
+      "tick": 276,
+      "xyz": [
+       -2982.51051304,
+       -4617.21265695,
+       20
+      ],
+      "yaw": -0.0939629924,
+      "wheel": 0.230726325,
+      "yaw_rate": 0.462590436,
+      "speed_m_s": 7.918249,
+      "gear": 4,
+      "offset_m": -2.21265695,
+      "progress_mm": 9989,
+      "on_board_kg": 1713
+     }
+    ]
+   },
+   "previous": {
+    "reference": "831c470ad5223bead1ba829898965bfb089331547f524cb7c637fc2152538068",
+    "paid": 395350,
+    "balance": 4158363,
+    "delta": 0
+   },
+   "gates": [
+    {
+     "ticks": [
+      0,
+      167,
+      460,
+      720
+     ],
+     "original_m": 4.105354583797053,
+     "port_m": 4.056738790077051,
+     "error_m": -0.04861579372000158
+    },
+    {
+     "ticks": [
+      0,
+      190,
+      459,
+      720
+     ],
+     "original_m": 5.818680425611081,
+     "port_m": 5.867659574922059,
+     "error_m": 0.04897914931097791
+    },
+    {
+     "ticks": [
+      0,
+      171,
+      461,
+      720
+     ],
+     "original_m": 4.371763654021026,
+     "port_m": 4.3415923326282115,
+     "error_m": -0.030171321392814754
+    }
+   ],
+   "braking": {
+    "predicted": [
+     [
+      0.481569,
+      1.399145
+     ],
+     [
+      0.481569,
+      1.399145
+     ],
+     [
+      0.481569,
+      1.399145
+     ],
+     [
+      1.23993,
+      3.014082
+     ],
+     [
+      1.214353,
+      3.014082
+     ],
+     [
+      1.214353,
+      3.014082
+     ],
+     [
+      2.838227,
+      6.619066
+     ],
+     [
+      2.838227,
+      6.619066
+     ],
+     [
+      2.878658,
+      6.619066
+     ],
+     [
+      5.372329,
+      11.021639
+     ],
+     [
+      5.372329,
+      11.021639
+     ],
+     [
+      5.372329,
+      11.021639
+     ],
+     [
+      0.795048,
+      2.13133
+     ],
+     [
+      0.795048,
+      2.13133
+     ],
+     [
+      0.795048,
+      2.13133
+     ],
+     [
+      1.738042,
+      4.187167
+     ],
+     [
+      1.738042,
+      4.187167
+     ],
+     [
+      1.738042,
+      4.187167
+     ],
+     [
+      2.402931,
+      5.624027
+     ],
+     [
+      2.365884,
+      5.624027
+     ],
+     [
+      2.365884,
+      5.624027
+     ],
+     [
+      3.615849,
+      8.116908
+     ],
+     [
+      3.615849,
+      8.116908
+     ],
+     [
+      3.615849,
+      8.116908
+     ],
+     [
+      0.574593,
+      1.620251
+     ],
+     [
+      0.574593,
+      1.620251
+     ],
+     [
+      0.574593,
+      1.620251
+     ],
+     [
+      1.377565,
+      3.383465
+     ],
+     [
+      1.377565,
+      3.383465
+     ],
+     [
+      1.405051,
+      3.383465
+     ],
+     [
+      2.145244,
+      5.1185
+     ],
+     [
+      2.180443,
+      5.1185
+     ],
+     [
+      2.145244,
+      5.1185
+     ],
+     [
+      3.088757,
+      7.143151
+     ],
+     [
+      3.088757,
+      7.143151
+     ],
+     [
+      3.088757,
+      7.143151
+     ],
+     [
+      4.464405,
+      9.576469
+     ],
+     [
+      4.464405,
+      9.576469
+     ],
+     [
+      4.464405,
+      9.576469
+     ],
+     [
+      4.760978,
+      10.060867
+     ],
+     [
+      4.810557,
+      10.060867
+     ],
+     [
+      4.760978,
+      10.060867
+     ]
+    ],
+    "fit": {
+     "down_mae": 0.080839,
+     "brake_mae": 0.183485,
+     "rest_mae": 0.149934,
+     "count": 12,
+     "max_brake": 0.590003,
+     "max_rest": 0.38256
+    },
+    "check": {
+     "down_mae": 0.060204,
+     "brake_mae": 0.121955,
+     "rest_mae": 0.13461,
+     "count": 12,
+     "max_brake": 0.487503,
+     "max_rest": 0.44036
+    },
+    "blind": {
+     "down_mae": 0.136469,
+     "brake_mae": 0.114125,
+     "rest_mae": 0.175239,
+     "count": 18,
+     "max_brake": 0.626039,
+     "max_rest": 0.500656
+    },
+    "coast": {
+     "predicted": [
+      0.824069,
+      0.829744,
+      0.805599,
+      1.367523,
+      1.36375,
+      1.433061,
+      3.10213,
+      2.86281,
+      3.01439,
+      3.640332,
+      3.41098,
+      3.455115,
+      4.298426,
+      4.347719,
+      4.090056
+     ],
+     "count": 15,
+     "brake_mae": 0.069518,
+     "max_brake": 0.176683
+    },
+    "rolling": {
+     "predicted": [
+      0.843044,
+      0.821552,
+      0.867321,
+      1.029019,
+      0.937686,
+      0.957694,
+      1.364626,
+      1.300318,
+      1.313637,
+      3.25075,
+      3.230442,
+      3.204581,
+      3.994605,
+      3.98462,
+      3.621245
+     ],
+     "count": 15,
+     "brake_mae": 0.048535,
+     "max_brake": 0.12139
+    }
+   },
+   "tolerances": {
+    "direct": {
+     "n": 42,
+     "mae": 0.136179,
+     "p95": 0.487503,
+     "maximum": 0.626039,
+     "limits": [
+      0.25,
+      0.65,
+      1.0
+     ],
+     "accepted": true
+    },
+    "rolling": {
+     "n": 30,
+     "mae": 0.059027,
+     "p95": 0.146636,
+     "maximum": 0.176683,
+     "limits": [
+      0.15,
+      0.4,
+      0.65
+     ],
+     "accepted": true
+    }
+   },
+   "reference": "d2b1772ca76c254dc4709241aac698a0e19ac37ef8f4c3dbdca0fd38ce5d26f2"
+  }
+ }
+}
