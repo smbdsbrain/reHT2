@@ -1,4 +1,5 @@
 #include <reht2/adapters/gles2.hpp>
+#include <reht2/presentation/headlights.hpp>
 
 #include <SDL_video.h>
 #include <SDL_opengles2.h>
@@ -88,11 +89,16 @@ attribute vec2 uv;
 uniform mat4 clip;
 uniform vec2 fogRange;
 uniform vec2 clipHeight;
+uniform vec4 lamps, direction;
+varying mediump vec3 relative;
 varying mediump float clearance;
 varying mediump vec2 texcoord;
 varying mediump float haze;
 void main() {
     gl_Position = clip * vec4(position, 1.0);
+    vec3 delta=position-lamps.xyz;
+    float along=dot(delta.xy,direction.xy);
+    relative=vec3(along,dot(delta.xy,vec2(direction.y,-direction.x)),delta.z-along*direction.z);
     clearance=position.z*clipHeight.x+clipHeight.y;
     texcoord = uv;
     haze = clamp((gl_Position.w - fogRange.x) / (fogRange.y - fogRange.x), 0.0, 1.0);
@@ -107,6 +113,9 @@ uniform vec4 style;
 varying mediump float clearance;
 uniform vec4 sky;
 uniform vec4 tint, beam;
+uniform sampler2D profileMap;
+uniform vec4 lampColor, optics;
+varying mediump vec3 relative;
 uniform float cutoff, unlit;
 varying mediump vec2 texcoord;
 varying mediump float haze;
@@ -114,11 +123,20 @@ void main() {
     vec4 c = texture2D(surface, texcoord);
     if (clearance<0. || c.a < cutoff) discard;
     vec3 light=tint.rgb;
-    if (beam.z>0.) {
-        vec2 xy=gl_FragCoord.xy*beam.xy-vec2(.5,.31+.06*beam.z);
-        vec2 r=vec2(abs(xy.x)-.105,xy.y);
-        float cone=1.-smoothstep(.03,.31,length(r*vec2(1.13,1.56-.15*beam.z)));
-        light+=cone*vec3(1.,.96,.79)*(.45+.3*beam.z+.23*beam.w);
+    if (beam.z>0. && unlit<.5) {
+        vec3 p=relative;
+        // A clip-space calibration frame has no truck pose.
+        if (optics.z==0.) p=vec3(2.+20.*gl_FragCoord.y*beam.y,(gl_FragCoord.x*beam.x-.5)*12.,-.9);
+        if (p.x>0. && p.x<optics.x) {
+            float dist=max(.25,p.x);
+            vec2 angles=vec2(.5,.8)+vec2(.25*p.y/dist,.5*(p.z/dist+optics.y));
+            vec2 offset=vec2(.25*optics.z/dist,0.);
+            vec2 shape=texture2D(profileMap,angles-offset).rg+texture2D(profileMap,angles+offset).rg;
+            vec2 gain=texture2D(profileMap,vec2(dist/optics.x,.5)).ba;
+            vec2 energy=shape*gain*gain*32.;
+            float power=beam.z>1.5 ? energy.y : energy.x;
+            light+=lampColor.rgb*(1.+beam.w*.23)*power/(1.+power);
+        }
     }
     if (style.x>.5 && unlit<.5) {
         vec2 screen=gl_FragCoord.xy*beam.xy;
@@ -233,7 +251,8 @@ void shader(const Api& gl, GLuint program, GLenum kind, const char* text) {
 struct Gles2::Device {
     Api gl;
     std::uint64_t generation = 0;
-    GLuint program = 0,layer=0,screen=0,lake=0;
+    GLuint program = 0,layer=0,screen=0,lake=0,profiles=0;
+    GLint lamps=-1,direction=-1,optics=-1;
     GLint style=-1,height_clip=-1;
     GLint tint=-1,beam=-1,unlit=-1;
     GLint uniforms[7]{};
@@ -261,6 +280,7 @@ struct Gles2::Device {
         if (quad) gl.DeleteBuffers(1,&quad);
         if (screen) gl.DeleteBuffers(1,&screen);
         if (lake) gl.DeleteTextures(1,&lake);
+        if (profiles) gl.DeleteTextures(1,&profiles);
         if (layer) gl.DeleteProgram(layer);
         if (program) gl.DeleteProgram(program);
     }
@@ -343,6 +363,21 @@ struct Gles2::Device {
         gl.TexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_T,GL_CLAMP_TO_EDGE);
         const std::uint8_t pixel[4]={0,0,0,255};
         gl.TexImage2D(GL_TEXTURE_2D,0,GL_RGBA,1,1,0,GL_RGBA,GL_UNSIGNED_BYTE,pixel);
+        const auto& pattern=presentation::headlights();
+        gl.Uniform1i(gl.GetUniformLocation(program,"profileMap"),2);
+        gl.GenTextures(1,&profiles);
+        gl.ActiveTexture(GL_TEXTURE2);
+        gl.BindTexture(GL_TEXTURE_2D,profiles);
+        gl.TexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_LINEAR);
+        gl.TexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,GL_LINEAR);
+        gl.TexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_S,GL_CLAMP_TO_EDGE);
+        gl.TexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_T,GL_CLAMP_TO_EDGE);
+        gl.TexImage2D(GL_TEXTURE_2D,0,GL_RGBA,pattern.side,pattern.side,0,GL_RGBA,GL_UNSIGNED_BYTE,pattern.pixels.data());
+        lamps=gl.GetUniformLocation(program,"lamps");
+        direction=gl.GetUniformLocation(program,"direction");
+        optics=gl.GetUniformLocation(program,"optics");
+        const model::Color color{pattern.tint[0],pattern.tint[1],pattern.tint[2],1};
+        gl.Uniform4fv(gl.GetUniformLocation(program,"lampColor"),1,color.data());
         gl.ActiveTexture(GL_TEXTURE0);
         tint=gl.GetUniformLocation(program,"tint");
         beam=gl.GetUniformLocation(program,"beam");
@@ -445,7 +480,16 @@ bool Gles2::draw(Handle scene, const presentation::Frame& frame, int width, int 
     const model::Color beam={1.f/float(width),1.f/float(height),frame.weather ? float(frame.weather->lights) : 0.f,
                              frame.weather ? float(frame.weather->reflection) : 0.f};
     gl.Uniform4fv(d.beam,1,beam.data());
+    if (beam[2]>0) {
+        const auto& pattern=presentation::headlights();
+        const unsigned mode=beam[2]>1.5f ? 1u : 0u;
+        const model::Color optics{pattern.range[mode],pattern.tilt[mode],frame.headlights[3],0};
+        gl.Uniform4fv(d.lamps,1,frame.headlights.data());
+        gl.Uniform4fv(d.direction,1,frame.forward.data());
+        gl.Uniform4fv(d.optics,1,optics.data());
+    }
     bool unlit=false;
+    bool consume_beam=beam[2]>0;
     gl.Uniform1f(d.unlit,0.f);
     gl.Uniform2f(d.range, frame.fog_start, frame.fog_end);
     model::Color style={0,1,frame.phase,frame.water_image ? 1.f : 0.f};
@@ -456,6 +500,15 @@ bool Gles2::draw(Handle scene, const presentation::Frame& frame, int width, int 
     static_assert(std::is_standard_layout_v<model::Vertex>);
     for (const auto& cmd : frame.commands) {
         const auto& mesh = d.meshes.at(cmd.mesh);
+        if (beam[2]>0) {
+            const bool receive=!cmd.unlit && (transforms.empty() || transforms.at(cmd.mesh)==frame.clip);
+            if (consume_beam!=receive) {
+                consume_beam=receive;
+                auto power=beam;
+                if (!receive) power[2]=0;
+                gl.Uniform4fv(d.beam,1,power.data());
+            }
+        }
         if (!transforms.empty()) gl.UniformMatrix4fv(d.clip,1,GL_FALSE,transforms.at(cmd.mesh).data());
         if (mesh.material != cmd.material) throw std::runtime_error("draw material mismatch");
         if (cmd.pass == model::Pass::transparent) {

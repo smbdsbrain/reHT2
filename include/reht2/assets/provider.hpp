@@ -4,12 +4,14 @@
 #include <reht2/assets/roam.hpp>
 #include <reht2/assets/sound.hpp>
 #include <reht2/model/font.hpp>
+#include <reht2/model/weather.hpp>
 
 namespace reht2::assets {
 struct Contract {
     model::Itinerary road;
     model::Product product;
     model::RoadSurvey survey;
+    std::optional<model::Climate> climate;
     unsigned seed=0;
     std::uint64_t opening=0;
 };

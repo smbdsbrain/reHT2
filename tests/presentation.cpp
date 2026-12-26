@@ -3,6 +3,7 @@
 #include <reht2/assets/scene.hpp>
 #include <reht2/presentation/view.hpp>
 #include <reht2/presentation/truck.hpp>
+#include <reht2/presentation/headlights.hpp>
 
 #include <cmath>
 #include <numeric>
@@ -12,6 +13,14 @@ using namespace reht2::model;
 using namespace reht2::presentation;
 
 int main() {
+    const auto& lights=headlights();
+    CHECK(lights.range[0]==12 && lights.range[1]==60 && lights.tilt[0]<lights.tilt[1]);
+    const auto beam=[&](unsigned x,unsigned y,unsigned channel) {
+        return lights.pixels.at(4*(y*lights.side+x)+channel);
+    };
+    CHECK(beam(64,106,0)==0 && beam(64,106,1)>0);
+    CHECK(beam(76,102,0)>beam(52,102,0));
+    CHECK(beam(0,0,2)==0 && beam(16,0,2)>beam(80,0,2) && beam(16,0,3)>beam(80,0,3));
     std::vector<Vertex> input(65537);
     std::vector<std::uint32_t> indices(65535);
     std::iota(indices.begin(),indices.end(),0u);

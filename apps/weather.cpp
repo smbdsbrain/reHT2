@@ -61,7 +61,9 @@ bool Options::accept(const std::vector<std::string>& args,std::size_t& i) {
 sim::Weather Options::begin(const ports::IReadStore& source,std::uint64_t edition,std::uint64_t elapsed) const {
     auto parsed=assets::load_climate(source);
     if (auto* problem=std::get_if<base::Diagnostic>(&parsed)) throw *problem;
-    auto& data=std::get<model::Climate>(parsed);
+    return begin(std::get<model::Climate>(parsed),edition,elapsed);
+}
+sim::Weather Options::begin(model::Climate data,std::uint64_t edition,std::uint64_t elapsed) const {
     if (!load.empty()) {
         if (start || zone || days || fair) throw std::invalid_argument("weather_load_conflict");
         auto bytes=adapters::read_file(load,session::weather_file_size);

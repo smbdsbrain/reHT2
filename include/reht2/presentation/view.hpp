@@ -29,6 +29,9 @@ struct Frame {
     float phase=0;
     bool reflected=false,water_image=false;
     std::optional<float> plane{};
+    // Position relative to scene.origin and the half-distance between lamps.
+    model::Color headlights{};
+    model::Color forward{1,0,0,0};
 };
 
 void illuminate(Frame&,const model::WeatherFrame&,bool cabin) noexcept;

@@ -20,6 +20,7 @@ struct Options {
     bool accept(const std::vector<std::string>&,std::size_t&);
     reht2::sim::Weather begin(const reht2::ports::IReadStore&,std::uint64_t edition,
                               std::uint64_t elapsed=0) const;
+    reht2::sim::Weather begin(reht2::model::Climate,std::uint64_t edition,std::uint64_t elapsed=0) const;
     void finish(const std::filesystem::path&,std::uint64_t,const reht2::sim::Weather&,std::size_t) const;
     template<class Apply> void at(std::uint64_t tick,std::size_t& cursor,Apply apply) const {
         while (cursor<events.size() && events[cursor].tick==tick) {

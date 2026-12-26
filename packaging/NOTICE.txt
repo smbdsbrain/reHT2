@@ -19,6 +19,8 @@ king_enhanced (https://github.com/Voron295/king_enhanced)
 022f5929e473c33fcf4ccad50962f81fdac476bd
 src/input/GamepadLayout.cpp, src/io/GamepadRumble.cpp, src/io/GamepadRumble.h
 tools/res_texture/res_texture.py
+src/graphics/frame/BeamShape.cpp, BeamShape.h, HeadlightSettings.cpp,
+HeadlightSettings.h, src/graphics/rhi/ColorSpace.h
 
 MIT License
 

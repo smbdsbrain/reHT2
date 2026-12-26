@@ -63,7 +63,7 @@ target_sources(reht2_assets PRIVATE src/assets/resource_set.cpp src/assets/provi
 add_library(reht2_presentation STATIC src/presentation/view.cpp src/presentation/display.cpp src/presentation/mixer.cpp src/presentation/soundscape.cpp src/presentation/deck.cpp
     src/presentation/truck.cpp src/presentation/truck_card.cpp src/presentation/road_hud.cpp src/presentation/chart.cpp src/presentation/hud.cpp src/presentation/map.cpp src/presentation/pager.cpp)
 target_link_libraries(reht2_presentation PUBLIC reht2_model)
-target_sources(reht2_presentation PRIVATE src/presentation/rumble.cpp)
+target_sources(reht2_presentation PRIVATE src/presentation/rumble.cpp src/presentation/headlights.cpp)
 
 add_library(reht2_directory STATIC src/adapters/directory.cpp src/adapters/output.cpp)
 target_link_libraries(reht2_directory PUBLIC reht2_ports)
@@ -115,7 +115,7 @@ else()
 endif()
 if(EXISTS "${PROJECT_SOURCE_DIR}/sets/harbor/set.tsv")
     install(FILES sets/LICENSE DESTINATION sets COMPONENT Demo EXCLUDE_FROM_ALL)
-    foreach(file IN ITEMS boxes dash freight motor palette road run set text truck type)
+    foreach(file IN ITEMS boxes dash freight motor palette road run set sky text truck type)
         install(FILES sets/harbor/${file}.tsv DESTINATION sets/harbor COMPONENT Demo EXCLUDE_FROM_ALL)
     endforeach()
     install(FILES sets/parcel/set.tsv sets/parcel/parcels.tsv DESTINATION sets/parcel COMPONENT Demo EXCLUDE_FROM_ALL)

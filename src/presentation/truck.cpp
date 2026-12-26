@@ -508,6 +508,13 @@ TruckFrame follow(const Scene& scene, const TruckRig& rig, const TripState& prev
     result.frame.fog_start = 75;
     result.frame.fog_end = 210;
     if (weather) illuminate(result.frame,*weather,bonnet);
+    if (weather && weather->lights!=Beam::off) {
+        const auto front=loaded ? rig.front : 2.4f;
+        result.frame.headlights={x-scene.origin[0]+front*c,y-scene.origin[1]+front*s,
+            z-scene.origin[2]-rig.radius-float(ride)+.9f+front*std::sin(pitch),
+            loaded ? std::clamp(rig.width*.37f,.4f,1.3f) : .8f};
+        result.frame.forward={c,s,std::sin(pitch),0};
+    }
     auto& matrices = result.transforms;
     const auto& clip = result.frame.clip;
     matrices.assign(scene.meshes.size(),clip);

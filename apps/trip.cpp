@@ -830,7 +830,8 @@ int execute(const std::vector<std::string>& args,bool revisit) {
     if (opts.contract()) {
         const auto& cfg=opts.freight;
         if (cfg.requested || !cfg.goods.empty() || !cfg.fleet.empty() || !cfg.grip.empty() || cfg.stations ||
-            cfg.radars || !cfg.rivals.empty() || !opts.changes.empty() || opts.weather.enabled ||
+            cfg.radars || !cfg.rivals.empty() || !opts.changes.empty() ||
+            (opts.weather.enabled && !opts.contract()->climate) ||
             opts.list_films || opts.film_menu || !opts.playing.empty() || !opts.recording.empty() || opts.replay)
             throw std::invalid_argument("unsupported feature for a packaged contract");
         opts.world=true;
@@ -913,8 +914,9 @@ int execute(const std::vector<std::string>& args,bool revisit) {
     run.cabin=opts.bonnet;
     if (opts.vehicle) run.bind();
     if (opts.weather.enabled) {
-        run.edition=checked(assets::edition_key(*source));
-        run.sky=run.initial=opts.weather.begin(*source,run.edition);
+        run.edition=opts.contract() ? opts.contract()->road.edition : checked(assets::edition_key(*source));
+        run.sky=run.initial=opts.contract() ? opts.weather.begin(*opts.contract()->climate,run.edition)
+                                           : opts.weather.begin(*source,run.edition);
         if (run.world)
             run.world->local_climate=!opts.weather.zone && opts.weather.load.empty() &&
                 std::none_of(opts.weather.events.begin(),opts.weather.events.end(),[](auto& e) {
@@ -938,7 +940,7 @@ int execute(const std::vector<std::string>& args,bool revisit) {
         } else {
             run.bank = std::get<model::RoadBank>(std::move(sounds));
             run.audio = "mix";
-            if (run.sky) {
+            if (run.sky && !opts.contract()) {
                 auto effects=assets::load_weather_effects(*source);
                 if (const auto* missing=std::get_if<base::Diagnostic>(&effects)) {
                     if (opts.mix) throw *missing;

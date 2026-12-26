@@ -246,6 +246,30 @@ Native::Native(const ResourceSet& set):DriveProvider(set) {
     const auto line=[&](const char* key){return formats::rows(key,files.at(key)).front();};
     chassis(data_,line("vehicles"));
     route(data_,line("map"),line("economy"),line("scenario"),set.fingerprint);
+    if (files.count("climate")) {
+        const auto r=line("climate");
+        r.size(7);
+        auto& weather=data_.contract.climate.emplace();
+        weather.key=set.fingerprint;
+        auto& settings=weather.settings;
+        settings.start_seconds=static_cast<unsigned>(r.number(0,0,86399));
+        settings.days=static_cast<unsigned>(r.number(1,0,100));
+        settings.fair=static_cast<unsigned>(r.number(2,0,100));
+        for (auto& zone:weather.zones) for (unsigned cloud=0;cloud<2;++cloud) {
+            zone.range[cloud]={SkyRange{22,160,.6},SkyRange{70,260,1}};
+            for (unsigned hour=0;hour<4;++hour) {
+                const auto rgb=static_cast<unsigned>(r.number(3+hour,0,0xffffff,16));
+                auto& key=zone.color[cloud][hour];
+                for (unsigned i=0;i<3;++i) {
+                    const auto channel=((rgb>>(16-8*i))&255)/255.;
+                    key.sky[i]=key.fog[i]=channel*(cloud ? .6 : 1.);
+                    key.cloud[i]=key.ambient[i]=key.environment[i]=key.fog[i]*.72;
+                    key.sun[i]=1;
+                    key.moon[i]=.6;
+                }
+            }
+        }
+    }
     geometry(data_,palette(data_,set),files.at("geometry"));
 }
 }

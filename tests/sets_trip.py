@@ -54,6 +54,8 @@ def verify(program, root, runner):
         run(*base, "--set-settings", "packs/parcel/config", "--ticks", "2", error="output_inside_installation")
         menu = run(*base, "--menu-input", "WAIT,ENTER,ENTER", "--menu", "--ticks", "90")
         check(menu["speed"] > 0, menu)
+        dark = run(*base, "--clock-second", "0", "--sky", "high@1", "--mix", "--ticks", "90")
+        check(dark["weather"]["night"] and dark["weather"]["lights"] == 2, dark)
         # A third party can rename every file and choose its own stops and body.
         other = packs / "island"
         (packs / "harbor").rename(other)
