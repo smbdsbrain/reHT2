@@ -192,6 +192,12 @@ class PublicTests(unittest.TestCase):
             self.assertIn("80 тактов", sets["steam"]["behavior"])
             self.assertIn('id="pack-select"', html)
             self.assertIn('id="pack-platform"', html)
+            self.assertIn('id="pack-program"', html)
+            game = resources["game"]
+            self.assertTrue(any(row["id"] == "steam" and "Direct3D 11" in row["mode"]
+                                and row["platforms"] == ["win64"] for row in game))
+            self.assertTrue(all(set(row["platforms"]) <= set(resources["hosts"]) for row in game))
+            self.assertTrue(all(row["id"] in sets for row in game))
             # A stable ID belongs in the URL, never in the car's visible title.
             objects = {row[0]: row[2] for row in board["objects"]}
             self.assertIn("TRUCK.COMMON.TRUCKS.2298", objects)

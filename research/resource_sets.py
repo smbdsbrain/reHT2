@@ -81,6 +81,52 @@ def validate(report):
                     and row["credit_micro"] > 0, key)
 
 
+def validate_game(report):
+    host, api, samples = report["platform"], report["api"], report["samples"]
+    require(set(report) == {"platform", "api", "samples"} and host in HOSTS, "game platform")
+    require(api in ("selection", "d3d11", "gl") and (api != "d3d11" or host.startswith("win")), api)
+    require({"harbor", "harbor+parcel"} <= set(samples) <= {"harbor", "harbor+parcel", *IMPORTED}, "game samples")
+    require(api == "selection" or len(samples) > 2, "missing drive")
+    for key, row in samples.items():
+        if key not in IMPORTED:
+            require(set(row) == {"ticks", "kg", "frames"} and row["ticks"] > 700 and
+                    row["kg"] == (204 if key == "harbor" else 850) and row["frames"] >= 0, key)
+        elif api == "selection":
+            require(set(row) == {"maps"} and row["maps"] > 0, key)
+        else:
+            require(set(row) == {"maps", "players", "frames", "state"} and row["maps"] > 0 and
+                    row["frames"] == 80 and row["players"] > 1 and len(row["state"]) == 16 and
+                    set(row["state"]) <= set("0123456789abcdef"), key)
+    return f"game-v1-{host}-{api}.json"
+
+
+def game_matrix(directory):
+    rows = []
+    for path in sorted(directory.glob("game-v1-*.json")):
+        report = json.loads(path.read_text(encoding="utf8"))
+        require(path.name == validate_game(report), path.name)
+        api = report["api"]
+        for key, sample in report["samples"].items():
+            if key in IMPORTED:
+                formats = f'Профиль набора, карт WAY в индексе {sample["maps"]}. Импорт сверен после запуска.'
+                if api == "selection":
+                    mode = "Проверка установки"
+                    behavior = "Восстановлен выбор. Выезд не проверялся."
+                else:
+                    mode = "Полная игра · " + {"d3d11": "Direct3D 11", "gl": "OpenGL"}[api]
+                    behavior = (f'Меню, загрузка, управление. Кадров в мире {sample["frames"]}, '
+                                f'участников в конце {sample["players"]}.')
+            else:
+                mode = "Рейс · " + ("GLES2" if sample["frames"] else "без окна")
+                formats = "Независимый набор" if key == "harbor" else "Замена экономики"
+                behavior = f'Оплачено {sample["kg"]} кг за {sample["ticks"]} тактов.'
+            entry = dict(id=key, title=LABELS[key], mode=mode, format=formats,
+                         behavior=behavior, platforms=[report["platform"]])
+            if entry not in rows:
+                rows.append(entry)
+    return rows
+
+
 def matrix(directory=ROOT / "coverage/evidence"):
     """Keep these internal observations outside the historical match denominators."""
     grouped = {key: {} for key in LABELS}
@@ -110,7 +156,7 @@ def matrix(directory=ROOT / "coverage/evidence"):
         cases.append(dict(id=key, title=LABELS[key], version=model["version"], overlays=model["overlays"],
                           fingerprint=model["fingerprint"], format=formats, behavior=behavior,
                           platforms=[h for h in HOSTS if h in hosts]))
-    return dict(hosts=HOSTS, sets=cases, run=RUN)
+    return dict(hosts=HOSTS, sets=cases, run=RUN, game=game_matrix(directory))
 
 
 if __name__ == "__main__":

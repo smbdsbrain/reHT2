@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import re
+import runpy
 import subprocess
 import sys
 import tempfile
@@ -36,6 +37,7 @@ def check(value, context):
 
 
 def test(exe, work, options):
+    results = {}
     def run(*args, fail=None):
         proc = subprocess.run([*options.emulator, exe, *args], cwd=work, capture_output=True, timeout=90)
         if fail is None:
@@ -50,6 +52,7 @@ def test(exe, work, options):
     check(b"harbor\t1.0\tbase" in listing and b"parcel\t1\tharbor@1.0" in listing, listing)
     demo = json.loads(run("--sets", sets, "--set", "harbor", "--headless"))
     check(demo["job"]["phase"] == "paid" and demo["job"]["received"] == 204, "delivery")
+    results["harbor"] = dict(ticks=demo["ticks"], kg=demo["job"]["received"], frames=0)
     if options.graphics:
         image = work / "harbor.bmp"
         window = json.loads(run("--sets", sets, "--set", "harbor", "--capture", image))
@@ -57,9 +60,11 @@ def test(exe, work, options):
         check(window["graphics"].startswith("OpenGL ES") and window["frames"] > 1, "inactive renderer")
         check(image.stat().st_size > 1024 and image.read_bytes()[:2] == b"BM", "capture")
         print("OK", window["graphics"], window["frames"], "frames")
+        results["harbor"]["frames"] = window["frames"]
     run("--sets", sets, "--set", "harbor", "--overlay", "parcel", "--check-set", "--set-settings", cfg)
     layer = json.loads(run("--sets", sets, "--set-settings", cfg, "--headless"))
     check(layer["resources"]["overlays"] == ["parcel@1"] and layer["job"]["phase"] == "paid", "overlay")
+    results["harbor+parcel"] = dict(ticks=layer["ticks"], kg=layer["job"]["received"], frames=0)
     run("--sets", sets, "--overlay", "parcel", "--check-set", fail=b"missing base")
     broken = work / "missing/steam"
     broken.mkdir(parents=True)
@@ -79,10 +84,20 @@ def test(exe, work, options):
         check(len(list(profile.glob(edition + "@1-*/kmjin.ini"))) == 1, "profile")
         run("--sets", root, "--profile", root / edition, "--set", edition, "--check-set", fail=b"profile inside")
         print("OK", selected)
+        results[edition] = dict(maps=selected["maps"])
         if options.drive:
-            drive(exe, root, edition, work, options.drive)
+            results[edition].update(drive(exe, root, edition, work, options.drive))
         subprocess.run([sys.executable, ROOT / "tools/import_game.py", edition,
                         "--verify", "--out", root / edition], check=True)
+    if options.evidence:
+        tools = runpy.run_path(str(ROOT / "research/resource_sets.py"))
+        host = tools["platform"](exe)
+        check((host in ("armhf", "arm64")) == bool(options.emulator), "specify QEMU for ARM evidence")
+        report = dict(platform=host, api=options.drive or "selection", samples=results)
+        target = tools["validate_game"](report)
+        options.evidence.mkdir(exist_ok=True, parents=True)
+        text = json.dumps(report, indent=2, sort_keys=True) + "\n"
+        (options.evidence / target).write_bytes(text.encode("ascii"))
 
 
 def drive(exe, root, edition, work, api):
@@ -102,12 +117,14 @@ def drive(exe, root, edition, work, api):
     check(all(int(s[1]) > 1 for s in states) and len({s[2] for s in states}) > 1, "empty world")
     check(len(list((work / edition).glob("*.png"))) == 4, "missing frames")
     print("OK", edition, api, "states", len(states), "last", states[-1])
+    return dict(frames=len(states)-1, players=int(states[-1][1]), state=states[-1][2])
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("exe", type=Path)
     parser.add_argument("--originals", type=Path)
+    parser.add_argument("--evidence", type=Path, help="каталог для обезличенной сводки")
     parser.add_argument("--graphics", action="store_true", help="проверить рейс с контекстом GLES2")
     parser.add_argument("--emulator", nargs=argparse.REMAINDER, default=[])
     parser.add_argument("--edition", action="append", default=[], choices=("steam", "gog", "cd"))

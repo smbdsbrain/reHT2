@@ -1,0 +1,22 @@
+{
+  "api": "selection",
+  "platform": "win32",
+  "samples": {
+    "gog": {
+      "maps": 39
+    },
+    "harbor": {
+      "frames": 97,
+      "kg": 204,
+      "ticks": 2267
+    },
+    "harbor+parcel": {
+      "frames": 0,
+      "kg": 850,
+      "ticks": 2288
+    },
+    "steam": {
+      "maps": 39
+    }
+  }
+}

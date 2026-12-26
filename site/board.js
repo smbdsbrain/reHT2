@@ -59,24 +59,26 @@ function icon(name) {
   return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="${full?'currentColor':'none'}" stroke="${full?'none':'currentColor'}" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path fill-rule="evenodd" d="${icons[name]}"/></svg>`;
 }
 $$('[data-icon]').forEach(x=> x.innerHTML=icon(x.dataset.icon));
-function setupResources({sets,hosts}) {
-  const pack=$('#pack-select'), host=$('#pack-platform');
+function setupResources({sets,hosts,game}) {
+  const pack=$('#pack-select'), host=$('#pack-platform'), program=$('#pack-program');
+  if (!game.length) program.options[1].disabled=true;
   $('#pack-count').textContent=fmt(sets.length);
   pack.add(new Option('Все наборы',''));
   host.add(new Option('Все платформы',''));
   for (const row of sets) pack.add(new Option(row.title,row.id));
   for (const [id,label] of Object.entries(hosts)) host.add(new Option(label,id));
   function draw() {
-    const records=sets.filter(r=>(!pack.value || pack.value===r.id) && (!host.value || r.platforms.includes(host.value)));
+    const source=program.value==='game' ? game : sets;
+    const records=source.filter(r=>(!pack.value || pack.value===r.id) && (!host.value || r.platforms.includes(host.value)));
     $('#pack-list').innerHTML=records.map(r=>`
       <article>
-        <div><h3>${esc(r.title)}</h3><small>${esc(r.id)} · v${esc(r.version)}</small></div>
+        <div><h3>${esc(r.title)}</h3><small>${esc(r.mode || r.id+' · v'+r.version)}</small></div>
         <div><b>Форматы и загрузка</b>${esc(r.format)}</div>
         <div><b>Поведение в reHT2</b>${esc(r.behavior)}</div>
         <div><b>Проверено на</b>${r.platforms.map(id=>esc(hosts[id])).join('<br>')}</div>
       </article>`).join('') || '<p>Для этой пары пока нет измерений.</p>';
   }
-  pack.onchange=host.onchange=draw;
+  program.onchange=pack.onchange=host.onchange=draw;
   draw();
 }
 setupResources(data.resources);

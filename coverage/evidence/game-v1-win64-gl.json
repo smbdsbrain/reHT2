@@ -1,0 +1,28 @@
+{
+  "api": "gl",
+  "platform": "win64",
+  "samples": {
+    "gog": {
+      "frames": 80,
+      "maps": 39,
+      "players": 110,
+      "state": "b43ba5d746e60d12"
+    },
+    "harbor": {
+      "frames": 97,
+      "kg": 204,
+      "ticks": 2267
+    },
+    "harbor+parcel": {
+      "frames": 0,
+      "kg": 850,
+      "ticks": 2288
+    },
+    "steam": {
+      "frames": 80,
+      "maps": 39,
+      "players": 110,
+      "state": "b43ba5d746e60d12"
+    }
+  }
+}
