@@ -21,6 +21,11 @@ if(EXISTS "${PROJECT_SOURCE_DIR}/sets/harbor/set.tsv")
         add_test(NAME sets.trip COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/sets_trip.py"
             "$<TARGET_FILE:reht2_trip>" "${PROJECT_SOURCE_DIR}/sets" --runner ${CMAKE_CROSSCOMPILING_EMULATOR})
         set_tests_properties(sets.trip PROPERTIES TIMEOUT 150)
+        if(REHT2_GLES2 AND NOT CMAKE_CROSSCOMPILING)
+            add_test(NAME sets.render COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/sets_render.py"
+                "$<TARGET_FILE:reht2_trip>" "${PROJECT_SOURCE_DIR}/sets")
+            set_tests_properties(sets.render PROPERTIES TIMEOUT 250 LABELS graphics)
+        endif()
     endif()
 endif()
 reht2_test(scene reht2_assets reht2_memory)

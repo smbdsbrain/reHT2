@@ -120,6 +120,23 @@ python3 research/resource_sets.py build/Linux/headless-arm64/reht2_trip --out .l
 python3 research/resource_sets.py build/Linux/headless-armhf/reht2_trip --out .local/sets-run --runner qemu-arm-static -L /usr/arm-linux-gnueabihf
 ```
 
+### Проверка графики и доступа к данным
+
+При наличии SDL2, EGL и Mesa можно проверить базовый профиль программным рендером. В графической сборке `sets.render` самостоятельно снимает четыре кадра из временной папки, сравнивает центральную часть дороги при переключении света и проверяет область приборов после появления сенсорных кнопок. Эталонные картинки не требуются. В Windows те же проверки проходят в `gles-x64` с ANGLE.
+
+```sh
+cmake --preset gles
+cmake --build --preset gles --target reht2_trip reht2_view test_sets --parallel 4
+SDL_VIDEODRIVER=offscreen EGL_PLATFORM=surfaceless MESA_GLES_VERSION_OVERRIDE=2.0 LIBGL_ALWAYS_SOFTWARE=1 \
+  ctest --preset gles -R '^(sets|view.gles2)' --output-on-failure
+```
+
+В Linux для независимого контроля файловых обращений подходит `strace`. В проверенном запуске читались манифесты указанного корня, файлы демонстрационного набора и системные файлы. Обращений к установкам игры и Enhanced не обнаружено. Оставляйте трассу локально, в ней могут быть личные пути.
+
+```sh
+strace -f -e trace=file -o build/sets.trace ./build/Linux/headless/reht2_trip --sets sets --set harbor --headless --mix --map 1 --visual-report
+```
+
 ### Перенос незавершённого рейса между платформами
 
 Для обмена выберите общий пустой каталог. Ниже он обозначен `work`. Первую команду выполните на Windows x64, следующие три на Linux, последнюю на Windows с исполняемым файлом x86. Каталог `sets` на каждой машине должен содержать идентичные файлы. Журнал записывается только для незавершённого рейса.
