@@ -13,8 +13,7 @@ reht2_test(catalog reht2_assets reht2_memory)
 reht2_test(scene reht2_assets reht2_memory)
 reht2_test(presentation reht2_presentation reht2_assets)
 reht2_test(sound reht2_presentation reht2_formats)
-# Generate a native batch index from the same cases registered with CTest.
-# Cross builds keep the CTest emulator and per-test timeout.
+# Generate the batch index and emulator arguments from the same CTest setup.
 set(quick_index "")
 add_executable(test_warehouse warehouse.cpp)
 target_link_libraries(test_warehouse PRIVATE reht2_assets reht2_memory)
@@ -1719,10 +1718,8 @@ add_custom_target(quick_travel_data DEPENDS quick_travel reht2_delivery)
 add_test(NAME company.flow.map COMMAND test_company flow.map)
 set_tests_properties(company.flow.map PROPERTIES LABELS "atomic;company;map;travel" TIMEOUT 5)
 target_link_libraries(test_company PRIVATE reht2_session reht2_sim reht2_assets)
-if(NOT CMAKE_CROSSCOMPILING)
-    string(APPEND quick_index "travel\t$<TARGET_FILE:test_company>\tflow.map\n")
-    string(APPEND quick_index "company\t$<TARGET_FILE:test_company>\tflow.map\n")
-endif()
+string(APPEND quick_index "travel\t$<TARGET_FILE:test_company>\tflow.map\n")
+string(APPEND quick_index "company\t$<TARGET_FILE:test_company>\tflow.map\n")
 foreach(scenario IN ITEMS table.var table.truncated table.links table.fields
         hire.identity hire.qualification hire.deadline hire.funds hire.load hire.overflow hire.logos hire.dismiss
         save.licence save.continue save.contract save.inputs save.truncated save.fields save.signed
@@ -1758,6 +1755,7 @@ endforeach()
 add_executable(test_hud hud.cpp)
 target_link_libraries(test_hud PRIVATE reht2_session reht2_sim reht2_presentation)
 foreach(scenario IN ITEMS read.speed read.mph read.rpm read.gear read.idle read.clutch read.finance read.f3 read.time read.bars read.limits
+        road.skin road.invalid road.strip road.wide road.speed road.time road.fuel road.offer road.staff road.info road.resize road.names
         permit.first permit.same permit.large empty first carry finish rank rival volume mass loss expiry cancel drive)
     add_test(NAME hud.${scenario} COMMAND test_hud "${scenario}")
     string(APPEND quick_index "hud\t$<TARGET_FILE:test_hud>\t${scenario}\n")
@@ -1815,8 +1813,12 @@ add_custom_target(quick_roads DEPENDS test_traffic test_traffic_path test_signal
 add_custom_target(quick_atomic DEPENDS test_competition test_onboard test_crossing test_tail test_relay test_population test_display test_sport test_video test_access test_roadside test_pursuit test_soundscape test_menu test_lamps test_handover test_field test_continuity test_dispatch test_shift test_journey test_roam test_atlas test_weather test_commerce test_intervention test_law test_encounter test_swap test_haulage test_economy test_firm test_streak test_oil test_hitch quick_orders quick_roads quick_vehicle test_wheels test_shortcuts
     test_travel test_navigation test_rival_motion test_race test_dealer test_market test_radio)
 add_custom_target(quick_atomic_data DEPENDS quick_atomic reht2_sport reht2_delivery reht2_trip reht2_view)
-if(NOT CMAKE_CROSSCOMPILING)
+if(NOT CMAKE_CROSSCOMPILING OR CMAKE_CROSSCOMPILING_EMULATOR)
     file(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/quick-$<CONFIG>.tsv" CONTENT "${quick_index}")
+    if(CMAKE_CROSSCOMPILING)
+        string(REPLACE ";" "\n" quick_emulator "${CMAKE_CROSSCOMPILING_EMULATOR}")
+        file(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/quick-$<CONFIG>.runner" CONTENT "${quick_emulator}\n")
+    endif()
 endif()
 add_executable(test_delivery delivery.cpp)
 target_link_libraries(test_delivery PRIVATE reht2_session reht2_sim reht2_assets)

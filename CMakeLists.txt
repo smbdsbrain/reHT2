@@ -59,7 +59,7 @@ add_library(reht2_assets STATIC src/assets/weather.cpp src/assets/variants.cpp s
 target_link_libraries(reht2_assets PUBLIC reht2_formats reht2_model reht2_ports)
 
 add_library(reht2_presentation STATIC src/presentation/view.cpp src/presentation/display.cpp src/presentation/mixer.cpp src/presentation/soundscape.cpp src/presentation/deck.cpp
-    src/presentation/truck.cpp src/presentation/truck_card.cpp src/presentation/chart.cpp src/presentation/hud.cpp src/presentation/map.cpp src/presentation/pager.cpp)
+    src/presentation/truck.cpp src/presentation/truck_card.cpp src/presentation/road_hud.cpp src/presentation/chart.cpp src/presentation/hud.cpp src/presentation/map.cpp src/presentation/pager.cpp)
 target_link_libraries(reht2_presentation PUBLIC reht2_model)
 
 add_library(reht2_directory STATIC src/adapters/directory.cpp src/adapters/output.cpp)

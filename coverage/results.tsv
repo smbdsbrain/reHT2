@@ -5162,9 +5162,9 @@ HITCH-19	steam	sim	win64	internal	evidence/tail-original.md	evidence/tail-reht2.
 HUD-01	gog	sim	linux64	internal	-	evidence/hud-reht2.md	hud-20261224	Локальный повтор с картой и приборами. Проверка 390, 800 и 1280 пикселей в Chromium на Windows. Компоновка оригинала, виды и языки открыты.
 HUD-01	gog	sim	win32	internal	-	evidence/hud-reht2.md	hud-20261224	Локальный повтор с картой и приборами. Проверка 390, 800 и 1280 пикселей в Chromium на Windows. Компоновка оригинала, виды и языки открыты.
 HUD-01	gog	sim	win64	internal	-	evidence/hud-reht2.md	hud-20261224	Локальный повтор с картой и приборами. Проверка 390, 800 и 1280 пикселей в Chromium на Windows. Компоновка оригинала, виды и языки открыты.
-HUD-01	steam	sim	linux64	internal	-	evidence/hud-reht2.md	hud-20261224	Локальный повтор с картой и приборами. Проверка 390, 800 и 1280 пикселей в Chromium на Windows. Компоновка оригинала, виды и языки открыты.
-HUD-01	steam	sim	win32	internal	-	evidence/hud-reht2.md	hud-20261224	Локальный повтор с картой и приборами. Проверка 390, 800 и 1280 пикселей в Chromium на Windows. Компоновка оригинала, виды и языки открыты.
-HUD-01	steam	sim	win64	internal	-	evidence/hud-reht2.md	hud-20261224	Локальный повтор с картой и приборами. Проверка 390, 800 и 1280 пикселей в Chromium на Windows. Компоновка оригинала, виды и языки открыты.
+HUD-01	steam	sim	linux64	internal	evidence/hud-original.md	evidence/road-hud.md	road-hud-20261226	Панель при предложении 800×600. Все 40 000 пикселей совпали. Другие состояния и языки открыты. Ранее hud-20261224.
+HUD-01	steam	sim	win32	internal	evidence/hud-original.md	evidence/road-hud.md	road-hud-20261226	Панель при предложении 800×600. Все 40 000 пикселей совпали. Другие состояния и языки открыты. Ранее hud-20261224.
+HUD-01	steam	sim	win64	internal	evidence/hud-original.md	evidence/road-hud.md	road-hud-20261226	Панель при предложении 800×600. Все 40 000 пикселей совпали. Другие состояния и языки открыты. Ранее hud-20261224.
 HUD-02	gog	sim	linux64	internal	-	evidence/hud-reht2.md	hud-20261224	Модуль продольной скорости, усечение, задний ход, км/ч и мили. Боковое движение и пробуксовка открыты.
 HUD-02	gog	sim	win32	internal	-	evidence/hud-reht2.md	hud-20261224	Модуль продольной скорости, усечение, задний ход, км/ч и мили. Боковое движение и пробуксовка открыты.
 HUD-02	gog	sim	win64	internal	-	evidence/hud-reht2.md	hud-20261224	Модуль продольной скорости, усечение, задний ход, км/ч и мили. Боковое движение и пробуксовка открыты.
@@ -5234,9 +5234,9 @@ HUD-12	steam	sim	win64	observed	evidence/ref0-original.md	-	ref0-20261224	F1 р�
 HUD-13	gog	sim	linux64	observed	evidence/ref0-original.md	-	ref0-20261224	F2 после возврата в стартовый снимок. Доля 1%, 0 нанятых, тоннаж 8 000,0. Обновление рейтинга открыто.
 HUD-13	gog	sim	win32	observed	evidence/ref0-original.md	-	ref0-20261224	F2 после возврата в стартовый снимок. Доля 1%, 0 нанятых, тоннаж 8 000,0. Обновление рейтинга открыто.
 HUD-13	gog	sim	win64	observed	evidence/ref0-original.md	-	ref0-20261224	F2 после возврата в стартовый снимок. Доля 1%, 0 нанятых, тоннаж 8 000,0. Обновление рейтинга открыто.
-HUD-13	steam	sim	linux64	observed	evidence/ref0-original.md	-	ref0-20261224	F2 после возврата в стартовый снимок. Доля 1%, 0 нанятых, тоннаж 8 000,0. Обновление рейтинга открыто.
-HUD-13	steam	sim	win32	observed	evidence/ref0-original.md	-	ref0-20261224	F2 после возврата в стартовый снимок. Доля 1%, 0 нанятых, тоннаж 8 000,0. Обновление рейтинга открыто.
-HUD-13	steam	sim	win64	observed	evidence/ref0-original.md	-	ref0-20261224	F2 после возврата в стартовый снимок. Доля 1%, 0 нанятых, тоннаж 8 000,0. Обновление рейтинга открыто.
+HUD-13	steam	sim	linux64	internal	evidence/ref0-original.md	evidence/road-hud.md	road-hud-20261226	В F2 совпали 76 230 пикселей числовых колонок стартового рейтинга. Имена, логотипы и обновления открыты. Ранее ref0-20261224.
+HUD-13	steam	sim	win32	internal	evidence/ref0-original.md	evidence/road-hud.md	road-hud-20261226	В F2 совпали 76 230 пикселей числовых колонок стартового рейтинга. Имена, логотипы и обновления открыты. Ранее ref0-20261224.
+HUD-13	steam	sim	win64	internal	evidence/ref0-original.md	evidence/road-hud.md	road-hud-20261226	В F2 совпали 76 230 пикселей числовых колонок стартового рейтинга. Имена, логотипы и обновления открыты. Ранее ref0-20261224.
 HUD-14	gog	sim	linux64	internal	evidence/firm-original.md	evidence/firm-reht2.md	firm-20261225	Данные F2 для 51 лидера. Включение тягача, 8 000 → 18 600 → 8 000 кг у игрока. Визуальная проверка не проводилась.
 HUD-14	gog	sim	win32	internal	evidence/firm-original.md	evidence/firm-reht2.md	firm-20261225	Данные F2 для 51 лидера. Включение тягача, 8 000 → 18 600 → 8 000 кг у игрока. Визуальная проверка не проводилась.
 HUD-14	gog	sim	win64	internal	evidence/firm-original.md	evidence/firm-reht2.md	firm-20261225	Данные F2 для 51 лидера. Включение тягача, 8 000 → 18 600 → 8 000 кг у игрока. Визуальная проверка не проводилась.

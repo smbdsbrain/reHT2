@@ -2,6 +2,7 @@
 #include <SDL.h>
 
 #include "projector.hpp"
+#include "road_hud.hpp"
 #include "window.hpp"
 
 #include <reht2/assets/passage.hpp>
@@ -437,6 +438,7 @@ void window(Run& run) {
     win.upload(scene);
     run.graphics = win.device().info().version;
     Sound output(run);
+    auto dashboard=win.device().info().max_texture>=1600 ? road_hud(run) : nullptr;
     auto& bonnet=run.cabin;
     auto draw = [&](double alpha, bool capture) {
         SDL_GL_GetDrawableSize(win.native(),&w,&h);
@@ -456,9 +458,12 @@ void window(Run& run) {
                                                run.session.previous(),run.session.state(),alpha,bool(run.world->job));
         if (run.movie && !run.movie->ready()) presentation::show_rec(frame,run.indicator,float(w)/float(h));
         auto& device = win.device();
+        const bool panel=bool(dashboard);
+        if (panel) update_hud(*dashboard,run,rig,frame,unsigned(w),unsigned(h));
         const auto views=run.decorate(frame,scene,rig,w,h,bonnet);
         if (!device.drive(frame,views,w,h))
             throw std::runtime_error("invalid trip frame");
+        if (panel) device.overlay(*dashboard);
         ++run.frames;
         run.batches = std::max(run.batches,frame.frame.commands.size());
         if (capture) {

@@ -17,7 +17,7 @@ target_compile_definitions(reht2_view PRIVATE REHT2_GLES2=1)
 target_sources(reht2_sport PRIVATE apps/window.cpp)
 target_link_libraries(reht2_sport PRIVATE reht2_gles2 SDL2::SDL2)
 target_compile_definitions(reht2_sport PRIVATE REHT2_GLES2=1)
-target_sources(reht2_trip PRIVATE apps/window.cpp apps/trip_window.cpp)
+target_sources(reht2_trip PRIVATE apps/window.cpp apps/trip_window.cpp apps/road_hud.cpp)
 target_link_libraries(reht2_trip PRIVATE reht2_gles2 SDL2::SDL2)
 target_compile_definitions(reht2_trip PRIVATE REHT2_GLES2=1)
 

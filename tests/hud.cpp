@@ -2,6 +2,8 @@
 #include "check.hpp"
 
 #include <reht2/presentation/hud.hpp>
+#include <reht2/presentation/road_hud.hpp>
+#include <stdexcept>
 #include <reht2/session/employment.hpp>
 #include <reht2/session/hud.hpp>
 #include <reht2/sim/drive.hpp>
@@ -16,6 +18,127 @@ using namespace reht2;
 using namespace model;
 using namespace presentation;
 using namespace session;
+
+void road_test(std::string_view test) {
+    if (test=="names") {
+        CHECK(town_name("0300",false)=="Южный" && town_name("0900",false)=="Горный");
+        CHECK(town_name("0902",true)=="WindCliff" && town_name("1101",false)=="1101");
+        CHECK(town_name("A",true)=="A" && town_name("01xx",false)=="01xx");
+        CHECK(freight_name("C_AUTO_MECCANO",false)=="Автомодели");
+        CHECK(freight_name("NEW_TYPE",true)=="NEW TYPE");
+        return;
+    }
+    const auto face=[](unsigned w,unsigned h) {
+        BitmapFont font;
+        font.width=w; font.height=h; font.cyrillic=true; font.advance.fill(6);
+        font.ink.resize(256*h);
+        for (unsigned i=0;i<256;++i) font.ink[h*i]=1u<<(i%w);
+        return font;
+    };
+    const auto pixels=[](unsigned w,unsigned h) {
+        Material m;
+        m.width=w; m.height=h; m.rgba.assign(4*w*h,64);
+        return m;
+    };
+    HudSkin skin;
+    skin.strip=pixels(1600,50); skin.message=skin.strip;
+    skin.strip.rgba[399*4]=17;
+    skin.offer=pixels(225,1200); skin.info=pixels(215,1200);
+    skin.matrix=face(7,12); skin.icons=face(25,30);
+    if (test=="skin") {
+        CHECK(skin.valid());
+        skin.matrix.ink.pop_back();
+        CHECK(!skin.valid());
+        return;
+    }
+    if (test=="invalid") {
+        skin.offer.width=224;
+        try { RoadHud bad(std::move(skin)); CHECK(false); }
+        catch (const std::invalid_argument&) {}
+        return;
+    }
+    if (test=="staff") skin.company=pixels(415,1200);
+    RoadHud hud(std::move(skin));
+    RoadHudState s;
+    auto& h=s.panel;
+    hud.update(s,800,600);
+    const auto& layers=hud.layers();
+    const auto& top=layers[0];
+    CHECK(top.visible && top.image.rgba.front()==17 && !layers[3].visible);
+    if (test=="strip") {
+        CHECK(top.image.width==800 && top.image.height==50);
+        hud.update(s,800,600);
+        CHECK(top.revision==1);
+        s.parked=true;
+        hud.update(s,800,600);
+        CHECK(top.revision==2);
+    } else if (test=="wide") {
+        hud.update(s,1280,720);
+        CHECK(hud.width()==1066 && top.image.width==1066);
+        CHECK(top.image.rgba[4*(8*1066+133+340+48%25)]==0);
+    } else if (test=="resize") {
+        s.message="Market";
+        hud.update(s,4000,600);
+        CHECK(hud.width()==1600 && layers[3].image.width==1600);
+        hud.update(s,480,640);
+        CHECK(hud.width()==800 && layers[3].image.width==800 && layers[3].revision==2);
+        try { hud.update(s,800,0); CHECK(false); }
+        catch (const std::invalid_argument&) {}
+    } else if (test=="speed") {
+        h.drive.speed_m_s=-20.; h.drive.gear=0;
+        hud.update(s,800,600);
+        CHECK(top.image.rgba[4*(8*800+323+55%25)]==0);
+        CHECK(top.image.rgba[4*(8*800+340+50%25)]==0);
+        h.drive.rpm=2500;
+        hud.update(s,800,600);
+        CHECK(top.revision==3);
+    } else if (test=="time") {
+        auto& o=h.order.emplace();
+        o.left_ticks=120*65+1; o.place=3; o.field=5;
+        hud.update(s,800,600);
+        CHECK(top.image.rgba[4*(13*800+96+67%25)]==0);
+        --o.left_ticks;
+        hud.update(s,800,600);
+        CHECK(top.revision==2);
+        --o.left_ticks;
+        hud.update(s,800,600);
+        CHECK(top.revision==3);
+    } else if (test=="fuel") {
+        h.service.emplace().fuel=.05;
+        hud.update(s,800,600);
+        CHECK(top.image.rgba[4*(10*800+582+63%25)]==0);
+        h.tick=60;
+        hud.update(s,800,600);
+        CHECK(top.image.rgba[4*(10*800+582+63%25)]==64);
+    } else if (test=="offer") {
+        s.offer.emplace().values[0]="ABC"; s.message="Enter";
+        hud.update(s,800,600);
+        CHECK(layers[1].visible && layers[1].x==576 && layers[3].y==550);
+        CHECK(layers[1].image.rgba[4*(260*225+125+'A'%7)]==255);
+        s.offer.reset(); s.message.clear();
+        hud.update(s,800,600);
+        CHECK(!layers[1].visible && !layers[3].visible && top.revision==1);
+    } else if (test=="info") {
+        s.show_info=true;
+        h.devices.emplace().bars={76,0,20,45};
+        hud.update(s,800,600);
+        const auto& rgba=layers[2].image.rgba;
+        CHECK(layers[2].visible && rgba[4*(358*215+92)]==255 && rgba[4*(358*215+93)]==64);
+        s.show_info=false;
+        hud.update(s,800,600);
+        CHECK(!layers[2].visible);
+    } else if (test=="staff") {
+        CHECK(!hud.directory(false) && hud.directory(true));
+        auto& reg=s.directory.emplace();
+        reg.staff=true;
+        reg.rows.push_back({"A","B","C","D",""});
+        hud.update(s,800,600);
+        CHECK(layers[2].visible && layers[2].image.width==415);
+        reg.active=0;
+        hud.update(s,800,600);
+        CHECK(layers[2].revision==2 && layers[2].image.rgba[4*(250*415+19+'A'%7)+2]==0);
+    } else CHECK(false);
+}
 
 VehicleSpec truck() {
     auto v=synthetic_vehicle();
@@ -237,7 +360,8 @@ void trip_test(std::string_view name) {
 
 int main(int argc,char** argv) {
     return atomic_main(argc,argv,[](std::string_view name) {
-        if (name.substr(0,5)=="read.") instruments_test(name.substr(5));
+        if (name.substr(0,5)=="road.") road_test(name.substr(5));
+        else if (name.substr(0,5)=="read.") instruments_test(name.substr(5));
         else if (name.substr(0,7)=="permit.") permits_test(name.substr(7));
         else trip_test(name);
         return true;

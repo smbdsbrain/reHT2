@@ -1,6 +1,7 @@
 #pragma once
 
 #include <reht2/presentation/display.hpp>
+#include <reht2/presentation/road_hud.hpp>
 
 #include <memory>
 #include <string>
@@ -25,6 +26,7 @@ public:
                             const std::vector<std::array<float,16>>& transforms = {}, int x=0,int y=0);
     [[nodiscard]] bool drive(const presentation::TruckFrame&,const presentation::Views&,int width,int height);
     [[nodiscard]] std::vector<std::uint8_t> pixels(int width, int height) const;
+    void overlay(const presentation::RoadHud& hud);
     void finish() const;
 
 private:

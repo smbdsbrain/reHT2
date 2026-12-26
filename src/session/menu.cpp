@@ -348,7 +348,7 @@ model::MenuView Menu::screen() const {
         v.capture=editing_ || confirm_;
     } else if (section_==game && !choices_.empty()) {
         const auto& car=choices_[vehicle_];
-        v.rows={{"НАЧАТЬ ПОЕЗДКУ",">"},{"МАШИНА",car.name.substr(0,15)+" / "+to_string(car.paint)},
+        v.rows={{career_ ? "НАЧАТЬ КАРЬЕРУ" : "НАЧАТЬ ПОЕЗДКУ",">"},{"МАШИНА",car.name.substr(0,15)+" / "+to_string(car.paint)},
                 {"СЛОЖНОСТЬ",p.arcade ? "АРКАДА" : "СИМУЛЯТОР",career_},
                 {"ТРАФИК",to_string(p.traffic)+" / 14",career_},
                 {"ЯСНАЯ ПОГОДА",to_string(p.fair)+" %",career_},{"ДЛИНА ДНЯ",to_string(p.days)+" %",career_},

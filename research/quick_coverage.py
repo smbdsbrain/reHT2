@@ -93,7 +93,7 @@ LABELS["VEHICLE"]="devices|fuel|stations|company|circuit|patrol|radar|hud"
 LABELS["PATROL"]="patrol"
 LABELS["RADAR"]="radar"
 LABELS["HUD"]="hud"
-MINIMUM={**{name:probe.ATOMIC for name,probe in FLEET_PROBES.items()},"hud":26,"radar":14,"patrol":47,"fuel":76,"company":30,"stations":stations.ATOMIC,"rockfall":52,"travel":34,"shortcuts":49,"circuit":ring.ATOMIC}
+MINIMUM={**{name:probe.ATOMIC for name,probe in FLEET_PROBES.items()},"hud":38,"radar":14,"patrol":47,"fuel":76,"company":30,"stations":stations.ATOMIC,"rockfall":52,"travel":34,"shortcuts":49,"circuit":ring.ATOMIC}
 
 
 # These legacy binaries share broad CTest labels (race, traffic, radio).
@@ -376,8 +376,18 @@ def narrow(group):
     return "batch_"+group if group in NATIVE else group
 
 
+def batch_runner(build,config):
+    path=build/f"quick-{config}.runner"
+    if not path.is_file():
+        return []
+    args=path.read_text(encoding="utf8").splitlines()
+    require(args and all(args),"empty CTest emulator argument")
+    return args
+
+
 def check_index(build,config):
-    """Check all native batches against CTest without running any test again."""
+    """Check all commands and emulator arguments without running any test again."""
+    runner=batch_runner(build,config)
     index=build/f"quick-{config}.tsv"
     require(index.is_file(),"missing native batch index")
     paths={}
@@ -400,8 +410,9 @@ def check_index(build,config):
     registered=set()
     for test in json.loads(raw)["tests"]:
         command=test.get("command",[])
-        require(len(command)==2,("build all native atomic targets first",test["name"]))
-        key=canonical(command[0]),command[1]
+        require(len(command)==len(runner)+2 and command[:-2]==runner,
+                ("missing atomic target or mismatched emulator",test["name"]))
+        key=canonical(command[-2]),command[-1]
         require(key not in registered,("duplicate CTest registration",test["name"]))
         registered.add(key)
         for prop in test["properties"]:
@@ -422,7 +433,8 @@ def check_index(build,config):
 def grouped(build,config,groups,jobs,report_groups=None):
     index=build/f"quick-{config}.tsv"
     if not index.is_file():
-        return None  # Older trees and cross builds still work through CTest.
+        return None  # Older trees without a batch index still work through CTest.
+    runner=batch_runner(build,config)
     programs={}
     owners={}
     reported=set()
@@ -462,7 +474,7 @@ def grouped(build,config,groups,jobs,report_groups=None):
                 errors.append(f"{program.name}: batch time limit")
                 break
             try:
-                p=subprocess.run([program,"--batch",*remaining],capture_output=True,timeout=left)
+                p=subprocess.run([*runner,program,"--batch",*remaining],capture_output=True,timeout=left)
             except (OSError,subprocess.TimeoutExpired) as exc:
                 errors.append(f"{program.name}: {exc}")
                 break
