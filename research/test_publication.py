@@ -198,6 +198,15 @@ class PublicTests(unittest.TestCase):
                                 and row["platforms"] == ["win64"] for row in game))
             self.assertTrue(all(set(row["platforms"]) <= set(resources["hosts"]) for row in game))
             self.assertTrue(all(row["id"] in sets for row in game))
+            drives = [row for row in game if row["mode"].startswith("Полная игра")]
+            self.assertTrue({"win64", "linux64"} <= {row["platforms"][0] for row in drives})
+            signatures = {}
+            for path in (public.ROOT / "coverage/evidence").glob("game-v1-*.json"):
+                for key, sample in json.loads(path.read_text(encoding="utf8"))["samples"].items():
+                    if "state" in sample:
+                        signatures.setdefault(key, set()).add(sample["state"])
+            for row in drives:
+                self.assertEqual("различаются" in row["behavior"], len(signatures[row["id"]]) > 1)
             # A stable ID belongs in the URL, never in the car's visible title.
             objects = {row[0]: row[2] for row in board["objects"]}
             self.assertIn("TRUCK.COMMON.TRUCKS.2298", objects)

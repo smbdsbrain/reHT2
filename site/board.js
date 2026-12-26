@@ -61,7 +61,10 @@ function icon(name) {
 $$('[data-icon]').forEach(x=> x.innerHTML=icon(x.dataset.icon));
 function setupResources({sets,hosts,game}) {
   const pack=$('#pack-select'), host=$('#pack-platform'), program=$('#pack-program');
-  if (!game.length) program.options[1].disabled=true;
+  if (!game.length) {
+    program.options[0].disabled=true;
+    program.value='sets';
+  }
   $('#pack-count').textContent=fmt(sets.length);
   pack.add(new Option('Все наборы',''));
   host.add(new Option('Все платформы',''));

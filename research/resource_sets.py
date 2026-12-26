@@ -102,6 +102,7 @@ def validate_game(report):
 
 def game_matrix(directory):
     rows = []
+    signatures = {}
     for path in sorted(directory.glob("game-v1-*.json")):
         report = json.loads(path.read_text(encoding="utf8"))
         require(path.name == validate_game(report), path.name)
@@ -114,6 +115,7 @@ def game_matrix(directory):
                     behavior = "Восстановлен выбор. Выезд не проверялся."
                 else:
                     mode = "Полная игра · " + {"d3d11": "Direct3D 11", "gl": "OpenGL"}[api]
+                    signatures.setdefault(key, set()).add(sample["state"])
                     behavior = (f'Меню, загрузка, управление. Кадров в мире {sample["frames"]}, '
                                 f'участников в конце {sample["players"]}.')
             else:
@@ -124,6 +126,9 @@ def game_matrix(directory):
                          behavior=behavior, platforms=[report["platform"]])
             if entry not in rows:
                 rows.append(entry)
+    for row in rows:
+        if row["mode"].startswith("Полная игра") and len(signatures[row["id"]]) > 1:
+            row["behavior"] += " Подписи мира в проверенных конфигурациях различаются."
     return rows
 
 
