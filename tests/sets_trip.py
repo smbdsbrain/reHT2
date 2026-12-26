@@ -62,6 +62,10 @@ def verify(program, root, runner):
         (other / "run.tsv").write_text("YARD\tDOCK\tCedar\tCORK\t5\t3400\n")
         truck = other / "truck.tsv"
         truck.write_text(truck.read_text().replace("Kite", "Cedar"))
+        palette = other / "palette.tsv"
+        palette.write_text(palette.read_text().replace("44525c\t4b5962", "texture\t0"))
+        (other / "paint").write_bytes(bytes([0, 0, 2] + [0]*9 + [1, 0, 1, 0, 32, 40, 30, 40, 50, 255]))
+        manifest = manifest.rstrip()+"\ntexture\tpaint\n"
         for index, file in enumerate(sorted(other.glob("*.tsv"))):
             if file != name:
                 target = f"{index}.data"

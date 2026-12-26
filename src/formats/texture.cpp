@@ -13,6 +13,10 @@ constexpr Masks rgb555{0x7c00, 0x03e0, 0x001f, 0};
 constexpr Masks duv{0xff00,0x00ff,0,0};
 constexpr Masks argb4444{0x0f00, 0x00f0, 0x000f, 0xf000};
 constexpr Masks argb1555{0x7c00, 0x03e0, 0x001f, 0x8000};
+// 24/32-bit layouts adapted from tools/res_texture/res_texture.py,
+// king_enhanced, Copyright (c) 2026 Alexey Voronov, MIT (packaging/NOTICE.txt).
+constexpr Masks rgb888{0xff0000,0xff00,0xff,0};
+constexpr Masks argb8888{0xff0000,0xff00,0xff,0xff000000};
 
 std::uint8_t expand(std::uint32_t pixel, std::uint32_t mask) {
     if (!mask) return 255;
@@ -35,6 +39,7 @@ public:
         const bool indexed = h[0] == 0 && h[1] == 1 && h[2] == 1 && h[16] == 8;
         base::ByteView pixels, palette;
         const auto stride = h[7] / 8u;
+        const auto bytes=h[16]/8u;
         Masks masks{};
         if (indexed) {
             if (u16(3) != 0 || !u16(5) || u16(5) > 256 || (h[7] != 24 && h[7] != 32))
@@ -42,13 +47,16 @@ public:
             palette = take(stride * u16(5), "palette");
             pixels = take(count, "indices");
         } else {
-            if (h[0] != 12 || h[1] || h[2] != 2 || h[16] != 16)
+            if ((h[0]!=12 && h[0]!=0) || h[1] || h[2]!=2 ||
+                (h[16]!=16 && h[16]!=24 && h[16]!=32))
                 fail(start, "texture", "unsupported");
-            magic("LOFF");
-            expect(4, "LOFF.length");
-            expect(30 + count * 2, "LOFF.offset");
-            pixels = take(count * 2, "texels");
-            masks = trailer(width, height);
+            if (h[0]) {
+                magic("LOFF");
+                expect(4, "LOFF.length");
+                expect(30 + count * bytes, "LOFF.offset");
+            }
+            pixels=take(count*bytes,"texels");
+            masks=h[0] ? trailer(width,height,bytes) : bytes==4 ? argb8888 : bytes==3 ? rgb888 : rgb555;
         }
         finish("texture.end");
         Texels image{width, height, std::vector<std::uint8_t>(count * 4)};
@@ -62,6 +70,9 @@ public:
                 if (index >= u16(5)) fail(start + 18 + palette.size + i, "palette.index", "out_of_range");
                 const auto* c = palette.data + index * stride;
                 p[0] = c[2]; p[1] = c[1]; p[2] = c[0]; p[3] = stride == 4 ? c[3] : 255;
+            } else if (bytes>=3) {
+                const auto* c=pixels.data+i*bytes;
+                p[0]=c[2]; p[1]=c[1]; p[2]=c[0]; p[3]=masks[3] ? c[3] : 255;
             } else {
                 const auto value = pixels.data[2 * i] + 256u * pixels.data[2 * i + 1];
                 for (unsigned j = 0; j < 4; ++j) p[j] = expand(value, masks[j]);
@@ -72,7 +83,7 @@ public:
     }
 
 private:
-    Masks trailer(std::uint32_t width, std::uint32_t height) {
+    Masks trailer(std::uint32_t width, std::uint32_t height,unsigned stride) {
         auto check = r;
         const auto tag = check.bytes(4);
         if (tag && !std::memcmp(tag->data, "LVMP", 4)) {
@@ -84,9 +95,9 @@ private:
             height = std::max(1u, height / 2);
             mip.expect(width, "LVMP.width");
             mip.expect(height, "LVMP.height");
-            mip.expect(2, "LVMP.stride");
+            mip.expect(stride, "LVMP.stride");
             for (std::uint32_t i = 0; i < n; ++i) {
-                mip.take(width * height * 2, "LVMP.pixels");
+                mip.take(width * height * stride, "LVMP.pixels");
                 width = std::max(1u, width / 2);
                 height = std::max(1u, height / 2);
             }
@@ -98,7 +109,10 @@ private:
         if (bytes != 16 && bytes != 28) fail(r.offset() - 4, "PFRM.length", "unsupported");
         Masks masks{};
         for (auto& mask : masks) mask = word("PFRM.mask");
-        if (masks==Masks{} && bytes==28) {
+        if (stride>2) {
+            if (bytes!=16 || (masks!=rgb888 && !(stride==4 && masks==argb8888)))
+                fail(r.offset()-16,"PFRM.mask","unsupported");
+        } else if (masks==Masks{} && bytes==28) {
             // Bump textures encode signed displacement in the two extra channels.
             expect(0xff00,"PFRM.du");
             expect(0xff,"PFRM.dv");

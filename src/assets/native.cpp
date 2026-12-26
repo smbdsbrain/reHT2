@@ -137,14 +137,29 @@ void route(Course& c,const Row& road,const Row& goods,const Row& scenario,std::u
 }
 
 using Palette=std::map<std::string,unsigned>;
-Palette palette(Course& c,const std::string& text) {
+Palette palette(Course& c,const ResourceSet& set) {
     Palette ids;
-    for (const auto& row:formats::rows("materials",text,64)) {
+    bool used=false;
+    for (const auto& row:formats::rows("materials",set.contents.at("materials"),64)) {
         row.size(3);
         auto& m=c.scenery.materials.emplace_back();
         m.slot=static_cast<unsigned>(ids.size());
         m.name=row.token(0);
         if (!ids.emplace(m.name,m.slot).second) row.fail("duplicate_material");
+        if (row.fields[1]=="texture") {
+            if (used || !set.contents.count("texture")) row.fail("missing_or_duplicate_texture");
+            used=true;
+            const auto& file=set.contents.at("texture");
+            auto decoded=formats::parse_texture("texture",{reinterpret_cast<const std::uint8_t*>(file.data()),file.size()},
+                                                {"",0,file.size()},false);
+            if (const auto* d=std::get_if<base::Diagnostic>(&decoded)) throw *d;
+            auto& image=std::get<formats::Texels>(decoded);
+            m.width=image.width;
+            m.height=image.height;
+            m.rgba=std::move(image.rgba);
+            m.pass=static_cast<Pass>(row.number(2,0,2));
+            continue;
+        }
         m.width=m.height=2;
         m.repeat=true;
         m.rgba.clear();
@@ -154,6 +169,7 @@ Palette palette(Course& c,const std::string& text) {
             m.rgba.push_back(255);
         }
     }
+    if (!used && set.contents.count("texture")) throw base::Diagnostic{"texture",0,"material","unused"};
     c.look.exterior.scene.materials=c.look.cabin.scene.materials=c.scenery.materials;
     return ids;
 }
@@ -230,7 +246,7 @@ Native::Native(const ResourceSet& set):DriveProvider(set) {
     const auto line=[&](const char* key){return formats::rows(key,files.at(key)).front();};
     chassis(data_,line("vehicles"));
     route(data_,line("map"),line("economy"),line("scenario"),set.fingerprint);
-    geometry(data_,palette(data_,files.at("materials")),files.at("geometry"));
+    geometry(data_,palette(data_,set),files.at("geometry"));
 }
 }
 std::unique_ptr<DriveProvider> native_provider(const ResourceSet& set) { return std::make_unique<Native>(set); }

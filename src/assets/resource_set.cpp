@@ -7,8 +7,8 @@
 
 namespace reht2::assets {
 namespace {
-constexpr std::array<std::string_view,11> categories{
-    "geometry","materials","map","vehicles","economy","scenario","sounds","music","ui","font","locale"
+constexpr std::array<std::string_view,12> categories{
+    "geometry","materials","map","vehicles","economy","scenario","texture","sounds","music","ui","font","locale"
 };
 constexpr std::size_t common=6;
 [[noreturn]] void error(std::string field,std::string why) {
@@ -94,7 +94,7 @@ ResourceSet resolve(Layer root,const std::vector<Layer>& overlays) {
             if (result.independent() && i<common) error(category,"missing_category");
             continue;
         }
-        if (!result.independent() && i<common) error(category,"native_only");
+        if (!result.independent() && (i<common || category=="texture")) error(category,"native_only");
         const auto& layer=*found->second;
         const auto& path=layer.manifest.files.at(category);
         const auto file=layer.store.open(path);

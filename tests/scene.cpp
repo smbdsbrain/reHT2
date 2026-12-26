@@ -73,6 +73,34 @@ void check_map() {
 }
 
 void check_textures() {
+    for (const unsigned stride:{3u,4u}) for (const bool tagged:{false,true}) {
+        Bytes body{0,0,2,0,0,0,0,0,0,0,0,0,1,0,2,0,24,0};
+        body[16]=static_cast<std::uint8_t>(stride*8);
+        if (tagged) {
+            body[0]=12;
+            append(body,Bytes{'L','O','F','F',4,0,0,0,0,0,0,0});
+            put(body,26,30+2*stride);
+        }
+        for (auto v:{10,40}) {
+            append(body,Bytes{3,2,static_cast<std::uint8_t>(v)});
+            if (stride==4) body.push_back(128);
+        }
+        if (tagged) {
+            append(body,Bytes{'P','F','R','M',16,0,0,0,0,0,255,0,0,255,0,0,255,0,0,0,0,0,0,0,
+                              'E','N','D','R',0,0,0,0});
+            if (stride==4) body[body.size()-9]=255;
+        }
+        const TextureFile f{"custom",0,body.size()};
+        const auto a=static_cast<std::uint8_t>(stride==4 ? 128 : 255);
+        CHECK(std::get<Texels>(parse_texture("t",view(body),f,false)).rgba==Bytes({40,2,3,a,10,2,3,a}));
+        body[17]=32;
+        CHECK(std::get<Texels>(parse_texture("t",view(body),f,false)).rgba.front()==10);
+        for (std::size_t n=0;n<body.size();++n) error(parse_texture("t",view(body),{"",0,n},false));
+        if (tagged && stride==3) {
+            body[body.size()-9]=255;
+            error(parse_texture("t",view(body),f,false));
+        }
+    }
     auto b = archive("tile ttx 1");
     const auto res = std::get<Res>(parse_res("r",view(b)));
     CHECK(res.materials.size() == 1 && res.colors.at(0) == 128);
