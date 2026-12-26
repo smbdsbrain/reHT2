@@ -1,0 +1,68 @@
+{
+  "platform": "win64",
+  "run": "sets-v1",
+  "samples": {
+    "cd": {
+      "faces": 1604,
+      "fingerprint": "a2bc9b47ffba14b3",
+      "overlays": [],
+      "speed_mm_s": 5012,
+      "ticks": 80,
+      "version": "1",
+      "wheels": 6
+    },
+    "gog": {
+      "faces": 1604,
+      "fingerprint": "7ccf028be269d3a8",
+      "overlays": [],
+      "speed_mm_s": 5012,
+      "ticks": 80,
+      "version": "1",
+      "wheels": 6
+    },
+    "harbor": {
+      "balance_micro": 3239174780,
+      "credit_micro": 239174780,
+      "faces": 288,
+      "fingerprint": "a2fb45d118c795fd",
+      "kg": 204,
+      "overlays": [],
+      "ticks": 2267,
+      "version": "1.0",
+      "wheels": 4
+    },
+    "harbor+parcel": {
+      "balance_micro": 3622055401,
+      "credit_micro": 622055401,
+      "faces": 288,
+      "fingerprint": "42552828c2eead2f",
+      "kg": 850,
+      "overlays": [
+        "parcel@1"
+      ],
+      "ticks": 2288,
+      "version": "1.0",
+      "wheels": 4
+    },
+    "island": {
+      "balance_micro": 3639174780,
+      "credit_micro": 239174780,
+      "faces": 288,
+      "fingerprint": "71190f79e9c6d8ab",
+      "kg": 204,
+      "overlays": [],
+      "ticks": 2267,
+      "version": "2.0",
+      "wheels": 4
+    },
+    "steam": {
+      "faces": 1604,
+      "fingerprint": "b550ec3147152762",
+      "overlays": [],
+      "speed_mm_s": 5012,
+      "ticks": 80,
+      "version": "1",
+      "wheels": 6
+    }
+  }
+}

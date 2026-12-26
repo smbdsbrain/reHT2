@@ -162,7 +162,8 @@ def public_data():
     for n, edition in enumerate(EDITIONS):
         totals = Counter(STATUS[int(row[4][n])] for row in scenarios)
         print(edition, {k: totals[k] for k in STATUS})
-    return dict(sections=sections, cases=scenarios, objects=objects, kinds=kinds)
+    return dict(sections=sections, cases=scenarios, objects=objects, kinds=kinds,
+                resources=matrix.resource_sets.matrix())
 
 
 def build(out):

@@ -61,11 +61,11 @@ def verify(program, root, runner):
         (packs / "harbor").rename(other)
         name = other / "set.tsv"
         manifest = name.read_text().replace("harbor", "island").replace("1.0", "2.0")
-        (other / "run.tsv").write_text("YARD\tDOCK\tCedar\tCORK\t5\t3400\n")
+        (other / "run.tsv").write_bytes(b"YARD\tDOCK\tCedar\tCORK\t5\t3400\n")
         truck = other / "truck.tsv"
-        truck.write_text(truck.read_text().replace("Kite", "Cedar"))
+        truck.write_bytes(truck.read_bytes().replace(b"Kite", b"Cedar"))
         palette = other / "palette.tsv"
-        palette.write_text(palette.read_text().replace("44525c\t4b5962", "texture\t0"))
+        palette.write_bytes(palette.read_bytes().replace(b"44525c\t4b5962", b"texture\t0"))
         (other / "paint").write_bytes(bytes([0, 0, 2] + [0]*9 + [1, 0, 1, 0, 32, 40, 30, 40, 50, 255]))
         manifest = manifest.rstrip()+"\ntexture\tpaint\n"
         for index, file in enumerate(sorted(other.glob("*.tsv"))):
@@ -88,7 +88,7 @@ def verify(program, root, runner):
         run("--set", "island", error="incompatible_api")
         name.write_text(manifest.replace("geometry\t", "geometry\tmissing-"))
         run("--set", "island", error="missing_resource")
-        print(first["resources"], job["tick"], job["balance_micro"], new["job"]["balance_micro"])
+        return first, new, custom
 
 
 if __name__ == "__main__":
@@ -97,4 +97,5 @@ if __name__ == "__main__":
     p.add_argument("root", type=Path)
     p.add_argument("--runner", nargs=argparse.REMAINDER, default=[])
     args = p.parse_args()
-    verify(args.program.resolve(), args.root.resolve(), args.runner)
+    for data in verify(args.program.resolve(), args.root.resolve(), args.runner):
+        print(data["resources"], data["job"]["tick"], data["job"]["balance_micro"])

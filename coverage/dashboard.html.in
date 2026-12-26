@@ -42,6 +42,7 @@ details{margin-top:14px;color:#294c55;font-size:13px}summary{cursor:pointer;font
 </style>
 <header><main><div><h1>reHT2 · Матрица проверок</h1><p>Сценарии, объекты и сравнение с оригиналом</p></div><div id="counts"></div></main></header>
 <main>
+<details id="resource-matrix"><summary>Наборы ресурсов · внутренние проверки</summary></details>
 <div id="tabs"><button id="cases">Сценарии</button><button id="items">Объекты и маршруты</button><button id="all">Всё</button><input id="q" aria-label="Поиск" placeholder="Поиск по ID, имени или действию"><button id="reset">Сбросить</button></div>
 <div id="quick"></div>
 <div class="fields">
@@ -61,6 +62,12 @@ details{margin-top:14px;color:#294c55;font-size:13px}summary{cursor:pointer;font
 'use strict';
 const d=JSON.parse(document.getElementById('data').textContent), $=id=>document.getElementById(id);
 const fmt=x=>x.toLocaleString('ru-RU'), el=(tag,txt,c)=>{const a=document.createElement(tag);a.textContent=txt;if(c)a.className=c;return a};
+for (const row of d.resources.sets) {
+ const item=el('article','');
+ item.append(el('b',row.title+' · '+row.id+' · v'+row.version),el('p',row.format),
+             el('p',row.behavior),el('small',row.platforms.map(h=>d.resources.hosts[h]).join(' / ')));
+ $('resource-matrix').append(item);
+}
 const label={gog:'GOG',steam:'Steam',arcade:'Аркада',sim:'Симулятор',network:'Сеть',win32:'Win x86',win64:'Win x64',linux64:'Linux x64',open:'Открыто',internal:'Внутренний',observed:'Замер',different:'Отличие',blocked:'Блокер',absent:'Нет в версии',match:'Совпало'};
 const results=new Map(d.records.map(r=>[[r.id,r.edition,r.mode,r.platform].join('/'),r]));
 const names={CB:'Рация',HUD:'HUD',RING:'Кольцо',CUT:'Срезки',DEAL:'Продавцы',HIRE:'Найм',MAP3:'Модели карты',TRUCK:'Модели машин',TECH:'Слоты TECH',CAB:'Кабины',PAIR:'Рейсы'};

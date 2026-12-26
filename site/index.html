@@ -48,6 +48,15 @@
       </div>
     </section>
     <p id="cd-note" hidden>На русском CD 8.0 проверены импорт и короткая поездка. Сравнение поведения с оригиналом ещё не проводилось.</p>
+    <details class="resources" id="resources">
+      <summary><span data-icon="case"></span>Наборы ресурсов <small id="pack-count"></small><span data-icon="down"></span></summary>
+      <div class="pack-controls">
+        <label>Набор <select id="pack-select"></select></label>
+        <label>Платформа <select id="pack-platform"></select></label>
+      </div>
+      <p>Здесь собраны внутренние проверки движка. Они не меняют процент совпадения с оригинальной игрой.</p>
+      <div id="pack-list" aria-live="polite"></div>
+    </details>
     <div class="tools">
       <div class="modes" role="group" aria-label="Предмет проверки">
         <button data-mode="cases" aria-pressed="true">Сценарии <span></span></button>

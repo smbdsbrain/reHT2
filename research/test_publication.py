@@ -157,6 +157,19 @@ class PublicTests(unittest.TestCase):
             self.assertFalse("@@BOARD@@" in html or "evidence/" in html)
             payload = html.split('id="matrix-data"', 1)[1].split('>', 1)[1].split('</script>', 1)[0]
             board = json.loads(payload)
+            resources = board["resources"]
+            sets = {row["id"]: row for row in resources["sets"]}
+            self.assertEqual(set(sets), {"harbor", "harbor+parcel", "island", "steam", "gog", "cd"})
+            self.assertEqual(set(resources["hosts"]), {"armhf", "arm64", "win32", "win64", "linux64"})
+            for entry in sets.values():
+                self.assertEqual(set(entry["platforms"]), set(resources["hosts"]))
+                self.assertTrue(entry["format"] and entry["behavior"])
+                self.assertNotIn("match", entry)
+            self.assertIn("204 кг", sets["harbor"]["behavior"])
+            self.assertEqual(sets["harbor+parcel"]["overlays"], ["parcel@1"])
+            self.assertIn("80 тактов", sets["steam"]["behavior"])
+            self.assertIn('id="pack-select"', html)
+            self.assertIn('id="pack-platform"', html)
             # A stable ID belongs in the URL, never in the car's visible title.
             objects = {row[0]: row[2] for row in board["objects"]}
             self.assertIn("TRUCK.COMMON.TRUCKS.2298", objects)

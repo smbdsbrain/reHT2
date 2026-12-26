@@ -8,6 +8,10 @@ import json
 from pathlib import Path
 import re
 import sys
+if __package__:
+    from . import resource_sets
+else:
+    import resource_sets
 
 ROOT = Path(__file__).resolve().parents[1] / "coverage"
 PLATFORMS = ("win32", "win64", "linux64")
@@ -379,6 +383,7 @@ def baseline(tasks, types):
 def dashboard(path, groups, tasks, types, records):
     data = {"groups": {k: vars(v) for k, v in groups.items()}, "types": types,
             "editions": EDITIONS, "platforms": PLATFORMS, "modes": MODES,
+            "resources": resource_sets.matrix(),
             "baseline": baseline(tasks, types),
             "predictions": expectations(),
             "sources": {key: (re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", where)
@@ -437,11 +442,16 @@ def main():
     parser.add_argument("--html", type=Path, help="complete offline dashboard")
     parser.add_argument("--export", type=Path, help="UTF-8 TSV for the current selection")
     parser.add_argument("--cells", action="store_true", help="expand all axes in TSV")
+    parser.add_argument("--sets", action="store_true", help="show resource set, format, behavior and host observations")
     parser.add_argument("--query", default="", help="substring search")
     parser.add_argument("--group", help="group code")
     parser.add_argument("--kind", help="CASE or object prefix")
     parser.add_argument("--limit", type=int, default=15)
     args = parser.parse_args()
+    resources = resource_sets.matrix()
+    if args.sets:
+        print(json.dumps(resources, ensure_ascii=False, indent=2))
+        return
     groups, tasks, types = catalogue()
     baseline(tasks, types)
     expectations(tasks)
