@@ -32,6 +32,10 @@ __pycache__/
 *.raw
 *.cnf
 *.fon
+*.sft
+*.bne
+*.scq
+mess.txt
 *.ini
 *.pl[0-9]
 *.sav

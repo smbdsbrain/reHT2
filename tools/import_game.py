@@ -15,7 +15,9 @@ DIRECTORIES = {"COMMON", "ENV", "MENV", "MTB", "MTR"}
 EXTENSIONS = {".b3d", ".res", ".way", ".raw", ".cnf", ".sch", ".ovl"}
 ROOT_FILES = """vehicle.tech merchandise.sch evehicles.sch etrashboxes.sch restable.sch
 vd.sch names.sch ms.sch weather.ini truck.ini menu.fon large.fon menublk.fon
-matrix.fon matrix1.fon matrix2.fon icon.fon load.res""".split()
+matrix.fon matrix1.fon matrix2.fon icon.fon load.res
+kmjin.ini load.ovl d1.sft menu.sft mess.txt rnrnfo.scq
+trbn.bne trirr.bne trml.bne trmm.bne trp.bne trw.bne trw1.bne""".split()
 REQUIRED = {"vehicle.tech", "merchandise.sch", "common/trucks.b3d",
             "common/common.res", "env/bf.way", "env/bf.b3d", "env/bf.res"}
 BLOCK = 2048

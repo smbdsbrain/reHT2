@@ -64,6 +64,16 @@ class ImportTests(unittest.TestCase):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(name.encode())
 
+    def test_full_game_input_and_menu(self):
+        extra = {"kmjin.ini", "MENU.SFT", "D1.SFT", "mess.txt", "load.ovl", "trbn.bne"}
+        for name in extra | {"profile.ini", "other.bne", "unrelated.txt", "steam_api.dll"}:
+            (self.root / name).write_bytes(b"fixture")
+        count = game.install(self.root, self.dest, "steam")
+        self.assertEqual(len(game.REQUIRED) + len(extra), count[0])
+        self.assertEqual(count, game.verify(self.dest, "steam"))
+        for name in extra:
+            self.assertTrue((self.dest / name).is_file())
+
     def test_selection_and_integrity(self):
         for edition in ("steam", "gog"):
             dest = self.dest / edition
