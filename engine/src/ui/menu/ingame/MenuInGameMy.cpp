@@ -81,6 +81,9 @@ MenuInGameMy::MenuInGameMy(ScreenElement* screen)
     PlaceSprite(mBtnChan, 186, 774);
     Sprite* fireBtn = CreateInGameMenuBtn("fire", kBtnFire);
     buttons->AddChild(fireBtn);
+#ifdef __ANDROID__
+    mActions = buttons;
+#endif
     PlaceSprite(fireBtn, 85, 774);
     backdrop->AddChild(buttons);
 
@@ -164,6 +167,9 @@ MenuInGameMy::MenuInGameMy(ScreenElement* screen)
 // строки. Курсор обхода наёмников - у босса, поэтому каждый шаг заново берёт
 // текущего игрока.
 void MenuInGameMy::Preload() {
+#ifdef __ANDROID__
+    mPadSelection = 0;
+#endif
     DoScreenshot(&gPauseScreenshot);
     ResetInGameKeyStates();
     SaveMousePosForPause();
@@ -179,6 +185,37 @@ void MenuInGameMy::Preload() {
 }
 
 // 0x527760. 's' или ESC -> выход из меню обратно в игру.
+#ifdef __ANDROID__
+const char* MenuInGameMy::GamepadHint() const {
+    if (!mPlayerList->GetActiveRowText()) return "Нет наёмных водителей      B   в рейс";
+    if (mPadSelection == kBtnChangeVehicle) return "A   сменить машину      B   к водителям";
+    if (mPadSelection == kBtnFire) return "A   уволить водителя      B   отмена";
+    return "Вверх / вниз   водитель      Влево / вправо   действие      B   назад";
+}
+
+bool MenuInGameMy::GamepadSelect(int dx, int dy, bool enter, bool back) {
+    if (back && !mPadSelection) return false;
+    if (!mPlayerList->GetActiveRowText()) return !back;
+    if (back || dy) {
+        mPadSelection = 0;
+        if (dy) mPlayerList->KeyPressed(dy < 0 ? platform::kKeyUp : platform::kKeyDown, 0);
+    } else if (dx) {
+        mPadSelection = dx < 0 ? kBtnFire : mBtnChan->IsDisabled() ? 0 : kBtnChangeVehicle;
+    } else if (enter) {
+        // На строке списка A никогда не увольняет водителя автоматически.
+        if (!mPadSelection) {
+            if (!mBtnChan->IsDisabled()) mPadSelection = kBtnChangeVehicle;
+        } else {
+            auto* action = mActions->GetChildById(mPadSelection);
+            if (action && !action->IsDisabled()) SpriteClicked(mPadSelection);
+            mPadSelection = 0;
+        }
+    }
+    mActions->SetChildActive(mPadSelection ? mActions->GetChildById(mPadSelection) : nullptr);
+    return true;
+}
+#endif
+
 int MenuInGameMy::ProcessEvents(void* controllerData) {
     ControllerData* data = static_cast<ControllerData*>(controllerData);
     if (data->id == platform::kEvKeyDown && (data->keyPressed == platform::kKeyF4 || data->keyPressed == platform::kKeyEscape)) {

@@ -33,11 +33,16 @@ private:
     uint32 mCandidateCount {};   // число кандидатов в радиусе (Preload)
     PlayerId mBestPlayer[5];     // лучший игрок по категории (ctor = gPlayersPool.end())
     double mBestDist[5] {};      // дистанция до лучшего по категории (Preload = 100.0)
+    void StepCategory(int step);
 
 public:
     MenuInGameRadioSearch(ScreenElement* screen);     // 0x525A60
 
     void Preload() override;                          // 0x525F90
+#ifdef __ANDROID__
+    void GamepadSelect(int step, bool enter);
+    bool HasCandidates() const { return mCandidateCount != 0; }
+#endif
     int ProcessEvents(void* controllerData) override; // 0x526380
     int RenderMenu(GfxSurface* data) override;        // 0x525E80
     void SpriteClicked(int spriteId) override;        // 0x525D50

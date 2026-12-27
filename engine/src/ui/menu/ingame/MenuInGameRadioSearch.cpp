@@ -183,16 +183,26 @@ int MenuInGameRadioSearch::RenderMenu(GfxSurface* data) {
     return 0;
 }
 
+void MenuInGameRadioSearch::StepCategory(int step) {
+    if (!mCandidateCount) return;
+    for (int i = 0; i < 5; ++i) {
+        mSelectedCategory = (mSelectedCategory + 5 + step) % 5;
+        if ((mFoundMask & (1u << mSelectedCategory)) && mBestPlayer[mSelectedCategory] != gPlayersPool.end()) break;
+    }
+}
+
+#ifdef __ANDROID__
+void MenuInGameRadioSearch::GamepadSelect(int step, bool enter) {
+    if (step) StepCategory(step);
+    else if (enter) SpriteClicked(kBtnTalk);
+}
+#endif
+
 // 0x525D50. F5search перебирает категории с найденным игроком, F5talk
 // открывает диалог выбранной категории и возвращает активность этому меню.
 void MenuInGameRadioSearch::SpriteClicked(int spriteId) {
     if (spriteId == kBtnSearch) {
-        if (mCandidateCount == 0) {
-            return;
-        }
-        do {
-            mSelectedCategory = (mSelectedCategory + 1) % 5;
-        } while (mBestPlayer[mSelectedCategory] == gPlayersPool.end() || (mFoundMask & (1u << mSelectedCategory)) == 0);
+        StepCategory(1);
         return;
     }
     if (spriteId != kBtnTalk || mCandidateCount == 0) {

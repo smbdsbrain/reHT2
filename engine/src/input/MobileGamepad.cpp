@@ -19,6 +19,10 @@
 #include "ui/menu/MenuControls.h"
 #include "ui/menu/ingame/InGameMenu.h"
 #include "ui/menu/ingame/MenuInGamePause.h"
+#include "ui/menu/ingame/MenuInGameMy.h"
+#include "ui/menu/ingame/MenuInGameRadio.h"
+#include "ui/menu/ingame/MenuInGameRadioSearch.h"
+
 #include <SDL3/SDL.h>
 #include <cstdio>
 
@@ -96,6 +100,41 @@ void MoveCursor(const PadActions& actions, float dt) {
 bool PanelOpen() {
     return gTheGame && gGameApp.mInputScreen == gTheGame && gPauseScreenshot &&
            gMenuControls && gMenuControls->IsAnyHudPanelOpen();
+}
+
+MenuInGameRadio* RadioDialog() {
+    for (auto* dialog : {gMenuInGameRadioPolice, gMenuInGameRadioMafia, gMenuInGameRadioOpponent, gMenuInGameRadioNeighbor})
+        if (dialog && gGameApp.mInputScreen == dialog) return dialog;
+    return nullptr;
+}
+
+const char* MenuHint() {
+    if (!GamepadActive() || !gTheGame || !gGameApp.mInputScreen || ControlsOpen() || IsGameLoading()) return nullptr;
+    if (gGameApp.mGamePause) return "A   продолжить       B   в рейс";
+    if (gGameApp.mInputScreen == gMenuInGameMy) return gMenuInGameMy->GamepadHint();
+    if (gGameApp.mInputScreen == gMenuInGameRadioSearch)
+        return gMenuInGameRadioSearch->HasCandidates() ? "Крестовина   абонент      A   вызвать      B   назад" :
+            "В эфире никого нет      B   в рейс";
+    if (RadioDialog()) return "Крестовина   выбор      A   подтвердить      B   назад";
+    return nullptr;
+}
+
+bool NavigateMenu(const PadActions& actions) {
+    if (!gTheGame || ControlsOpen()) return false;
+    const int dx = (actions.arrow == Arrow::Right) - (actions.arrow == Arrow::Left);
+    const int dy = (actions.arrow == Arrow::Down) - (actions.arrow == Arrow::Up);
+    if (auto* dialog = RadioDialog()) {
+        dialog->GamepadSelect(dx + dy, actions.enter, actions.back);
+        return true;
+    }
+    if (!dx && !dy && !actions.enter && !actions.back) return false;
+    if (gGameApp.mInputScreen == gMenuInGameMy)
+        return gMenuInGameMy->GamepadSelect(dx, dy, actions.enter, actions.back);
+    if (gGameApp.mInputScreen == gMenuInGameRadioSearch && !actions.back) {
+        gMenuInGameRadioSearch->GamepadSelect(dx + dy, actions.enter);
+        return true;
+    }
+    return false;
 }
 
 bool Driving() {
@@ -237,6 +276,7 @@ void RouteGamepad(platform::JoystickState& state) {
     if (mode == PadMode::Menu) {
         MoveCursor(actions, dt);
         if (actions.arrow != Arrow::None) visible = false;
+        if (NavigateMenu(actions)) return;
         switch (actions.arrow) {
             case Arrow::Up: Key(SDL_SCANCODE_UP, SDLK_UP); break;
             case Arrow::Down: Key(SDL_SCANCODE_DOWN, SDLK_DOWN); break;
@@ -265,7 +305,7 @@ bool GamepadCursorVisible() {
 }
 
 bool GamepadOverlayVisible() {
-    return visible || selected >= 0 || legend != Layer::Base || holding;
+    return visible || selected >= 0 || legend != Layer::Base || holding || MenuHint();
 }
 
 void DrawGamepadOverlay(ImFont* font) {
@@ -283,6 +323,10 @@ void DrawGamepadOverlay(ImFont* font) {
         const float height = std::min(20.f, width/span);
         draw->AddText(font, height*u, pos(x - span*height/2, y - height/2), color, text);
     };
+    if (const char* hint = MenuHint()) {
+        plate(315, 55);
+        label(0, -36, hint, 590, green);
+    }
     if (selected >= 0 && PanelOpen()) {
         plate(362, 84);
         for (int i = 0; i < int(std::size(kPanels)); ++i) {

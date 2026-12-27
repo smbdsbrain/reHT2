@@ -81,6 +81,9 @@ private:
     SpriteContainer* mAskContainer;      // контейнер кнопок-вопросов
     SpriteContainer* mOkCancelContainer; // контейнер ok/canc
     SpriteContainer* mTruckContainer {}; // выбор грузовика (0 у mode 0/2)
+#ifdef __ANDROID__
+    SpriteContainer* mPadPanel = nullptr;
+#endif
     Texture* mTexAnswer1;                // текстура ответа 1
     Texture* mTexAnswerCost;             // текстура ответа "цена"
     Texture* mTexAnswer3 {};             // текстура ответа 3 (0 у mode 0/1)
@@ -112,6 +115,9 @@ public:
     // 0x524AC0 - открыть диалог с игроком player: голоса по
     // режиму и полу, доступность вопросов, фото собеседника.
     void OpenWithPlayer(PlayerId player);
+#ifdef __ANDROID__
+    void GamepadSelect(int step, bool enter, bool back);
+#endif
 
     int ProcessEvents(void* controllerData) override; // 0x526380
     int RenderMenu(GfxSurface* data) override;        // 0x5251E0

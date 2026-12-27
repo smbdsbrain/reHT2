@@ -251,6 +251,55 @@ void MenuInGameRadio::LeaveToGame() {
     joySendFFBCommand(8);
 }
 
+#ifdef __ANDROID__
+void MenuInGameRadio::GamepadSelect(int step, bool enter, bool back) {
+    SpriteContainer* panel = mState == kStateQuestions ? mAskContainer :
+        mState == kStateDeal ? mOkCancelContainer : mState == kStateTruckChoice ? mTruckContainer : nullptr;
+    if (back) {
+        if (panel && !panel->IsDisabled() && panel != mAskContainer) SpriteClicked(kBtnDealCancel);
+        else LeaveToGame();
+        return;
+    }
+    // Во время реплик все кнопки скрыты. Не переносим подтверждение
+    // на следующую страницу и не выбираем уже недоступные вопросы.
+    if (!panel || panel->IsDisabled()) {
+        mPadPanel = nullptr;
+        return;
+    }
+    const bool opened = mPadPanel != panel;
+    mPadPanel = panel;
+    if (!opened && !enter && !step) return;
+    Sprite* items[5];
+    int count = 0, index = -1;
+    auto add = [&](int id) {
+        auto* button = panel->GetChildById(id);
+        if (!button || button->IsDisabled()) return;
+        if (panel->GetActive() == button) index = count;
+        items[count++] = button;
+    };
+    if (panel == mAskContainer) {
+        for (int i = 0; i < 4; ++i) add(kBtnAskFirst + 4*mMode + i);
+    } else {
+        if (panel == mTruckContainer) {
+            add(kBtnTruckPrev);
+            add(kBtnTruckNext);
+            add(kBtnTruckColor);
+        }
+        add(kBtnDealOk);
+        add(kBtnDealCancel);
+    }
+    if (!count) return;
+    // Показываем выбор ещё до первого нажатия. При выставлении счёта
+    // начинаем с отмены, чтобы повторное A не списало деньги.
+    if (opened) index = panel == mOkCancelContainer ? count - 1 : 0;
+    else if (index < 0) index = step < 0 ? count - 1 : 0;
+    else index = (index + step + count) % count;
+    static_cast<SpriteContainer*>(GetChildren())->SetChildActive(panel);
+    panel->SetChildActive(items[index]);
+    if (enter && !step && !opened) SpriteClicked(items[index]->GetSpriteId());
+}
+#endif
+
 // 0x526380. F5 или ESC -> выход из меню в игру; всегда возврат базового.
 int MenuInGameRadio::ProcessEvents(void* controllerData) {
     ControllerData* data = static_cast<ControllerData*>(controllerData);
@@ -555,6 +604,9 @@ void MenuInGameRadio::SpriteClicked(int spriteId) {
 }
 
 void MenuInGameRadio::OpenWithPlayer(PlayerId player) {
+#ifdef __ANDROID__
+    mPadPanel = nullptr;
+#endif
     ScreenElement::Preload();
     mPartner          = player;
     const PlayerId me = gViewerInstance->mAttachedVehicle->mPlayerId;

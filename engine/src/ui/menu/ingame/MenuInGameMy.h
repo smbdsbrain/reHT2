@@ -38,6 +38,10 @@ private:
     Texture* mServCar;          // servcar.txr
     SpriteList* mPlayerList;    // список игроков (сайдбар)
     int mSavedActiveRow {};     // сохранённая активная строка (Preload читает, RenderMenu пишет)
+#ifdef __ANDROID__
+    SpriteContainer* mActions = nullptr;
+    int mPadSelection = 0;
+#endif
 
 public:
     // Для DrawVehicleStatusHud. Накрест: A - грузовые, B - легковые; то же у подложек
@@ -54,6 +58,10 @@ public:
     Texture* GetServiceBackTruck() const { return mServTruck; }
     Texture* GetServiceBackCar() const { return mServCar; }
     SpriteList* GetPlayerList() const { return mPlayerList; }
+#ifdef __ANDROID__
+    bool GamepadSelect(int dx, int dy, bool enter, bool back);
+    const char* GamepadHint() const;
+#endif
 
     MenuInGameMy(ScreenElement* screen); // 0x526400
 
