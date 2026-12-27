@@ -30,11 +30,11 @@ bool BlockGlow::GetPos(Vector3& pos) {
 }
 
 // 0x5FA4A0
-int BlockGlow::ReadFromFile(FILE* f, void* data1, void* data2) {
-    ReadVector4FromFile(mPos, f);
-    ReadVectorFromFile(mPosition, f);
+int BlockGlow::ReadFromFile(BlockSource f, void* data1, void* data2) {
+    f.vector4(mPos);
+    f.vector(mPosition);
 
-    mCount = ReadIntFromFile(f);
+    mCount = f.integer();
 
     mElements = new BlockGlowElement[mCount];
 

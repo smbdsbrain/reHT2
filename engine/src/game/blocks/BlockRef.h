@@ -1,4 +1,5 @@
 #pragma once
+#include "game/blocks/BlockSource.h"
 #include "BlockContainer.h"
 
 // Блок-ссылка (файловый тип 21, внутренний 18): контейнер, у которого
@@ -34,7 +35,7 @@ public:
         return -1;
     }
 
-    int ReadFromFile(FILE* f, void* data1, void* data2) override;                                        // 0x5F9510
+    int ReadFromFile(BlockSource f, void* data1, void* data2) override;                                        // 0x5F9510
     int Render(int renderFlags, Renderer* renderer) override;                                            // 0x5F95C0
     int ProcessColPoint(int flags, ColPoint& point) override;                                            // 0x5F9670
     int PreRender(int renderFlags, Matrix* nodeMatrix, Matrix* viewMatrix, Renderer* renderer) override; // 0x5F9610

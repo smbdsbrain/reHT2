@@ -30,23 +30,23 @@ bool BlockSpriteLod::GetPos(Vector3& pos) {
 // Формат: bounding-сфера, число масок, якорь (Vector4), int флагов
 // (бит 0 - НЕ проецировать камерой, остальное - выравнивание), позиция,
 // затем пары (порог, id маски)
-int BlockSpriteLod::ReadFromFile(FILE* f, void* data1, void* data2) {
-    ReadVector4FromFile(mPos, f);
+int BlockSpriteLod::ReadFromFile(BlockSource f, void* data1, void* data2) {
+    f.vector4(mPos);
 
-    mMaskCount = ReadIntFromFile(f);
-    ReadVector4FromFile(mAnchor, f);
+    mMaskCount = f.integer();
+    f.vector4(mAnchor);
 
-    int32 rawFlags   = ReadIntFromFile(f);
+    int32 rawFlags   = f.integer();
     mProjectByCamera = (rawFlags & 1) == 0;
     mAlignType       = rawFlags >> 1;
 
-    ReadVectorFromFile(mPosition, f);
+    f.vector(mPosition);
 
     mBlendDistances = new float[mMaskCount];
     mMaskIds        = new int32[mMaskCount];
     for (int32 i = 0; i < mMaskCount; ++i) {
-        mBlendDistances[i] = ReadFloatFromFile(f);
-        mMaskIds[i]        = ReadIntFromFile(f);
+        mBlendDistances[i] = f.scalar();
+        mMaskIds[i]        = f.integer();
     }
     return 1;
 }

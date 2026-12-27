@@ -1,4 +1,5 @@
 #pragma once
+#include "game/blocks/BlockSource.h"
 #include "BlockContainer.h"
 
 // LOD-контейнер по дальности с альфа-кроссфейдом (файловый тип 29,
@@ -33,7 +34,7 @@ public:
     BlockLodFade(const char* name);
     ~BlockLodFade() override;                                                                            // 0x5F07A0 - своя часть: mLodDistances
 
-    int ReadFromFile(FILE* f, void* data1, void* data2) override;                                        // 0x5F9E00
+    int ReadFromFile(BlockSource f, void* data1, void* data2) override;                                        // 0x5F9E00
     int Render(int renderFlags, Renderer* renderer) override;                                            // 0x5F9EB0
     int ProcessColPoint(int flags, ColPoint& point) override;                                            // 0x5F3D10
     int PreRender(int renderFlags, Matrix* nodeMatrix, Matrix* viewMatrix, Renderer* renderer) override; // 0x5FA2A0

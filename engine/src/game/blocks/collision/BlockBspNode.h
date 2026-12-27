@@ -1,4 +1,5 @@
 #pragma once
+#include "game/blocks/BlockSource.h"
 #include "game/blocks/BlockContainer.h"
 
 // BSP-узел с плоскостью разбиения (файловый тип 2, внутренний 7). Единственный контейнер с тремя списками детей:
@@ -20,7 +21,7 @@ public:
     BlockBspNode(const char* name);
 
     int PushBlock(BlockBase* block) override;                                                            // 0x5F44C0
-    int ReadFromFile(FILE* f, void* data1, void* data2) override;                                        // 0x5F48F0
+    int ReadFromFile(BlockSource f, void* data1, void* data2) override;                                        // 0x5F48F0
     int Render(int renderFlags, Renderer* renderer) override;                                            // 0x5F4810
     int ProcessColPoint(int flags, ColPoint& point) override;                                            // 0x5F4930
     int PreRender(int renderFlags, Matrix* nodeMatrix, Matrix* viewMatrix, Renderer* renderer) override; // 0x5F4880

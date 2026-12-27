@@ -1,4 +1,5 @@
 #pragma once
+#include "game/blocks/BlockSource.h"
 #include "core/common.h"
 #include "game/blocks/model/MeshPrimitiveData.h"
 #include "game/blocks/model/MeshVertex.h"
@@ -37,7 +38,7 @@ enum : int32 {
 };
 
 // Читает массив вершин и нормали/интенсивности по packed-формату; общий код BlockModel6/BlockModel7
-void ReadMeshVertices(FILE* f, int32 formatFlag, int32& outCount, MeshVertex*& outVertices, Vector3*& outNormals);
+void ReadMeshVertices(BlockSource f, int32 formatFlag, int32& outCount, MeshVertex*& outVertices, Vector3*& outNormals);
 
 class Material;
 

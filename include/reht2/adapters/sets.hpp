@@ -10,7 +10,7 @@ struct Object {
     bool vehicles = false;
     std::string codec{};
     std::string path() const {
-        return "objects/"+digest+(codec.empty() ? ".bin" : codec=="reht2.library/1" ? ".rpk" : ".json");
+        return "objects/"+digest+(codec.empty() ? ".bin" : (codec=="reht2.library/1" || codec=="reht2.scene/1") ? ".rpk" : ".json");
     }
 };
 struct Installation {

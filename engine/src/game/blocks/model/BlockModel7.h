@@ -1,4 +1,5 @@
 #pragma once
+#include "game/blocks/BlockSource.h"
 #include "game/blocks/BlockContainer.h"
 #include "game/blocks/model/MeshData.h"
 
@@ -22,7 +23,7 @@ public:
     BlockModel7(const char* name, int32 hasFormat);
     ~BlockModel7() override;                                                                             // 0x5A7270
 
-    int ReadFromFile(FILE* f, void* data1, void* data2) override;                                        // 0x5F27C0
+    int ReadFromFile(BlockSource f, void* data1, void* data2) override;                                        // 0x5F27C0
     int Render(int renderFlags, Renderer* renderer) override;                                            // 0x5F2660
     int ProcessColPoint(int flags, ColPoint& point) override;                                            // 0x5F2DC0
     int PreRender(int renderFlags, Matrix* nodeMatrix, Matrix* viewMatrix, Renderer* renderer) override; // 0x5F2750

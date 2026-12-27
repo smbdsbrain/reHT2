@@ -302,7 +302,8 @@ int FindBlockByNameCallback(BlockBase* block, void* data) {
 }
 
 // 0x5F1D70
-int BlockContainer::LoadChildren(FILE* f, int32 expectedCount, int32 realCount, void* data1, void* data2) {
+int BlockContainer::LoadChildren(BlockSource f, int32 expectedCount, int32 realCount, void* data1, void* data2) {
+    if (f.scene) f.scene->group(0, realCount);
     if (realCount != mChildrenCount) {
         // Пересоздание массива слотов
         mChildrenCount = realCount;
@@ -322,18 +323,23 @@ int BlockContainer::LoadChildren(FILE* f, int32 expectedCount, int32 realCount, 
             continue;
         }
 
+        int remaining = f.scene ? f.scene->group(slot, realCount) : 0;
         bool listClosed = false;
         while (true) {
-            if (!expectedCount && slot == mChildrenCount - 1) {
+            if (f.scene ? !remaining : (!expectedCount && slot == mChildrenCount - 1)) {
                 // Бюджет детей исчерпан на последнем слоте - закрывающего kB3dListEnd не будет
                 listClosed = true;
                 break;
             }
 
-            int32 marker = ReadIntFromFile(f);
-            if (marker != GameModule::kB3dBlockBegin) {
-                listClosed = (marker == GameModule::kB3dListEnd);
-                break;
+            if (f.scene) {
+                --remaining;
+            } else {
+                int32 marker = f.integer();
+                if (marker != GameModule::kB3dBlockBegin) {
+                    listClosed = (marker == GameModule::kB3dListEnd);
+                    break;
+                }
             }
 
             int32 fileType   = 0;
@@ -342,6 +348,7 @@ int BlockContainer::LoadChildren(FILE* f, int32 expectedCount, int32 realCount, 
                 return 0;
             }
 
+            if (f.scene) f.scene->leave();
             BlockCollisionShape* shape = static_cast<BlockCollisionShape*>(block);
 
             // Спец-случай: way-блок (примитив с полилинией, имя "way*") - это дорога.
@@ -349,7 +356,7 @@ int BlockContainer::LoadChildren(FILE* f, int32 expectedCount, int32 realCount, 
             // сам блок в дерево не попадает и удаляется
             if (block->mType == BlockType::CollisionShape && block->mName && !strncmp(block->mName, "way", 3) && shape->mShape.mType == ShapeData::kShapePolyline) {
                 --expectedCount;
-                if (ReadIntFromFile(f) != GameModule::kB3dBlockEnd) {
+                if (!f.scene && f.integer() != GameModule::kB3dBlockEnd) {
                     return 0;
                 }
 
@@ -382,7 +389,7 @@ int BlockContainer::LoadChildren(FILE* f, int32 expectedCount, int32 realCount, 
             }
 
             --expectedCount;
-            if (ReadIntFromFile(f) != GameModule::kB3dBlockEnd) {
+            if (!f.scene && f.integer() != GameModule::kB3dBlockEnd) {
                 return 0;
             }
 

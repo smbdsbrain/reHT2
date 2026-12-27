@@ -1,4 +1,5 @@
 #pragma once
+#include "game/blocks/BlockSource.h"
 #include "core/common.h"
 
 #include <cstdio>
@@ -12,5 +13,5 @@ struct ShapeParams {
     // для mType == 0 - данные видимого меша
     int32* mValues {};
 
-    int ReadFromFile(FILE* f); // 0x5F9240
+    int ReadFromFile(BlockSource f); // 0x5F9240
 };

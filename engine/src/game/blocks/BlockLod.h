@@ -1,4 +1,5 @@
 #pragma once
+#include "game/blocks/BlockSource.h"
 #include "BlockContainer.h"
 #include "game/blocks/collision/BlockCollisionShape.h"
 
@@ -16,7 +17,7 @@ public:
     BlockLod(const char* name, int32 shapeType);
     ~BlockLod() override;                                                                                // 0x5F0730 - своя часть: mShape.Destroy()
 
-    int ReadFromFile(FILE* f, void* data1, void* data2) override;                                        // 0x5F8E60
+    int ReadFromFile(BlockSource f, void* data1, void* data2) override;                                        // 0x5F8E60
     int Render(int renderFlags, Renderer* renderer) override;                                            // 0x5F8EA0
     int ProcessColPoint(int flags, ColPoint& point) override;                                            // 0x5F8F80
     int PreRender(int renderFlags, Matrix* nodeMatrix, Matrix* viewMatrix, Renderer* renderer) override; // 0x5F8F00

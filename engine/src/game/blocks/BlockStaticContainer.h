@@ -1,4 +1,5 @@
 #pragma once
+#include "game/blocks/BlockSource.h"
 #include "BlockContainer.h"
 
 class BlockSpace;
@@ -18,7 +19,7 @@ public:
     BlockStaticContainer(const char* name);
 
     bool GetPos(Vector3& pos) override;                                                                  // 0x5F4030
-    int ReadFromFile(FILE* f, void* data1, void* data2) override;                                        // 0x5F42D0
+    int ReadFromFile(BlockSource f, void* data1, void* data2) override;                                        // 0x5F42D0
     int Render(int renderFlags, Renderer* renderer) override;                                            // 0x5F4100
     int ProcessColPoint(int flags, ColPoint& point) override;                                            // 0x5F4360
     int PreRender(int renderFlags, Matrix* nodeMatrix, Matrix* viewMatrix, Renderer* renderer) override; // 0x5F41A0

@@ -268,7 +268,7 @@ endif()
 set_target_properties(reht2 PROPERTIES MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
 set_target_properties(reht2 PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED YES)
-target_sources(reht2 PRIVATE ../apps/game.cpp ../apps/vehicle_pack.cpp ../apps/records.cpp ../apps/library.cpp)
+target_sources(reht2 PRIVATE ../apps/game.cpp ../apps/vehicle_pack.cpp ../apps/records.cpp ../apps/library.cpp ../apps/scene.cpp)
 target_include_directories(reht2 PRIVATE ../apps)
 target_link_libraries(reht2 PRIVATE reht2_sets reht2_presentation)
 target_sources(reht2 PRIVATE ../apps/selection.cpp ../apps/sdl3_drive.cpp ../src/adapters/gles2.cpp)

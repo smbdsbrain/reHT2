@@ -97,6 +97,7 @@ Installation read_package(const std::filesystem::path& directory) {
         } else if (compiled) {
             const auto ext=std::filesystem::path(alias).extension();
             if (ext==".way") expected="reht2.roads/1";
+            if (ext==".b3d") expected="reht2.scene/1";
             if (ext==".res") expected="reht2.library/1";
             if (ext==".sch" || ext==".cnf") expected="reht2.table/1";
         }

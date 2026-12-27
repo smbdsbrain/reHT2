@@ -14,18 +14,18 @@ BlockSpace::BlockSpace(const char* name)
 }
 
 // 0x5F2600
-int BlockSpace::ReadFromFile(FILE* f, void* data1, void* data2) {
-    ReadMatrixFromFile(mMatrix, f);
+int BlockSpace::ReadFromFile(BlockSource f, void* data1, void* data2) {
+    f.matrix(mMatrix);
 
     // Режим меняется только при значениях 0 и 1, иначе остается прежним
-    int32 flag = ReadIntFromFile(f);
+    int32 flag = f.integer();
     if (flag == 0) {
         mMode = BlockSpaceMode::Absolute;
     } else if (flag == 1) {
         mMode = BlockSpaceMode::Relative;
     }
 
-    int32 count = ReadIntFromFile(f);
+    int32 count = f.children();
     return LoadChildren(f, count, 1, data1, data2);
 }
 

@@ -1,4 +1,5 @@
 #pragma once
+#include "game/blocks/BlockSource.h"
 #include "core/common.h"
 #include "math/Vector3.h"
 
@@ -32,7 +33,7 @@ struct ShapeData {
     void* mData {};
 
     // Читает payload по уже установленному mType
-    int ReadFromFile(FILE* f); // 0x5F8B80
+    int ReadFromFile(BlockSource f); // 0x5F8B80
     // Точка внутри объема? (kShapeSphereOutside/kShapeCylinderOutside инвертированы, kShapeNone - всегда 1)
     int ContainsPoint(Vector3& point); // 0x5F8860
     // Ядро коллизии: тест отрезка или заметаемой сферы против формы. p0/p1 - in/out: на входе сегмент запроса,

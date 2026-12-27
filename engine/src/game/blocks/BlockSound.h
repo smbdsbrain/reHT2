@@ -1,4 +1,5 @@
 #pragma once
+#include "game/blocks/BlockSource.h"
 #include "BlockBase.h"
 
 // Звуковой эмиттер (файловый тип 25, внутренний 16), невидим. PreRender - покадровый апдейт: стерео-панорама по двум
@@ -33,6 +34,6 @@ public:
 
     BlockSound(const char* name);
 
-    int ReadFromFile(FILE* f, void* data1, void* data2) override;                                        // 0x5FAD50
+    int ReadFromFile(BlockSource f, void* data1, void* data2) override;                                        // 0x5FAD50
     int PreRender(int renderFlags, Matrix* nodeMatrix, Matrix* viewMatrix, Renderer* renderer) override; // 0x5FADF0
 };

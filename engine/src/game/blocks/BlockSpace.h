@@ -1,4 +1,5 @@
 #pragma once
+#include "game/blocks/BlockSource.h"
 #include "BlockContainer.h"
 #include "math/Matrix.h"
 
@@ -21,7 +22,7 @@ public:
     // Файловый тип 24; mMatrix по умолчанию identity
     BlockSpace(const char* name);
 
-    int ReadFromFile(FILE* f, void* data1, void* data2) override;
+    int ReadFromFile(BlockSource f, void* data1, void* data2) override;
 
     // Итоговая матрица пространства по mMode
     Matrix* GetMatrix(Matrix& out); // 0x5F2580

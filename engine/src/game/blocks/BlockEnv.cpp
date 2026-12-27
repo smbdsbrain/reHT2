@@ -31,16 +31,16 @@ int BlockEnv::PushBlock(BlockBase* block) {
 // 0x5F3FC0 (файловый тип 39)
 // Формат: bounding-сфера, ambient R, int (читается и отбрасывается),
 // fogStart, fogEnd, индекс цвета тумана, бюджет детей
-int BlockEnv::ReadFromFile(FILE* f, void* data1, void* data2) {
-    ReadVector4FromFile(mPos, f);
+int BlockEnv::ReadFromFile(BlockSource f, void* data1, void* data2) {
+    f.vector4(mPos);
 
-    mAmbientR = ReadFloatFromFile(f);
-    ReadIntFromFile(f); // не используется
-    mFogStart      = ReadFloatFromFile(f);
-    mFogEnd        = ReadFloatFromFile(f);
-    mFogColorIndex = ReadIntFromFile(f);
+    mAmbientR = f.scalar();
+    f.integer(); // не используется
+    mFogStart      = f.scalar();
+    mFogEnd        = f.scalar();
+    mFogColorIndex = f.integer();
 
-    int32 count = ReadIntFromFile(f);
+    int32 count = f.children();
     return LoadChildren(f, count, 1, data1, data2);
 }
 
@@ -98,11 +98,11 @@ int BlockEnv::PreRender(int renderFlags, Matrix* nodeMatrix, Matrix* viewMatrix,
 // "fogStart fogEnd colorIndex ambientR" (токены необязательны, дефолты 300 / 3000 / 8 / 0.3), затем бюджет
 // детей и LoadChildren. mAmbientG/B не трогает. Буфер 64 байта, читается 32 - хвост не инициализируется,
 // и токенайзер упирается в перевод строки или ноль из файла
-int BlockEnv::CreateFromFile(FILE* f, void* data1, void* data2) {
-    ReadVector4FromFile(mPos, f);
+int BlockEnv::CreateFromFile(BlockSource f, void* data1, void* data2) {
+    f.vector4(mPos);
 
     char buf[64];
-    ReadNameFromFile(buf, f);
+    f.name(buf);
 
     char* cur = buf;
     char* tok;
@@ -119,6 +119,6 @@ int BlockEnv::CreateFromFile(FILE* f, void* data1, void* data2) {
     tok       = GameStrtok(&cur);
     mAmbientR = tok ? atof(tok) : 0.3;
 
-    int32 count = ReadIntFromFile(f);
+    int32 count = f.children();
     return LoadChildren(f, count, 1, data1, data2);
 }

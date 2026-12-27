@@ -41,14 +41,14 @@ bool BlockAnmObj::GetPos(Vector3& pos) {
 
 // 0x5F97E0
 // Формат: bounding-сфера, имя пространства (32 байта), имя модели (32 байта)
-int BlockAnmObj::ReadFromFile(FILE* f, void* data1, void* data2) {
-    ReadVector4FromFile(mPos, f);
+int BlockAnmObj::ReadFromFile(BlockSource f, void* data1, void* data2) {
+    f.vector4(mPos);
 
     char name[64];
-    ReadNameFromFile(name, f);
+    f.name(name);
     gNamedResourceStorage.SetLink(name, &mSpace);
 
-    ReadNameFromFile(name, f);
+    f.name(name);
     gNamedResourceStorage.SetLink(name, &mModel);
     return 1;
 }

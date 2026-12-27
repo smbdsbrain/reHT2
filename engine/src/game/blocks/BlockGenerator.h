@@ -1,4 +1,5 @@
 #pragma once
+#include "game/blocks/BlockSource.h"
 #include "game/blocks/collision/BlockCollisionShape.h"
 
 class BlockGenerator;
@@ -39,7 +40,7 @@ public:
     BlockGenerator(const char* name);
     ~BlockGenerator() override;                                   // 0x57C2B0 - освобождение mParams.mValues
 
-    int ReadFromFile(FILE* f, void* data1, void* data2) override; // 0x5F35E0
+    int ReadFromFile(BlockSource f, void* data1, void* data2) override; // 0x5F35E0
     int Render(int renderFlags, Renderer* renderer) override;     // 0x5F3530
     int ProcessColPoint(int flags, ColPoint& point) override;     // 0x5F3580
     BlockBase* GetLinkedBlock() override;                         // 0x5F0670 - возвращает mCollisionBlock

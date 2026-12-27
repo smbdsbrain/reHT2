@@ -44,22 +44,22 @@ bool BlockModel6::GetPos(Vector3& pos) {
 // Формат: bounding-сфера, имя пространства, имя прокси коллизии,
 // [packed-формат если mFormatFlag], вершины, бюджет детей.
 // Детям через data1/data2 передаются массивы вершин и нормалей!
-int BlockModel6::ReadFromFile(FILE* f, void* data1, void* data2) {
-    ReadVector4FromFile(mPos, f);
+int BlockModel6::ReadFromFile(BlockSource f, void* data1, void* data2) {
+    f.vector4(mPos);
 
     char name[64];
-    ReadNameFromFile(name, f);
+    f.name(name);
     gNamedResourceStorage.SetLink(name, &mSpace);
-    ReadNameFromFile(name, f);
+    f.name(name);
     gNamedResourceStorage.SetLink(name, &mLinkedBlock);
 
     if (mFormatFlag) {
-        mFormatFlag = ReadIntFromFile(f);
+        mFormatFlag = f.integer();
     }
     ReadMeshVertices(f, mFormatFlag, mVerticesCount, mVertices, mVertexNormals);
     mFormatFlag &= kMeshNormalModeMask;
 
-    int32 count = ReadIntFromFile(f);
+    int32 count = f.children();
     return LoadChildren(f, count, 1, mVertices, mVertexNormals);
 }
 

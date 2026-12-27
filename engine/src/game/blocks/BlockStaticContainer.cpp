@@ -24,16 +24,16 @@ bool BlockStaticContainer::GetPos(Vector3& pos) {
 
 // 0x5F42D0
 // Формат: bounding-сфера, имя пространства, имя прокси коллизии, бюджет детей
-int BlockStaticContainer::ReadFromFile(FILE* f, void* data1, void* data2) {
-    ReadVector4FromFile(mPos, f);
+int BlockStaticContainer::ReadFromFile(BlockSource f, void* data1, void* data2) {
+    f.vector4(mPos);
 
     char name[64];
-    ReadNameFromFile(name, f);
+    f.name(name);
     gNamedResourceStorage.SetLink(name, &mAttachSpace);
-    ReadNameFromFile(name, f);
+    f.name(name);
     gNamedResourceStorage.SetLink(name, &mCollisionProxy);
 
-    int32 count = ReadIntFromFile(f);
+    int32 count = f.children();
     return LoadChildren(f, count, 1, data1, data2);
 }
 

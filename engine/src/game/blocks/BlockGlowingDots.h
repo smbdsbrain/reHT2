@@ -1,4 +1,5 @@
 #pragma once
+#include "game/blocks/BlockSource.h"
 #include "game/blocks/BlockBase.h"
 #include "graphics/scene3d/ColorVertex.h"
 #include "graphics/scene3d/MaterialDesc.h"
@@ -14,6 +15,6 @@ public:
     BlockGlowingDots(const char* name);
     ~BlockGlowingDots() override;
 
-    int ReadFromFile(FILE* f, void* data1, void* data2) override; // 0x5FA7F0
+    int ReadFromFile(BlockSource f, void* data1, void* data2) override; // 0x5FA7F0
     int Render(int renderFlags, Renderer* renderer) override;     // 0x5FA960
 };

@@ -4,12 +4,12 @@
 
 // 0x5E6940
 // Точки грани, плоскость по первым трём, центроид (среднее) и максимальный радиус от центроида (double)
-int ShapeFace::ReadFromFile(FILE* f) {
-    mPointCount = (uint16)ReadIntFromFile(f);
+int ShapeFace::ReadFromFile(BlockSource f) {
+    mPointCount = (uint16)f.integer();
     mPoints     = new Vector3[mPointCount];
 
     for (int32 i = 0; i < mPointCount; ++i) {
-        ReadVectorFromFile(mPoints[i], f);
+        f.vector(mPoints[i]);
     }
 
     mPlane.SetFromPoints(mPoints[0], mPoints[1], mPoints[2]);

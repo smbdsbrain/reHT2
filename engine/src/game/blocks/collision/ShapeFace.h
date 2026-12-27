@@ -1,4 +1,5 @@
 #pragma once
+#include "game/blocks/BlockSource.h"
 #include "core/common.h"
 #include "math/Plane.h"
 #include "math/Vector3.h"
@@ -20,7 +21,7 @@ struct ShapeFace {
     ShapeFace(const ShapeFace&)            = delete;
     ShapeFace& operator=(const ShapeFace&) = delete;
 
-    int ReadFromFile(FILE* f); // 0x5E6940
+    int ReadFromFile(BlockSource f); // 0x5E6940
     // 0x5F4AB0 - освобождает только mPoints. Невиртуальный: у грани нет vptr
     ~ShapeFace();
 };

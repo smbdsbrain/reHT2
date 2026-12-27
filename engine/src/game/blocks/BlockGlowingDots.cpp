@@ -18,16 +18,16 @@ BlockGlowingDots::~BlockGlowingDots() {
 // 0x5FA7F0
 // Формат: bounding-сфера, int (читается и отбрасывается), счетчик точек,
 // затем на каждую точку Vector3 + цвет (4x uint8)
-int BlockGlowingDots::ReadFromFile(FILE* f, void* data1, void* data2) {
-    ReadVector4FromFile(mPos, f);
-    ReadIntFromFile(f); // не используется
+int BlockGlowingDots::ReadFromFile(BlockSource f, void* data1, void* data2) {
+    f.vector4(mPos);
+    f.integer(); // не используется
 
-    mVerticesCount = ReadIntFromFile(f);
+    mVerticesCount = f.integer();
     mVertices      = new scene3d::ColorVertex[mVerticesCount];
 
     for (int32 i = 0; i < mVerticesCount; ++i) {
-        ReadVectorFromFile(mVertices[i].pos, f);
-        mVertices[i].color = ReadIntFromFile(f);
+        f.vector(mVertices[i].pos);
+        mVertices[i].color = f.integer();
     }
 
     return 1;

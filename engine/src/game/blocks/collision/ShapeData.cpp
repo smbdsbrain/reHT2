@@ -14,7 +14,7 @@
 
 // 0x5F8B80
 // Payload по mType; для типа 7 mCount уже прочитан вызывающим (BlockCollisionShape::ReadFromFile)
-int ShapeData::ReadFromFile(FILE* f) {
+int ShapeData::ReadFromFile(BlockSource f) {
     switch (mType) {
         case kShapeSphere:
         case kShapeSphereOutside:
@@ -22,7 +22,7 @@ int ShapeData::ReadFromFile(FILE* f) {
             // Сфера (центр + радиус) или плоскость (нормаль + d)
             Vector4* d = new Vector4;
             mData      = d;
-            ReadVector4FromFile(*d, f);
+            f.vector4(*d);
             break;
         }
         case kShapeCylinder:
@@ -30,15 +30,15 @@ int ShapeData::ReadFromFile(FILE* f) {
             // Цилиндр; в файле последние два float в порядке halfLen, radius
             ShapeCylinder* d = new ShapeCylinder;
             mData            = d;
-            ReadVectorFromFile(d->mCenter, f);
-            ReadVectorFromFile(d->mAxis, f);
-            d->mHalfLen = ReadFloatFromFile(f);
-            d->mRadius  = ReadFloatFromFile(f);
+            f.vector(d->mCenter);
+            f.vector(d->mAxis);
+            d->mHalfLen = f.scalar();
+            d->mRadius  = f.scalar();
             break;
         }
         case kShapeFaces: {
             // Выпуклые грани
-            mCount           = ReadIntFromFile(f);
+            mCount           = f.integer();
             ShapeFace* faces = new ShapeFace[mCount];
             mData            = faces;
             for (int32 i = 0; i < mCount; ++i) {
@@ -51,7 +51,7 @@ int ShapeData::ReadFromFile(FILE* f) {
             Vector3* pts = new Vector3[mCount];
             mData        = pts;
             for (int32 i = 0; i < mCount; ++i) {
-                ReadVectorFromFile(pts[i], f);
+                f.vector(pts[i]);
                 if (i > 0 && pts[i].ApproxEquals(pts[i - 1])) {
                     char msg[120];
                     sprintf(msg, "Point is equivalent in sequence %f %f %f", pts[i].x, pts[i].y, pts[i].z);

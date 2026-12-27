@@ -36,15 +36,15 @@ static void InitBakedLightDir() {
 // далее на вершину: индекс, [UV по слоям при kHasUV], [нормаль/интенсивность
 // при kVertexShading]. В HW-режиме нормали сразу запекаются в интенсивности
 // скалярным произведением с gBakedLightDir
-int Face::ReadFromFile(FILE* f, MeshVertex* vertices, Vector3* normals) {
+int Face::ReadFromFile(BlockSource f, MeshVertex* vertices, Vector3* normals) {
     InitBakedLightDir();
 
-    mFormat          = (int16)(ReadIntFromFile(f) ^ kLit);
+    mFormat          = (int16)(f.integer() ^ kLit);
     mTexLayers       = (int16)((mFormat >> kTexLayersShift) & kTexLayersMask);
-    mFaceIntensity   = ReadFloatFromFile(f);
-    mDetailThreshold = (int16)ReadIntFromFile(f);
-    mMaterialId      = ReadIntFromFile(f);
-    mVertsCount      = ReadIntFromFile(f);
+    mFaceIntensity   = f.scalar();
+    mDetailThreshold = (int16)f.integer();
+    mMaterialId      = f.integer();
+    mVertsCount      = f.integer();
     mGlobalId        = (int16)gFacesCount++;
     if (mVertsCount < 0) {
         DebugLog("Face: negative vertex count %d", mVertsCount);
@@ -67,12 +67,12 @@ int Face::ReadFromFile(FILE* f, MeshVertex* vertices, Vector3* normals) {
     }
 
     for (int32 i = 0; i < mVertsCount; ++i) {
-        mIndices[i] = static_cast<uint32>(ReadIntFromFile(f));
+        mIndices[i] = static_cast<uint32>(f.integer());
 
         if (mFormat & kHasUV) {
             for (int32 j = 0; j < mTexLayers; ++j) {
-                mTexU[i * mTexLayers + j] = ReadFloatFromFile(f);
-                mTexV[i * mTexLayers + j] = ReadFloatFromFile(f);
+                mTexU[i * mTexLayers + j] = f.scalar();
+                mTexV[i * mTexLayers + j] = f.scalar();
             }
         }
 
@@ -81,7 +81,7 @@ int Face::ReadFromFile(FILE* f, MeshVertex* vertices, Vector3* normals) {
                 // Нормаль: из файла (kShadingInFile) или из массива родителя
                 Vector3 n;
                 if (mFormat & kShadingInFile) {
-                    ReadVectorFromFile(n, f);
+                    f.vector(n);
                 } else {
                     n = normals[mIndices[i]];
                 }
@@ -95,7 +95,7 @@ int Face::ReadFromFile(FILE* f, MeshVertex* vertices, Vector3* normals) {
                 }
             } else if (mFormat & kShadingInFile) {
                 // Готовая интенсивность из файла
-                mIntensities[i] = ReadFloatFromFile(f);
+                mIntensities[i] = f.scalar();
             }
         }
     }

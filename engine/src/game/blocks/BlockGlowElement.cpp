@@ -9,16 +9,15 @@
 // Формат: flags, 4 байта и int (отбрасываются), mMaterialId, число точек;
 // далее на точку: x, y контура, при flags&2 - пары ring UV по кольцам
 // (индекс i + 2*j, страйд 2 - как UV-слои Face)
-int BlockGlowElement::ReadFromFile(FILE* f) {
-    mFlags     = (uint16)ReadIntFromFile(f);
+int BlockGlowElement::ReadFromFile(BlockSource f) {
+    mFlags     = (uint16)f.integer();
     mRingCount = (int16)(mFlags >> 8);
 
-    char skip[4];
-    fread(skip, 4, 1, f);
+    if (f.file) fseek(f.file, 4, SEEK_CUR);
 
-    ReadIntFromFile(f);
-    mMaterialId = (uint16)ReadIntFromFile(f);
-    mPointCount = (uint16)ReadIntFromFile(f);
+    f.integer();
+    mMaterialId = (uint16)f.integer();
+    mPointCount = (uint16)f.integer();
     mFaceId     = (int16)gFacesCount++;
 
     mPointsX = new float[mPointCount];
@@ -30,12 +29,12 @@ int BlockGlowElement::ReadFromFile(FILE* f) {
     }
 
     for (int32 i = 0; i < mPointCount; ++i) {
-        mPointsX[i] = ReadFloatFromFile(f);
-        mPointsY[i] = ReadFloatFromFile(f);
+        mPointsX[i] = f.scalar();
+        mPointsY[i] = f.scalar();
         if (mFlags & kGlowHasRing) {
             for (int32 j = 0; j < mRingCount; ++j) {
-                mRingU[i + 2 * j] = ReadFloatFromFile(f);
-                mRingV[i + 2 * j] = ReadFloatFromFile(f);
+                mRingU[i + 2 * j] = f.scalar();
+                mRingV[i + 2 * j] = f.scalar();
             }
         }
     }

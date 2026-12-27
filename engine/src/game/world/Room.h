@@ -1,4 +1,5 @@
 #pragma once
+#include "game/blocks/BlockSource.h"
 #include "core/DoubleLinkedNode.h"
 
 #include <cstdio>
@@ -62,7 +63,7 @@ public:
     double GetFovX() const;    // 0x5EB430
     double GetFovY() const;    // 0x5EB440
 
-    int LoadFromFile(FILE* f); // 0x5EB640
+    int LoadFromFile(BlockSource f); // 0x5EB640
 };
 
 extern Room* gRootRoom;

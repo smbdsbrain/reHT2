@@ -1,4 +1,5 @@
 #pragma once
+#include "game/blocks/BlockSource.h"
 #include "BlockContainer.h"
 
 // Зона окружения - туман и ambient (файловый тип 39 и тип 5 с именем "env*"; внутренний 23). Render
@@ -17,12 +18,12 @@ public:
     BlockEnv(const char* name);
 
     int PushBlock(BlockBase* block) override;                                                            // 0x5F3E80
-    int ReadFromFile(FILE* f, void* data1, void* data2) override;                                        // 0x5F3FC0
+    int ReadFromFile(BlockSource f, void* data1, void* data2) override;                                        // 0x5F3FC0
     int Render(int renderFlags, Renderer* renderer) override;                                            // 0x5F3D30
     int ProcessColPoint(int flags, ColPoint& point) override;                                            // 0x5F3D10
     int PreRender(int renderFlags, Matrix* nodeMatrix, Matrix* viewMatrix, Renderer* renderer) override; // 0x5FCBE0
 
     // Не виртуальный: прямой ридер для файлового типа 5 с именем "env*"
     // (текстовая строка из 4 токенов, дефолты 300/3000/8/0.3)
-    int CreateFromFile(FILE* f, void* data1, void* data2); // 0x5F3EC0
+    int CreateFromFile(BlockSource f, void* data1, void* data2); // 0x5F3EC0
 };

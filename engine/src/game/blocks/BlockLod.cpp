@@ -21,11 +21,11 @@ BlockLod::~BlockLod() {
 
 // 0x5F8E60
 // Формат: bounding-сфера, payload объема (по mShape.mType), бюджет детей
-int BlockLod::ReadFromFile(FILE* f, void* data1, void* data2) {
-    ReadVector4FromFile(mPos, f);
+int BlockLod::ReadFromFile(BlockSource f, void* data1, void* data2) {
+    f.vector4(mPos);
     mShape.ReadFromFile(f);
 
-    int32 count        = ReadIntFromFile(f);
+    int32 count        = f.children();
     const int32 result = LoadChildren(f, count, 2, data1, data2);
     mDetailedList      = FindDetailedList();
     mNearOnly          = mDetailedList != kNoDetailedList && !GetSubBlockAt(1);

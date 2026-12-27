@@ -1,4 +1,5 @@
 #pragma once
+#include "game/blocks/BlockSource.h"
 #include "BlockBase.h"
 
 // Портал/граница комнат (файловый тип 30, внутренний 14): вертикальный или
@@ -26,7 +27,7 @@ public:
 
     BlockRoomDesc(const char* name);
 
-    int ReadFromFile(FILE* f, void* data1, void* data2) override;                                        // 0x5FC2D0
+    int ReadFromFile(BlockSource f, void* data1, void* data2) override;                                        // 0x5FC2D0
     int Render(int renderFlags, Renderer* renderer) override;                                            // 0x5FB790
     int ProcessColPoint(int flags, ColPoint& point) override;                                            // 0x5FC230
     int PreRender(int renderFlags, Matrix* nodeMatrix, Matrix* viewMatrix, Renderer* renderer) override; // 0x5FBC00

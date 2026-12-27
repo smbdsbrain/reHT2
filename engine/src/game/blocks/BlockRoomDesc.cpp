@@ -23,14 +23,14 @@ BlockRoomDesc::BlockRoomDesc(const char* name)
 // 0x5FC2D0
 // Формат: центр+радиус, имя (32 байта), затем две точки - диагональ квада. Ветки нормали выбираются
 // по перепаду высоты диагонали
-int BlockRoomDesc::ReadFromFile(FILE* f, void* data1, void* data2) {
+int BlockRoomDesc::ReadFromFile(BlockSource f, void* data1, void* data2) {
     Vector3 start {};
     Vector3 end {};
 
-    ReadVector4FromFile(mCenter, f);
+    f.vector4(mCenter);
 
     char buf[80];
-    ReadNameFromFile(buf, f);
+    f.name(buf);
 
     int32 i = 0;
     while (buf[i] && buf[i] != ':') {
@@ -52,8 +52,8 @@ int BlockRoomDesc::ReadFromFile(FILE* f, void* data1, void* data2) {
         gNamedResourceStorage.SetLink(buf, &mLinkedBlock);
     }
 
-    ReadVectorFromFile(start, f);
-    ReadVectorFromFile(end, f);
+    f.vector(start);
+    f.vector(end);
 
     Vector3 normal;
     if (fabs((double)start.z - end.z) >= 0.1) {

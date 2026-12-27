@@ -32,20 +32,20 @@ BlockCollisionShape::~BlockCollisionShape() {
 // 6: mParams -> mShape (без позиции)
 // 7: позиция (Vector4) -> mShape.mCount -> mParams -> mShape
 // 0-5: позиция (Vector4) -> mShape -> mParams
-int BlockCollisionShape::ReadFromFile(FILE* f, void* data1, void* data2) {
+int BlockCollisionShape::ReadFromFile(BlockSource f, void* data1, void* data2) {
     if (mShape.mType == ShapeData::kShapeFaces) {
         mParams.ReadFromFile(f);
         mShape.ReadFromFile(f);
         return 1;
     }
     if (mShape.mType == ShapeData::kShapePolyline) {
-        ReadVector4FromFile(mPos, f);
-        mShape.mCount = ReadIntFromFile(f);
+        f.vector4(mPos);
+        mShape.mCount = f.integer();
         mParams.ReadFromFile(f);
         mShape.ReadFromFile(f);
         return 1;
     }
-    ReadVector4FromFile(mPos, f);
+    f.vector4(mPos);
     mShape.ReadFromFile(f);
     mParams.ReadFromFile(f);
     return 1;

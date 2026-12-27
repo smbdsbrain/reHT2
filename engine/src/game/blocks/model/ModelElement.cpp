@@ -37,19 +37,19 @@ ModelElement::~ModelElement() {
 // наличии D3D-девайса: на треугольник 32 байта = 20 отбрасываемых + 3 int32
 // индекса), либо массив Face.
 // data1 = вершины родителя, data2 = нормали родителя
-int ModelElement::ReadFromFile(FILE* f, void* data1, void* data2) {
-    ReadVector4FromFile(mPos, f);
+int ModelElement::ReadFromFile(BlockSource f, void* data1, void* data2) {
+    f.vector4(mPos);
 
     if (mRenderFlag) {
-        int16 flag  = (int16)ReadIntFromFile(f);
+        int16 flag  = (int16)f.integer();
         mRenderFlag = flag;
         if (flag == kElementLit && !(gRenderStateFlags & kRenderIntensity)) {
             mRenderFlag = kElementBaked;
         }
-        mMaterialId = ReadIntFromFile(f);
+        mMaterialId = f.integer();
     }
 
-    const int32 count = ReadIntFromFile(f);
+    const int32 count = f.integer();
     if (count < 0) {
         DebugLog("ModelElement %s: negative face count %d", mName ? mName : "", count);
         return 0;
@@ -64,13 +64,10 @@ int ModelElement::ReadFromFile(FILE* f, void* data1, void* data2) {
         mPrimData.mIndices      = new uint16[indexCount];
 
         bool fits = true;
-        uint8 rec[32];
         for (uint32 i = 0; i < indexCount; i += 3) {
-            fread(rec, 1, 0x14, f); // 20 байт данных - отбрасываются
-            fread(rec, 1, 0x0C, f); // 3 x int32 индекса
+            if (f.file) fseek(f.file, 20, SEEK_CUR);
             for (uint32 k = 0; k < 3; ++k) {
-                uint32 index;
-                memcpy(&index, rec + 4 * k, sizeof(index));
+                const uint32 index = static_cast<uint32>(f.integer());
                 fits                      = fits && index <= 0xFFFF;
                 mPrimData.mIndices[i + k] = static_cast<uint16>(index);
             }

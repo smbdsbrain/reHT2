@@ -12,15 +12,15 @@ BlockCullGroup::BlockCullGroup(const char* name)
 // 0x5FA2F0
 // Формат: bounding-сфера блока, три вектора (первый отбрасывается,
 // далее min и max углы AABB), бюджет детей
-int BlockCullGroup::ReadFromFile(FILE* f, void* data1, void* data2) {
-    ReadVector4FromFile(mPos, f);
+int BlockCullGroup::ReadFromFile(BlockSource f, void* data1, void* data2) {
+    f.vector4(mPos);
 
     Vector3 unused {};
     Vector3 minCorner {};
     Vector3 maxCorner {};
-    ReadVectorFromFile(unused, f);
-    ReadVectorFromFile(minCorner, f);
-    ReadVectorFromFile(maxCorner, f);
+    f.vector(unused);
+    f.vector(minCorner);
+    f.vector(maxCorner);
 
     mSphereCenter.x = (maxCorner.x + minCorner.x) * 0.5f;
     mSphereCenter.y = (maxCorner.y + minCorner.y) * 0.5f;
@@ -31,7 +31,7 @@ int BlockCullGroup::ReadFromFile(FILE* f, void* data1, void* data2) {
     float dz      = maxCorner.z - minCorner.z;
     mSphereRadius = (float)(sqrt(dx * (double)dx + dy * (double)dy + dz * (double)dz) * 0.5);
 
-    int32 count = ReadIntFromFile(f);
+    int32 count = f.children();
     return LoadChildren(f, count, 1, data1, data2);
 }
 

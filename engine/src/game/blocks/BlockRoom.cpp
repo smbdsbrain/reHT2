@@ -29,8 +29,8 @@ int BlockRoom::PushBlock(BlockBase* block) {
 }
 
 // 0x5FC990
-int BlockRoom::ReadFromFile(FILE* f, void* data1, void* data2) {
-    int32 count = ReadIntFromFile(f);
+int BlockRoom::ReadFromFile(BlockSource f, void* data1, void* data2) {
+    int32 count = f.children();
     return LoadChildren(f, count, 1, data1, data2);
 }
 
@@ -159,15 +159,15 @@ const BoundSphere& BlockRoom::GetContentBounds() {
 
 // 0x5FC9C0
 // Лайтмапы комнаты (границы проекции и номера материалов) читаются и не используются
-int BlockRoom::LoadFromFile(FILE* f, void* data1, void* data2) {
+int BlockRoom::LoadFromFile(BlockSource f, void* data1, void* data2) {
     for (int32 i = 0; i < 4; ++i) {
-        ReadFloatFromFile(f);
+        f.scalar();
     }
-    const int32 lightmapCount = ReadIntFromFile(f);
+    const int32 lightmapCount = f.integer();
     for (int32 i = 0; i < lightmapCount; ++i) {
-        ReadIntFromFile(f);
+        f.integer();
     }
 
-    int32 count = ReadIntFromFile(f);
+    int32 count = f.children();
     return LoadChildren(f, count, 1, data1, data2);
 }

@@ -1,4 +1,5 @@
 #pragma once
+#include "game/blocks/BlockSource.h"
 #include "BlockBase.h"
 #include "game/blocks/BlockGlowElement.h"
 
@@ -23,7 +24,7 @@ public:
     }
 
     bool GetPos(Vector3& pos) override;                           // 0x5FA560
-    int ReadFromFile(FILE* f, void* data1, void* data2) override; // 0x5FA4A0
+    int ReadFromFile(BlockSource f, void* data1, void* data2) override; // 0x5FA4A0
     int Render(int renderFlags, Renderer* renderer) override;     // 0x5FA720
     void UpdateBoundingSphere() override;                         // 0x5FA580
 };

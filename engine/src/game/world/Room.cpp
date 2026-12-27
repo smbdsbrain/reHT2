@@ -30,13 +30,13 @@ double Room::GetFovY() const {
 
 // 0x5EB640 - первое имя - отложенная ссылка на пространство, второе - либо ссылка на комнату,
 // либо пара "имя:комната" в собственные буферы (без SetLink)
-int Room::LoadFromFile(FILE* f) {
+int Room::LoadFromFile(BlockSource f) {
     char buf[64];
 
-    ReadNameFromFile(buf, f);
+    f.name(buf);
     gNamedResourceStorage.SetLink(buf, &mSpace);
 
-    ReadNameFromFile(buf, f);
+    f.name(buf);
     int32 i = 0;
     while (buf[i] && buf[i] != ':') {
         ++i;

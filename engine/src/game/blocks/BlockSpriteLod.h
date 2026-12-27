@@ -1,4 +1,5 @@
 #pragma once
+#include "game/blocks/BlockSource.h"
 #include "BlockBase.h"
 
 // Спрайт с выбором маски по дальности (файловый тип 31, внутренний 20), vtable 0x651590: массив пар
@@ -22,6 +23,6 @@ public:
     ~BlockSpriteLod() override;                                   // 0x5A7220 - массивы
 
     bool GetPos(Vector3& pos) override;                           // 0x5FAD30
-    int ReadFromFile(FILE* f, void* data1, void* data2) override; // 0x5FAB40
+    int ReadFromFile(BlockSource f, void* data1, void* data2) override; // 0x5FAB40
     int Render(int renderFlags, Renderer* renderer) override;     // 0x5FABF0
 };

@@ -39,11 +39,11 @@ int BlockRef::GetRenderList(const Renderer* renderer) {
 // Формат: bounding-сфера, realCount (число списков), номер активного списка,
 // бюджет детей, дети. Имя из файла не читается - "refer <цель>" берется
 // из собственного имени блока
-int BlockRef::ReadFromFile(FILE* f, void* data1, void* data2) {
-    ReadVector4FromFile(mPos, f);
+int BlockRef::ReadFromFile(BlockSource f, void* data1, void* data2) {
+    f.vector4(mPos);
 
-    int32 realCount = ReadIntFromFile(f);
-    mActiveList     = ReadIntFromFile(f);
+    int32 realCount = f.integer();
+    mActiveList     = f.integer();
 
     char name[64];
     strcpy(name, mName);
@@ -51,7 +51,7 @@ int BlockRef::ReadFromFile(FILE* f, void* data1, void* data2) {
         gNamedResourceStorage.SetLink(&name[6], &mRefTarget);
     }
 
-    int32 count = ReadIntFromFile(f);
+    int32 count = f.children();
     return LoadChildren(f, count, realCount, data1, data2);
 }
 

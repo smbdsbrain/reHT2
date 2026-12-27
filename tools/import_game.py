@@ -216,12 +216,12 @@ def vehicle_table(data):
 
 
 FORMATS = {".way": "reht2.roads/1", ".sch": "reht2.table/1", ".cnf": "reht2.table/1",
-           ".res": "reht2.library/1",
+           ".res": "reht2.library/1", ".b3d": "reht2.scene/1",
            ".tech": "reht2.vehicles/1"}
 
 
 def extension(row):
-    if row.get("codec") in {"reht2.library/1"}:
+    if row.get("codec") in {"reht2.library/1", "reht2.scene/1"}:
         return ".rpk"
     return ".json" if "codec" in row else ".bin"
 
@@ -267,12 +267,14 @@ def package(entries, stage, edition, compiler=None):
         if table is None:
             digest = copy_item(Entry("pending", item.size, item.source, item.offset), stage)
         row = dict(category=category(alias), size=item.size, sha256=digest)
-        if compiler and alias.endswith(".res"):
+        if compiler and alias.endswith((".res", ".b3d")):
             from resource_codec import library
-            encoded = library(pending.read_bytes())
+            from scene_codec import scene
+            convert = scene if alias.endswith(".b3d") else library
+            encoded = convert(pending.read_bytes())
             pending.write_bytes(encoded)
             digest = hashlib.sha256(encoded).hexdigest()
-            row.update(codec="reht2.library/1", size=len(encoded), sha256=digest, sourceSize=item.size)
+            row.update(codec=FORMATS[Path(alias).suffix], size=len(encoded), sha256=digest, sourceSize=item.size)
         if alias == "vehicle.tech":
             require(item.size <= 2 * 1024**2, "Слишком большая таблица техники")
             table = vehicle_table(pending.read_bytes())

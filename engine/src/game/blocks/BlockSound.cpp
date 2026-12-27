@@ -24,23 +24,23 @@ BlockSound::BlockSound(const char* name)
 // 0x5FAD50
 // Формат: частота, режим, флаги, имя звука (32 байта), позиция, направление,
 // углы конуса, радиусы, громкость (последней)
-int BlockSound::ReadFromFile(FILE* f, void* data1, void* data2) {
-    mFrequency  = ReadIntFromFile(f);
-    mMode       = (Mode)ReadIntFromFile(f);
-    mSoundFlags = ReadIntFromFile(f);
+int BlockSound::ReadFromFile(BlockSource f, void* data1, void* data2) {
+    mFrequency  = f.integer();
+    mMode       = (Mode)f.integer();
+    mSoundFlags = f.integer();
 
     char name[64];
-    ReadNameFromFile(name, f);
+    f.name(name);
     gNamedResourceStorage.SetLink(name, &mSound);
 
-    ReadVectorFromFile(mPosition, f);
-    ReadVectorFromFile(mDirection, f);
+    f.vector(mPosition);
+    f.vector(mDirection);
 
-    mConeInnerAngle = ReadFloatFromFile(f);
-    mConeOuterAngle = ReadFloatFromFile(f);
-    mMinDistance    = ReadFloatFromFile(f);
-    mMaxDistance    = ReadFloatFromFile(f);
-    mVolume         = ReadFloatFromFile(f);
+    mConeInnerAngle = f.scalar();
+    mConeOuterAngle = f.scalar();
+    mMinDistance    = f.scalar();
+    mMaxDistance    = f.scalar();
+    mVolume         = f.scalar();
     return 1;
 }
 

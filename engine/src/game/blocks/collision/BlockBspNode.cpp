@@ -39,11 +39,11 @@ void BlockBspNode::PushIntoList(int32 id, BlockBase* block) {
 // 0x5F48F0
 // Формат: bounding-сфера, плоскость (Vector4), бюджет детей
 // (слот 1 в файле отсутствует)
-int BlockBspNode::ReadFromFile(FILE* f, void* data1, void* data2) {
-    ReadVector4FromFile(mPos, f);
-    ReadVector4FromFile(mSplitPlane, f);
+int BlockBspNode::ReadFromFile(BlockSource f, void* data1, void* data2) {
+    f.vector4(mPos);
+    f.vector4(mSplitPlane);
 
-    int32 count = ReadIntFromFile(f);
+    int32 count = f.children();
     return LoadChildren(f, count, kListCount, data1, data2);
 }
 

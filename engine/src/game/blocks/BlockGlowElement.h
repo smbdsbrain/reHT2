@@ -1,4 +1,5 @@
 #pragma once
+#include "game/blocks/BlockSource.h"
 #include "core/common.h"
 #include "math/BoundSphere.h"
 
@@ -40,7 +41,7 @@ struct BlockGlowElement {
     BlockGlowElement(const BlockGlowElement&)            = delete;
     BlockGlowElement& operator=(const BlockGlowElement&) = delete;
 
-    int ReadFromFile(FILE* f); // 0x5E65F0
+    int ReadFromFile(BlockSource f); // 0x5E65F0
     // Строит сферу элемента: контур в плоскости XZ вокруг io.center (x -> X,
     // y контура -> Z, Y = const из io.center); центроид + максимальный радиус.
     // io.radius на входе игнорируется, io перезаписывается целиком

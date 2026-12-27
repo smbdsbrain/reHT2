@@ -33,12 +33,16 @@
 static char gB3dBlockName[68] = {}; // 0x723A24
 
 // 0x5EF7E0
-BlockBase* LoadBlock(FILE* f, GameModule* module, int32* outFileType, void* data1, void* data2, char** outName) {
+BlockBase* LoadBlock(BlockSource f, GameModule* module, int32* outFileType, void* data1, void* data2, char** outName) {
     *outFileType = -1;
-    ReadNameFromFile(gB3dBlockName, f);
+    int32 fileType;
+    if (f.scene) {
+        fileType = f.scene->enter(gB3dBlockName, sizeof(gB3dBlockName));
+    } else {
+        f.name(gB3dBlockName);
+        fileType = f.integer();
+    }
     const char* name = gB3dBlockName;
-
-    int32 fileType = ReadIntFromFile(f);
 
     BlockBase* block = nullptr;
     switch (static_cast<FileBlockType>(fileType)) {

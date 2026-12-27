@@ -1,4 +1,5 @@
 #pragma once
+#include "game/blocks/BlockSource.h"
 #include "game/blocks/BlockBase.h"
 #include "game/blocks/model/Face.h"
 #include "game/blocks/model/MeshData.h"
@@ -56,7 +57,7 @@ public:
     ModelElement(const char* name, int16 renderFlag);             // 0x5F14F0
     ~ModelElement() override;                                     // 0x5F14D0
 
-    int ReadFromFile(FILE* f, void* data1, void* data2) override; // 0x5F0890
+    int ReadFromFile(BlockSource f, void* data1, void* data2) override; // 0x5F0890
     int Render(int renderFlags, Renderer* renderer) override;     // 0x5F16E0
     void UpdateBoundingSphere() override;                         // 0x5F0A40
     // Запекает HW render-данные при загрузке: не kElementIndexed - по граням; kElementIndexed - перекрашивает

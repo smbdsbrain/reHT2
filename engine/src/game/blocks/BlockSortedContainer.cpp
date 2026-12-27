@@ -30,10 +30,10 @@ int BlockSortedContainer::PushBlock(BlockBase* block) {
 
 // 0x5FB4A0
 // Формат: bounding-сфера, бюджет детей
-int BlockSortedContainer::ReadFromFile(FILE* f, void* data1, void* data2) {
-    ReadVector4FromFile(mPos, f);
+int BlockSortedContainer::ReadFromFile(BlockSource f, void* data1, void* data2) {
+    f.vector4(mPos);
 
-    int32 count = ReadIntFromFile(f);
+    int32 count = f.children();
     return LoadChildren(f, count, 1, data1, data2);
 }
 

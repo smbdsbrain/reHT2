@@ -1,4 +1,5 @@
 #pragma once
+#include "game/blocks/BlockSource.h"
 #include "BlockBase.h"
 
 class BlockContainer : public BlockBase {
@@ -24,7 +25,7 @@ public:
 
     // Читает детей контейнера из .b3d (маркеры GameModule::kB3d*). expectedCount - "бюджет" детей из файла,
     // realCount - фактическое число слотов (если != mChildrenCount, массив пересоздается)
-    int LoadChildren(FILE* f, int32 expectedCount, int32 realCount, void* data1, void* data2); // 0x5F1D70
+    int LoadChildren(BlockSource f, int32 expectedCount, int32 realCount, void* data1, void* data2); // 0x5F1D70
 
     // Рисует список детей id (при kDrawReverse - от хвоста к голове)
     void RenderChildList(int id, int renderFlags, Renderer* data); // 0x5F2040

@@ -59,13 +59,13 @@ int BlockLamp::PushBlock(BlockBase* block) {
 // 0x5F39D0 (файловый тип 33)
 // Формат: bounding-сфера, mEmitsLight, mHidden, тип света, позиция, направление,
 // затухания x3, яркость, конус и дельта (с клампами до pi), RGB, бюджет детей
-int BlockLamp::ReadFromFile(FILE* f, void* data1, void* data2) {
-    ReadVector4FromFile(mPos, f);
+int BlockLamp::ReadFromFile(BlockSource f, void* data1, void* data2) {
+    f.vector4(mPos);
 
-    mEmitsLight = ReadIntFromFile(f);
-    mHidden     = ReadIntFromFile(f) ? 1 : 0;
+    mEmitsLight = f.integer();
+    mHidden     = f.integer() ? 1 : 0;
 
-    switch (ReadIntFromFile(f)) {
+    switch (f.integer()) {
         case LightData::kTypeNone:
             mLight.mType = LightData::kTypeNone;
             break;
@@ -84,27 +84,27 @@ int BlockLamp::ReadFromFile(FILE* f, void* data1, void* data2) {
             break;
     }
 
-    ReadVectorFromFile(mLight.mPosition, f);
-    ReadVectorFromFile(mLight.mDirection, f);
-    mLight.mAttenuation0 = ReadFloatFromFile(f);
-    mLight.mAttenuation1 = ReadFloatFromFile(f);
-    mLight.mAttenuation2 = ReadFloatFromFile(f);
-    mLight.mIntensity    = ReadFloatFromFile(f);
+    f.vector(mLight.mPosition);
+    f.vector(mLight.mDirection);
+    mLight.mAttenuation0 = f.scalar();
+    mLight.mAttenuation1 = f.scalar();
+    mLight.mAttenuation2 = f.scalar();
+    mLight.mIntensity    = f.scalar();
 
-    mLight.mInnerCone = ReadFloatFromFile(f);
+    mLight.mInnerCone = f.scalar();
     if (mLight.mInnerCone > 3.1415926) {
         mLight.mInnerCone = 3.1415925f;
     }
-    mLight.mOuterConeDelta = ReadFloatFromFile(f);
+    mLight.mOuterConeDelta = f.scalar();
     if (mLight.mOuterConeDelta + mLight.mInnerCone > 3.1415926) {
         mLight.mOuterConeDelta = (float)(3.1415926 - mLight.mInnerCone);
     }
 
-    mLight.mColorR = ReadFloatFromFile(f);
-    mLight.mColorG = ReadFloatFromFile(f);
-    mLight.mColorB = ReadFloatFromFile(f);
+    mLight.mColorR = f.scalar();
+    mLight.mColorG = f.scalar();
+    mLight.mColorB = f.scalar();
 
-    int32 count = ReadIntFromFile(f);
+    int32 count = f.children();
     return LoadChildren(f, count, 1, data1, data2);
 }
 
@@ -155,11 +155,11 @@ int BlockLamp::PreRender(int renderFlags, Matrix* nodeMatrix, Matrix* viewMatrix
 // 0x5F3B30 (файловый тип 5 с именем "lamp*", "освещение неба")
 // Из файла только ключевое слово типа; параметры выводятся: позиция из
 // bounding-сферы, направление = -saddleCoeff, затухание из радиуса сферы
-int BlockLamp::CreateFromFile(FILE* f, void* data1, void* data2) {
-    ReadVector4FromFile(mPos, f);
+int BlockLamp::CreateFromFile(BlockSource f, void* data1, void* data2) {
+    f.vector4(mPos);
 
     char keyword[64];
-    ReadNameFromFile(keyword, f);
+    f.name(keyword);
     if (!strcmp(keyword, "direction") || !strcmp(keyword, "direct")) {
         mLight.mType = LightData::kTypeDirectional;
     } else if (!strcmp(keyword, "position")) {
@@ -183,6 +183,6 @@ int BlockLamp::CreateFromFile(FILE* f, void* data1, void* data2) {
         mLight.mAttenuation2 = (float)(1.0 / (mPos.radius * (double)mPos.radius));
     }
 
-    int32 count = ReadIntFromFile(f);
+    int32 count = f.children();
     return LoadChildren(f, count, 1, data1, data2);
 }

@@ -92,13 +92,13 @@ void BuildMeshRenderData(MeshPrimitiveData* prim, int32* pMode, RenderBuildConte
     }
 }
 
-void ReadMeshVertices(FILE* f, int32 formatFlag, int32& outCount, MeshVertex*& outVertices, Vector3*& outNormals) {
+void ReadMeshVertices(BlockSource f, int32 formatFlag, int32& outCount, MeshVertex*& outVertices, Vector3*& outNormals) {
     int32 uvCount    = formatFlag >> kMeshUVCountShift;
     int32 normalMode = formatFlag & kMeshNormalModeMask;
     // Наборы сверх потоков текстурных координат читаются и отбрасываются
     const int32 keptUVs = std::min(uvCount, kMaxTexCoordSets - 1);
 
-    outCount = ReadIntFromFile(f);
+    outCount = f.integer();
 
     outVertices = new MeshVertex[outCount];
 
@@ -110,17 +110,17 @@ void ReadMeshVertices(FILE* f, int32 formatFlag, int32& outCount, MeshVertex*& o
     for (int32 i = 0; i < outCount; ++i) {
         MeshVertex& v = outVertices[i];
 
-        ReadVectorFromFile(v.mPos, f);
-        v.mU = ReadFloatFromFile(f);
-        v.mV = ReadFloatFromFile(f);
+        f.vector(v.mPos);
+        v.mU = f.scalar();
+        v.mV = f.scalar();
 
         if (uvCount > 0) {
             v.mExtraUVCount = keptUVs;
             v.mExtraUVs     = new MeshUV[keptUVs];
             for (int32 j = 0; j < uvCount; ++j) {
                 MeshUV uv;
-                uv.u = ReadFloatFromFile(f);
-                uv.v = ReadFloatFromFile(f);
+                uv.u = f.scalar();
+                uv.v = f.scalar();
                 if (j < keptUVs) {
                     v.mExtraUVs[j] = uv;
                 }
@@ -128,9 +128,9 @@ void ReadMeshVertices(FILE* f, int32 formatFlag, int32& outCount, MeshVertex*& o
         }
 
         if (normalMode == kMeshVertexColors || normalMode == kMeshNormals) {
-            ReadVectorFromFile(outNormals[i], f);
+            f.vector(outNormals[i]);
         } else if (normalMode == kMeshIntensity) {
-            outNormals[i].x = ReadFloatFromFile(f);
+            outNormals[i].x = f.scalar();
         }
     }
 }

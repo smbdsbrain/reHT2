@@ -1,4 +1,5 @@
 #pragma once
+#include "game/blocks/BlockSource.h"
 #include "BlockBase.h"
 
 // Спрайт/билборд мира (файловый тип 27, внутренний 12). Хранит позицию,
@@ -18,6 +19,6 @@ public:
     BlockSprite(const char* name);
 
     bool GetPos(Vector3& pos) override;                           // 0x5FAAC0
-    int ReadFromFile(FILE* f, void* data1, void* data2) override; // 0x5FAA60
+    int ReadFromFile(BlockSource f, void* data1, void* data2) override; // 0x5FAA60
     int Render(int renderFlags, Renderer* renderer) override;     // 0x5FAAE0
 };

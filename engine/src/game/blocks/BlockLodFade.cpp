@@ -21,11 +21,11 @@ BlockLodFade::~BlockLodFade() {
 // 0x5F9E00
 // Формат: bounding-сфера, число LOD-уровней, флаги (kFile*), опорная точка (Vector4), пороги дальности, бюджет детей.
 // realCount для LoadChildren = число LOD-уровней!
-int BlockLodFade::ReadFromFile(FILE* f, void* data1, void* data2) {
-    ReadVector4FromFile(mPos, f);
+int BlockLodFade::ReadFromFile(BlockSource f, void* data1, void* data2) {
+    f.vector4(mPos);
 
-    int32 count = ReadIntFromFile(f);
-    int32 flag  = ReadIntFromFile(f);
+    int32 count = f.integer();
+    int32 flag  = f.integer();
 
     int32 mode = flag & kFileMetricMask;
     if (mode == kMetricViewDepth) {
@@ -41,14 +41,14 @@ int BlockLodFade::ReadFromFile(FILE* f, void* data1, void* data2) {
         mFadeFlags |= kFadeCrossfade;
     }
 
-    ReadVector4FromFile(mLodOrigin, f);
+    f.vector4(mLodOrigin);
 
     mLodDistances = new float[count];
     for (int32 i = 0; i < count; ++i) {
-        mLodDistances[i] = ReadFloatFromFile(f);
+        mLodDistances[i] = f.scalar();
     }
 
-    int32 childCount = ReadIntFromFile(f);
+    int32 childCount = f.children();
     return LoadChildren(f, childCount, count, data1, data2);
 }
 

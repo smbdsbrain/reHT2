@@ -20,15 +20,15 @@ bool BlockSprite::GetPos(Vector3& pos) {
 // 0x5FAA60
 // Формат: bounding-сфера, int флагов (бит 0 - НЕ проецировать камерой,
 // остальные биты - выравнивание), позиция Vector3, id материала
-int BlockSprite::ReadFromFile(FILE* f, void* data1, void* data2) {
-    ReadVector4FromFile(mPos, f);
+int BlockSprite::ReadFromFile(BlockSource f, void* data1, void* data2) {
+    f.vector4(mPos);
 
-    int32 rawFlags   = ReadIntFromFile(f);
+    int32 rawFlags   = f.integer();
     mProjectByCamera = (rawFlags & 1) == 0;
     mAlignType       = rawFlags >> 1;
 
-    ReadVectorFromFile(mPosition, f);
-    mMaterialId = ReadIntFromFile(f);
+    f.vector(mPosition);
+    mMaterialId = f.integer();
     return 1;
 }
 

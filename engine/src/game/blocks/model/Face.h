@@ -1,4 +1,5 @@
 #pragma once
+#include "game/blocks/BlockSource.h"
 #include "core/common.h"
 #include "game/blocks/model/MeshData.h"
 #include "math/Plane.h"
@@ -50,7 +51,7 @@ struct Face {
 
     // vertices - вершины родителя, normals - нормали родителя (для граней
     // без собственных нормалей в файле)
-    int ReadFromFile(FILE* f, MeshVertex* vertices, Vector3* normals); // 0x5E5850
+    int ReadFromFile(BlockSource f, MeshVertex* vertices, Vector3* normals); // 0x5E5850
     // Запекает 32-байтные HW-вершины грани (SW -> mProcessedA с нормалью,
     // HW -> mProcessedB с diffuse-цветом) + строит strided-data. verts -
     // вершины родителя, materials/basePalette - из модуля

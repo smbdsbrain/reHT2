@@ -379,58 +379,77 @@ int GameModule::LoadB3D(FILE* f) {
     gFacesCount = 0;
 
     // Сигнатура "b3d" читается, но не проверяется
-    char sig[4];
-    sig[0] = (char)getc(f);
-    sig[1] = (char)getc(f);
-    sig[2] = (char)getc(f);
-    getc(f);
-    sig[3] = 0;
-
-    // Заголовок: 5 int, из них значимы два смещения секций (в DWORD-единицах)
-    ReadIntFromFile(f);
-    int32 matOffset = ReadIntFromFile(f);
-    ReadIntFromFile(f);
-    int32 blockOffset = ReadIntFromFile(f);
-    ReadIntFromFile(f);
-
-    if (matOffset) {
-        fseek(f, 4 * matOffset, SEEK_SET);
-        int32 count = ReadIntFromFile(f);
-
-        // Массив материалов; ~GameModule освобождает его delete[]
-        Material* materials = new Material[count];
-        mMaterials          = materials;
-        mMaterialCount      = count;
-
-        char name[64];
-        for (int32 i = 0; i < count; ++i) {
-            ReadNameFromFile(name, f);
-            strcpy(mMaterials[i].mName, name);
+    SceneInput graph;
+    const bool native = graph.open(f);
+    BlockSource source = native ? BlockSource(graph) : BlockSource(f);
+    int32 blockOffset = 0;
+    if (native) {
+        if (!graph.materials.empty()) {
+            mMaterialCount = static_cast<int32>(graph.materials.size());
+            mMaterials = new Material[mMaterialCount];
+            for (int32 i = 0; i < mMaterialCount; ++i) {
+                strcpy(mMaterials[i].mName, graph.materials[i].c_str());
+            }
         }
-    }
+    } else {
+        char sig[4];
+        sig[0] = (char)getc(f);
+        sig[1] = (char)getc(f);
+        sig[2] = (char)getc(f);
+        getc(f);
+        sig[3] = 0;
 
+        // Заголовок: 5 int, из них значимы два смещения секций (в DWORD-единицах)
+        ReadIntFromFile(f);
+        int32 matOffset = ReadIntFromFile(f);
+        ReadIntFromFile(f);
+        blockOffset = ReadIntFromFile(f);
+        ReadIntFromFile(f);
+
+        if (matOffset) {
+            fseek(f, 4 * matOffset, SEEK_SET);
+            int32 count = ReadIntFromFile(f);
+
+            // Массив материалов; ~GameModule освобождает его delete[]
+            Material* materials = new Material[count];
+            mMaterials          = materials;
+            mMaterialCount      = count;
+
+            char name[64];
+            for (int32 i = 0; i < count; ++i) {
+                ReadNameFromFile(name, f);
+                strcpy(mMaterials[i].mName, name);
+            }
+        }
+
+    }
     if (blockOffset) {
         fseek(f, 4 * blockOffset, SEEK_SET);
         if (ReadIntFromFile(f) != kB3dSectionBegin) {
             return 0;
         }
 
-        while (true) {
-            int32 marker;
-            do {
-                marker = ReadIntFromFile(f);
-            } while (marker == kB3dListEnd);
+    }
+    if (native || blockOffset) {
+        for (int root = 0; !native || root < graph.roots; ++root) {
+            if (!native) {
+                int32 marker;
+                do {
+                    marker = ReadIntFromFile(f);
+                } while (marker == kB3dListEnd);
 
-            if (marker == kB3dSectionEnd) {
-                break;
-            }
-            if (marker != kB3dBlockBegin) {
-                return 0;
+                if (marker == kB3dSectionEnd) {
+                    break;
+                }
+                if (marker != kB3dBlockBegin) {
+                    return 0;
+                }
+
             }
 
             int32 fileType   = 0;
             char* blockName  = nullptr;
-            BlockBase* block = LoadBlock(f, this, &fileType, nullptr, nullptr, &blockName);
+            BlockBase* block = LoadBlock(source, this, &fileType, nullptr, nullptr, &blockName);
 
             if (!(++gBlocksLoadedCount % 5) && mLoadProgressCallback) {
                 mLoadProgressCallback();
@@ -440,14 +459,14 @@ int GameModule::LoadB3D(FILE* f) {
                 AddBlockSpace(block);
             } else if (static_cast<FileBlockType>(fileType) == FileBlockType::Base) {
                 // Спец-тип 0: содержимое (44 байта) просто пропускается
-                fseek(f, 0x2C, SEEK_CUR);
+                if (!native) fseek(f, 0x2C, SEEK_CUR);
             } else if (static_cast<FileBlockType>(fileType) == FileBlockType::Base1) {
                 // Спец-тип 1: Room-наблюдатель; регистрация имени ДО чтения
                 Room* room = new Room();
                 if (*blockName) {
                     gNamedResourceStorage.AddResource(blockName, room);
                 }
-                room->LoadFromFile(f);
+                room->LoadFromFile(source);
                 if (mRooms) {
                     // Новая комната становится головой списка
                     mRooms->InsertAfter(room);
@@ -457,11 +476,13 @@ int GameModule::LoadB3D(FILE* f) {
                 return 0;
             }
 
-            if (ReadIntFromFile(f) != kB3dBlockEnd) {
+            if (native) graph.leave();
+            else if (ReadIntFromFile(f) != kB3dBlockEnd) {
                 return 0;
             }
         }
     }
+    if (native) graph.finish();
     return 1;
 }
 

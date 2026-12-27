@@ -1,4 +1,5 @@
 #pragma once
+#include "game/blocks/BlockSource.h"
 #include "BlockContainer.h"
 #include "graphics/LightData.h"
 
@@ -31,11 +32,11 @@ public:
     static void DeleteRetired();
 
     int PushBlock(BlockBase* block) override;                                                            // 0x5F3980
-    int ReadFromFile(FILE* f, void* data1, void* data2) override;                                        // 0x5F39D0
+    int ReadFromFile(BlockSource f, void* data1, void* data2) override;                                        // 0x5F39D0
     int Render(int renderFlags, Renderer* renderer) override;                                            // 0x5F3890
     int ProcessColPoint(int flags, ColPoint& point) override;                                            // 0x5F3D10
     int PreRender(int renderFlags, Matrix* nodeMatrix, Matrix* viewMatrix, Renderer* renderer) override; // 0x5F3910
 
     // Не виртуальный: прямой ридер для файлового типа 5 с именем "lamp*"
-    int CreateFromFile(FILE* f, void* data1, void* data2); // 0x5F3B30
+    int CreateFromFile(BlockSource f, void* data1, void* data2); // 0x5F3B30
 };

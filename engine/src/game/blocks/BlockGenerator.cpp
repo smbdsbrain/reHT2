@@ -26,11 +26,11 @@ BlockGenerator::~BlockGenerator() {
 // 0x5F35E0
 // Формат: bounding-сфера, имя коллизии (32 байта), имя колбэка отрисовки
 // (32 байта), параметры области
-int BlockGenerator::ReadFromFile(FILE* f, void* data1, void* data2) {
-    ReadVector4FromFile(mPos, f);
+int BlockGenerator::ReadFromFile(BlockSource f, void* data1, void* data2) {
+    f.vector4(mPos);
 
     char name[64];
-    ReadNameFromFile(name, f);
+    f.name(name);
     if (!strncmp(name, "$$", 2)) {
         gNamedResourceStorage.SetLink(name, &mColPointCallback);
         mCollisionBlock = nullptr;
@@ -39,7 +39,7 @@ int BlockGenerator::ReadFromFile(FILE* f, void* data1, void* data2) {
         mColPointCallback = nullptr;
     }
 
-    ReadNameFromFile(name, f);
+    f.name(name);
     gNamedResourceStorage.SetLink(name, &mRenderCallback);
 
     mParams.ReadFromFile(f);

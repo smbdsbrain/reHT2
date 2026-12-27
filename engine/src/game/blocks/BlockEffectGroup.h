@@ -1,4 +1,5 @@
 #pragma once
+#include "game/blocks/BlockSource.h"
 #include "BlockContainer.h"
 
 // Группа эффектов и оверлеев (файловый тип 5 с обычным именем - не "env"/"lamp"; внутренний 5).
@@ -16,7 +17,7 @@ public:
     BlockEffectGroup(const char* name);
 
     int PushBlock(BlockBase* block) override;                                                            // 0x5F3770
-    int ReadFromFile(FILE* f, void* data1, void* data2) override;                                        // 0x5F37C0
+    int ReadFromFile(BlockSource f, void* data1, void* data2) override;                                        // 0x5F37C0
     int Render(int renderFlags, Renderer* renderer) override;                                            // 0x5F3690
     int ProcessColPoint(int flags, ColPoint& point) override;                                            // 0x5F3820
     int PreRender(int renderFlags, Matrix* nodeMatrix, Matrix* viewMatrix, Renderer* renderer) override; // 0x5FCBE0

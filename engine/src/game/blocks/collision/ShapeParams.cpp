@@ -4,13 +4,13 @@
 
 // 0x5F9240 - флаги, параметр, счетчик и blob из mValueCount int-значений;
 // возвращает mValueCount
-int ShapeParams::ReadFromFile(FILE* f) {
-    mFlags      = ReadIntFromFile(f);
-    mParam      = ReadIntFromFile(f);
-    mValueCount = ReadIntFromFile(f);
+int ShapeParams::ReadFromFile(BlockSource f) {
+    mFlags      = f.integer();
+    mParam      = f.integer();
+    mValueCount = f.integer();
     if (mValueCount) {
         mValues = new int32[mValueCount];
-        fread(mValues, mValueCount, 4, f);
+        for (int32 i = 0; i < mValueCount; ++i) mValues[i] = f.integer();
     }
     return mValueCount;
 }
