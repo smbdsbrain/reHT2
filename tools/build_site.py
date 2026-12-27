@@ -1,5 +1,6 @@
 """Build the portable reHT2 board. Inputs stay in coverage, only the public view is exported."""
 import argparse
+import base64
 from collections import Counter
 import csv
 import json
@@ -121,7 +122,7 @@ def outcome_notes(records, verdict, source, required=False):
     return notes
 
 
-def public_data():
+def archive_data():
     groups, tasks, types = matrix.catalogue()
     records = matrix.results(tasks, DATA / "results.tsv")
     notes = outcome_notes(records, "match", "confirmed.tsv")
@@ -166,31 +167,61 @@ def public_data():
                 resources=matrix.resource_sets.matrix())
 
 
-def build(out):
-    data = public_data()
-    template = (SITE / "index.html").read_text(encoding="utf8")
+def public_data():
+    return matrix.resource_sets.current()
+
+
+def page(data, archive=False):
+    template = (SITE / ("archive.html" if archive else "index.html")).read_text(encoding="utf8")
     matrix.check(template.count("@@BOARD@@") == 1, "board placeholder")
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    return template.replace("@@BOARD@@", payload)
+
+
+def standalone(dest):
+    html = page(public_data())
+    css = (SITE / "style.css").read_text(encoding="utf8")
+    script = (SITE / "board.js").read_text(encoding="utf8")
+    html = html.replace('<link rel="stylesheet" href="style.css">', "<style>"+css+"</style>")
+    html = html.replace('<script defer src="board.js"></script>', "")
+    html = html.replace("</body>", "<script>"+script+"</script></body>")
+    formats = {".svg": "image/svg+xml", ".webp": "image/webp", ".woff2": "font/woff2"}
+    for asset in FILES:
+        if mime := formats.get(Path(asset).suffix):
+            encoded = base64.b64encode((SITE / asset).read_bytes()).decode()
+            html = html.replace(asset, "data:"+mime+";base64,"+encoded)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(html.encode("utf8"))
+
+
+def build(out, archive=False):
+    data = archive_data() if archive else public_data()
+    html = page(data, archive)
     out.mkdir(exist_ok=True, parents=True)
     allowed = {*FILES, "index.html"}
     for existing in out.rglob("*"):
         matrix.check(not existing.is_symlink() and (existing.is_dir() or
                      existing.relative_to(out).as_posix() in allowed), f"unexpected output: {existing}")
-    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     for name in FILES:
-        src, dest = SITE / name, out / name
+        src = SITE / ("archive.js" if archive and name == "board.js" else name)
+        dest = out / name
         matrix.check(src.resolve() == src and src.is_file(), name)
         dest.parent.mkdir(exist_ok=True)
         dest.write_bytes(src.read_bytes())
-    (out / "index.html").write_bytes(template.replace("@@BOARD@@", payload).encode("utf8"))
-    print(f"{len(data['cases'])} scenarios, {len(data['objects'])} objects -> {out / 'index.html'}")
+    (out / "index.html").write_bytes(html.encode("utf8"))
+    summary = (f"{len(data['cases'])} scenarios, {len(data['objects'])} objects" if archive
+               else f"{len(data['sets'])} sets, {sum(len(s['runs']) for s in data['sets'])} observations")
+    print(f"{summary} -> {out / 'index.html'}")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=ROOT / ".local" / "pages")
+    parser.add_argument("--archive", action="store_true", help="Build the historical board with all IDs")
+    parser.add_argument("--out", type=Path)
     parser.add_argument("--check", action="store_true", help="Validate the input tables without writing files")
     args = parser.parse_args()
     if args.check:
         public_data()
+        archive_data()
     else:
-        build(args.out)
+        build(args.out or ROOT / ".local" / ("archive" if args.archive else "pages"), args.archive)

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14191c">
+  <meta name="description" content="Что уже работает в reHT2 и какие проверки совпадают с оригинальными «Дальнобойщиками 2». Совместимость с изданиями Steam, GOG и CD.">
+  <title>reHT2 — Дальнобойщики 2 · Матрица совместимости</title>
+  <link rel="icon" href="badge.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="board.js"></script>
+</head>
+<body>
+  <a class="skip" href="#matrix">К проверкам</a>
+  <header id="top">
+    <div class="wrap hero">
+      <h1><img src="badge.svg" width="442" height="136" alt="reHT2"></h1>
+      <p>Открытый движок для «Дальнобойщиков 2»</p>
+      <nav aria-label="О проекте">
+        <button class="plate gold" id="start"><span data-icon="play"></span>Как запустить</button>
+        <a class="plate" id="github" href="https://github.com/smbdsbrain/reHT2" rel="noopener" target="_blank"><span data-icon="github"></span>GitHub<span data-icon="up"></span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="matrix">
+    <div class="intro">
+      <h2>Архив совместимости</h2>
+      <div class="edition switch" role="group" aria-label="Исходная игра">
+        <button data-ed="0" aria-pressed="true"><span data-icon="steam"></span>Steam</button>
+        <button data-ed="1" aria-pressed="false"><span data-icon="gog"></span>GOG</button>
+        <button data-ed="2" aria-pressed="false"><span data-icon="disc"></span>CD 8.0</button>
+      </div>
+    </div>
+    <p class="scope">Исторические результаты предыдущей симуляции. Статусы этих проверок не переносятся на ядро Enhanced.</p>
+    <section class="panel" aria-label="Общий прогресс">
+      <i class="bolt tl"></i><i class="bolt tr"></i><i class="bolt bl"></i><i class="bolt br"></i>
+      <div class="lcd">
+        <div class="digits" id="digits" aria-hidden="true"></div>
+        <span>Совпадение</span>
+      </div>
+      <div class="progress">
+        <div class="topline">
+          <strong id="metric"></strong>
+          <button id="meaning" aria-label="Как считаем прогресс"><span data-icon="info"></span>Как считаем</button>
+        </div>
+        <div class="meter" role="img" id="meter"></div>
+        <div class="legend" id="legend" role="group" aria-label="Фильтр по статусу"></div>
+      </div>
+    </section>
+    <p id="cd-note" hidden>На русском CD 8.0 проверены импорт и короткая поездка. Сравнение поведения с оригиналом ещё не проводилось.</p>
+    <details class="resources" id="resources">
+      <summary><span data-icon="case"></span>Наборы ресурсов <small id="pack-count"></small><span data-icon="down"></span></summary>
+      <div class="pack-controls">
+        <label>Программа <select id="pack-program"><option value="game">reht2</option><option value="sets">reht2_trip</option></select></label>
+        <label>Набор <select id="pack-select"></select></label>
+        <label>Платформа <select id="pack-platform"></select></label>
+      </div>
+      <p>Здесь собраны внутренние проверки движка. Они не меняют процент совпадения с оригинальной игрой.</p>
+      <div id="pack-list" aria-live="polite"></div>
+    </details>
+    <div class="tools">
+      <div class="modes" role="group" aria-label="Предмет проверки">
+        <button data-mode="cases" aria-pressed="true">Сценарии <span></span></button>
+        <button data-mode="objects" aria-pressed="false">Объекты <span></span></button>
+      </div>
+      <div class="filters">
+        <div class="select"><span data-icon="filter"></span><select id="group" aria-label="Раздел"></select><span data-icon="down"></span></div>
+        <label class="search"><span data-icon="search"></span><input id="query" type="search" maxlength="96" placeholder="Поиск по проверкам" aria-label="Поиск по проверкам"><kbd>/</kbd></label>
+      </div>
+    </div>
+    <div class="result" hidden><span id="found" role="status"></span><button data-reset>Сбросить фильтры <span data-icon="cross"></span></button></div>
+    <noscript>Для поиска и фильтров включите JavaScript. Исходные данные доступны в каталоге coverage репозитория.</noscript>
+    <section id="cards" aria-label="Проверки"></section>
+    <div id="empty" hidden><h3>Проверок не найдено</h3><button class="plate" data-reset>Показать все проверки</button></div>
+    <nav id="pages" aria-label="Страницы"></nav>
+  </main>
+  <footer class="wrap"><span>reHT2 <b>·</b> Независимый проект</span><button id="about">О проекте и лицензии</button><a href="#top">Наверх ↑</a></footer>
+  <dialog id="dialog" aria-labelledby="modal-heading">
+    <form method="dialog"><button class="close" aria-label="Закрыть"><span data-icon="cross"></span></button></form>
+    <div id="detail"></div>
+  </dialog>
+  <script type="application/json" id="matrix-data">@@BOARD@@</script>
+</body>
+</html>

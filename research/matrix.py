@@ -439,6 +439,7 @@ def main():
     parser.add_argument("--tables", action="store_true", help="update FLEET.md and ATLAS.md")
     parser.add_argument("--tree", metavar="ROOT_ID", help="walk one local B3D subtree as TSV")
     parser.add_argument("--installation", choices=EDITIONS, default="gog", help="input for --tree")
+    parser.add_argument("--archive", action="store_true", help="Show the historical scenario catalogue")
     parser.add_argument("--html", type=Path, help="complete offline dashboard")
     parser.add_argument("--export", type=Path, help="UTF-8 TSV for the current selection")
     parser.add_argument("--cells", action="store_true", help="expand all axes in TSV")
@@ -448,6 +449,22 @@ def main():
     parser.add_argument("--kind", help="CASE or object prefix")
     parser.add_argument("--limit", type=int, default=15)
     args = parser.parse_args()
+    historical = (args.archive or args.query or args.group or args.kind or args.tables or args.tree
+                  or args.export or args.cells or args.results != ROOT / "results.tsv")
+    if not historical:
+        current = resource_sets.current()
+        if args.sets:
+            print(json.dumps(current, ensure_ascii=False, indent=2))
+        else:
+            for row in current["sets"]:
+                print(row["id"], "·", row["title"])
+                for key, run in row["runs"].items():
+                    print("   ", current["hosts"][key], run["values"], ", ".join(run["outputs"]))
+        if args.html:
+            sys.path.insert(0, str(ROOT.parent / "tools"))
+            import build_site
+            build_site.standalone(args.html)
+        return
     resources = resource_sets.matrix()
     if args.sets:
         print(json.dumps(resources, ensure_ascii=False, indent=2))

@@ -193,10 +193,41 @@ class PublicTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "полная сборка"):
             public.snapshot({source: b"data"}, public.ROOT / ".local/public.zip")
 
-    def test_export(self):
+    def test_current(self):
         with TemporaryDirectory() as temp, redirect_stdout(StringIO()):
             out = Path(temp)
             site.build(out)
+            html = (out / "index.html").read_text(encoding="utf-8")
+            board = json.loads(html.split('id="matrix-data">',1)[1].split('</script>',1)[0])
+            self.assertEqual(board,site.public_data())
+            self.assertNotIn("objects",board)
+            self.assertNotIn("cases",board)
+            self.assertNotIn("TRUCK.COMMON.TRUCKS",html)
+            self.assertLess(len(html),50000)
+            sets = {row["id"]:row["runs"] for row in board["sets"]}
+            self.assertEqual(set(sets),{"harbor","harbor+parcel","steam","gog","cd"})
+            for key, runs in sets.items():
+                if key=="cd":
+                    self.assertTrue(all(entry["values"]["missing"]=="kmjin.ini" for entry in runs.values()))
+                else:
+                    self.assertEqual(set(runs),set(board["hosts"]))
+            self.assertEqual(sets["harbor"]["win32"]["values"]["kg"],204)
+            self.assertEqual(sets["harbor+parcel"]["armhf"]["values"]["kg"],850)
+            self.assertEqual(set(sets["steam"]["win64"]["outputs"]),{"OpenGL","Direct3D 11"})
+            self.assertEqual(sets["gog"]["arm64"]["outputs"],[])
+            self.assertIn('id="pack-platform"',html)
+            self.assertIn('id="pack-select"',html)
+            sample=next((public.ROOT/"coverage/evidence").glob("game-v2-win64-gl.json"))
+            doc=json.loads(sample.read_bytes())
+            doc["samples"]["steam"]["headless"]="0"*16
+            (out/sample.name).write_text(json.dumps(doc))
+            with self.assertRaises(ValueError):
+                site.matrix.resource_sets.current(out)
+
+    def test_archive_export(self):
+        with TemporaryDirectory() as temp, redirect_stdout(StringIO()):
+            out = Path(temp)
+            site.build(out,archive=True)
             actual = {p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file()}
             self.assertEqual(actual, {"index.html", *site.FILES})
             html = (out / "index.html").read_text(encoding="utf-8")
@@ -247,8 +278,8 @@ class PublicTests(unittest.TestCase):
                     elif flag != "0":
                         self.assertIsNone(r[9][ix])
             (out / "extra.tmp").touch()
-            with patch.object(site, "public_data", return_value=board), self.assertRaises(ValueError):
-                site.build(out)
+            with patch.object(site, "archive_data", return_value=board), self.assertRaises(ValueError):
+                site.build(out,archive=True)
 
 
 if __name__ == "__main__":

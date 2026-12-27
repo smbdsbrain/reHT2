@@ -23,6 +23,8 @@ jobs:
           persist-credentials: false
       - run: python3 tools/check_public.py
       - run: node --check site/board.js
+      - run: node --check site/archive.js
+      - run: python3 tools/build_site.py --check
       - run: python3 tools/build_site.py
       - name: Configure GitHub Pages
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
