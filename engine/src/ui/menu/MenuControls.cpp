@@ -66,10 +66,11 @@ static const uint8 kSkipUsedFlag[28] = {0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0
 void MenuControls::ResetControlBinding() {
     SelectInputDevice(mInputId);
 
-    // Немецкая раскладка QWERTZ и французская AZERTY: передачи и дворники на клавишах с теми же местами
-    if (gGameApp.mLanguage == GameApp::kLangGerman) {
+    // TitanKey всегда передаёт коды QWERTY независимо от языка набора.
+    const bool localLayout = !platform::UsesTitanKeyboard();
+    if (localLayout && gGameApp.mLanguage == GameApp::kLangGerman) {
         gKeyBindPtrs[kActionGearDown] = &gKeyEntries[89];
-    } else if (gGameApp.mLanguage == GameApp::kLangFrench) {
+    } else if (localLayout && gGameApp.mLanguage == GameApp::kLangFrench) {
         gKeyBindPtrs[kActionGearUp]   = &gKeyEntries[81];
         gKeyBindPtrs[kActionGearDown] = &gKeyEntries[87];
         gKeyBindPtrs[kActionWiper]    = &gKeyEntries[90];

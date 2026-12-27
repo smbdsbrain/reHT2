@@ -1,7 +1,8 @@
 <resources>
     <string name="app_name">reHT2</string>
-    <string name="titan_hint">Руль A/D · газ I · тормоз K\nВсе клавиши — Shift + Enter</string>
-    <string name="titan_text">Ввод текста. Для возврата в игру — Shift + пробел</string>
+    <string name="titan_hint">Указатель — Shift + M\nВсе клавиши — Shift + Enter</string>
+    <string name="titan_pointer">Мышь — WASD, Enter и ⌫\nЗа руль — Shift + M</string>
+    <string name="titan_text">Ввод текста\nЗа руль — Shift + пробел</string>
     <string name="titan_title">reHT2 · Titan 2</string>
-    <string name="titan_controls">Руль A/D · газ W или I · тормоз S или K\nПолный газ O · резкое торможение U\nРучник B · запуск двигателя пробел\nПередачи E/Z · назад X · Alt + цифра на клавише — передача 1–9, 0 — нейтраль\n\nФары L · дальний свет J + L · сигнал H\nДворники N · прицеп T · ремонт R или ⌫\nКупить или заправить G · продать F\nКамера V · зеркало M · Shift + I/K/J/L — ближе, дальше, влево, вправо\n\nКарта Q · пейджер P · пауза Y · меню Назад\nShift + цифра на клавише — F1–F10\nShift + W/E/R — помощь, счёт, машина\nShift + S/D/F — фирма, рация, фото\nShift + C/V — сохранить, загрузить\n\nShift + пробел — ввод текста и обратно</string>
+    <string name="titan_controls">Shift + M — указатель WASD. Enter и ⌫ — левая и правая кнопки. Ещё раз Shift + M — вернуться за руль.\n\nРуль A/D · газ W или I · тормоз S или K\nПолный газ O · резкое торможение U\nРучник B · запуск двигателя пробел\nПередачи E/Z · назад X · Alt + цифра на клавише — передача 1–9, 0 — нейтраль\n\nФары L · дальний свет J + L · сигнал H\nДворники N · прицеп T · Backspace R или ⌫\nКупить или заправить G · продать F\nКамера V · зеркало M · Shift + I/K/J/L — ближе, дальше, влево, вправо\n\nКарта Q · пейджер P · пауза Y · меню Назад\nShift + цифра на клавише — F1–F10\nShift + W/E/R — помощь, счёт, машина\nShift + S/D/F — фирма, рация, фото\nShift + C/V — сохранить, загрузить\n\nShift + пробел — ввод текста и обратно</string>
 </resources>

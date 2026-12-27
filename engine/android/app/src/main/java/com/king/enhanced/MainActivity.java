@@ -16,6 +16,7 @@ import org.libsdl.app.SDLActivity;
 
 public class MainActivity extends SDLActivity implements TitanKeyboard.Output {
     private TitanKeyboard keyboard;
+    private TitanPointer pointer;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,10 +39,11 @@ public class MainActivity extends SDLActivity implements TitanKeyboard.Output {
         if (keyboard != null && !mBrokenLibraries && event.getAction() != KeyEvent.ACTION_MULTIPLE) {
             InputDevice device = event.getDevice();
             // Внешние клавиатуры и геймпады проходят через SDL без изменений.
-            if ((event.getDeviceId() == -1 || (device != null && "TitanKey".equals(device.getName())))
-                    && keyboard.handle(event.getKeyCode(), event.getAction() == KeyEvent.ACTION_DOWN,
-                            event.getRepeatCount() != 0, event.isShiftPressed(), event.isAltPressed())) {
-                return true;
+            if (event.getDeviceId() == -1 || (device != null && "TitanKey".equals(device.getName()))) {
+                boolean down = event.getAction() == KeyEvent.ACTION_DOWN;
+                if (pointer != null && pointer.handle(event.getKeyCode(), down)) return true;
+                if (keyboard.handle(event.getKeyCode(), down, event.getRepeatCount() != 0,
+                        event.isShiftPressed(), event.isAltPressed())) return true;
             }
         }
         return super.dispatchKeyEvent(event);
@@ -49,13 +51,13 @@ public class MainActivity extends SDLActivity implements TitanKeyboard.Output {
 
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
-        if (!hasFocus && keyboard != null) keyboard.reset();
+        if (!hasFocus) resetControls();
         super.onWindowFocusChanged(hasFocus);
     }
 
     @Override
     protected void onPause() {
-        if (keyboard != null) keyboard.reset();
+        resetControls();
         super.onPause();
     }
 
@@ -67,7 +69,26 @@ public class MainActivity extends SDLActivity implements TitanKeyboard.Output {
 
     @Override
     public void textMode(boolean enabled) {
+        stopPointer();
         Toast.makeText(this, enabled ? R.string.titan_text : R.string.titan_hint, Toast.LENGTH_SHORT).show();
+    }
+
+    private void stopPointer() {
+        if (pointer != null) pointer.stop();
+        pointer = null;
+    }
+
+    private void resetControls() {
+        stopPointer();
+        if (keyboard != null) keyboard.reset();
+    }
+
+    @Override
+    public void togglePointer() {
+        if (pointer != null) stopPointer();
+        else if (mSurface != null) pointer = new TitanPointer(mSurface);
+        Toast.makeText(this, pointer != null ? R.string.titan_pointer : R.string.titan_hint,
+                Toast.LENGTH_SHORT).show();
     }
 
     @Override

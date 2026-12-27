@@ -10,6 +10,7 @@ final class TitanKeyboard {
     interface Output {
         void send(int code, boolean down);
         void textMode(boolean enabled);
+        void togglePointer();
         void help();
     }
 
@@ -95,6 +96,14 @@ final class TitanKeyboard {
             return true;
         }
         if (text) return false;
+        if (shift && key == KEYCODE_M) {
+            if (!repeat) {
+                reset();
+                held.put(key, NONE);
+                output.togglePointer();
+            }
+            return true;
+        }
         if (shift && key == KEYCODE_ENTER) {
             if (!repeat) {
                 held.put(key, NONE);
