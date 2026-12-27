@@ -6,6 +6,7 @@ struct ImFont;
 namespace mobile {
 void OpenControls(bool inPause);
 void StepControlsTab(int direction);
+void StepGamepadPage(int direction);
 bool ControlsOpen();
 void DismissControls();
 bool HandleControlsEvent(const void* event);

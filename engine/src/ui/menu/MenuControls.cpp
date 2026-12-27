@@ -633,6 +633,14 @@ void MenuControls::RefreshKeyNames() {
     }
 }
 
+#ifdef __ANDROID__
+void MenuControls::SaveMobileBindings(const int* codes) {
+    if (!platform::IsMobileGamepad(gCurrentInputDevice.mJoyIndex)) return;
+    for (auto& b : mobile::kBindings) mBindingsAlt[b.action] = codes[b.action];
+    WriteControlsToProfile_();
+}
+#endif
+
 void MenuControls::ApplyMobileInput() {
     RefreshKeyNames();
     const int id = ResolveInputDeviceId(gControlsSettings.touch ? 0 : mInputId);

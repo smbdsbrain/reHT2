@@ -90,6 +90,7 @@ public:
     void ApplyMobileInput();
 #ifdef __ANDROID__
     int GetAltBinding(int index) const { return mBindingsAlt[index]; }
+    void SaveMobileBindings(const int* codes);
 #endif
     void SetInputId(int id) { mInputId = id; }
     TheGame* GetTheGame() const { return m_pTheGame; }

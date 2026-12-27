@@ -246,7 +246,7 @@ void RouteGamepad(platform::JoystickState& state) {
     }
     if (actions.back) Key(SDL_SCANCODE_ESCAPE, SDLK_ESCAPE);
     if (actions.enter) Key(SDL_SCANCODE_RETURN, SDLK_RETURN);
-    if (actions.tab && ControlsOpen()) StepControlsTab(actions.tab);
+    if (actions.tab && ControlsOpen()) StepGamepadPage(actions.tab);
 }
 
 const platform::JoystickState& GamepadSample() {

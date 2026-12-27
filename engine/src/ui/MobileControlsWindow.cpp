@@ -9,6 +9,7 @@
 #include "input/ControlsSettings.h"
 #include "input/GamepadLayout.h"
 #include "input/MobileGamepad.h"
+#include "input/MobileBindings.h"
 #include "input/TouchControls.h"
 #include "platform/TitanKeyboard.h"
 #include "third_party/imgui/imgui.h"
@@ -22,6 +23,7 @@
 
 #include <SDL3/SDL.h>
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstdio>
 
@@ -42,10 +44,25 @@ struct Editor {
     bool open = false, inPause = false, scheme = false, failed = false, vibration = false;
     uint64 testedUntil = 0;
     bool testFailed = false;
+    std::array<int, kActionCount> codes {};
+    int page = 0, selected = -1;
+    bool loaded = false, changed = false;
     int tab = 0;
     Action action = Action::None;
 };
 Editor editor;
+
+bool PadProfile() {
+    return gMenuControls && platform::IsMobileGamepad(gCurrentInputDevice.mJoyIndex);
+}
+
+constexpr int kPageSize = 8;
+constexpr int kPages = int(std::size(kBindings)) / kPageSize;
+static_assert(std::size(kBindings) % kPageSize == 0);
+
+void FlipPage(int direction) {
+    editor.page = (editor.page + kPages + direction) % kPages;
+}
 
 void StopTest() {
     if (editor.testedUntil) platform::TestMobileRumble(0, 0);
@@ -285,6 +302,54 @@ struct Panel {
         check(125, "РУЧНИК", s.handbrake);
     }
 
+    void bindings() {
+        if (!PadProfile()) {
+            text(0, -42, "Нет активного геймпада", kSelected, 24, 331);
+            text(0, 3, "Подключите его и включите режим «Авто».", kWhite, 19, 338);
+            text(0, 48, "В рейсе удерживайте View или Menu для подсказки.", kDim, 18, 336);
+            return;
+        }
+        if (!editor.loaded) {
+            for (auto& b : kBindings) editor.codes[b.action] = gMenuControls->GetAltBinding(b.action);
+            editor.loaded = true;
+        }
+        if (button(-146, -108, 57, 27, "<")) FlipPage(-1);
+        if (button(146, -108, 57, 27, ">")) FlipPage(1);
+        const char* headings[] = {"1/4   РЕЙС И ГРУЗ", "2/4   СВЯЗЬ И МЕНЮ", "3/4   КАБИНА И КПП", "4/4   ПЕРЕДАЧИ"};
+        text(0, -108, headings[editor.page], kWhite, 21, 217);
+        for (int i = 0; i < kPageSize; ++i) {
+            const auto& b = kBindings[editor.page * kPageSize + i];
+            const float x = i % 2 ? 91.f : -91.f, y = -73 + (i / 2) * 36;
+            const bool selected = editor.selected == b.action;
+            if (hit(x, y, 177, 36, b.label)) {
+                if (editor.selected < 0) editor.selected = b.action;
+                else {
+                    if (editor.selected != b.action) {
+                        std::swap(editor.codes[editor.selected], editor.codes[b.action]);
+                        editor.changed = true;
+                    }
+                    editor.selected = -1;
+                }
+            }
+            key(x, y, 173, 32, 6, selected, ImGui::IsItemActive());
+            const int code = editor.codes[b.action];
+            text(x - 51, y, ButtonName(code), selected ? kSelected : kGreen, 19, 63);
+            line(x - 17, y - 10, x - 17, y + 10, IM_COL32(92, 145, 78, 161));
+            if (NeedsHold(b.action)) {
+                text(x + 33, y - 6, b.label, kWhite, 17, 93);
+                text(x + 33, y + 7, "держать 1 с", kSelected, 13, 90);
+            } else text(x + 33, y, b.label, kWhite, 18, 93);
+        }
+        text(0, 62, editor.selected < 0 ? "Выберите две команды для обмена кнопками" :
+             "Теперь выберите вторую команду", editor.selected < 0 ? kDim : kSelected, 17, 347);
+        text(-81, 89, "LB / RB   листать", kDim, 18, 163);
+        if (button(92, 89, 154, 28, "ПО УМОЛЧАНИЮ")) {
+            for (auto& b : kBindings) editor.codes[b.action] = b.code;
+            editor.changed = true;
+            editor.selected = -1;
+        }
+    }
+
     void gamepad(ControlsSettings& s) {
         using namespace platform;
         const auto& pad = GamepadSample();
@@ -311,26 +376,7 @@ struct Panel {
             return;
         }
         if (editor.scheme) {
-            struct Hint { int button; const char *key, *action; };
-            const Hint hints[] = {
-                {kPadButtonSouth, "A", "Ручник"}, {kPadButtonEast, "B", "Сигнал"},
-                {kPadButtonWest, "X", "Двигатель"}, {kPadButtonNorth, "Y", "Камера"},
-                {kPadButtonLeftShoulder, "LB", "Назад / -"}, {kPadButtonRightShoulder, "RB", "Вперёд / +"},
-                {kPadButtonRightStick, "R3", "Взять груз"}, {kPadButtonLeftStick, "L3", "Зеркало"},
-                {kPadButtonLeftStick, "L3 1с", "Сброс груза"}, {kPadButtonBack, "View", "Карта"},
-                {kPadButtonStart, "Menu", "Пауза"}, {-1, "RS", "Обзор"},
-            };
-            for (int i = 0; i < 12; ++i) {
-                const auto& h = hints[i];
-                const float x = i < 6 ? -148 : 30, y = -109 + (i % 6) * 32;
-                const bool on = h.button >= 0 ? pad.mPadButtons[h.button] != 0 :
-                    std::abs(pad.mPadAxis[kPadAxisRightX]) + std::abs(pad.mPadAxis[kPadAxisRightY]) > 200;
-                key(x, y, 49, 24, 6, on, false);
-                text(x, y, h.key, on ? kSelected : kGreen, 18, 42);
-                text(x + 88, y, h.action, on ? kSelected : kWhite, 20, 109);
-            }
-            line(-174, 72, 174, 72, IM_COL32(87, 136, 73, 161));
-            text(0, 89, "В меню    LS   указатель      X   щелчок      B   назад", kDim, 18, 345);
+            bindings();
             return;
         }
         const char* name = MobileGamepadName();
@@ -417,18 +463,21 @@ struct Panel {
                 gradient(x, -156, 68, 25, 4, IM_COL32(50, 85, 29, 255), IM_COL32(12, 31, 9, 255));
             text(x, -156, tabs[i], i == editor.tab ? kSelected : kGreen, 18.5f, 64);
         }
+        ImGui::PushID(editor.tab);
         if (editor.tab == 2)
             gamepad(editor.draft);
         else if (editor.tab == 1)
             overlay(editor.draft);
         else
             driving(editor.draft);
+        ImGui::PopID();
         if (editor.failed) {
             text(0, 134, "Ошибка записи настроек", kSelected, 20, 245);
         } else if (editor.tab == 2) {
-            if (button(0, 134, 212, 37, editor.scheme || editor.vibration ? "К НАСТРОЙКАМ" : "СХЕМА КНОПОК")) {
+            if (button(0, 134, 212, 37, editor.scheme || editor.vibration ? "К НАСТРОЙКАМ" : "НАЗНАЧЕНИЯ")) {
                 StopTest();
                 editor.scheme = !editor.scheme && !editor.vibration;
+                editor.selected = -1;
                 editor.vibration = false;
             }
         } else if (button(0, 134, 212, 37, editor.inPause ? "КОРОБКА ПЕРЕДАЧ" : "НАЗНАЧЕНИЯ КЛАВИШ")) {
@@ -456,9 +505,15 @@ void OpenControls(bool inPause) {
 
 void StepControlsTab(int direction) {
     StopTest();
+    editor.selected = -1;
     editor.vibration = false;
     editor.tab = (editor.tab + direction + 3) % 3;
     editor.scheme = false;
+}
+
+void StepGamepadPage(int direction) {
+    if (editor.scheme) FlipPage(direction);
+    else StepControlsTab(direction);
 }
 
 bool ControlsOpen() {
@@ -578,7 +633,8 @@ bool HandleControlsEvent(const void* event) {
         return false;
     const auto& e = *static_cast<const SDL_Event*>(event);
     if (e.type == SDL_EVENT_KEY_DOWN && (e.key.scancode == SDL_SCANCODE_ESCAPE || e.key.scancode == SDL_SCANCODE_AC_BACK)) {
-        if (editor.scheme || editor.vibration) StepControlsTab(0);
+        if (editor.scheme && editor.selected >= 0) editor.selected = -1;
+        else if (editor.scheme || editor.vibration) StepControlsTab(0);
         else editor.action = Action::Cancel;
     }
     ImGui_ImplSDL3_ProcessEvent(&e);
@@ -632,6 +688,10 @@ void ApplyControls() {
     }
     StopTest();
     if (action == Action::Save) {
+        if (editor.changed && !PadProfile()) {
+            editor.failed = true;
+            return;
+        }
         const auto previous = gControlsSettings;
         gControlsSettings   = editor.draft;
         if (!SaveSettings()) {
@@ -639,6 +699,7 @@ void ApplyControls() {
             editor.failed     = true;
             return;
         }
+        if (editor.changed) gMenuControls->SaveMobileBindings(editor.codes.data());
         gTouchControls.ApplySettings();
         platform::ApplyTitanKeyboard();
         gMenuControls->ApplyMobileInput();
