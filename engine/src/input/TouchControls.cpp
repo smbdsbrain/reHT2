@@ -64,21 +64,21 @@ constexpr ControlDesc kControls[] = {
     {"−", platform::kPadButtonLeftShoulder},
     {"P", platform::kPadButtonSouth},
     {"", platform::kPadButtonEast},
-    {"Мотор", platform::kPadButtonWest},
+    {"МОТОР", platform::kPadButtonWest},
     {"", platform::kPadButtonDpadUp},
-    {"Дворники", platform::kPadButtonDpadDown},
-    {"Сцепка", platform::kPadButtonDpadRight},
-    {"Пейджер", platform::kPadButtonDpadLeft},
+    {"ДВОРНИКИ", platform::kPadButtonDpadDown},
+    {"СЦЕПКА", platform::kPadButtonDpadRight},
+    {"ПЕЙДЖЕР", platform::kPadButtonDpadLeft},
     {"", platform::kPadButtonBack},
     {"", platform::kPadButtonNorth},
     {"", platform::kPadButtonRightStick},
-    {"Сброс 1 с", platform::kPadButtonLeftStick},
+    {"СБРОС 1 с", platform::kPadButtonLeftStick},
     {"", -1}, {"", -1}, {"", -1}, {"", -1},
-    {"Зеркало", platform::kPadButtonStart},
-    {"Статус", platform::kPadButtonMisc1},
-    {"Фирма", platform::kPadButtonMisc2},
-    {"Рация", platform::kPadButtonMisc3},
-    {"Сохранить", platform::kPadButtonMisc4},
+    {"ЗЕРКАЛО", platform::kPadButtonStart},
+    {"СТАТУС", platform::kPadButtonMisc1},
+    {"ФИРМА", platform::kPadButtonMisc2},
+    {"РАЦИЯ", platform::kPadButtonMisc3},
+    {"СОХРАНИТЬ", platform::kPadButtonMisc4},
     {"Ноль", -1},
 };
 static_assert(sizeof(kControls) / sizeof(*kControls) == C::Count);
@@ -424,10 +424,11 @@ bool TouchControls::HandleEvent(const void* event) {
 namespace {
 struct Ink {
     int opacity = std::clamp(gControlsSettings.opacity, 20, 90);
-    ImU32 dark = IM_COL32(10, 22, 34, opacity * 255 / 100);
-    ImU32 line = IM_COL32(236, 245, 255, 40 + opacity * 2);
-    ImU32 text = IM_COL32(250, 253, 255, 105 + opacity * 5 / 3);
-    ImU32 amber = IM_COL32(255, 192, 78, 118 + opacity * 3 / 2);
+    ImU32 dark = IM_COL32(6, 14, 9, opacity * 255 / 100);
+    ImU32 line = IM_COL32(195, 220, 184, 40 + opacity * 2);
+    ImU32 text = IM_COL32(244, 249, 229, 105 + opacity * 5 / 3);
+    ImU32 amber = IM_COL32(255, 239, 117, 118 + opacity * 3 / 2);
+    ImU32 green = IM_COL32(154, 246, 147, 140 + opacity * 5 / 4);
 };
 
 void Label(ImDrawList* list, ImFont* font, const touch::Rect& rect, const char* text, float maxSize, ImU32 color) {
@@ -439,12 +440,16 @@ void Label(ImDrawList* list, ImFont* font, const touch::Rect& rect, const char* 
     list->AddText(font, size, pos, color, text);
 }
 
-void Plate(ImDrawList* d, const touch::Rect& r, float u, bool active, bool accent = false) {
+void Plate(ImDrawList* d, const touch::Rect& r, float u, bool active, bool accent = false, bool menu = false) {
     const Ink ink;
     const ImVec2 a(r.x, r.y), b(r.x + r.w, r.y + r.h);
-    const float curve = 3.2f * u;
+    const float curve = menu ? r.h*.39f : 3.2f * u;
     d->AddRectFilled(a, b, active ? ink.amber : ink.dark, curve);
-    d->AddRect(a, b, accent ? ink.amber : ink.line, curve, 0, std::max(1.0f, u * (accent ? .36f : .19f)));
+    if (menu && !active) {
+        d->AddRectFilled(a, b, IM_COL32(10, 28, 12, ink.opacity * 2), curve);
+        d->AddLine({a.x+curve,a.y+u*.44f}, {b.x-curve,a.y+u*.44f}, ink.line, u*.18f);
+    }
+    d->AddRect(a, b, accent ? ink.amber : menu ? ink.green : ink.line, curve, 0, std::max(1.0f, u * (accent ? .36f : .19f)));
 }
 } // namespace
 
@@ -456,14 +461,15 @@ void TouchControls::DrawButton(ImFont* font, int32 id) {
     const bool active = mHeld[id] && id != C::Sell;
     const bool accent = id == C::Buy || (id == C::Trailer && mOptions.hitch) ||
                         (id == C::Engine && mOptions.engineOff) || (id == C::More && mOptions.more);
-    Plate(d, r, u, active, accent);
-    const ImU32 c = active ? IM_COL32(21, 28, 35, 255) : accent ? ink.amber : ink.text;
+    const bool menu = mOptions.more && id >= C::Engine && kControls[id].mLabel[0];
+    Plate(d, r, u, active, accent, menu);
+    const ImU32 c = active ? IM_COL32(14, 27, 16, 255) : accent || id == C::Sell ? ink.amber : menu ? ink.green : ink.text;
     auto p = [&](float x, float y) { return ImVec2(r.x + r.w/2 + x*u, r.y + r.h/2 + y*u); };
     auto line = [&](float x, float y, float X, float Y, float width = .55f) {
         d->AddLine(p(x,y), p(X,Y), c, width*u);
     };
     const char* label = kControls[id].mLabel;
-    float size = 3.6f;
+    float size = menu ? 4.7f : 3.6f;
     switch (id) {
         case C::Pause:
             for (float x : {-1.35f, 1.35f}) d->AddRectFilled(p(x-.68f,-2.6f), p(x+.68f,2.6f), c, .36f*u);
