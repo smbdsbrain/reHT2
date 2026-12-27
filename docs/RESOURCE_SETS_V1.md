@@ -4,30 +4,30 @@
 
 В [README](../README.md) есть команды сборки для Windows и Linux. В примерах ниже `reht2_trip` означает путь к собранной программе. Для демонстрации достаточно отдельно установленного каталога `sets`. Общие правила касаются `reht2_trip` и [полной игры](ENHANCED.md) `reht2`, остальные прежние утилиты принимают свои параметры.
 
-Полная игра выбирает набор до создания окна. В `reht2` независимые рейсы и дополнения работают на переносимом пути. Для установок Steam, GOG и CD без `--headless` запускается мир Enhanced со своим меню и форматами. Дополнения к отдельным категориям импортированных установок поддерживает только переносимый путь в границах, указанных ниже. Флаг `--check-set` позволяет проверить манифест и подготовить профиль без открытия окна.
+Для этих команд используйте `reht2_trip` из архивной сборки с `-DREHT2_ENHANCED=OFF`. В текущей игре Harbor загружается как [полный пакет v3](HARBOR.md).
 
 ## Выбор в настройках
 
 ```sh
-reht2_trip --sets sets --list-sets
-reht2_trip --sets sets --choose-set --set-settings active.cfg
-reht2_trip --sets sets --set-settings active.cfg
-reht2_trip --sets sets --set harbor --overlay parcel --set-settings active.cfg
+reht2_trip --sets sets/archive --list-sets
+reht2_trip --sets sets/archive --choose-set --set-settings active.cfg
+reht2_trip --sets sets/archive --set-settings active.cfg
+reht2_trip --sets sets/archive --set harbor --overlay parcel --set-settings active.cfg
 ```
 
 Окно SDL или нумерованное меню консоли предлагает основной набор, затем только совместимые дополнения в порядке применения. Подтверждение происходит до старта мира. Отмена сохраняет предыдущий выбор. Параметр `--set-settings` задаёт отдельный файл профиля вне установок. После успешной инициализации в нём остаются идентификаторы основы и дополнений. Версию и доступность проверяем при каждом запуске. При отсутствии выбранной основы запуск прекращается. Чтобы заменить набор, откройте настройки снова. Горячая подмена под движущейся машиной не поддерживается.
 
-`--sets` можно повторять. Например, `--sets sets --sets .local/game --sets my-packs` перечисляет демонстрационные, импортированные и свои наборы. Указывайте только существующие каталоги. Без явного корня поиск по `--set`, `--choose-set` или `--list-sets` идёт в `sets` текущего каталога. Сканируется один уровень подкаталогов. Их имена произвольны. Два одинаковых ID исключают обе неоднозначные записи. `--list-sets` перечисляет пригодные записи в виде трёх колонок ID, версия, `base` либо требуемая основа. Ошибки выводятся в stderr, при проблемах код возврата списка равен 1.
+`--sets` можно повторять. Например, `--sets sets/archive --sets .local/game --sets my-packs` перечисляет демонстрационные, импортированные и свои наборы. Указывайте только существующие каталоги. Без явного корня поиск по `--set`, `--choose-set` или `--list-sets` идёт в `sets` текущего каталога. Сканируется один уровень подкаталогов. Их имена произвольны. Два одинаковых ID исключают обе неоднозначные записи. `--list-sets` перечисляет пригодные записи в виде трёх колонок ID, версия, `base` либо требуемая основа. Ошибки выводятся в stderr, при проблемах код возврата списка равен 1.
 
 Для проверки без оригинала задавайте только корень независимых наборов. После чтения объявленных ресурсов `native` получает закрытое хранилище. Даже необязательный запрос к прежнему загрузчику даёт `undeclared_lookup`. Ни поиск игры в Steam, ни сканирование других каталогов установок при этом не выполняются.
 
 ## Игра и продолжение
 
 ```sh
-reht2_trip --set harbor --headless --map 1 --mix --visual-report
-reht2_trip --set harbor --headless --ticks 700 --run-save leg.rhtu
-reht2_trip --set harbor --headless --run-load leg.rhtu
-reht2_trip --set harbor --overlay parcel --headless --run-load leg.rhtu
+reht2_trip --sets sets/archive --set harbor --headless --map 1 --mix --visual-report
+reht2_trip --sets sets/archive --set harbor --headless --ticks 700 --run-save leg.rhtu
+reht2_trip --sets sets/archive --set harbor --headless --run-load leg.rhtu
+reht2_trip --sets sets/archive --set harbor --overlay parcel --headless --run-load leg.rhtu
 ```
 
 Первые три команды показывают полный рейс, остановку и продолжение. Последняя должна завершиться ошибкой `incompatible journey journal`. В JSON раздел `resources` показывает активные ID, версию основы, упорядоченные дополнения и отпечаток. Поля `job.credit_micro` и `job.balance_micro` измеряются в миллионных долях денежной единицы.
@@ -44,7 +44,7 @@ cmake --install build/Linux/headless --component Demo --prefix out/content
 out/engine/bin/reht2_trip --sets out/content/sets --set harbor --headless
 ```
 
-В Windows укажите `build/Windows/headless-x64`, добавьте `--config Release` и используйте расширение `.exe`. `Engine` устанавливает `reht2_trip` и уведомления о лицензиях. `Demo` устанавливает только перечисленные в CMake файлы [harbor](../sets/harbor/set.json), [parcel](../sets/parcel/set.json) и их лицензию. Для окна дополнительно нужны библиотеки SDL2 и EGL/GLES на целевой системе. Исторический профиль `REHT2_PACKAGE` собирает отдельный комплект CLI. Данные игрока в эти поставки не входят.
+В Windows укажите `build/Windows/headless-x64`, добавьте `--config Release` и используйте расширение `.exe`. `Engine` устанавливает `reht2_trip` и уведомления о лицензиях. `Demo` устанавливает только перечисленные в CMake файлы [harbor](../sets/archive/harbor/set.json), [parcel](../sets/archive/parcel/set.json) и их лицензию. Для окна дополнительно нужны библиотеки SDL2 и EGL/GLES на целевой системе. Исторический профиль `REHT2_PACKAGE` собирает отдельный комплект CLI. Данные игрока в эти поставки не входят.
 
 Сборка движка возможна и без исходного каталога `sets`. В этом случае нет компонента `Demo` и тестов с его данными. Для минимальной сборки используйте `cmake -S . -B build/core -DBUILD_TESTING=OFF` и `cmake --build build/core --config Release --target reht2_trip`.
 
@@ -62,11 +62,11 @@ reht2_trip --sets .local/game --set cd --menu
 
 ## Как сделать собственный набор
 
-Скопируйте `sets/harbor` в новый каталог внутри `my-packs`. Замените ID на `island` и версию на `2.0` в `set.tsv`. Измените обе точки в файле категории `scenario`, массу или цену в `economy` и проверьте `reht2_trip --sets my-packs --set island --headless`. [Сквозной тест](../tests/sets_trip.py) строит набор `island` в пустом временном каталоге, включая переименование всех файлов и замену модели. Это пример авторского формата, созданный внутри проекта.
+Скопируйте `sets/archive/harbor` в новый каталог внутри `my-packs`. Замените ID на `island` и версию на `2.0` в `set.tsv`. Измените обе точки в файле категории `scenario`, массу или цену в `economy` и проверьте `reht2_trip --sets my-packs --set island --headless`. [Сквозной тест](../tests/sets_trip.py) строит набор `island` в пустом временном каталоге, включая переименование всех файлов и замену модели. Это пример авторского формата, созданный внутри проекта.
 
 ### Манифест
 
-`set.tsv` содержит по одной паре ключ и значение на строку. Разделитель — одна табуляция. Допустимы LF и CRLF, размер до 8 КиБ, повторные ключи запрещены. Файл примера [можно скопировать целиком](../sets/harbor/set.json). Для замены только экономики достаточно манифеста [parcel](../sets/parcel/set.json) и файла с описанием товара.
+`set.tsv` содержит по одной паре ключ и значение на строку. Разделитель — одна табуляция. Допустимы LF и CRLF, размер до 8 КиБ, повторные ключи запрещены. Файл примера [можно скопировать целиком](../sets/archive/harbor/set.json). Для замены только экономики достаточно манифеста [parcel](../sets/archive/parcel/set.json) и файла с описанием товара.
 
 | Ключ | Значение |
 |---|---|
@@ -138,7 +138,7 @@ SDL_VIDEODRIVER=offscreen EGL_PLATFORM=surfaceless MESA_GLES_VERSION_OVERRIDE=2.
 В Linux для независимого контроля файловых обращений подходит `strace`. В проверенном запуске читались манифесты указанного корня, файлы демонстрационного набора и системные файлы. Обращений к установкам игры и Enhanced не обнаружено. Оставляйте трассу локально, в ней могут быть личные пути.
 
 ```sh
-strace -f -e trace=file -o build/sets.trace ./build/Linux/headless/reht2_trip --sets sets --set harbor --headless --mix --map 1 --visual-report
+strace -f -e trace=file -o build/sets.trace ./build/Linux/headless/reht2_trip --sets sets/archive --set harbor --headless --mix --map 1 --visual-report
 ```
 
 ### Перенос незавершённого рейса между платформами

@@ -6,7 +6,7 @@
 
 ## Быстрый старт
 
-Для игры нужна одна цель CMake, `reht2`. Код Enhanced, SDL3, FreeType, ENet, шейдеры и JSON уже находятся в этом дереве. Игра и тесты не требуют установленного king_enhanced. В демонстрационном рейсе не нужны и файлы «Дальнобойщиков 2».
+Для игры нужна одна цель CMake, `reht2`. Код Enhanced, SDL3, FreeType, ENet, шейдеры и JSON уже находятся в этом дереве. Игра и тесты не требуют установленного king_enhanced. Для полных наборов v3 выберите готовый пакет или один раз импортируйте свои данные.
 
 Установите CMake 3.21 или новее, компиляторы C и C++17 и Python 3.9+ для импорта и тестов. Выполняйте команды в корне репозитория.
 
@@ -19,8 +19,7 @@ cmake --preset enhanced-x64
 cmake --build --preset enhanced-x64 --parallel 8
 ctest --preset enhanced-x64 --output-on-failure
 $game = ".\build\Windows\enhanced-x64\Release\reht2.exe"
-python tools/play.py harbor --headless
-& $game --sets sets --set harbor --pilot
+& $game --help
 ```
 
 ### Linux
@@ -32,11 +31,8 @@ cmake --preset enhanced
 cmake --build --preset enhanced --parallel 8
 ctest --preset enhanced --output-on-failure
 game=./build/Linux/enhanced/reht2
-"$game" --sets sets --set harbor --headless
-"$game" --sets sets --set harbor --pilot
+"$game" --help
 ```
-
-В конце рейса `harbor` возвращает в JSON результат `paid`, 240 м, 204 кг и 364 такта. С `--overlay parcel` меняются условия перевозки и масса составляет 850 кг. Без `--pilot` для движения удерживайте ↑ или W, для остановки отпустите клавишу или нажмите пробел. V меняет камеру, Esc завершает рейс. Проверка `python tests/enhanced.py EXE --graphics` сравнивает оплату с окном и без него. Подставьте путь к `reht2` вместо `EXE`.
 
 ## Полная игра
 
@@ -63,16 +59,30 @@ reht2 --sets sets --sets .local/sets --set-settings .local/active.cfg
 reht2 --sets .local/sets --set steam --headless --ticks 80 --profile .local/profiles
 ```
 
+## Harbor · Северный порт
+
+`harbor@3` запускает ту же игру Enhanced, что Steam и GOG. На первом этапе для него заново нарисованы текстуры, спрайты и палитра меню. Для сборки необходим локальный импорт v3 из предыдущего раздела. Модели, карты, игровые таблицы, звуки, видео и шрифты пока берутся из него. Пакет остаётся на вашем компьютере.
+
+```sh
+python -m pip install "Pillow>=9.2" "numpy>=1.23"
+python tools/build_harbor.py --base .local/sets/steam
+python tools/play.py harbor --check
+python tools/play.py harbor --headless
+python tools/play.py harbor
+```
+
+Для GOG замените путь в `--base`. Для запуска готового пакета достаточно `reht2 --sets sets --set harbor`. Можно перенести один каталог `sets/harbor` на другую машину вместе с подходящей сборкой движка. В меню выберите «В рейс», «Симулятор» и «Грузовик», задайте трафик и нажмите «Новая игра». Управление по умолчанию стрелками. [Сборка, сравнение со Steam и ограничения первого этапа](docs/HARBOR.md).
+
 ## Что проверено
 
 - Steam и GOG запускают карьерный мир Enhanced. Без окна стандартная проверка начинает игру, подаёт газ и возвращает хеш состояния участников. На Windows x64 и Linux x64 при одинаковых настройках хеш на такте 80 совпал с оконным запуском на той же системе. Между платформами есть расхождения.
 - В доступной копии CD проверены импорт и диагностика. В ней отсутствуют `kmjin.ini` и часть файлов меню. Полный запуск с CD остаётся открытым.
-- `harbor` загружает две точки и одну дорогу. Он использует движение ИИ по маршруту, расчёт вместимости, сроки, оплату и кошелёк Enhanced. Здесь нет свободного руления, полной физики кабины, трафика и меню карьеры. Оконный режим этого набора работает с OpenGL ES 2.0. Для полной игры действуют [требования рендеров Enhanced](docs/ENHANCED.md).
+- У Harbor, Steam и GOG на каждой из пяти платформ совпали подписи мира после 80 тактов при одинаковом управлении. В Linux с OpenGL дополнительно сверены 145 состояний и траектории участников при разгоне, повороте и торможении на всех трёх наборах. Для графики действуют [требования Enhanced](docs/ENHANCED.md).
 - Сборки Windows x86 и x64, Linux x64 и Linux ARMv7 и ARM64 под QEMU проверены отдельно. [Инструкция для ARM и сравнения прогонов](docs/ENHANCED.md) и [описание формата, сохранений и поставки](docs/RESOURCE_SETS.md).
 
 ## Матрица и история
 
-`python tools/build_site.py` создаёт `.local/pages/index.html`. Для просмотра одним файлом используйте `python research/matrix.py --html .local/report.html`. В основной матрице видны конкретные измерения для каждой пары набора и платформы. Её результаты не подтверждают совпадение поведения с оригинальной игрой.
+`python tools/build_site.py` создаёт `.local/pages/index.html`. Для просмотра одним файлом используйте `python research/matrix.py --html .local/report.html`. Основная матрица показывает результаты v3. Прежний рейс Harbor и дополнение Parcel доступны в архиве v2 на той же странице. Её результаты не подтверждают совпадение поведения с оригинальной игрой.
 
 `python tools/build_site.py --archive` создаёт историческую матрицу в `.local/archive/index.html`. Старые идентификаторы, журналы и наблюдения сохранены. Для их воспроизведения предусмотрена отдельная конфигурация `cmake -S . -B build/history -DREHT2_ENHANCED=OFF`. В обычной сборке отсутствуют цели `reht2_sim`, `reht2_session` и `reht2_trip`.
 
