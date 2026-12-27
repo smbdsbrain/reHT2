@@ -371,6 +371,12 @@ def verify_object(file, codec):
     require(isinstance(doc, dict) and doc.get("schema") == codec, "Другая схема объекта " + file.name)
 
 
+def missing_startup_roles(objects):
+    required = {"settings/kmjin", "settings/truck", "strings/mess", "libraries/load",
+                "layers/load", "fonts/menu", "fonts/large"}
+    return sorted(required - objects.keys())
+
+
 def verify_package(dest, edition, *, authored_version=None):
     path = dest / "set.json"
     info = local_file(path)
@@ -510,9 +516,7 @@ def main():
         if not args.dry_run and (dest / "set.json").is_file():
             doc = json.loads((dest / "set.json").read_bytes())
             if doc["schema"] == "reht2.set/3":
-                required = {"settings/kmjin", "settings/truck", "strings/mess", "libraries/load",
-                            "layers/load", "fonts/menu", "fonts/large"}
-                missing = sorted(required - doc["objects"].keys())
+                missing = missing_startup_roles(doc["objects"])
                 if missing:
                     print("Неполный набор. Для запуска не хватает " + ", ".join(missing))
             print(f'Проверка движком — reht2 --sets "{dest.parent}" --set {args.edition} --check-set')

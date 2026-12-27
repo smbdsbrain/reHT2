@@ -99,7 +99,8 @@ def check_base(root):
     require(doc["schema"] == "reht2.set/3" and doc["id"] in ("steam", "gog", "cd"),
             "Нужен готовый импорт v3")
     import_game.verify_package(root, doc["id"])
-    require("settings/kmjin" in doc["objects"], "Неполный набор v3, отсутствует settings/kmjin")
+    missing = import_game.missing_startup_roles(doc["objects"])
+    require(not missing, "Для запуска не хватает " + ", ".join(missing))
     return doc["objects"]
 
 
@@ -159,6 +160,7 @@ def audit_library(path, stats=None):
 def verify(out, base=None, rows=None):
     count, size = import_game.verify_package(out, "harbor", authored_version=VERSION)
     result = manifest(out)["objects"]
+    require(not import_game.missing_startup_roles(result), "Неполный набор v3")
     require(rows is None or rows.keys() == result.keys(), "Изменился состав набора")
     stats = dict(files=count, bytes=size, libraries=0, textures=0, sprites=0, mipChains=0, formats={})
     for key, row in result.items():
