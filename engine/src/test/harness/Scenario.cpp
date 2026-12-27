@@ -25,6 +25,13 @@ bool Scenario::Load(const char* path) {
         }
         step.mCommand = command;
         step.mArg     = arg;
+        if (step.mCommand == "key" || step.mCommand == "keydown" || step.mCommand == "keyup") {
+            // SDL scancode names can contain spaces, for example "Left Ctrl".
+            if (sscanf(text, "%*u %*s %255[^\r\n]", arg) == 1) {
+                step.mArg = arg;
+                step.mArg.erase(step.mArg.find_last_not_of(" \t") + 1);
+            }
+        }
         if (step.mCommand == "click" || step.mCommand == "move") {
             sscanf(text, "%u %63s %f %f", &step.mFrame, command, &step.mX, &step.mY);
         }

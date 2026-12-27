@@ -171,7 +171,7 @@ def main():
             check_keys(report, files)
             check_tech(report["tech"], files["vehicle.tech"], reference[edition]["tech"])
             check_maps(report, files, reference[edition]["way_chunks"])
-            print(program, edition, report["dataset_id"], "43/80 slots, 39 maps, graph OK",
+            print(program, edition, report["dataset_id"], "43/80 slots, 39 road files, graph OK",
                   "sha256", sha256(data).hexdigest())
 
 

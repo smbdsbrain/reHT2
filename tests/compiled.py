@@ -23,6 +23,7 @@ def authored(exe, package, work, tracer):
     target = sets / "river"
     folder = target / "objects"
     folder.mkdir(parents=True)
+    manifest.pop("steam", None)  # A new author's pack has no Steam build identity.
     manifest.update(id="river", provider="compiled", version="2")
     objects = manifest["objects"]
     strings = objects["strings/mess"]
@@ -98,6 +99,11 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as tmp:
         exe = args.exe.resolve()
         root = args.sets.resolve()
-        authored(exe, root / args.edition, Path(tmp), args.strace)
+        package = root / args.edition
+        if args.edition == "steam" and not package.is_dir():
+            builds = sorted(index.parent for index in root.glob("steam@*/set.json"))
+            check(len(builds) == 1, "для сравнения нужен каталог с одной сборкой Steam")
+            package = builds[0]
+        authored(exe, package, Path(tmp), args.strace)
         if args.reference:
             compare(exe, root, args.reference.resolve(), args.edition, Path(tmp))
