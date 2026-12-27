@@ -3,6 +3,7 @@ import argparse
 from dataclasses import dataclass
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -164,6 +165,55 @@ def category(alias):
             ".fon": "font", ".sft": "ui", ".txt": "locale", ".ini": "climate"}.get(ext, "scenario")
 
 
+def vehicle_table(data):
+    """Import the two typed tables. Discard local cache paths, timestamps and inactive slots."""
+    layout = Path(__file__).resolve().parents[1] / "include/reht2/formats/vehicle_fields.hpp"
+    fields = {"VEHICLE": [], "PROP": []}
+    for line in layout.read_text(encoding="utf8").splitlines():
+        if line.startswith("//"):
+            continue
+        match = re.fullmatch(r"RHT_(VEHICLE|PROP)\(\w+, (\w+), (\w+), (\d+)\)", line)
+        require(match, "Ошибка схемы техники")
+        table, key, kind, count = match.groups()
+        code = dict(F32="f", I32="i", I16="h", PAD="x", TEXT="s")[kind]
+        fields[table].append((key, kind, struct.Struct("<"+count+code)))
+
+    def read_rows(offset, table, capacity):
+        stride, active, *starts = struct.unpack_from("<9I", data, offset)
+        require(stride == sum(fmt.size for _, _, fmt in fields[table]), "Неверный размер записи техники")
+        require(0 < active <= capacity and starts == sorted(starts) and starts[0] == 0
+                and starts[-1] == active, "Неверные границы классов техники")
+        offset += 36
+        rows = []
+        for i in range(active):
+            pos = offset + stride*i
+            row = {}
+            for key, kind, fmt in fields[table]:
+                values = fmt.unpack_from(data, pos)
+                pos += fmt.size
+                if kind == "PAD":
+                    continue
+                if kind == "TEXT":
+                    text = values[0].split(b"\0", 1)[0]
+                    require(len(text) < fmt.size, f"Длинное поле {key}")
+                    row[key] = text.decode("cp1251")
+                elif key in ("fuelTimeEndurance","loadedTankTime","topSpeedTankTime") and not math.isfinite(values[0]):
+                    # Unpowered vehicles use undefined and unbounded durations.
+                    row[key] = None if math.isnan(values[0]) else ("infinite" if values[0] > 0 else "-infinite")
+                else:
+                    require(all(map(math.isfinite, values)), f"Неконечное поле {key}")
+                    row[key] = values[0] if len(values) == 1 else values
+            rows.append(row)
+        return dict(classes=starts, records=rows), offset + stride*capacity
+
+    path_size = u32(data, 0)
+    require(path_size < 200, "Неверный заголовок техники")
+    vehicles, pos = read_rows(8+path_size, "VEHICLE", 80)
+    props, end = read_rows(pos+4*len(vehicles["records"]), "PROP", 35)
+    require(end == len(data), "Неверный хвост таблицы техники")
+    return dict(schema="reht2.vehicles/1", vehicles=vehicles, props=props)
+
+
 def package(entries, stage, edition):
     # No source paths, executable files or profiles in the package. Object names are derived, never supplied.
     folder = stage / "objects"
@@ -173,12 +223,19 @@ def package(entries, stage, edition):
     for alias, item in sorted(entries.items(), key=lambda pair: pair[1].offset):
         digest = copy_item(Entry("pending", item.size, item.source, item.offset), stage)
         row = dict(category=category(alias), size=item.size, sha256=digest)
+        if alias == "vehicle.tech":
+            require(item.size <= 2 * 1024**2, "Слишком большая таблица техники")
+            table = vehicle_table(pending.read_bytes())
+            encoded = (json.dumps(table, ensure_ascii=False, sort_keys=True, separators=(",", ":"))+"\n").encode()
+            pending.write_bytes(encoded)
+            digest = hashlib.sha256(encoded).hexdigest()
+            row.update(codec=table["schema"], size=len(encoded), sha256=digest, sourceSize=item.size)
         if row["category"] == "settings" and item.size <= 128 * 1024:
             try:
                 row["text"] = pending.read_bytes().decode("cp1251")
             except UnicodeDecodeError:
                 pass  # Preserve opaque bytes of non-standard installations.
-        target = folder / (digest + ".bin")
+        target = folder / (digest + (".json" if "codec" in row else ".bin"))
         if "text" in row or target.exists():
             pending.unlink()
         else:
@@ -207,14 +264,19 @@ def verify_package(dest, edition):
                 and supported(parent, name) and category(alias) == row["category"], "Неизвестная запись")
         digest, size = row["sha256"], row["size"]
         require(re.fullmatch(r"[a-f0-9]{64}", digest) and 0 < size <= 256 * 1024**2, "Ошибка записи")
-        total += size
+        typed = "codec" in row
+        require(typed == (alias == "vehicle.tech"), "Отсутствует таблица техники")
+        if typed:
+            require(alias == "vehicle.tech" and row["codec"] == "reht2.vehicles/1"
+                    and 0 < row["sourceSize"] <= 2 * 1024**2, "Неизвестный формат техники")
+        total += row["sourceSize"] if typed else size
         require(total <= LIMIT, "Слишком большой набор")
         if "text" in row:
             require(row["category"] == "settings" and size <= 128 * 1024, "Ошибка настроек")
             raw = row["text"].encode("cp1251")
             require(len(raw) == size and hashlib.sha256(raw).hexdigest() == digest, f"Изменился {alias}")
         else:
-            file = folder / (digest + ".bin")
+            file = folder / (digest + (".json" if typed else ".bin"))
             info = local_file(file)
             require(stat.S_ISREG(info.st_mode) and info.st_size == size, f"Ошибка размера {alias}")
             if file.name not in objects:

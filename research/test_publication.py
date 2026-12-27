@@ -15,6 +15,19 @@ import check_public as public
 import import_game as game
 
 
+def synthetic_tech():
+    # One invented vehicle and one roadside prop. The source path is deliberately absent.
+    def header(stride):
+        return struct.pack("<9I", stride, 1, 0, 1, 1, 1, 1, 1, 1)
+    truck = bytearray(80 * 2416)
+    struct.pack_into("<ff", truck, 96, 1234.5, 0.5)
+    struct.pack_into("<f", truck, 112, float("nan"))
+    struct.pack_into("<i", truck, 144, 4)
+    truck[2342:2346] = b"Kite"
+    return (struct.pack("<I", 7) + b"dev.tch" + bytes(4) + header(2416) + truck +
+            bytes(4) + header(876) + bytes(35 * 876))
+
+
 def image():
     # A primary descriptor without a usable tree, then a Joliet tree with full names.
     block = game.BLOCK
@@ -44,7 +57,7 @@ def image():
         children[""].extend(record(folder, folders[folder], folder=True))
     for sector, key in enumerate(sorted(game.REQUIRED | {"game.exe", "env/save.pl1"}), 22):
         folder, _, name = key.rpartition("/")
-        raw = key.encode()
+        raw = synthetic_tech() if key == "vehicle.tech" else key.encode()
         put(sector, 0, raw)
         children[folder].extend(record(name + ";1", sector, len(raw)))
     for folder, rows in children.items():
@@ -62,7 +75,7 @@ class ImportTests(unittest.TestCase):
                                      "env/a/b.b3d", "common/x.wav", "options.ini", "vd.txt", "log.log"}:
             path = self.root / name
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(name.encode())
+            path.write_bytes(synthetic_tech() if name == "vehicle.tech" else name.encode())
 
     def test_full_game_input_and_menu(self):
         extra = {"kmjin.ini", "MENU.SFT", "D1.SFT", "mess.txt", "load.ovl", "trbn.bne"}
@@ -83,6 +96,20 @@ class ImportTests(unittest.TestCase):
         object_file.write_bytes(b"changed")
         with self.assertRaisesRegex(ValueError, "Изменился"):
             game.verify(self.dest, "steam")
+
+    def test_typed_vehicles(self):
+        game.install(self.root,self.dest,"steam")
+        row=json.loads((self.dest/"set.json").read_bytes())["objects"]["vehicle.tech"]
+        self.assertEqual(row["codec"],"reht2.vehicles/1")
+        payload=(self.dest/"objects"/(row["sha256"]+".json")).read_bytes()
+        self.assertNotIn(b"dev.tch",payload)
+        vehicle,=json.loads(payload)["vehicles"]["records"]
+        self.assertEqual((vehicle["mass"],vehicle["wheelRadius"],vehicle["gearsCount"],vehicle["carNode"]),
+                         (1234.5,0.5,4,"Kite"))
+        self.assertIsNone(vehicle["fuelTimeEndurance"])
+        for raw in [synthetic_tech()[:-1],bytes(205),synthetic_tech()+b"!"]:
+            with self.assertRaises((ValueError,struct.error)):
+                game.vehicle_table(raw)
 
     def test_config_encoding_and_limits(self):
         ini = b"[TEST]\r\n" + "Порт".encode("cp1251")
@@ -120,7 +147,7 @@ class ImportTests(unittest.TestCase):
                 game.verify(dest, edition)
             with self.assertRaises(ValueError):
                 game.install(self.root, dest, edition)
-            self.assertEqual((self.root / "vehicle.tech").read_bytes(), b"vehicle.tech")
+            self.assertEqual((self.root / "vehicle.tech").read_bytes(), synthetic_tech())
 
     def test_cd(self):
         source = self.root.parent / "disc.iso"
@@ -129,7 +156,8 @@ class ImportTests(unittest.TestCase):
         self.assertEqual(game.verify(self.dest, "cd"), count)
         self.assertEqual(len(game.REQUIRED), count[0])
         rows = json.loads((self.dest / "set.json").read_bytes())["objects"]
-        for name in game.REQUIRED:
+        self.assertEqual(rows["vehicle.tech"]["codec"], "reht2.vehicles/1")
+        for name in game.REQUIRED - {"vehicle.tech"}:
             obj = self.dest / "objects" / (rows[name]["sha256"]+".bin")
             self.assertEqual(obj.read_bytes(), name.encode())
 

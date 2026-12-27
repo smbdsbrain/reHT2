@@ -25,7 +25,7 @@ namespace reht2::game {
 namespace fs = std::filesystem;
 namespace {
 struct GameFiles {
-    fs::path profile;
+    fs::path profile, vehicles;
     std::map<std::string, fs::path> resources;
 };
 // Populated before the first game resource is opened. No I/O during static initialisation.
@@ -102,6 +102,8 @@ GameFiles project(const adapters::Mounted& pack, const adapters::Installation& s
     }
     GameFiles files;
     files.profile = profile_for(pack, source, parent);
+    for (const auto& pair : source.objects)
+        if (pair.second.vehicles) files.vehicles=pack.root / pair.second.path();
     for (const auto& pair : names) {
         const auto& key = pair.first;
         if (key.size() >= 4 && key.compare(key.size()-4,4,".pl1") == 0) continue;
@@ -119,6 +121,7 @@ GameFiles project(const adapters::Mounted& pack, const adapters::Installation& s
             } else fs::copy_file(pack.root / relative, target);
             continue;
         }
+        if (key == "vehicle.tech" && !files.vehicles.empty()) continue;
         if (key == "set.tsv" || key == "reht2-local.json") continue;
         files.resources.emplace(key, pack.root / relative);
     }
@@ -227,8 +230,9 @@ int launch(std::vector<std::string> args) {
     active = &files;
     FilePath::InvalidateCache();
     if (check) {
+        const auto vehicles=load_vehicle_table();
         std::cout << "{\"set\":\"" << selected.manifest.key() << "\",\"assets\":" << files.resources.size()
-                  << ",\"maps\":" << FilePath::ListFiles("env", "*.way").size() << "}\n";
+                  << ",\"vehicles\":" << vehicles << ",\"maps\":" << FilePath::ListFiles("env", "*.way").size() << "}\n";
         active = nullptr;
         return 0;
     }
@@ -244,6 +248,11 @@ int launch(std::vector<std::string> args) {
     return code;
 }
 } // namespace
+
+const fs::path& vehicle_table_path() {
+    static const fs::path empty;
+    return active ? active->vehicles : empty;
+}
 
 static std::string resource_key(const char* path) {
     if (!active || !path || !*path) return {};

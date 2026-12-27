@@ -87,6 +87,12 @@ Installation read_package(const std::filesystem::path& directory) {
                    value.value("text",std::string{}),value.at("size").get<std::uint64_t>()};
         require(obj.digest.size()==64 && obj.digest.find_first_not_of("0123456789abcdef")==obj.digest.npos,alias);
         require(obj.size>0 && obj.size<=256*1024*1024 && (total+=obj.size)<=2147483648ULL,alias);
+        require(value.contains("codec")== (alias=="vehicle.tech"),"vehicle codec");
+        if (value.contains("codec")) {
+            require(alias=="vehicle.tech" && value["codec"]=="reht2.vehicles/1" && obj.category=="vehicles" &&
+                    obj.size<=2*1024*1024,alias);
+            obj.vehicles=true;
+        }
         if (value.contains("text")) {
             require((alias=="truck.ini" || alias=="kmjin.ini") && obj.category=="settings" &&
                     !obj.text.empty() && obj.size<=128*1024,alias);

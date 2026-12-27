@@ -1,4 +1,5 @@
 #include "core/TruckConfig.h"
+#include "game.hpp"
 
 #include "core/Log.h"
 #include "game/vehicle/VehicleGlobals.h"
@@ -122,6 +123,10 @@ void ReadConfigFiles() {
     gErrorSinkTech   = WriteLogError;
     gErrorSinkCommon = WriteLogError;
 
+    if (reht2::game::load_vehicle_table()) {
+        gTechCacheValid = 1;
+        return;
+    }
     gTechCacheValid = ReadTechCache();
     if (gTechCacheValid) {
         gTechCacheValid = ReadTechAddCache();

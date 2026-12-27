@@ -7,7 +7,8 @@ namespace reht2::adapters {
 struct Object {
     std::string digest, category, text;
     std::uint64_t size;
-    std::string path() const { return "objects/"+digest+".bin"; }
+    bool vehicles = false;
+    std::string path() const { return "objects/"+digest+(vehicles ? ".json" : ".bin"); }
 };
 struct Installation {
     std::filesystem::path root;
