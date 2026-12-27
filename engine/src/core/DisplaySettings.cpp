@@ -1,4 +1,5 @@
 #include "core/DisplaySettings.h"
+#include "core/Headless.h"
 
 #include "core/GameplayValues.h"
 #include "core/Settings.h"
@@ -71,6 +72,12 @@ void ApplyQualityLevel(User& user, int32 level) {
 } // namespace
 
 void ResolveDisplaySettings() {
+    if (gHeadless.active()) {
+        gDisplaySettings.frameSize = DisplaySettings::FrameSize::Custom;
+        gDisplaySettings.width = 800;
+        gDisplaySettings.height = 600;
+        gDisplaySettings.windowed = true;
+    }
     DisplaySettings& s                                = gDisplaySettings;
     const std::vector<platform::MonitorInfo> monitors = platform::EnumerateMonitors();
     s.activeMonitor                                   = s.monitor;

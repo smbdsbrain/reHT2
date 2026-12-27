@@ -1,4 +1,5 @@
 #include "graphics/GraphicsDevice.h"
+#include "core/Headless.h"
 
 #include "core/DisplaySettings.h"
 #include "core/Log.h"
@@ -260,7 +261,7 @@ bool GraphicsDevice::CreateDevice() {
     gSurfaces.SetSrgbViews(deferred && mDevice->SupportsSrgbViews());
     gFrameRenderer.SetDeferredLighting(deferred);
     rhi::gFrameCountersThread.store(platform::CurrentThreadId(), std::memory_order_relaxed);
-    DebugUiInit(window.mSdl, *mDevice);
+    if (!gHeadless.active()) DebugUiInit(window.mSdl, *mDevice);
     // SDL собирает список режимов монитора при первом запросе (на Windows - сотни мс)
     // и кэширует до конца работы видеоподсистемы: первое открытие окна настроек
     // графики иначе подвисает

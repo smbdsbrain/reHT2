@@ -1,6 +1,7 @@
 #include "platform/AudioDevice.h"
 #include "platform/Platform.h"
 #include "platform/Window.h"
+#include "core/Headless.h"
 #include "platform/sdl/SdlKeyboard.h"
 #include "platform/sdl/SdlVideo.h"
 
@@ -493,7 +494,7 @@ bool CreateMainWindow(WindowFrame frame) {
     // Полный экран прячет строку состояния и кнопки навигации
     flags |= SDL_WINDOW_FULLSCREEN;
 #endif
-    if (sGraphics != WindowGraphics::Native) {
+    if (!gHeadless.active() && sGraphics != WindowGraphics::Native) {
         // Формат пикселей окна выбирается при создании; на Windows от профиля
         // зависит и то, пойдёт GLES через WGL или через EGL
         const bool es = sGraphics == WindowGraphics::OpenGLES;
@@ -527,7 +528,7 @@ bool CreateMainWindow(WindowFrame frame) {
     }
 #ifdef _WIN32
     sNativeHandle = SDL_GetPointerProperty(SDL_GetWindowProperties(sWindow), SDL_PROP_WINDOW_WIN32_HWND_POINTER, nullptr);
-    SetCloaked(true);
+    if (!gHeadless.active()) SetCloaked(true);
 #else
     sNativeHandle = sWindow;
 #endif

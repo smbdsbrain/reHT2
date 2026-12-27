@@ -1,4 +1,7 @@
 #include "game.hpp"
+#include "core/Headless.h"
+#include <charconv>
+#include <iomanip>
 #include "selection.hpp"
 #include "trip_program.hpp"
 
@@ -36,7 +39,7 @@ std::string fold(std::string key) {
 }
 
 fs::path preferences() {
-#ifdef KING_TEST_HARNESS
+#ifndef REHT2_NO_EXTERNAL_SCRIPTS
     if (const auto* out = std::getenv("KING_HARNESS_OUT")) return fs::absolute(fs::u8path(out));
 #endif
     std::unique_ptr<char, decltype(&SDL_free)> path(SDL_GetPrefPath("reHT2", "profiles"), SDL_free);
@@ -117,7 +120,8 @@ int launch(std::vector<std::string> args) {
         return 0;
     }
     const auto has = [&](const char* key) { return std::find(args.begin(), args.end(), key) != args.end(); };
-    if (has("--headless") || has("--list-sets")) return trip::execute(args, false);
+    const bool headless = has("--headless");
+    unsigned ticks = 80;
 
     std::vector<fs::path> roots;
     fs::path settings, profile;
@@ -135,6 +139,7 @@ int launch(std::vector<std::string> args) {
         else if (arg == "--set-settings") settings = fs::u8path(next());
         else if (arg == "--set") choice.id = next();
         else if (arg == "--overlay") choice.overlays.push_back(next());
+        else if (arg == "--headless") continue;
         else if (arg == "--check-set") check = true;
         else if (arg == "--choose-set") choose = true;
         else pass.push_back(arg);
@@ -148,13 +153,20 @@ int launch(std::vector<std::string> args) {
     if (roots.empty()) roots.emplace_back("sets");
     auto registry = adapters::discover(roots);
     for (const auto& issue : registry.problems) std::cerr << "Resource set: " << issue << '\n';
+    if (has("--list-sets")) {
+        for (const auto& pair : registry.installed) {
+            const auto& m = pair.second.manifest;
+            std::cout << m.id << '\t' << m.version << '\t' << (m.base.empty() ? "base" : m.base) << '\n';
+        }
+        return registry.problems.empty() ? 0 : 1;
+    }
     if (choose && (!choice.id.empty() || !choice.overlays.empty()))
         throw std::invalid_argument("choose --choose-set or an explicit selection");
     if (choice.id.empty() && !choice.overlays.empty()) throw std::invalid_argument("missing base set");
     const bool restore = choice.id.empty() && !choose && !settings.empty();
     if (restore) choice = adapters::read_selection(settings);
     if (choice.id.empty()) {
-        const auto selected = trip::choose_set(registry, check);
+        const auto selected = trip::choose_set(registry, check || headless);
         if (!selected) return 0;
         choice = *selected;
     }
@@ -165,6 +177,7 @@ int launch(std::vector<std::string> args) {
         for (const auto& layer : choice.overlays) native.insert(native.end(), {"--overlay", layer});
         if (!restore && !settings.empty()) native.insert(native.end(), {"--set-settings", settings.u8string()});
         if (check) native.insert(native.end(), {"--headless", "--ticks", "1"});
+        else if (headless) native.emplace_back("--headless");
         native.insert(native.end(), pass.begin(), pass.end());
         auto result = trip::execute(native, false);
         while (result == 30) result = trip::execute(native, true);
@@ -174,6 +187,20 @@ int launch(std::vector<std::string> args) {
     if (!pack.resources.contents.empty())
         throw std::invalid_argument("full game does not yet support replacing original categories");
     if (profile.empty()) profile = preferences();
+    if (headless) profile /= "headless";
+    if (headless && !check) {
+        if (!pass.empty()) {
+            if (pass.size() != 2 || pass.front() != "--ticks") throw std::invalid_argument("expected --ticks N");
+            const auto& n = pass.back();
+            auto rc = std::from_chars(n.data(), n.data()+n.size(), ticks);
+            if (rc.ec != std::errc{} || rc.ptr != n.data()+n.size() || ticks < 1 || ticks > 1000000)
+                throw std::invalid_argument("bad tick count");
+            pass.clear();
+        }
+        gHeadless.ticks = ticks;
+        SDL_SetHintWithPriority(SDL_HINT_VIDEO_DRIVER, "dummy", SDL_HINT_OVERRIDE);
+        SDL_SetHintWithPriority(SDL_HINT_AUDIO_DRIVER, "dummy", SDL_HINT_OVERRIDE);
+    }
     const auto files = project(pack, profile);
     if (!restore && !settings.empty()) adapters::write_selection(registry, choice, settings);
     std::string command;
@@ -191,6 +218,13 @@ int launch(std::vector<std::string> args) {
         return 0;
     }
     const int code = GameMain(command.c_str());
+    if (gHeadless.active()) {
+        if (!gHeadless.finished || code != 0) throw std::runtime_error("Enhanced did not complete the requested world frames");
+        std::cout << "{\"engine\":\"enhanced\",\"set\":\"" << selected.manifest.key()
+                  << "\",\"ticks\":" << gHeadless.completed << ",\"players\":" << gHeadless.players
+                  << ",\"state\":\"" << std::hex << std::setw(16) << std::setfill('0') << gHeadless.state
+                  << "\",\"graphics\":\"none\"}\n";
+    }
     active = nullptr;
     return code;
 }

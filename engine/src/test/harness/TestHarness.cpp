@@ -1,4 +1,5 @@
 #include "test/harness/TestHarness.h"
+#include "core/Headless.h"
 
 #include "core/GameClock.h"
 #include "core/KingRand.h"
@@ -104,6 +105,14 @@ TestHarness& TestHarness::Get() {
 }
 
 TestHarness::TestHarness() {
+    if (gHeadless.active()) {
+        mActive = true;
+        mOutDir = ".";
+        return;
+    }
+#ifdef REHT2_NO_EXTERNAL_SCRIPTS
+    return;
+#endif
     const char* const script = getenv("KING_HARNESS_SCRIPT");
     const char* const out    = getenv("KING_HARNESS_OUT");
     if (!script || !out) {
@@ -130,6 +139,12 @@ TestHarness::TestHarness() {
 
 void TestHarness::Start() {
     mStarted = true;
+    if (gHeadless.active()) {
+        gFixedStepMs = kDefaultFixedStepMs;
+        SDL_SetEventFilter(DropRealInput, nullptr);
+        PushMouse(SDL_EVENT_MOUSE_MOTION, 0.0f, 0.0f);
+        return;
+    }
     mLog     = fopen((mOutDir + "/harness.log").c_str(), "a");
     if (!mScenario.Load(mScriptPath.c_str()) && mLog) {
         fprintf(mLog, "script %s not found\n", mScriptPath.c_str());
@@ -214,6 +229,26 @@ void TestHarness::OnPresent() {
         if (mRealTime) {
             mClock.SwitchToRealTime();
         }
+    }
+    if (gHeadless.active()) {
+        // Follow the same menu transitions as an interactive new game. Count only world frames.
+        if (!mGameStart) {
+            if (mFrame <= 160 && mFrame % 20 == 0) RunStep({false,0,"key","Escape"});
+            if (mFrame == 200) RunStep({false,0,"key","Return"});
+            if (mFrame == 260) RunStep({false,0,"click","",400,140});
+            if (mFrame > 16000) gHeadless.finished = true;
+        } else {
+            const auto frame = GetGameFrame();
+            if (frame == 10) PushKey("Up",true);
+            if (frame == 64) PushKey("Up",false);
+            if (frame >= gHeadless.ticks && !gHeadless.finished) {
+                LogState();
+                gHeadless.completed = frame;
+                gHeadless.finished = true;
+            }
+        }
+        KingSrand(kSeedBase + mFrame);
+        return;
     }
     const char* shotName = nullptr;
     for (const ScenarioStep& step : mScenario.GetSteps()) {
@@ -351,12 +386,12 @@ void TestHarness::AnalyzeFrame(const char* shotName) {
 
 // Хеш денег, позиций и скоростей всех игроков и состояние KingRand
 void TestHarness::LogState() {
-    if (mGameStart == 0 || !mLog) {
+    if (mGameStart == 0 || (!mLog && !gHeadless.active())) {
         return;
     }
     uint64 hash    = harness::kFnvBasis;
     uint32 players = 0;
-    const bool tracePlayers = getenv("REHT2_TRACE_PLAYERS") != nullptr;
+    const bool tracePlayers = mLog && getenv("REHT2_TRACE_PLAYERS") != nullptr;
     for (AI_Player& player : gPlayersPool) {
         // Optional local trace for cross-platform comparisons. Keep the upstream state hash unchanged.
         if (tracePlayers) {
@@ -375,6 +410,11 @@ void TestHarness::LogState() {
         hash = harness::Fnv1a(&player.mSpeed, sizeof(player.mSpeed), hash);
         hash = harness::Fnv1a(&player.mPosition, sizeof(player.mPosition), hash);
         ++players;
+    }
+    if (gHeadless.active()) {
+        gHeadless.players = players;
+        gHeadless.state = hash;
+        return;
     }
     fprintf(mLog, "state %u players %u rand %08x hash %016llx\n", mFrame - mGameStart, players, KingRandState(), static_cast<unsigned long long>(hash));
 }

@@ -1,4 +1,6 @@
 #include "graphics/rhi/Device.h"
+#include "core/Headless.h"
+#include "graphics/rhi/HeadlessDevice.h"
 
 #include "graphics/rhi/PersistentAccess.h"
 #include "graphics/rhi/ThreadedDevice.h"
@@ -34,6 +36,7 @@ Device* CreateBackendDevice(Backend backend, PersistentAccess** persistent) {
 }
 
 Device* CreateDevice(Backend backend) {
+    if (gHeadless.active()) return new HeadlessDevice(backend);
     if (gRenderThread == 0) {
         return CreateBackendDevice(backend, nullptr);
     }

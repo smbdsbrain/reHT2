@@ -93,8 +93,21 @@ def test(exe, work, options):
         run("--sets", root, "--profile", root / edition, "--set", edition, "--check-set", fail=b"profile inside")
         print("OK", selected)
         results[edition] = dict(maps=selected["maps"])
+        # Both tests must start from the same controls and game settings.
+        run(*request, "--headless", "--set", edition)
+        ini, = (profile / "headless").glob(edition + "@1-*/truck.ini")
+        ini.write_bytes(runpy.run_path(str(HARNESS / "run.py"))["patch_ini"]((HARNESS / "truck.ini").read_bytes()))
+        def replay(ticks):
+            return json.loads(run("--sets", root, "--profile", profile, "--set", edition,
+                                  "--headless", "--ticks", str(ticks)))
+        state = replay(80)
+        check(state["ticks"] == 80 and state["players"] > 1 and state["graphics"] == "none", state)
+        check(replay(10)["state"] != state["state"], "world did not change")
+        print("OK", edition, "headless", state)
         if options.drive:
-            results[edition].update(drive(exe, root, edition, work, options.drive, options.trace_dir))
+            visual = drive(exe, root, edition, work, options.drive, options.trace_dir)
+            check(all(visual[k] == state[k] for k in ("state", "players")), (state, visual))
+            results[edition].update(visual)
         subprocess.run([sys.executable, ROOT / "tools/import_game.py", edition,
                         "--verify", "--out", root / edition], check=True)
     if options.evidence:

@@ -20,9 +20,10 @@ file(
         ${CMAKE_CURRENT_SOURCE_DIR}/src/*.h
 )
 
+# Headless and the opt-in external script runner share the same virtual clock and input queue.
 if (NOT KING_TEST_HARNESS)
-    list(FILTER game_sources EXCLUDE REGEX "/src/test/harness/")
-    list(FILTER game_headers EXCLUDE REGEX "/src/test/harness/")
+    set_source_files_properties(src/test/harness/TestHarness.cpp ../apps/game.cpp
+        PROPERTIES COMPILE_DEFINITIONS REHT2_NO_EXTERNAL_SCRIPTS)
 endif()
 
 # SDL3 собирается своим CMake как статическая библиотека
@@ -184,8 +185,8 @@ target_include_directories(
 )
 
 target_compile_definitions(reht2 PRIVATE IMGUI_ENABLE_FREETYPE _CRT_SECURE_NO_WARNINGS)
+target_compile_definitions(reht2 PRIVATE KING_TEST_HARNESS)
 if (KING_TEST_HARNESS)
-    target_compile_definitions(reht2 PRIVATE KING_TEST_HARNESS)
     # Проверки assert работают и в Release
     string(REPLACE "/DNDEBUG" "" CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE}")
     string(REPLACE "/DNDEBUG" "" CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE}")

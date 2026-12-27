@@ -134,7 +134,7 @@ static void BuildFullPath(std::vector<char>& path, const char* dir) {
 int TheGame_LoadResourcesFromPath(const char* path, RacePlayerEventFn eventHandler, RacePlayerCallback callback) {
     const LoadTimer timer("TheGame_LoadResourcesFromPath");
     // Диагностика Scheme на время загрузки уходит в игровой stdout и в aims-лог
-    gSchemeLogFile     = stdout;
+    gSchemeLogFile     = stderr;
     gSchemeMessageSink = SchemeLoadTimeSink;
 
     gRacePlayerCallback     = callback;

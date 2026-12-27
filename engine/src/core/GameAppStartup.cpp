@@ -1,6 +1,9 @@
 // Старт приложения: GameMain, конструктор gGameApp и Init - конфиг, окно,
 // видеорежим, корневой экран.
 #include "GameApp.h"
+#include "core/Headless.h"
+#include "game/world/WorldLoad.h"
+#include "game/ai/AiSchemeLoad.h"
 
 #include "Log.h"
 #include "MainWindow.h"
@@ -512,10 +515,14 @@ int GameMain(const char* commandLine) {
         // Пока очередь событий пуста, гонятся кадры
         int32 idleCount = 0;
         for (;;) {
-            while (!platform::HasPendingEvents()) {
+            while (!gHeadless.finished && !platform::HasPendingEvents()) {
                 app->OnIdle(idleCount++);
                 steam::RunFrame();
                 FlushDebugLog();
+            }
+            if (gHeadless.finished) {
+                exitCode = gHeadless.completed == gHeadless.ticks && gHeadless.players ? 0 : 3;
+                break;
             }
             if (!platform::DispatchEvents(exitCode)) {
                 break;
@@ -525,6 +532,10 @@ int GameMain(const char* commandLine) {
     }
 
     app->DestroyGameLevel();
+    // Release world-owned Scheme handles before the interpreter's static destructor.
+    ResetAiWorld();
+    gAiMessages.clear();
+    gAiVehicles.clear();
     steam::Shutdown();
     return exitCode;
 }
