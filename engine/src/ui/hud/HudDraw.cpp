@@ -22,6 +22,7 @@
 #include "graphics/MirrorObj.h"         // gMirrorObj
 #include "graphics/Screenshot.h"
 #include "graphics/Texture.h"
+#include "platform/TitanKeyboard.h"
 #include "net/MpPlayersData.h" // gPlayersMpData - ники лобби
 #include "ui/Font.h"           // Font, DrawMenuText, gMenublkFont
 #include "ui/Locale.h"         // GetLocaleString
@@ -262,6 +263,23 @@ void DrawHudF2Multiplayer(GfxSurface* surface, int32 x, int32 y) {
 // в колонке +0x6F. Сетка та же, что у списка привязок ниже: 18 строк по 20 пикселей в
 // колонке, колонки через 170.
 static void DrawControlsHelpRow(GfxSurface* surface, int32 x, int32 y, int32 localeId, const char* keyText, int32 index) {
+    if (platform::UsesTitanKeyboard()) {
+        switch (localeId) {
+            case kStrGearKeysHint: keyText = "Alt+0-9"; break;
+            case kStrFullThrottle: keyText = "O"; break;
+            case kStrHighLowBeam: keyText = "J+L"; break;
+            case kStrHelp: keyText = "Sh+W"; break;
+            case kStrRating: keyText = "Sh+E"; break;
+            case kStrInfo: keyText = "Sh+R"; break;
+            case kStrMyCompany: keyText = "Sh+S"; break;
+            case kStrRadio: keyText = "Sh+D"; break;
+            case kStrPhoto: keyText = "Sh+F"; break;
+            case kStrQuickSave: keyText = "Sh+C"; break;
+            case kStrQuickLoad: keyText = "Sh+V"; break;
+            case kStrOnRoad: keyText = "Back"; break;
+            case kStrPause: keyText = "Y"; break;
+        }
+    }
     const int32 rowY = y + 20 * (index % 18) + 10;
     const int32 colX = x + 170 * (index / 18);
     DrawMenuText(surface, colX, rowY, gMatrix1Font, GetLocaleString(localeId), 6, 0);

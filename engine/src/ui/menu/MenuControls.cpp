@@ -18,6 +18,7 @@
 #include "io/ConfigHelpers.h"
 #include "io/Ini.h"
 #include "platform/Events.h"
+#include "platform/TitanKeyboard.h"
 #include "ui/ControllerData.h"
 #include "ui/Font.h"
 #include "ui/Locale.h"
@@ -553,6 +554,21 @@ MenuControls::MenuControls(ScreenElement* src)
     gKeyNameNumDiv   = "Num /";
     gKeyNameTab      = "Tab";
     gKeyNameLMouse   = "LMouse";
+    if (platform::UsesTitanKeyboard()) {
+        gKeyNames[platform::kKeyLeft] = "A";
+        gKeyNames[platform::kKeyRight] = "D";
+        gKeyNames[platform::kKeyUp] = "I/W";
+        gKeyNames[platform::kKeyDown] = "K/S";
+        gKeyNames['A'] = "E";
+        gKeyNames['W'] = "N";
+        gKeyNameHome = "Sh+I";
+        gKeyNameEnd = "Sh+K";
+        gKeyNameDel = "Sh+J";
+        gKeyNamePgDn = "Sh+L";
+        gKeyNameNumPlus = "G";
+        gKeyNameNumMinus = "F";
+        gKeyNameTab = "Q";
+    }
 
     static char joyButtonBuf[32][8];
     for (int i = 0; i < 32; ++i) {

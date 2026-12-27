@@ -3,7 +3,10 @@
 
 #include <SDL3/SDL_platform.h>
 
-#if defined(__ANDROID__) || defined(SDL_PLATFORM_IOS)
+#if defined(__ANDROID__)
+#include "platform/TitanKeyboard.h"
+inline const bool kDefaultTouchControls = !platform::UsesTitanKeyboard();
+#elif defined(SDL_PLATFORM_IOS)
 inline constexpr bool kDefaultTouchControls = true;
 #else
 inline constexpr bool kDefaultTouchControls = false;

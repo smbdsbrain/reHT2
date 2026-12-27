@@ -537,7 +537,9 @@ bool CreateMainWindow(WindowFrame frame) {
     sSizeKind     = ResizeKind::Other;
     sReportedSize = Size {};
     sFixedClient  = Size {};
-#if !defined(__ANDROID__) && !defined(SDL_PLATFORM_IOS)
+#ifdef __ANDROID__
+    if (!SDL_GetHintBoolean(SDL_HINT_ENABLE_SCREEN_KEYBOARD, true)) SDL_StartTextInput(sWindow);
+#elif !defined(SDL_PLATFORM_IOS)
     // На телефоне ввод текста поднимает экранную клавиатуру поверх игры
     SDL_StartTextInput(sWindow);
 #endif

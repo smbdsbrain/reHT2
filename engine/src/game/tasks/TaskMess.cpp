@@ -5,6 +5,7 @@
 #include "game/world/NamedResourceStorage.h"
 #include "input/InputDeviceRecord.h"
 #include "input/InputManager.h"
+#include "platform/TitanKeyboard.h"
 #include "ui/menu/MenuControls.h"
 
 #include <cstring>
@@ -66,7 +67,9 @@ std::string BindKeyHints(const char* text) {
             }
             const int32 defaultKey = InputDeviceRecord::GetDefaultKey(token.mAction);
             const int32 key        = gMenuControls ? gMenuControls->GetBinding(token.mAction) : defaultKey;
-            const char* const name = key != defaultKey ? GetKeyName(key) : nullptr;
+            const bool showKey = key != defaultKey || (platform::UsesTitanKeyboard() &&
+                (token.mAction == kActionBuy || token.mAction == kActionSell));
+            const char* const name = showKey ? GetKeyName(key) : nullptr;
             out += name ? std::string("<") + name + ">" : std::string(token.mText);
             text += len;
             replaced = true;
