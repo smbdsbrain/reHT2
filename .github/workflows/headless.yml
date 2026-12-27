@@ -51,6 +51,17 @@ jobs:
           cmake --install build/Linux/enhanced --component Engine --prefix build/installed
           test ! -e build/installed/sets
           python3 tests/launcher.py build/installed/bin/reht2_launcher
+      - name: Compare the source package with Git, including a local file that must stay out
+        if: matrix.preset == 'enhanced'
+        run: |
+          scratch=$(mktemp -d)
+          mkdir "$scratch/expected" "$scratch/actual"
+          printf 'synthetic test settings\n' > "$(mktemp ./local-test-XXXXXX.ini)"
+          git archive HEAD | tar -xf - -C "$scratch/expected"
+          cpack --config build/Linux/enhanced/CPackSourceConfig.cmake -G TGZ \
+            -D CPACK_PACKAGE_FILE_NAME=reht2-source -B "$scratch"
+          tar -xzf "$scratch/reht2-source.tar.gz" -C "$scratch/actual" --strip-components=1
+          diff -qr "$scratch/expected" "$scratch/actual"
 
   build:
     name: "Archive / ${{ matrix.os }} / ${{ matrix.preset }}"

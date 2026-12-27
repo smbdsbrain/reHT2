@@ -20,6 +20,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          # check_public.py must see deleted packs in the history of HEAD.
+          fetch-depth: 0
           persist-credentials: false
       - run: python3 tools/check_public.py
       - run: node --check site/board.js
