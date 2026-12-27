@@ -6,6 +6,7 @@
 
 enum ResMaskFlags {
     MASK_LOADED = 0x1,
+    MASK_LAYER = 0x400, // Данные принадлежат маске, видимостью управляет кластер.
     // Поверхность маски уже создана и залита (InitSurface): гейт входа InitSurface и признак
     // того, что mSurface годен для блита
     MASK_SURFACE  = 0x2,

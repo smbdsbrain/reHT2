@@ -42,6 +42,10 @@ Mask::~Mask() {
 
 // 0x5BBDA0
 bool Mask::Load() {
+    if (mFlags & MASK_LAYER) {
+        mFlags |= MASK_LOADED;
+        return false;
+    }
     int flags = mFlags;
     if ((flags & MASK_EXTERNAL) != 0 && (flags & MASK_LOADED) == 0) {
         if (mName) {
@@ -75,6 +79,10 @@ bool Mask::LoadFromFile(Mask* mask, const char* path) {
 
 // 0x5BBE10. Выгрузка внешней маски: снимаются LOADED|CONVERTED.
 void Mask::Unload() {
+    if (mFlags & MASK_LAYER) {
+        mFlags &= ~MASK_LOADED;
+        return;
+    }
     if ((mFlags & MASK_EXTERNAL) == 0) {
         return;
     }

@@ -69,7 +69,7 @@ Mask* makeMask(const Bundle& data,const Json& item) {
     m->mBlockSize=static_cast<int>(out.size())*(m->mDepth==1 ? 2 : 1);
     m->mDataOffset=new char[m->mBlockSize]{};
     memcpy(m->mDataOffset,out.data(),out.size());
-    m->mFlags=MASK_LOADED;
+    m->mFlags=item.value("usage","static")=="layer" ? MASK_LAYER : MASK_LOADED;
     return m.release();
 }
 

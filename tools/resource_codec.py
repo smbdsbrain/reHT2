@@ -177,6 +177,8 @@ def library(data):
                     obj["usage"] = "lazy" if "noload" in entry else "static" if "memfix" in entry else "stream"
                 elif kind == "masks":
                     obj.update(mask(doc, body))
+                    if "noload" in entry:
+                        obj["usage"] = "layer"
                 elif kind == "clips":
                     require(body[:4] == b"RIFF" and body[8:12] == b"WAVE", "Формат звука")
                     obj["wav"] = doc.add(body)
