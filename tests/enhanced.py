@@ -195,7 +195,9 @@ def test(exe, work, options):
         profile = work / "Профили игрока"
         request = ["--sets", sets, "--sets", root, "--profile", profile, "--set-settings", cfg, "--check-set"]
         selected = json.loads(run(*request, "--set", edition))
-        key = edition + ("@3" if edition == "harbor" else "@1")
+        metadata = root / edition / "set.json"
+        build = json.loads(metadata.read_bytes()).get("steam", {}).get("buildId") if metadata.exists() else None
+        key = edition + "@" + (build or ("3" if edition == "harbor" else "1"))
         check(selected["set"] == key and selected["maps"] > 0, selected)
         check(selected == json.loads(run(*request)), "saved selection")
         doc = json.loads((root / edition / "set.json").read_bytes()) if (root / edition / "set.json").is_file() else {}

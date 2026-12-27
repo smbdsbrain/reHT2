@@ -286,7 +286,30 @@ def import_tables(entries, stage, compiler):
         return {name: json.loads(line) for name, line in zip(names, lines)}
 
 
-def package(entries, stage, edition, compiler=None):
+STEAM_APP = "4487840"
+
+
+def steam_build(root):
+    """Use only the manifest belonging to this common/<installdir>, never another library."""
+    if root.parent.name.lower() != "common" or root.parent.parent.name.lower() != "steamapps":
+        return None
+    path = root.parent.parent / f"appmanifest_{STEAM_APP}.acf"
+    if not path.is_file():
+        return None
+    require(path.stat().st_size <= 2**20, "Слишком большой манифест Steam")
+    data = path.read_text(encoding="utf-8-sig")
+    # Read the AppState fields, before nested depot and user configuration sections.
+    fields = {k.lower(): v for k, v in re.findall(r'"([^"]+)"\s*"([^"]*)"', data.partition("{")[2].split("{", 1)[0])}
+    if fields.get("installdir", "").casefold() != root.name.casefold():
+        return None
+    build = fields.get("buildid", "")
+    require(fields.get("appid") == STEAM_APP and re.fullmatch(r"[1-9]\d{0,18}", build),
+            "Неверный AppID или BuildID в манифесте Steam")
+    require(fields.get("stateflags", "4") == "4", "Дождитесь окончания обновления Steam")
+    return build
+
+
+def package(entries, stage, edition, compiler=None, *, build=None):
     # No source paths, executable files or profiles in the package. Object names are derived, never supplied.
     folder = stage / "objects"
     folder.mkdir(parents=True)
@@ -345,6 +368,8 @@ def package(entries, stage, edition, compiler=None):
         require(key not in records, f"Две версии ресурса {key}")
         records[key] = row
     doc = dict(schema="reht2.set/3" if compiler else "reht2.set/2", api=1, id=edition, version="1", provider=edition, objects=records)
+    if build:
+        doc.update(version=build, steam={"appId": STEAM_APP, "buildId": build})
     (stage / "set.json").write_bytes((json.dumps(doc, sort_keys=True, indent=2, ensure_ascii=False)+"\n").encode())
 
 
@@ -374,7 +399,7 @@ def verify_object(file, codec):
 def missing_startup_roles(objects):
     required = {"settings/kmjin", "settings/truck", "strings/mess", "libraries/load",
                 "layers/load", "fonts/menu", "fonts/large"}
-    return sorted(required - objects.keys())
+    return sorted(required.difference(objects))
 
 
 def verify_package(dest, edition, *, authored_version=None):
@@ -384,8 +409,13 @@ def verify_package(dest, edition, *, authored_version=None):
     doc = json.loads(path.read_text(encoding="utf8"))
     compiled = doc["schema"] == "reht2.set/3"
     provider = "compiled" if authored_version else edition
+    if "steam" in doc:
+        require(compiled and provider == "steam" and isinstance(doc["version"], str) and
+                re.fullmatch(r"[1-9][0-9]{0,18}", doc["version"]) and
+                doc["steam"] == {"appId": STEAM_APP, "buildId": doc["version"]}, "Неверная сборка Steam")
+    version = doc["version"] if "steam" in doc else (authored_version or "1")
     require((compiled or (not authored_version and doc["schema"] == "reht2.set/2")) and doc["api"] == 1
-            and doc["version"] == (authored_version or "1") and doc["id"] == edition
+            and doc["version"] == version and doc["id"] == edition
             and doc["provider"] == provider, "Несовместимый набор")
     rows = doc["objects"]
     if compiled:
@@ -433,12 +463,18 @@ def verify_package(dest, edition, *, authored_version=None):
     return len(rows), total
 
 
-def install(root, dest, edition, dry_run=False, legacy=False, compiler=None, *, v2=False):
+def install(root, dest, edition, dry_run=False, legacy=False, compiler=None, *, v2=False,
+            expected_build=None, playable=False):
     root, dest = root.resolve(strict=True), dest.absolute()
     require(not dest.is_symlink() and not dest.exists(), f"Каталог назначения уже существует — {dest}")
     require(root not in dest.resolve().parents and dest.resolve() != root, "Выберите папку вне установки игры")
+    build = steam_build(root) if edition == "steam" and not (legacy or v2) else None
+    require(expected_build is None or expected_build == build, "Сборка Steam изменилась. Обновите список")
     entries = inventory(root)
     require(not (legacy and v2), "Выберите одну версию пакета")
+    if playable:
+        missing = missing_startup_roles({logical_id(k) for k in entries if Path(k).suffix in FORMATS})
+        require(not missing, "Не хватает файлов для запуска — " + ", ".join(source_alias(k) for k in missing))
     if not dry_run and not legacy and not v2:
         require(REGISTRY, "Для v3 нужен комплект импортёра из компонента Engine")
         compiler = compiler_path(compiler)
@@ -454,8 +490,13 @@ def install(root, dest, edition, dry_run=False, legacy=False, compiler=None, *, 
                 (stage / "reht2-local.json").write_text(json.dumps(report, sort_keys=True, indent=2)+"\n", encoding="utf8")
                 (stage / "set.tsv").write_bytes(set_manifest(edition))
             else:
-                package(entries, stage, edition, compiler)
+                package(entries, stage, edition, compiler, build=build)
                 summary = verify_package(stage, edition)
+                if playable:
+                    subprocess.run([compiler, "--sets", tmp, "--set", edition, "--check-set", "--profile",
+                                    Path(tmp) / "probe"], check=True, timeout=120, stdout=subprocess.DEVNULL)
+                if build:
+                    require(steam_build(root) == build, "Сборка Steam изменилась во время импорта")
             require(not dest.exists() and not dest.is_symlink(), "Место назначения уже занято")
             stage.rename(dest)
     if not dry_run and not legacy:
@@ -490,6 +531,8 @@ def main():
     parser.add_argument("source", type=Path, nargs="?", help="Папка игры или ISO диска с Joliet")
     parser.add_argument("--out", type=Path, help="Новая папка, по умолчанию .local/game/РЕДАКЦИЯ")
     parser.add_argument("--engine", type=Path, help="Собранный reht2 для преобразования данных")
+    parser.add_argument("--steam-build", help="Ожидаемый BuildID обнаруженной установки")
+    parser.add_argument("--playable", action="store_true", help="Проверить запуск набора перед установкой")
     parser.add_argument("--v2", action="store_true", help="Предыдущий формат поставки v2")
     parser.add_argument("--legacy", action="store_true", help="Каталог v1 для архивных измерений")
     action = parser.add_mutually_exclusive_group()
@@ -509,7 +552,8 @@ def main():
             hint = "HT2_" + args.edition.upper()
             source = args.source or os.getenv(hint)
             require(source, f"Укажите источник или задайте {hint}")
-            count, size = install(Path(source), dest, args.edition, args.dry_run, args.legacy, args.engine, v2=args.v2)
+            count, size = install(Path(source), dest, args.edition, args.dry_run, args.legacy, args.engine,
+                                  v2=args.v2, expected_build=args.steam_build, playable=args.playable)
         if not any((args.dry_run, args.verify, args.register, args.legacy, args.v2)):
             print("Импорт v3. В пакет входят игровые ресурсы. Служебный rnrnfo.scq не используется.")
         print(f"{args.edition} / {count} файлов / {size:,} байт исходных данных")
@@ -520,7 +564,7 @@ def main():
                 if missing:
                     print("Неполный набор. Для запуска не хватает " + ", ".join(missing))
             print(f'Проверка движком — reht2 --sets "{dest.parent}" --set {args.edition} --check-set')
-    except (ValueError, KeyError, TypeError, OSError, struct.error, subprocess.TimeoutExpired) as error:
+    except (ValueError, IndexError, KeyError, TypeError, OSError, struct.error, subprocess.SubprocessError) as error:
         parser.error(str(error))
 
 

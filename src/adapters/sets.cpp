@@ -52,7 +52,7 @@ Registry discover(const std::vector<fs::path>& roots) {
                     const auto bytes=read_file(file,8192);
                     entry={dir.path(),assets::parse_manifest({reinterpret_cast<const char*>(bytes.data()),bytes.size()}),{}};
                 }
-                const auto id=entry.manifest.id;
+                const auto id=entry.selection_id();
                 if (ambiguous.count(id) || !r.installed.emplace(id,std::move(entry)).second) {
                     ambiguous.insert(id);
                     r.installed.erase(id);
@@ -70,7 +70,16 @@ Registry discover(const std::vector<fs::path>& roots) {
 }
 const Installation& Registry::find(const std::string& id) const {
     const auto it=installed.find(id);
-    if (it==installed.end()) throw std::invalid_argument("unavailable resource set: "+id);
+    if (it==installed.end()) {
+        const Installation* unique=nullptr;
+        for (const auto& pair:installed) {
+            if (pair.second.manifest.id!=id) continue;
+            if (unique) throw std::invalid_argument("select an exact build: "+id+"@BUILDID");
+            unique=&pair.second;
+        }
+        if (!unique) throw std::invalid_argument("unavailable resource set: "+id);
+        return *unique;
+    }
     return it->second;
 }
 Mounted mount(const Registry& r,const Selection& s) {
@@ -100,7 +109,7 @@ Selection read_selection(const fs::path& path) {
 }
 
 void write_selection(const Registry& r,const Selection& s,const fs::path& path) {
-    std::string data=std::string(header)+r.find(s.id).manifest.id+"\n";
+    std::string data=std::string(header)+r.find(s.id).selection_id()+"\n";
     for (const auto& item:s.overlays) data+=r.find(item).manifest.id+"\n";
     publish(r.find(s.id).root,path,{reinterpret_cast<const std::uint8_t*>(data.data()),data.size()},settings,2048);
 }

@@ -15,6 +15,9 @@ struct Installation {
     std::filesystem::path root;
     assets::Manifest manifest;
     std::map<std::string,Object> objects;
+    // Old imports have no provenance. Never infer their build from the current installation.
+    bool steam_build = false;
+    std::string selection_id() const { return steam_build ? manifest.key() : manifest.id; }
 };
 [[nodiscard]] Installation read_package(const std::filesystem::path& directory);
 struct Registry {

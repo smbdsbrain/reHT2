@@ -142,7 +142,7 @@ int launch(std::vector<std::string> args) {
     if (has("--list-sets")) {
         for (const auto& pair : registry.installed) {
             const auto& m = pair.second.manifest;
-            std::cout << m.id << '\t' << m.version << '\t' << (m.base.empty() ? "base" : m.base) << '\n';
+            std::cout << pair.first << '\t' << m.version << '\t' << (m.base.empty() ? "base" : m.base) << '\n';
         }
         return registry.problems.empty() ? 0 : 1;
     }

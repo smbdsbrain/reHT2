@@ -65,7 +65,7 @@ std::optional<reht2::adapters::Selection> choose_set(const reht2::adapters::Regi
     const auto selected=ask("Настройки ресурсов · основной набор",bases,headless);
     if (!selected) return {};
     const auto& base=bases.at(*selected);
-    reht2::adapters::Selection result{base.substr(0,base.find('@')),{}};
+    reht2::adapters::Selection result{registry.installed.count(base) ? base : base.substr(0,base.find('@')),{}};
     OptionsList layers{"Готово"};
     for (const auto& pair:registry.installed) {
         const auto& m=pair.second.manifest;

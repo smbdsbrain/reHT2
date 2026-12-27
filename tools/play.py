@@ -138,6 +138,8 @@ def game_command(args):
         raise ValueError("Нет set.json или set.tsv в каталоге набора")
     if key != args.edition:
         raise ValueError("Набор не соответствует выбранному изданию")
+    if key == "steam" and (data / "set.json").is_file() and "steam" in manifest:
+        key += "@" + manifest["steam"]["buildId"]
     cmd = [program, "--sets", data.parent, "--set", key]
     if not (args.program or args.check or args.headless):
         other = ROOT / (".local/sets" if key == "harbor" else "sets")

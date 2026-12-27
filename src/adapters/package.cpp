@@ -101,6 +101,15 @@ Installation read_package(const std::filesystem::path& directory) {
         }
     }
     Installation result{directory,assets::manifest_fields(std::move(fields)),{}};
+    if (doc.contains("steam")) {
+        const auto& steam=doc.at("steam");
+        const auto& version=result.manifest.version;
+        require(compiled && result.manifest.id=="steam" && result.manifest.provider==assets::Provider::steam &&
+                steam.is_object() && steam.at("appId")=="4487840" && steam.at("buildId")==version &&
+                !version.empty() && version.size()<=19 && version.front()!='0' &&
+                version.find_first_not_of("0123456789")==version.npos, "Steam BuildID");
+        result.steam_build=true;
+    }
     result.manifest.records=std::move(records);
     if (native) return result;
 
