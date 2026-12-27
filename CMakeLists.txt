@@ -163,15 +163,7 @@ if(REHT2_ENHANCED)
     install(FILES include/reht2/formats/resources.inc DESTINATION include/reht2/formats COMPONENT Demo EXCLUDE_FROM_ALL)
     install(FILES engine/src/third_party/fonts/NotoSans-Regular.ttf engine/src/third_party/fonts/OFL.txt
             DESTINATION tools/fonts COMPONENT Demo EXCLUDE_FROM_ALL)
-elseif(EXISTS "${PROJECT_SOURCE_DIR}/sets/archive/harbor/set.json")
-    # Keep the original CLI fixtures available only to historical builds.
-    foreach(file IN ITEMS boxes dash motor palette sky text type)
-        install(FILES sets/archive/harbor/${file}.tsv DESTINATION sets/harbor COMPONENT Demo EXCLUDE_FROM_ALL)
-    endforeach()
-    install(FILES sets/archive/harbor/set.json DESTINATION sets/harbor COMPONENT Demo EXCLUDE_FROM_ALL)
-    install(FILES sets/archive/parcel/set.json DESTINATION sets/parcel COMPONENT Demo EXCLUDE_FROM_ALL)
 endif()
-install(FILES sets/LICENSE DESTINATION sets COMPONENT Demo EXCLUDE_FROM_ALL)
 
 cmake_language(DEFER CALL include cmake/CheckCore.cmake)
 include(CTest)

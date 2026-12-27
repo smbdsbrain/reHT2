@@ -23,9 +23,6 @@ SPECIAL = {".gitignore", ".gitattributes", "LICENSE", "research/reference/Contai
            "site/assets/OFL.txt",
            "research/results/probe-gcc.txt", "research/results/probe-objects.txt",
            "research/results/probe-x64.txt", "research/results/probe-x86.txt"}
-SPECIAL.update("sets/archive/harbor/" + name + ".tsv" for name in
-               "boxes dash motor palette sky text type".split())
-SPECIAL.update({"sets/archive/harbor/set.json", "sets/archive/parcel/set.json", "sets/LICENSE"})
 SPECIAL.add("include/reht2/formats/resources.inc")
 DIRS = set(".github apps cmake coverage docs include research site src tests tools".split())
 TEXT = set(".md .cpp .hpp .cmake .py .sh .ps1 .json .tsv .svg .html .js .css .yml".split())
@@ -52,7 +49,15 @@ def local_source(name):
     )
 
 
+def check_resource_path(name):
+    path = PurePosixPath(name.casefold())
+    if (path.name in {"set.json", "set.tsv"} or path.suffix == ".rpk"
+            or {"sets", "objects", "harbor", "parcel"}.intersection(path.parts[:-1])):
+        raise ValueError(f"игровые ресурсы хранятся вне Git — {name}")
+
+
 def check(name, data, *, private=False):
+    check_resource_path(name)
     path = PurePosixPath(name)
     if (path.is_absolute() or ".." in path.parts or path.as_posix() != name
             or not re.fullmatch(r"[\w./-]+", name)):
@@ -94,6 +99,7 @@ def candidates():
     imported = sha256()
     private = 0
     for name in names:
+        check_resource_path(name)
         path = ROOT / name
         if path.resolve() != path or not path.is_file() or path.stat().st_size > 64 * 1024**2:
             raise ValueError(f"недопустимый вход {name}")
@@ -115,6 +121,8 @@ def candidates():
 
 
 def snapshot(files, dest):
+    for name in files:
+        check_resource_path(name)
     if any(name.startswith("engine/") for name in files):
         raise ValueError("полная сборка не входит в публичный архив")
     if ROOT / ".local" not in dest.resolve().parents or dest.suffix != ".zip":

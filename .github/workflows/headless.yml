@@ -45,15 +45,12 @@ jobs:
         run: cmake --preset ${{ matrix.preset }}
       - run: cmake --build --preset ${{ matrix.preset }} --parallel 4
       - run: ctest --preset ${{ matrix.preset }} --output-on-failure --no-tests=error
-      - name: Check the independent delivery and bridge with GLES2
+      - name: Verify the installed launcher and engine without game data
         if: matrix.preset == 'enhanced'
-        env:
-          SDL_VIDEO_DRIVER: offscreen
-          SDL_AUDIO_DRIVER: dummy
-          EGL_PLATFORM: surfaceless
-          MESA_GLES_VERSION_OVERRIDE: "2.0"
-          LIBGL_ALWAYS_SOFTWARE: "1"
-        run: python3 tests/enhanced.py build/Linux/enhanced/reht2 --graphics
+        run: |
+          cmake --install build/Linux/enhanced --component Engine --prefix build/installed
+          test ! -e build/installed/sets
+          python3 tests/launcher.py build/installed/bin/reht2_launcher
 
   build:
     name: "Archive / ${{ matrix.os }} / ${{ matrix.preset }}"

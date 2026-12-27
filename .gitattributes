@@ -2,6 +2,8 @@
 *.woff2 binary
 *.webp binary
 *.tsv text eol=lf
+sets/ export-ignore
+sets/** export-ignore
 research/reference/*.sh text eol=lf
 coverage/evidence/ref0-*.json text eol=lf
 coverage/evidence/freight-*.json text eol=lf

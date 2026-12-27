@@ -40,13 +40,12 @@ RHTU хранит журнал команд. Возобновление пере
 
 ```sh
 cmake --install build/Linux/headless --component Engine --prefix out/engine
-cmake --install build/Linux/headless --component Demo --prefix out/content
-out/engine/bin/reht2_trip --sets out/content/sets --set harbor --headless
+out/engine/bin/reht2_trip --sets sets/archive --set harbor --headless
 ```
 
-В Windows укажите `build/Windows/headless-x64`, добавьте `--config Release` и используйте расширение `.exe`. `Engine` устанавливает `reht2_trip` и уведомления о лицензиях. `Demo` устанавливает только перечисленные в CMake файлы [harbor](../sets/archive/harbor/set.json), [parcel](../sets/archive/parcel/set.json) и их лицензию. Для окна дополнительно нужны библиотеки SDL2 и EGL/GLES на целевой системе. Исторический профиль `REHT2_PACKAGE` собирает отдельный комплект CLI. Данные игрока в эти поставки не входят.
+В Windows укажите `build/Windows/headless-x64`, добавьте `--config Release` и используйте расширение `.exe`. `Engine` устанавливает `reht2_trip` и уведомления о лицензиях. Для запуска приведённого примера поместите отдельные пакеты в `sets/archive`. Для окна дополнительно нужны библиотеки SDL2 и EGL/GLES на целевой системе. Исторический профиль `REHT2_PACKAGE` собирает отдельный комплект CLI. Данные игрока в эти поставки не входят.
 
-Сборка движка возможна и без исходного каталога `sets`. В этом случае нет компонента `Demo` и тестов с его данными. Для минимальной сборки используйте `cmake -S . -B build/core -DBUILD_TESTING=OFF` и `cmake --build build/core --config Release --target reht2_trip`.
+В чистом репозитории игровых ресурсов нет. Если установить архивные наборы локально до настройки CMake, включатся дополнительные тесты на их данных.
 
 ### Пользовательские издания
 

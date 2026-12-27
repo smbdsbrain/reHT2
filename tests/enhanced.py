@@ -160,7 +160,14 @@ def test(exe, work, options):
             (entry / "set.json").write_text(json.dumps(manifest), encoding="utf8")
         listing = run("--sets", sets, "--list-sets")
         check(b"harbor\t3\tbase" in listing and b"river\t3\tbase" in listing, listing)
-        check(not run("--sets", ROOT / "sets/archive", "--list-sets"), "archived demo offered in game")
+        # Exercise the provider filter even in a checkout with no local resource packs.
+        archive = work / "archive"
+        legacy = archive / "legacy"
+        legacy.mkdir(parents=True)
+        categories = dict.fromkeys(("geometry", "map", "materials", "vehicles", "economy", "scenario"), "test.tsv")
+        (legacy / "set.json").write_text(json.dumps(dict(schema="reht2.set/2", api=1, id="legacy",
+            version="1", provider="native", categories=categories)), encoding="utf8")
+        check(not run("--sets", archive, "--list-sets"), "archived demo offered in game")
         dialog = ["--sets", sets, "--choose-set", "--set-settings", cfg, "--check-set"]
         run(*dialog, reply=b"0\n")
         check(not cfg.exists(), "cancel committed selection")

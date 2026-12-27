@@ -1,8 +1,13 @@
 /.refs/
 /build/
 /.local/
-/sets/harbor/
-/sets/.harbor-*/
+# Game packages stay outside Git, including generated and archived ones.
+sets/
+harbor/
+parcel/
+set.json
+set.tsv
+objects/
 __pycache__/
 *.py[cod]
 /game/
@@ -18,7 +23,6 @@ __pycache__/
 *.cue
 *.bin
 *.rpk
-**/objects/*.json
 *.settings.json
 *.mdf
 *.zip

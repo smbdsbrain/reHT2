@@ -222,6 +222,12 @@ class PublicTests(unittest.TestCase):
                      "tools/merchandise.txt", "site/game.exe", "docs/screenshots.jpg"):
             with self.assertRaises(ValueError, msg=name):
                 public.check(name, b"example")
+        for name in ("sets/archive/harbor/sky.tsv", "sets/harbor/set.json", "site/packs/SET.TSV",
+                     "tests/parcel/price.tsv", "tools/Harbor/text.tsv", "apps/objects/aa.json", "docs/item.rpk"):
+            with self.assertRaisesRegex(ValueError, "вне Git"):
+                public.check(name, b"example")
+            with self.assertRaisesRegex(ValueError, "вне Git"):
+                public.snapshot({name: b"data"}, public.ROOT / ".local/public.zip")
         for value in (b"abc\0xyz", b"ghp_" + b"x"*36, b"C:\\" + b"Users\\player\\archive"):
             with self.assertRaises(ValueError):
                 public.check("docs/README.md", value)
