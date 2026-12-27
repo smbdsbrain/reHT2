@@ -393,10 +393,11 @@ bool EnsureSdlVideo() {
     // Alt+F4 разбирает сама игра; закрытие окна не завершает процесс в обход игры
     SDL_SetHint(SDL_HINT_WINDOWS_CLOSE_ON_ALT_F4, "0");
     SDL_SetHint(SDL_HINT_QUIT_ON_LAST_WINDOW_CLOSE, "0");
-    // Щелчок, активирующий окно, доходит до игры; заставка экрана не
-    // запрещается
+    // Щелчок, активирующий окно, доходит до игры.
     SDL_SetHint(SDL_HINT_MOUSE_FOCUS_CLICKTHROUGH, "1");
+#ifndef __ANDROID__
     SDL_SetHint(SDL_HINT_VIDEO_ALLOW_SCREENSAVER, "1");
+#endif
 #ifdef SDL_PLATFORM_MACOS
     // Обмен из потока рендера после изменения окна обновляет контекст в главном
     // потоке; синхронно это взаимная блокировка, пока главный ждёт кадр

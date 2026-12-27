@@ -116,6 +116,10 @@ int launch(std::vector<std::string> args) {
         else if (arg == "--choose-set") choose = true;
         else pass.push_back(arg);
     }
+#ifdef __ANDROID__
+    if (roots.empty() || settings.empty() || profile.empty() || !fs::is_regular_file(settings))
+        throw std::invalid_argument("Нет выбранного набора. Перенесите его с ПК через tools/android.py deploy.");
+#endif
     // Preserve the supplied test harness convention (working directory is the imported set).
     if (roots.empty() && choice.id.empty() && !choose && settings.empty() && fs::is_regular_file("set.json")) {
         choice.id = adapters::read_package(fs::current_path()).manifest.id;
@@ -148,6 +152,16 @@ int launch(std::vector<std::string> args) {
     }
     const bool restore = choice.id.empty() && !choose && !settings.empty();
     if (restore) choice = adapters::read_selection(settings);
+#ifdef __ANDROID__
+    // Pin the manifest version for every provider. The desktop selection ID
+    // includes the version only for Steam imports with a known BuildID.
+    const auto pinned = std::find_if(registry.installed.begin(), registry.installed.end(),
+        [&](const auto& pair) { return pair.second.manifest.key() == choice.id; });
+    if (pinned == registry.installed.end())
+        throw std::invalid_argument("Набор недоступен или повреждён: " + choice.id);
+    choice.id = pinned->first;
+    SDL_Log("reHT2: %s", pinned->second.manifest.key().c_str());
+#endif
     if (choice.id.empty()) {
         const auto selected = trip::choose_set(registry, true);
         if (!selected) return 0;
@@ -279,9 +293,16 @@ std::vector<std::string> installed_names(const char* directory) {
 int start(int argc, char** argv) try {
     return launch(std::vector<std::string>(argv, argv + argc));
 } catch (const base::Diagnostic& d) {
+#ifdef __ANDROID__
+    platform::ShowErrorBox("reHT2", (d.path + " " + d.field + " " + d.reason).c_str());
+#endif
     std::cerr << d.path << ':' << d.offset << ' ' << d.field << ' ' << d.reason << '\n';
     return 1;
 } catch (const std::exception& e) {
+#ifdef __ANDROID__
+    SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "reHT2: %s", e.what());
+    platform::ShowErrorBox("reHT2", e.what());
+#endif
     std::cerr << e.what() << '\n';
     return 2;
 }

@@ -1,5 +1,13 @@
 /.refs/
 /build/
+/engine/android/.gradle/
+/engine/android/local.properties
+/engine/android/**/build/
+/engine/android/**/.cxx/
+*.apk
+*.aab
+*.keystore
+*.jks
 /.local/
 # Game packages stay outside Git, including generated and archived ones.
 sets/

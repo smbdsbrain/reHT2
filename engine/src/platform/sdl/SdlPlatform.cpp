@@ -36,8 +36,7 @@ void PrepareProcess() {}
 #endif
 
 #ifndef SDL_PLATFORM_IOS
-// Данные игры - в текущем каталоге запуска; Android входит в свой каталог до
-// статических конструкторов
+// reHT2 уже перешёл в каталог профиля выбранного набора.
 void EnterDataDirectory() {}
 #endif
 

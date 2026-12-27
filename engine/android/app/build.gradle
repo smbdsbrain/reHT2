@@ -5,17 +5,21 @@ plugins {
 android {
     namespace = "com.king.enhanced"
     compileSdkVersion 35
-    ndkVersion = "28.2.13676358"
+    ndkVersion = providers.gradleProperty('reht2Ndk').getOrElse('27.1.12297006')
     defaultConfig {
-        applicationId "com.king.enhanced"
-        minSdkVersion 22
+        applicationId "org.reht2.game"
+        minSdkVersion 26
         targetSdkVersion 35
         versionCode 1
-        versionName "1.0"
+        versionName "0.1.0"
+        ndk {
+            abiFilters.addAll(providers.gradleProperty('reht2Abi').getOrElse('arm64-v8a').split(','))
+        }
         externalNativeBuild {
             cmake {
-                arguments "-DANDROID_PLATFORM=android-22", "-DANDROID_STL=c++_static"
-                abiFilters 'arm64-v8a'
+                targets 'reht2'
+                arguments '-DANDROID_STL=c++_static', '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON',
+                          '-DREHT2_ENHANCED=ON', '-DBUILD_TESTING=OFF', '-DKING_TEST_HARNESS=OFF'
             }
         }
     }
@@ -35,7 +39,8 @@ android {
     }
     externalNativeBuild {
         cmake {
-            path '../../CMakeLists.txt'
+            path '../../../CMakeLists.txt'
+            buildStagingDirectory '../../../build/Android/cxx'
             version '3.22.1'
         }
     }
