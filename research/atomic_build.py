@@ -90,7 +90,7 @@ def build_tree():
     if not (build/"build.ninja").is_file():
         subprocess.run(["cmake","-S",repo,"-B",build,"-G","Ninja","-DCMAKE_BUILD_TYPE=Release",
                         "-DCMAKE_PROJECT_reHT2_INCLUDE="+(repo/"cmake/AtomicNinja.cmake").as_posix(),
-                        "-DBUILD_TESTING=ON","-DREHT2_GLES2=OFF"],check=True)
+                        "-DBUILD_TESTING=ON","-DREHT2_ENHANCED=OFF","-DREHT2_GLES2=OFF"],check=True)
     print(f"Developer environment {time.monotonic()-start:.2f} seconds",flush=True)
     return build
 

@@ -3,7 +3,7 @@
 #include <charconv>
 #include <iomanip>
 #include "selection.hpp"
-#include "trip_program.hpp"
+#include "contract.hpp"
 
 #include <reht2/adapters/sets.hpp>
 #include <reht2/adapters/output.hpp>
@@ -171,19 +171,16 @@ int launch(std::vector<std::string> args) {
         choice = *selected;
     }
     const auto& selected = registry.find(choice.id);
-    if (selected.manifest.provider == assets::Provider::native) {
-        std::vector<std::string> native{args.front(), "--set", choice.id};
-        for (const auto& root : roots) native.insert(native.end(), {"--sets", root.u8string()});
-        for (const auto& layer : choice.overlays) native.insert(native.end(), {"--overlay", layer});
-        if (!restore && !settings.empty()) native.insert(native.end(), {"--set-settings", settings.u8string()});
-        if (check) native.insert(native.end(), {"--headless", "--ticks", "1"});
-        else if (headless) native.emplace_back("--headless");
-        native.insert(native.end(), pass.begin(), pass.end());
-        auto result = trip::execute(native, false);
-        while (result == 30) result = trip::execute(native, true);
-        return result;
-    }
     const auto pack = adapters::mount(registry, choice);
+    if (pack.resources.independent()) {
+        auto provider = assets::drive_provider(*pack.store, &pack.resources);
+        if (!restore && !settings.empty()) adapters::write_selection(registry, choice, settings);
+        if (check) {
+            std::cout << nlohmann::json{{"set", selected.manifest.key()}, {"engine", "enhanced"}} << '\n';
+            return 0;
+        }
+        return run_contract(pack, *provider, pass, headless);
+    }
     if (!pack.resources.contents.empty())
         throw std::invalid_argument("full game does not yet support replacing original categories");
     if (profile.empty()) profile = preferences();

@@ -576,7 +576,7 @@ def atomic(build,config,groups,jobs,compile_targets,with_data,isolate=False,*,wi
                 names={Path(p).stem for p in directory.read_text(encoding="utf8").splitlines()}
                 missing=not set(targets)<=names
             if missing or any(known[g]<MINIMUM[g] for g in groups):
-                subprocess.run(["cmake","-S",Path(__file__).resolve().parents[1],"-B",build],check=True)
+                subprocess.run(["cmake","-S",Path(__file__).resolve().parents[1],"-B",build,"-DREHT2_ENHANCED=OFF"],check=True)
         started=time.monotonic()
         subprocess.run(["cmake","--build",build,"--config",config,"--parallel",str(jobs),"--target",*targets],check=True)
         print(f"Build {time.monotonic()-started:.2f} seconds")

@@ -52,7 +52,17 @@ def test(exe, work, options):
     listing = run("--sets", sets, "--list-sets")
     check(b"harbor\t1.0\tbase" in listing and b"parcel\t1\tharbor@1.0" in listing, listing)
     demo = json.loads(run("--sets", sets, "--set", "harbor", "--headless"))
-    check(demo["job"]["phase"] == "paid" and demo["job"]["received"] == 204, "delivery")
+    check(demo["engine"] == "enhanced" and demo["ticks"] == 364 and demo["distance_m"] == 240, demo)
+    check(demo["job"] == dict(phase="paid", received=204, credit_micro=239174780,
+                              balance_micro=3239174780), demo)
+    tape = work / "run.json"
+    contract = ["--sets", sets, "--set", "harbor", "--headless"]
+    part = json.loads(run(*contract, "--ticks", "170", "--run-save", tape))
+    check(part["job"]["phase"] == "transit" and 100 < part["distance_m"] < 120, part)
+    check(json.loads(run(*contract, "--run-load", tape)) == demo, "different resumed order")
+    run(*contract, "--overlay", "parcel", "--run-load", tape, fail=b"incompatible resource")
+    run(*contract, "--ticks", "-1", fail=b"bad tick")
+    run(*contract, "--capture", work / "capture.bmp", fail=b"headless capture")
     results["harbor"] = dict(ticks=demo["ticks"], kg=demo["job"]["received"], frames=0)
     if options.graphics:
         image = work / "harbor.bmp"
@@ -65,6 +75,7 @@ def test(exe, work, options):
     run("--sets", sets, "--set", "harbor", "--overlay", "parcel", "--check-set", "--set-settings", cfg)
     layer = json.loads(run("--sets", sets, "--set-settings", cfg, "--headless"))
     check(layer["resources"]["overlays"] == ["parcel@1"] and layer["job"]["phase"] == "paid", "overlay")
+    check(layer["job"]["received"] == 850 and layer["job"]["credit_micro"] != demo["job"]["credit_micro"], layer)
     results["harbor+parcel"] = dict(ticks=layer["ticks"], kg=layer["job"]["received"], frames=0)
     dialog = ["--sets", sets, "--choose-set", "--set-settings", cfg, "--check-set"]
     before = cfg.read_bytes()

@@ -102,7 +102,7 @@ def isolated(data,entries,preset,jobs,local=False):
             check(size and int(size[1])>0,"empty test suite")
             return int(size[1])
 
-        execute("cmake","--preset",preset,"-DREHT2_TEST_INSTALLATIONS=OFF")
+        execute("cmake","--preset",preset,"-DREHT2_ENHANCED=OFF","-DREHT2_TEST_INSTALLATIONS=OFF")
         execute("cmake","--build","--preset",preset,"--parallel",str(jobs))
         summary=dict(preset=preset,synthetic=suite())
         if local:

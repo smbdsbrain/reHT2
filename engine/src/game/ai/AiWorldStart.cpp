@@ -1,4 +1,5 @@
 #include "game/ai/AiWorldStart.h"
+#include "game/ai/ProcessMove.h"
 
 #include "core/GameHeap.h" // gPoolFreeLists
 #include "core/LoadTimer.h"
@@ -1457,7 +1458,7 @@ static double LimitAdvanceByLeader(const AI_Player& ai, double advance) {
 
 // 0x41B0D0 - шаг записи: снять с учёта выставленные, наёмные и протухшие
 // записи, затем продвинуть запись вдоль маршрута на путь тика.
-static void ProcessMove(PlayerId p) {
+void ProcessMove(PlayerId p, bool stopped) {
     static const char* const kName = "processMove(PlayerId player)";
     StateDumpMark("\r\nSTART:");
     gStateDumpFile.WriteString(kName);
@@ -1483,10 +1484,10 @@ static void ProcessMove(PlayerId p) {
     if ((ai.mFlags & AI_Player::kFlagTimedStop) != 0 && expired()) {
         ReleaseRaceRecordByNode(p);
     }
-    if ((ai.mFlags & AI_Player::kFlagVrDriven) == 0 && !speedHidden()) {
+    if ((ai.mFlags & AI_Player::kFlagVrDriven) == 0 && !speedHidden() && !stopped) {
         double d = LimitAdvanceByLeader(ai, PrescribeAdvance(p));
         AdvancePlayer(p, &d);
-        VrPlayerMessage(p, kVrMsgResetPose, nullptr);
+        if (ai.mVrId != -1) VrPlayerMessage(p, kVrMsgResetPose, nullptr);
     }
 
     StateDumpMark("\r\nCOMPL:");

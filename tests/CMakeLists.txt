@@ -11,6 +11,7 @@ if(REHT2_ENHANCED)
             "${CMAKE_CURRENT_SOURCE_DIR}/enhanced.py" "$<TARGET_FILE:reht2>"
             --emulator ${CMAKE_CROSSCOMPILING_EMULATOR})
     endif()
+    return()
 endif()
 
 reht2_test(reader reht2_base)
