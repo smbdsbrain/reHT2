@@ -41,6 +41,7 @@
 #include "input/InputPoll.h"
 #include "input/JoyProfile.h"
 #include "input/TouchControls.h"
+#include "ui/MobileControlsWindow.h"
 #include "io/ConfigHelpers.h"
 #include "io/FilePath.h"
 #include "io/GameFile.h"
@@ -243,6 +244,9 @@ int GameApp::OnIdle(int32 /*idleCount*/) {
     gAppIsIdle    = 0;
     mFrameEnabled = 0; // guard опускается до кадра
     ApplyGraphicsSettingsChanges();
+#ifdef __ANDROID__
+    mobile::ApplyControls();
+#endif
     ProcessFrame();
     if (mExitRequested != 0) {
         DestroyScreenElements();

@@ -13,6 +13,7 @@
 #include "third_party/imgui/imgui_impl_sdl3.h"
 #include "ui/EmbeddedFonts.h"
 #include "ui/GraphicsSettingsWindow.h"
+#include "ui/MobileControlsWindow.h"
 #include "ui/hud/HudLayout.h"
 
 #include <SDL3/SDL_events.h>
@@ -272,7 +273,10 @@ void DebugUiRender() {
     const bool stats    = gFrameProfiler.IsEnabled();
     const bool touch    = gTouchControls.IsVisible();
     const bool gbuffer  = gFrameRenderer.GetGBufferViewDrawn() != 0;
-    const bool settings = GraphicsSettingsWindowVisible();
+    bool settings = GraphicsSettingsWindowVisible();
+#ifdef __ANDROID__
+    settings = settings || mobile::ControlsOpen();
+#endif
     if (!sMenuVisible && !anyTool && !stats && !touch && !gbuffer && !settings) {
         sCameraHalfWidth = 0;
         return;
@@ -294,8 +298,16 @@ void DebugUiRender() {
     if (gbuffer) {
         DrawGBufferViewLabels(sPanelFont);
     }
+#ifdef __ANDROID__
+    if (mobile::ControlsOpen()) {
+        mobile::DrawControls(sTouchFont);
+    } else
+#endif
     if (settings) {
         DrawGraphicsSettingsWindow(sPanelFont);
+#ifdef __ANDROID__
+        mobile::DrawPauseButtons(sTouchFont);
+#endif
     }
     if (sMenuVisible) {
         DrawDebugPanel(&sMenuVisible, sPanelFont);
@@ -326,6 +338,9 @@ bool DebugUiHandleEvent(const void* event) {
         return false;
     }
     const SDL_Event& sdlEvent = *static_cast<const SDL_Event*>(event);
+#ifdef __ANDROID__
+    if (mobile::ControlsOpen()) return mobile::HandleControlsEvent(event);
+#endif
     // Клавиша слева от 1 по положению, при любой раскладке
     if (sdlEvent.type == SDL_EVENT_KEY_DOWN && sdlEvent.key.scancode == SDL_SCANCODE_GRAVE) {
         if (!sdlEvent.key.repeat) {

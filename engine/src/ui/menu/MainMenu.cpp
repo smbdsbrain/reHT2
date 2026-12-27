@@ -1,6 +1,7 @@
 #include "MainMenu.h"
 
 #include "MenuControls.h"
+#include "ui/MobileControlsWindow.h"
 #include "MenuControlsInGame.h"
 #include "MenuDriver.h"
 #include "MenuExit.h"
@@ -490,7 +491,12 @@ void MainMenu::SpriteClicked(int spriteId) {
             SetActiveMenu(gMenuStart);
             break;
         case kBtnControls:
+#ifdef __ANDROID__
+            SetActiveMenu(nullptr);
+            mobile::OpenControls(false);
+#else
             SetActiveMenu(gMenuControls);
+#endif
             break;
         case kBtnMultiplayer:
             SetActiveMenu(gMenuMultiplayer);

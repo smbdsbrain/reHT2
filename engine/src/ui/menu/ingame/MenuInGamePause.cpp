@@ -13,6 +13,7 @@
 #include "io/Joystick.h"
 #include "net/InetMessage.h"
 #include "ui/Font.h"
+#include "ui/MobileControlsWindow.h"
 #include "ui/Locale.h"
 #include "ui/menu/MenuControls.h"
 #include "ui/menu/MenuEndGame.h"
@@ -235,8 +236,12 @@ int TheGame::PauseMenuCommand(int subtype) {
             break;
 
         case MenuInGamePause::kBtnControls: // настройки управления
+#ifdef __ANDROID__
+            mobile::OpenControls(true);
+#else
             mMenuInGamePause->SetActive();
             gMenuInGameCtrl->Open(this);
+#endif
             break;
 
         case MenuInGamePause::kBtnTowTruck: // платная техпомощь
