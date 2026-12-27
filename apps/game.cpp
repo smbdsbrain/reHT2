@@ -1,4 +1,5 @@
 #include "game.hpp"
+#include "records.hpp"
 #include "core/Headless.h"
 #include <charconv>
 #include <iomanip>
@@ -27,6 +28,7 @@ namespace {
 struct GameFiles {
     fs::path profile, vehicles;
     std::map<std::string, fs::path> resources;
+    std::map<std::string,std::string> codecs;
 };
 // Populated before the first game resource is opened. No I/O during static initialisation.
 const GameFiles* active = nullptr;
@@ -124,11 +126,13 @@ GameFiles project(const adapters::Mounted& pack, const adapters::Installation& s
         if (key == "vehicle.tech" && !files.vehicles.empty()) continue;
         if (key == "set.tsv" || key == "reht2-local.json") continue;
         files.resources.emplace(key, pack.root / relative);
+        if (!source.objects.empty()) files.codecs.emplace(key,source.objects.at(key).codec);
     }
     return files;
 }
 
 int launch(std::vector<std::string> args) {
+    if (args.size()==2 && args[1]=="--import-tables") return import_tables();
     if (std::find(args.begin(), args.end(), "--help") != args.end()) {
         std::cout << "reht2 --sets DIR [--sets DIR ...] --list-sets\n"
                      "reht2 --sets DIR (--set ID | --choose-set) [--profile DIR] [--set-settings FILE]\n"
@@ -261,6 +265,15 @@ static std::string resource_key(const char* path) {
     auto key = fold(relative.lexically_normal().generic_u8string());
     if (!key.empty() && key.back() == '/') key.pop_back();
     return key;
+}
+
+fs::path record_path(const char* alias, const char* schema) {
+    if (!active) return {};
+    const auto key=resource_key(alias);
+    const auto it=active->codecs.find(key);
+    if (it==active->codecs.end() || it->second.empty()) return {};
+    if (it->second!=schema) throw std::invalid_argument("unexpected schema for "+key);
+    return active->resources.at(key);
 }
 
 std::string installed(const char* path) {

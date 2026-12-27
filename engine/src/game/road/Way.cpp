@@ -1,4 +1,5 @@
 #include "game/road/Way.h"
+#include "records.hpp"
 
 #include "game/road/RoadSegment.h"
 #include "game/road/WayInternal.h"
@@ -73,6 +74,7 @@ int Way::LoadFromFile(FILE* File) {
 }
 
 int Way::LoadFromFilename(char* filename) {
+    if (reht2::game::load_network(filename,*this)) return 0;
     FILE* f = FilePath::OpenFile(filename, "rb");
     if (!f) {
         return -1;

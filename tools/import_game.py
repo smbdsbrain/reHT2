@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import stat
 import struct
+import subprocess
 import tempfile
 
 
@@ -214,18 +215,56 @@ def vehicle_table(data):
     return dict(schema="reht2.vehicles/1", vehicles=vehicles, props=props)
 
 
-def package(entries, stage, edition):
+FORMATS = {".way": "reht2.roads/1", ".sch": "reht2.table/1", ".cnf": "reht2.table/1",
+           ".tech": "reht2.vehicles/1"}
+
+
+def compiler_path(explicit):
+    root = Path(__file__).resolve().parents[1]
+    exe = "reht2.exe" if os.name == "nt" else "reht2"
+    candidates = [Path(explicit)] if explicit else [
+        root / "bin" / exe, root / "build/Linux/enhanced" / exe,
+        *(root / ("build/Windows/enhanced-" + arch) / "Release" / exe for arch in ("x64", "x86"))]
+    for path in candidates:
+        if path.is_file():
+            return path.resolve()
+    raise ValueError("Соберите reht2 или укажите установленный файл через --engine")
+
+
+def import_tables(entries, stage, compiler):
+    # Feed the existing game readers once. No game code or import tool is loaded from the input.
+    names = sorted(n for n in entries if Path(n).suffix in (".way", ".sch", ".cnf"))
+    with tempfile.TemporaryDirectory(dir=stage) as folder:
+        for name in names:
+            e = entries[name]
+            require(e.size <= 16*1024**2, f"Слишком большая таблица {name}")
+            copy_item(Entry(name, e.size, e.source, e.offset), Path(folder))
+        proc = subprocess.run([compiler, "--import-tables"], cwd=folder, capture_output=True,
+                              input=("\n".join(names)+"\n").encode("ascii"), timeout=180)
+        require(not proc.returncode, "Ошибка импорта таблиц " + proc.stderr[-600:].decode("utf8","replace"))
+        lines = proc.stdout.splitlines()
+        require(len(lines) == len(names), "Неполный вывод импортёра таблиц")
+        return {name: json.loads(line) for name, line in zip(names, lines)}
+
+
+def package(entries, stage, edition, compiler=None):
     # No source paths, executable files or profiles in the package. Object names are derived, never supplied.
     folder = stage / "objects"
     folder.mkdir(parents=True)
     records = {}
+    tables = import_tables(entries, stage, compiler) if compiler else {}
     pending = stage / "pending"
     for alias, item in sorted(entries.items(), key=lambda pair: pair[1].offset):
-        digest = copy_item(Entry("pending", item.size, item.source, item.offset), stage)
+        table = tables.pop(alias, None)
+        digest = ""
+        if table is None:
+            digest = copy_item(Entry("pending", item.size, item.source, item.offset), stage)
         row = dict(category=category(alias), size=item.size, sha256=digest)
         if alias == "vehicle.tech":
             require(item.size <= 2 * 1024**2, "Слишком большая таблица техники")
             table = vehicle_table(pending.read_bytes())
+        if table is not None:
+            require(table["schema"] == FORMATS[Path(alias).suffix], "Неверная схема " + alias)
             encoded = (json.dumps(table, ensure_ascii=False, sort_keys=True, separators=(",", ":"))+"\n").encode()
             pending.write_bytes(encoded)
             digest = hashlib.sha256(encoded).hexdigest()
@@ -241,7 +280,7 @@ def package(entries, stage, edition):
         else:
             pending.rename(target)
         records[alias] = row
-    doc = dict(schema="reht2.set/2", api=1, id=edition, version="1", provider=edition, objects=records)
+    doc = dict(schema="reht2.set/3" if compiler else "reht2.set/2", api=1, id=edition, version="1", provider=edition, objects=records)
     (stage / "set.json").write_bytes((json.dumps(doc, sort_keys=True, indent=2, ensure_ascii=False)+"\n").encode())
 
 
@@ -250,7 +289,8 @@ def verify_package(dest, edition):
     info = local_file(path)
     require(stat.S_ISREG(info.st_mode) and info.st_size <= 4 * 1024**2, "Некорректный set.json")
     doc = json.loads(path.read_text(encoding="utf8"))
-    require(doc["schema"] == "reht2.set/2" and doc["api"] == 1 and doc["version"] == "1"
+    compiled = doc["schema"] == "reht2.set/3"
+    require((compiled or doc["schema"] == "reht2.set/2") and doc["api"] == 1 and doc["version"] == "1"
             and doc["id"] == doc["provider"] == edition, "Несовместимый набор")
     rows = doc["objects"]
     require(isinstance(rows, dict) and REQUIRED <= rows.keys() and len(rows) <= 4096, "Неполная опись")
@@ -265,10 +305,10 @@ def verify_package(dest, edition):
         digest, size = row["sha256"], row["size"]
         require(re.fullmatch(r"[a-f0-9]{64}", digest) and 0 < size <= 256 * 1024**2, "Ошибка записи")
         typed = "codec" in row
-        require(typed == (alias == "vehicle.tech"), "Отсутствует таблица техники")
+        schema = FORMATS.get(Path(alias).suffix) if compiled or alias == "vehicle.tech" else None
+        require(row.get("codec") == schema and typed == bool(schema), f"Неверный формат {alias}")
         if typed:
-            require(alias == "vehicle.tech" and row["codec"] == "reht2.vehicles/1"
-                    and 0 < row["sourceSize"] <= 2 * 1024**2, "Неизвестный формат техники")
+            require(0 < row["sourceSize"] <= 256 * 1024**2, f"Размер источника {alias}")
         total += row["sourceSize"] if typed else size
         require(total <= LIMIT, "Слишком большой набор")
         if "text" in row:
@@ -290,7 +330,7 @@ def verify_package(dest, edition):
     return len(rows), total
 
 
-def install(root, dest, edition, dry_run=False, legacy=False):
+def install(root, dest, edition, dry_run=False, legacy=False, compiler=None):
     root, dest = root.resolve(strict=True), dest.absolute()
     require(not dest.is_symlink() and not dest.exists(), f"Каталог назначения уже существует — {dest}")
     require(root not in dest.resolve().parents and dest.resolve() != root, "Выберите папку вне установки игры")
@@ -305,7 +345,7 @@ def install(root, dest, edition, dry_run=False, legacy=False):
                 (stage / "reht2-local.json").write_text(json.dumps(report, sort_keys=True, indent=2)+"\n", encoding="utf8")
                 (stage / "set.tsv").write_bytes(set_manifest(edition))
             else:
-                package(entries, stage, edition)
+                package(entries, stage, edition, compiler)
                 verify_package(stage, edition)
             require(not dest.exists() and not dest.is_symlink(), "Место назначения уже занято")
             stage.rename(dest)
@@ -338,6 +378,8 @@ def main():
     parser.add_argument("edition", choices=["steam", "gog", "cd"])
     parser.add_argument("source", type=Path, nargs="?", help="Папка игры или ISO диска с Joliet")
     parser.add_argument("--out", type=Path, help="Новая папка, по умолчанию .local/game/РЕДАКЦИЯ")
+    parser.add_argument("--engine", type=Path, help="Собранный reht2 для преобразования данных")
+    parser.add_argument("--v2", action="store_true", help="Предыдущий формат поставки v2")
     parser.add_argument("--legacy", action="store_true", help="Каталог v1 для архивных измерений")
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--verify", action="store_true", help="Сверить импорт с локальной описью")
@@ -356,7 +398,8 @@ def main():
             hint = "HT2_" + args.edition.upper()
             source = args.source or os.getenv(hint)
             require(source, f"Укажите источник или задайте {hint}")
-            count, size = install(Path(source), dest, args.edition, args.dry_run, args.legacy)
+            compiler = None if args.dry_run or args.legacy or args.v2 else compiler_path(args.engine)
+            count, size = install(Path(source), dest, args.edition, args.dry_run, args.legacy, compiler)
         print(f"{args.edition} / {count} файлов / {size:,} байт")
         if not args.dry_run and (dest / "set.json").is_file():
             print(f'Проверка движком — reht2 --sets "{dest.parent}" --set {args.edition} --check-set')

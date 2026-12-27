@@ -48,7 +48,8 @@ Installation read_package(const std::filesystem::path& directory) {
         return true;
     };
     const auto doc = Json::parse(bytes,uniqueKeys);
-    require(doc.at("schema")=="reht2.set/2","schema");
+    const bool compiled=doc.at("schema")=="reht2.set/3";
+    require(compiled || doc.at("schema")=="reht2.set/2","schema");
     require(doc.at("api").is_number_unsigned() && doc.at("api")==assets::resource_api,"incompatible_api");
     std::map<std::string,std::string> fields, records;
     fields["engine"]=std::to_string(assets::resource_api);
@@ -87,12 +88,18 @@ Installation read_package(const std::filesystem::path& directory) {
                    value.value("text",std::string{}),value.at("size").get<std::uint64_t>()};
         require(obj.digest.size()==64 && obj.digest.find_first_not_of("0123456789abcdef")==obj.digest.npos,alias);
         require(obj.size>0 && obj.size<=256*1024*1024 && (total+=obj.size)<=2147483648ULL,alias);
-        require(value.contains("codec")== (alias=="vehicle.tech"),"vehicle codec");
-        if (value.contains("codec")) {
-            require(alias=="vehicle.tech" && value["codec"]=="reht2.vehicles/1" && obj.category=="vehicles" &&
-                    obj.size<=2*1024*1024,alias);
+        obj.codec=value.value("codec",std::string{});
+        std::string expected;
+        if (alias=="vehicle.tech") {
+            expected="reht2.vehicles/1";
+            require(obj.category=="vehicles" && obj.size<=2*1024*1024,alias);
             obj.vehicles=true;
+        } else if (compiled) {
+            const auto ext=std::filesystem::path(alias).extension();
+            if (ext==".way") expected="reht2.roads/1";
+            if (ext==".sch" || ext==".cnf") expected="reht2.table/1";
         }
+        require(obj.codec==expected,"codec "+alias);
         if (value.contains("text")) {
             require((alias=="truck.ini" || alias=="kmjin.ini") && obj.category=="settings" &&
                     !obj.text.empty() && obj.size<=128*1024,alias);

@@ -8,7 +8,8 @@ struct Object {
     std::string digest, category, text;
     std::uint64_t size;
     bool vehicles = false;
-    std::string path() const { return "objects/"+digest+(vehicles ? ".json" : ".bin"); }
+    std::string codec{};
+    std::string path() const { return "objects/"+digest+(codec.empty() ? ".bin" : ".json"); }
 };
 struct Installation {
     std::filesystem::path root;

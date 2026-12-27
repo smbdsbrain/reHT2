@@ -1,4 +1,5 @@
 #include "game/config/SchemeConfigLoad.h"
+#include "records.hpp"
 
 #include "game/ai/Player.h"                // PrintAimsLog
 #include "game/scheme/SchemeError.h"       // Scheme_AssertNonNull
@@ -10,6 +11,7 @@
 
 // Открыть .sch каталога уровня как input-порт (тег 11); mAux порта остаётся 0.
 bool SchemeConfig_OpenFileOptional(SchemeValue& port, const char* fileName) {
+    if (reht2::game::load_table(fileName,port)) return true;
     int flags = SchemeFilePort::kOpenRead;
     {
         SchemeValue opened = Scheme_OpenInputPort(0, fileName, &flags);
@@ -36,5 +38,6 @@ SchemeValue SchemeConfig_OpenFile(const char* fileName, int aimsLine) {
 
 // Прочитать одно выражение из порта; копию handle'а потребляет Scheme_ReadDatum.
 SchemeValue SchemeConfig_ReadDatum(SchemeValue& port) {
+    if (port.mTag!=kSchemeTagPort) return port;
     return Scheme_ReadDatum(&gSchemeInterpreter, port);
 }
