@@ -136,7 +136,7 @@ if(REHT2_PACKAGE)
 else()
     if(REHT2_ENHANCED)
         install(TARGETS reht2 RUNTIME DESTINATION bin COMPONENT Engine)
-        install(FILES tools/import_game.py DESTINATION tools COMPONENT Engine)
+        install(FILES tools/import_game.py tools/resource_codec.py DESTINATION tools COMPONENT Engine)
         install(FILES include/reht2/formats/vehicle_fields.hpp DESTINATION include/reht2/formats COMPONENT Engine)
         install(FILES engine/README.md engine/LICENSE engine/THIRD_PARTY.md DESTINATION licenses/enhanced COMPONENT Engine)
         foreach(notice IN ITEMS SDL3/LICENSE.txt freetype/LICENSE.TXT freetype/docs/FTL.TXT enet/LICENSE

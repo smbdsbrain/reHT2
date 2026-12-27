@@ -1,5 +1,6 @@
 #include "game/world/GameModule.h"
 
+#include "records.hpp"
 #include "audio/Sound.h"
 #include "audio/SoundFile.h"
 #include "core/Log.h"
@@ -847,8 +848,8 @@ const char* GameModule::LoadRes(const char* subFolder, FILE* File, int flags, co
 
     isBinary--; // 1 - пакованный бинарный, 0 - текст
 
-    // --- Главный цикл разбора ключевых слов ---
-    while (true) {
+    const bool native=isBinary && reht2::game::load_library(*this,File,path!=nullptr);
+    while (!native) {
         // Следующая непустая строка
         char* line;
         char* token;

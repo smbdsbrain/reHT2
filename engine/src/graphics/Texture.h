@@ -4,6 +4,7 @@
 #include "io/StreamManager.h"
 
 enum TextureFlags {
+    TEXTURE_LINEAR = 0x1000, // Raw GPU pixels at mOffset in a reHT2 bundle.
     TEXTURE_LOADED      = 0x1,   // пиксельные данные загружены
     TEXTURE_HAS_SURFACE = 0x2,   // поверхность устройства выделена
     TEXTURE_INITIALIZED = 0x4,   // пиксели дочитывает Texture::Load или они в чужом блоке

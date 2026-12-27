@@ -216,7 +216,14 @@ def vehicle_table(data):
 
 
 FORMATS = {".way": "reht2.roads/1", ".sch": "reht2.table/1", ".cnf": "reht2.table/1",
+           ".res": "reht2.library/1",
            ".tech": "reht2.vehicles/1"}
+
+
+def extension(row):
+    if row.get("codec") in {"reht2.library/1"}:
+        return ".rpk"
+    return ".json" if "codec" in row else ".bin"
 
 
 def compiler_path(explicit):
@@ -260,6 +267,12 @@ def package(entries, stage, edition, compiler=None):
         if table is None:
             digest = copy_item(Entry("pending", item.size, item.source, item.offset), stage)
         row = dict(category=category(alias), size=item.size, sha256=digest)
+        if compiler and alias.endswith(".res"):
+            from resource_codec import library
+            encoded = library(pending.read_bytes())
+            pending.write_bytes(encoded)
+            digest = hashlib.sha256(encoded).hexdigest()
+            row.update(codec="reht2.library/1", size=len(encoded), sha256=digest, sourceSize=item.size)
         if alias == "vehicle.tech":
             require(item.size <= 2 * 1024**2, "Слишком большая таблица техники")
             table = vehicle_table(pending.read_bytes())
@@ -274,7 +287,7 @@ def package(entries, stage, edition, compiler=None):
                 row["text"] = pending.read_bytes().decode("cp1251")
             except UnicodeDecodeError:
                 pass  # Preserve opaque bytes of non-standard installations.
-        target = folder / (digest + (".json" if "codec" in row else ".bin"))
+        target = folder / (digest + extension(row))
         if "text" in row or target.exists():
             pending.unlink()
         else:
@@ -316,7 +329,7 @@ def verify_package(dest, edition):
             raw = row["text"].encode("cp1251")
             require(len(raw) == size and hashlib.sha256(raw).hexdigest() == digest, f"Изменился {alias}")
         else:
-            file = folder / (digest + (".json" if typed else ".bin"))
+            file = folder / (digest + extension(row))
             info = local_file(file)
             require(stat.S_ISREG(info.st_mode) and info.st_size == size, f"Ошибка размера {alias}")
             if file.name not in objects:

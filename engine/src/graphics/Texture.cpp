@@ -125,7 +125,11 @@ void Texture::Load() {
             if (mOffset || !mName) {
                 if ((flags & TEXTURE_MMAPPED) == 0 && (mDepth == 1 || (flags & TEXTURE_STREAMED) == 0)) {
                     mImageData = new char[mDepth * mWidth * mHeight];
-                    LoadTextureFromFile(this, mFile, mOffset);
+                    if (flags & TEXTURE_LINEAR) {
+                        fseek(mFile,mOffset,SEEK_SET);
+                        const size_t bytes=size_t(mDepth)*mWidth*mHeight;
+                        if (fread(mImageData,1,bytes,mFile)!=bytes) memset(mImageData,0,bytes);
+                    } else LoadTextureFromFile(this, mFile, mOffset);
                 }
             } else {
                 LoadTextureFromFile(this, mName);

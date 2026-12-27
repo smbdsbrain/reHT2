@@ -9,7 +9,9 @@ struct Object {
     std::uint64_t size;
     bool vehicles = false;
     std::string codec{};
-    std::string path() const { return "objects/"+digest+(codec.empty() ? ".bin" : ".json"); }
+    std::string path() const {
+        return "objects/"+digest+(codec.empty() ? ".bin" : codec=="reht2.library/1" ? ".rpk" : ".json");
+    }
 };
 struct Installation {
     std::filesystem::path root;
