@@ -716,6 +716,7 @@ void DrawHudAfterInput() {
 
     // Подсказку инфопанели строка сообщений показывает в том же кадре
     if (gTaskInfo != nullptr) {
+        gTaskInfo->mService = TaskInfo::Service::None;
         if (rightPanel) {
             GfxSurface* const surface = gTheGame->pGraphicsData;
             const HudSpace space      = GetSideHudSpaceForSurface(surface->GetWindowRect().top);

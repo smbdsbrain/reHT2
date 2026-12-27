@@ -23,6 +23,9 @@ public:
     };
     int32 mPanelEvent; // 0x20
     int32 mPanelParam; // 0x24
+    // Предложение сервиса действует только в кадре с соответствующим триггером.
+    enum class Service { None, Fuel, Repair };
+    Service mService = Service::None;
 
     TaskInfo();
     ~TaskInfo() override;

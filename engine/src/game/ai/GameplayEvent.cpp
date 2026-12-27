@@ -251,7 +251,10 @@ void PlaySoundByName(const char* name) {
 // Ветка "пустая заправка/СТО": стоя на месте по клавише - открыть меню,
 // иначе подсказка kStrStopForService, если строка сообщений свободна и меню не открыто.
 template <typename MenuT>
-void OfferServiceMenu(MenuT* menu) {
+void OfferServiceMenu(MenuT* menu, TaskInfo::Service offer) {
+    if (gTaskInfo && gViewerInstance->mAttachedVehicle->mCarData->mCurrentPlanarSpeed < 0.5) {
+        gTaskInfo->mService = offer;
+    }
     if (gActionKeyPressed) {
         if (!(gViewerInstance->mAttachedVehicle->mCarData->mCurrentPlanarSpeed >= 0.5)) {
             menu->Preload();
@@ -327,7 +330,7 @@ int32 OnRefuel() {
         return 0;
     }
     if (!gMenuControls->GetArcarIni()) {
-        OfferServiceMenu(gMenuInGameGas);
+        OfferServiceMenu(gMenuInGameGas, TaskInfo::Service::Fuel);
         return 1;
     }
 
@@ -362,7 +365,7 @@ int32 OnRepair() {
     if (gMenuControls->GetRecordPlayState() > kRecordOn) {
         return 0;
     }
-    OfferServiceMenu(gMenuInGameService);
+    OfferServiceMenu(gMenuInGameService, TaskInfo::Service::Repair);
     if (!gMenuControls->GetArcarIni()) {
         return 1;
     }

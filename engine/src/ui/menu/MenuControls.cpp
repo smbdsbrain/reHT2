@@ -19,6 +19,7 @@
 #include "io/ConfigHelpers.h"
 #include "io/Ini.h"
 #include "platform/Events.h"
+#include "platform/Joystick.h"
 #include "platform/TitanKeyboard.h"
 #include "ui/ControllerData.h"
 #include "ui/Font.h"
@@ -129,6 +130,13 @@ void MenuControls::ResetControlBinding() {
 // расставить указатели записей, разложить коды осей обратно на индекс + инверсию
 // и отметить задействованные клавиши.
 void MenuControls::RebuildControlsList() {
+    if (IsTouchControlsRecord(gCurrentInputDevice)) {
+        // Дополнительные кнопки виртуальной панели, в том числе у старых профилей.
+        mBindingsAlt[kActionState] = input::PadButtonCode(platform::kPadButtonMisc1);
+        mBindingsAlt[kActionMyCompany] = input::PadButtonCode(platform::kPadButtonMisc2);
+        mBindingsAlt[kActionRadio] = input::PadButtonCode(platform::kPadButtonMisc3);
+        mBindingsAlt[kActionQuickSave] = input::PadButtonCode(platform::kPadButtonMisc4);
+    }
     gInputFromDevice1 = mInputId ? 1 : 0;
     gInputFromDevice2 = gInputFromDevice1;
 

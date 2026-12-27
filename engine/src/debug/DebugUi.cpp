@@ -202,9 +202,9 @@ void DebugUiInit(void* window, rhi::Device& device) {
     defaultFont.RasterizerDensity = density;
     io.Fonts->AddFontDefault(&defaultFont);
     ImFontConfig touchFont;
-    touchFont.SizePixels        = 40.0f;
+    touchFont.FontDataOwnedByAtlas = false;
     touchFont.RasterizerDensity = density;
-    sTouchFont                  = io.Fonts->AddFontDefault(&touchFont);
+    sTouchFont = io.Fonts->AddFontFromMemoryTTF(const_cast<uint8*>(kNotoSansRegular), static_cast<int32>(kNotoSansRegularSize), 40.0f, &touchFont, io.Fonts->GetGlyphRangesCyrillic());
     ImFontConfig panelFont;
     panelFont.FontDataOwnedByAtlas = false;
     panelFont.RasterizerDensity    = density;

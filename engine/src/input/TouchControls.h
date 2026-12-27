@@ -1,20 +1,9 @@
 #pragma once
 #include "core/IntTypes.h"
+#include "input/TouchLayout.h"
 
 struct ImFont;
 struct SDL_Sensor;
-
-// Прямоугольник экранного управления в координатах окна
-struct TouchRect {
-    float mX = 0.0f;
-    float mY = 0.0f;
-    float mW = 0.0f;
-    float mH = 0.0f;
-
-    bool Contains(float x, float y, float margin) const {
-        return x >= mX - margin && x < mX + mW + margin && y >= mY - margin && y < mY + mH + margin;
-    }
-};
 
 // Экранное управление для сенсорного экрана: руль, педали и кнопки поверх
 // кадра. Игре оно видно виртуальным геймпадом platform::kVirtualPadName с его
@@ -24,6 +13,7 @@ class TouchControls {
 public:
     // Включение и руль - gControlsSettings. Зовётся до перечисления джойстиков
     void Init();
+    void ApplySettings();
     // Раз в кадр до опроса устройства ввода
     void Update();
     // event - SDL_Event; true - событие забрало экранное управление
@@ -34,27 +24,6 @@ public:
     void Draw(ImFont* font);
 
 private:
-    enum Control : int32 {
-        kSteer,
-        kGas,
-        kBrake,
-        kGearUp,
-        kGearDown,
-        kHandbrake,
-        kHorn,
-        kEngine,
-        kLights,
-        kWiper,
-        kTrailer,
-        kPager,
-        kMap,
-        kCamera,
-        kBuy,
-        kSell,
-        kPause,
-        kControlCount,
-    };
-
     struct Finger {
         uint64 mId     = 0;
         int32 mControl = -1;
@@ -66,34 +35,35 @@ private:
     void PushState();
     int32 HitTest(float x, float y) const;
     Finger* FindFinger(uint64 id);
-    void PressControl(int32 control, float x, float y);
+    void PressControl(int32 control, float x);
     void MoveControl(Finger& finger, float x, float y);
     void ReleaseControl(int32 control);
     bool HandleMouse(const void* event);
-    float ReadTilt() const;
-    void DrawButton(ImFont* font, int32 control, bool round);
+    void StartMotion();
+    void StopMotion();
+    float ReadSteering();
+    void DrawButton(ImFont* font, int32 control);
     void DrawPedal(ImFont* font, int32 control);
-    void DrawSteer();
+    void DrawSteer(ImFont* font);
 
-    bool mEnabled       = false;
-    bool mTilt          = false;
-    bool mWasVisible    = false;
-    bool mSwallowMouse  = false;
-    SDL_Sensor* mSensor = nullptr;
+    touch::Options mOptions;
+    touch::Layout mLayout;
+    touch::MotionSteering mMotion;
+    bool mEnabled = false;
+    bool mWasVisible = false;
+    bool mSwallowMouse = false;
+    bool mFocused = true;
+    SDL_Sensor* mAccel = nullptr;
+    SDL_Sensor* mGyro = nullptr;
+    uint64 mLastSample = 0;
+    uint64 mDropSince = 0;
+    const char* mOffer = nullptr;
+    float mWindowW = 0, mWindowH = 0;
+    float mSteerOriginX = 0;
 
-    float mWindowW = 0.0f;
-    float mWindowH = 0.0f;
-    float mUnit    = 1.0f;
-    TouchRect mRects[kControlCount];
-    float mSteerRestX   = 0.0f;
-    float mSteerRestY   = 0.0f;
-    float mSteerOriginX = 0.0f;
-    float mSteerOriginY = 0.0f;
-    float mSteerHalf    = 1.0f;
-
-    float mValue[kControlCount] {};
-    bool mHeld[kControlCount] {};
-    uint8 mTapFrames[kControlCount] {};
+    float mValue[touch::Count] {};
+    bool mHeld[touch::Count] {};
+    uint8 mTapFrames[touch::Count] {};
     Finger mFingers[kMaxFingers];
 };
 
