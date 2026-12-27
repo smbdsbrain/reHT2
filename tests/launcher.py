@@ -126,7 +126,7 @@ def test(exe, work, roots, ids):
         args.extend(["--sets", root])
     for key in ids:
         selected = json.loads(run(exe, *args, "--set", key, "--check-set"))
-        if key not in (selected["set"], selected["set"].split("@")[0]) or not selected["maps"] or selection.exists():
+        if key not in (selected["set"], selected["set"].split("@")[0]) or not selected["roadFiles"] or selection.exists():
             raise RuntimeError(selected)
         pin = selected["set"] if selected["set"].startswith("steam@") and selected["set"] != "steam@1" else key
         selection.write_bytes(f"reht2-selection\t1\n{pin}\n".encode())

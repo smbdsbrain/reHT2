@@ -202,7 +202,8 @@ def test(exe, work, options):
         doc = json.loads(metadata.read_bytes()) if metadata.is_file() else {}
         build = doc.get("steam", {}).get("buildId")
         key = edition + "@" + (build or ("3" if edition == "harbor" else "1"))
-        check(selected["set"] == key and selected["maps"] > 0, selected)
+        road_files = selected.get("roadFiles", selected.get("maps", 0))
+        check(selected["set"] == key and road_files > 0, selected)
         check(selected == json.loads(run(*request)), "saved selection")
         compiled = doc.get("schema") == "reht2.set/3"
         check(len(list(profile.glob(key + "-*/kmjin.ini"))) == int(not compiled), "profile")
@@ -212,7 +213,8 @@ def test(exe, work, options):
             check(not list(source.rglob("*.bin")), "opaque files")
         run("--sets", root, "--profile", source, "--set", edition, "--check-set", fail=b"profile inside")
         print("OK", selected)
-        results[edition] = dict(maps=selected["maps"])
+        # Historical evidence schemas use the old key for the WAY file count.
+        results[edition] = dict(maps=road_files)
         # Both tests must start from the same controls and game settings.
         run(*request, "--headless", "--set", edition)
         folder, = (profile / "headless").glob(key + "-*")

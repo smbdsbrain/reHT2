@@ -176,7 +176,7 @@ def game_matrix(directory):
         api = report["api"]
         for key, sample in report["samples"].items():
             if key in IMPORTED:
-                formats = f'Профиль набора, карт WAY в индексе {sample["maps"]}. Импорт сверен после запуска.'
+                formats = f'В индексе {sample["maps"]} файлов дорожной сети WAY. Импорт сверен после запуска.'
                 if api == "selection":
                     mode = "Проверка установки"
                     behavior = "Восстановлен выбор. Выезд не проверялся."

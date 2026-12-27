@@ -187,7 +187,7 @@ int launch(std::vector<std::string> args) {
     if (check) {
         const auto vehicles=load_vehicle_table();
         std::cout << "{\"set\":\"" << selected.manifest.key() << "\",\"assets\":" << files.resources.size()
-                  << ",\"vehicles\":" << vehicles << ",\"maps\":" << FilePath::ListFiles("env", "*.way").size() << "}\n";
+                  << ",\"vehicles\":" << vehicles << ",\"roadFiles\":" << FilePath::ListFiles("env", "*.way").size() << "}\n";
         active = nullptr;
         return 0;
     }
