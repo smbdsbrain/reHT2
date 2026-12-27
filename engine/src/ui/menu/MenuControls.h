@@ -86,6 +86,7 @@ public:
     void SetMultiplayerMode(int mode) { mMultiplayerMode = mode; }
     // Номер текущего устройства ввода (0 - клавиатура)
     int GetInputId() const { return mInputId; }
+    void ApplyMobileInput();
     void SetInputId(int id) { mInputId = id; }
     TheGame* GetTheGame() const { return m_pTheGame; }
     // Сбрасывается в null при выходе из игры (RestoreGraphicsForMainMenu)
@@ -137,6 +138,7 @@ private:
     void ResetControlBinding(); // 0x5137B0 - перечитать привязки из рантайм-таблиц
     // Переключить устройство ввода (переинициализация устройства + профиль)
     void SwitchInputDevice(int deviceId);
+    void RefreshKeyNames();
 };
 
 extern MenuControls* gMenuControls;

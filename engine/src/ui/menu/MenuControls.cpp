@@ -12,6 +12,7 @@
 #include "game/world/NamedResourceStorage.h"
 #include "graphics/Mask.h"
 #include "graphics/Texture.h"
+#include "input/ControlsSettings.h"
 #include "input/GamepadLayout.h"
 #include "input/InputDevices.h"
 #include "input/InputManager.h"
@@ -524,6 +525,47 @@ MenuControls::MenuControls(ScreenElement* src)
     pageContainer->AddChild(optionsPage);
     mParent->AddChild(pageContainer);
 
+    RefreshKeyNames();
+
+    static char joyButtonBuf[32][8];
+    for (int i = 0; i < 32; ++i) {
+        snprintf(joyButtonBuf[i], sizeof(joyButtonBuf[i]), "J B%d", i + 1);
+        gJoyButtonNames[i] = joyButtonBuf[i];
+    }
+
+    static char joyAxisBuf[8][4][8];
+    for (int axis = 0; axis < 8; ++axis) {
+        snprintf(joyAxisBuf[axis][JOY_AXIS_POS], 8, "J A%d+", axis + 1);
+        snprintf(joyAxisBuf[axis][JOY_AXIS_NEG], 8, "J A%d-", axis + 1);
+        snprintf(joyAxisBuf[axis][JOY_AXIS_POS_F], 8, "J A%d+F", axis + 1);
+        snprintf(joyAxisBuf[axis][JOY_AXIS_NEG_F], 8, "J A%d-F", axis + 1);
+        for (int v = 0; v < 4; ++v) {
+            gJoyAxisNames[4 * axis + v] = joyAxisBuf[axis][v];
+        }
+    }
+
+    gPovNames[0] = "POV 1";
+    gPovNames[1] = "POV 2";
+    gPovNames[2] = "POV 3";
+    gPovNames[3] = "POV 4";
+
+    SetGamepadKeyNames();
+
+    GetPrivateProfileInt2("EFFECTS", "arcad", 0, &inputDeviceId, gGameApp.mConfigFileName);
+    arcar_ini = inputDeviceId;
+    GetPrivateProfileInt2("EFFECTS", "cartruck", 0, &inputDeviceId, gGameApp.mConfigFileName);
+    cartruck_ini = inputDeviceId;
+
+    IniReadString("EFFECTS", "vmode", "off", retStr, 4, gGameApp.mConfigFileName);
+    vmode_ini = strcmp(retStr, "on") != 0;
+
+    IniReadString("ENV", "music", "on", retStr, 30, gGameApp.mConfigFileName);
+    m_bEnableMusic = strcmp(retStr, "on") == 0;
+}
+
+void MenuControls::RefreshKeyNames() {
+    gKeyNames['A'] = "A";
+    gKeyNames['W'] = "W";
     gArrowKeyGlyphs[ARROW_LEFT]  = "\x82";
     gArrowKeyGlyphs[ARROW_RIGHT] = "\x83";
     gArrowKeyGlyphs[ARROW_UP]    = "\x80";
@@ -574,41 +616,15 @@ MenuControls::MenuControls(ScreenElement* src)
         gKeyNameNumMinus = "F";
         gKeyNameTab = "Q";
     }
+}
 
-    static char joyButtonBuf[32][8];
-    for (int i = 0; i < 32; ++i) {
-        snprintf(joyButtonBuf[i], sizeof(joyButtonBuf[i]), "J B%d", i + 1);
-        gJoyButtonNames[i] = joyButtonBuf[i];
+void MenuControls::ApplyMobileInput() {
+    RefreshKeyNames();
+    const int id = ResolveInputDeviceId(gControlsSettings.touch ? 0 : mInputId);
+    if (id != mInputId) {
+        SwitchInputDevice(id);
+        WritePrivateProfileInt("EFFECTS", "control", id, gGameApp.mConfigFileName);
     }
-
-    static char joyAxisBuf[8][4][8];
-    for (int axis = 0; axis < 8; ++axis) {
-        snprintf(joyAxisBuf[axis][JOY_AXIS_POS], 8, "J A%d+", axis + 1);
-        snprintf(joyAxisBuf[axis][JOY_AXIS_NEG], 8, "J A%d-", axis + 1);
-        snprintf(joyAxisBuf[axis][JOY_AXIS_POS_F], 8, "J A%d+F", axis + 1);
-        snprintf(joyAxisBuf[axis][JOY_AXIS_NEG_F], 8, "J A%d-F", axis + 1);
-        for (int v = 0; v < 4; ++v) {
-            gJoyAxisNames[4 * axis + v] = joyAxisBuf[axis][v];
-        }
-    }
-
-    gPovNames[0] = "POV 1";
-    gPovNames[1] = "POV 2";
-    gPovNames[2] = "POV 3";
-    gPovNames[3] = "POV 4";
-
-    SetGamepadKeyNames();
-
-    GetPrivateProfileInt2("EFFECTS", "arcad", 0, &inputDeviceId, gGameApp.mConfigFileName);
-    arcar_ini = inputDeviceId;
-    GetPrivateProfileInt2("EFFECTS", "cartruck", 0, &inputDeviceId, gGameApp.mConfigFileName);
-    cartruck_ini = inputDeviceId;
-
-    IniReadString("EFFECTS", "vmode", "off", retStr, 4, gGameApp.mConfigFileName);
-    vmode_ini = strcmp(retStr, "on") != 0;
-
-    IniReadString("ENV", "music", "on", retStr, 30, gGameApp.mConfigFileName);
-    m_bEnableMusic = strcmp(retStr, "on") == 0;
 }
 
 MenuControls::~MenuControls() {

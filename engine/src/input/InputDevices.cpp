@@ -3,6 +3,7 @@
 #include "core/StringCompare.h"
 #include "core/TruckConfig.h"
 #include "input/InputManager.h"
+#include "input/ControlsSettings.h"
 #include "input/InputPoll.h"
 #include "input/JoyProfile.h"
 #include "io/Joystick.h"
@@ -138,6 +139,12 @@ bool IsTouchControlsRecord(const InputDeviceRecord& record) {
 }
 
 int32 ResolveInputDeviceId(int32 id) {
+#ifdef __ANDROID__
+    if (!gControlsSettings.touch) {
+        if (id > 0 && id < gInputDeviceCount && IsTouchControlsRecord(gInputDeviceRecords[id])) return 0;
+        return id;
+    }
+#endif
     if (id != 0) {
         return id;
     }

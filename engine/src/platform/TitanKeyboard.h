@@ -8,7 +8,7 @@ namespace platform {
 
 // MainActivity sets the device profile before loading libmain.so. Default
 // bindings stay in the original key space, including in the player's save.
-inline bool UsesTitanKeyboard() {
+inline bool IsTitanPhone() {
 #ifdef __ANDROID__
     static const bool enabled = std::getenv("REHT2_TITAN2") != nullptr;
     return enabled;
@@ -16,5 +16,12 @@ inline bool UsesTitanKeyboard() {
     return false;
 #endif
 }
+
+#ifdef __ANDROID__
+bool UsesTitanKeyboard();
+void ApplyTitanKeyboard();
+#else
+inline bool UsesTitanKeyboard() { return false; }
+#endif
 
 } // namespace platform

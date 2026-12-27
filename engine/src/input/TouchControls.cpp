@@ -10,6 +10,7 @@
 #include "input/InputDevices.h"
 #include "input/InputManager.h"
 #include "platform/Joystick.h"
+#include "platform/TitanKeyboard.h"
 #include "platform/Window.h"
 #include "third_party/imgui/imgui.h"
 #include "ui/hud/HudLayout.h"
@@ -118,6 +119,9 @@ void DrawLabel(ImDrawList* list, ImFont* font, const TouchRect& rect, const char
 
 void TouchControls::Init() {
     mEnabled = gControlsSettings.touch;
+#ifdef __ANDROID__
+    platform::ApplyTitanKeyboard();
+#endif
     platform::VirtualPadEnable(mEnabled);
     if (!mEnabled) {
         return;

@@ -33,19 +33,30 @@ public class MainActivity extends SDLActivity implements TitanKeyboard.Output {
             } catch (ErrnoException e) {
                 throw new IllegalStateException(e);
             }
-            keyboard = new TitanKeyboard(this);
         }
         super.onCreate(savedInstanceState);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        if (keyboard != null) Toast.makeText(this, R.string.titan_hint, Toast.LENGTH_LONG).show();
+    }
+
+    // Загрузка профиля и выбор раскладки происходят в потоке SDL.
+    public void setTitanLayout(boolean enabled) {
+        runOnUiThread(() -> {
+            if (enabled == (keyboard != null)) return;
+            resetControls();
+            keyboard = enabled ? new TitanKeyboard(this) : null;
+            if (enabled) Toast.makeText(this, R.string.titan_hint, Toast.LENGTH_LONG).show();
+        });
     }
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
         if (keyboard != null && !mBrokenLibraries && event.getAction() != KeyEvent.ACTION_MULTIPLE) {
             InputDevice device = event.getDevice();
-            // Внешние клавиатуры и геймпады проходят через SDL без изменений.
-            if (event.getDeviceId() == -1 || (device != null && "TitanKey".equals(device.getName()))) {
+            // На Titan внешняя клавиатура остаётся обычной. На других
+            // телефонах компактную раскладку можно явно выбрать для QWERTY.
+            if (event.getDeviceId() == -1 || (device != null &&
+                    (TITAN ? "TitanKey".equals(device.getName())
+                           : device.getKeyboardType() == InputDevice.KEYBOARD_TYPE_ALPHABETIC))) {
                 boolean down = event.getAction() == KeyEvent.ACTION_DOWN;
                 if (pointer != null && pointer.handle(event.getKeyCode(), down)) return true;
                 if (keyboard.handle(event.getKeyCode(), down, event.getRepeatCount() != 0,
