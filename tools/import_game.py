@@ -229,6 +229,9 @@ def vehicle_table(data):
 
 def format_registry():
     layout = Path(__file__).resolve().parents[1] / "include/reht2/formats/resources.inc"
+    # The historical P7 CLI distribution contains only this script and uses --legacy.
+    if not layout.is_file():
+        return {}
     lines = re.findall(r'REHT2_RESOURCE\("([^"]+)", "([^"]+)", "([^"]+)", "([^"]+)"\)',
                        layout.read_text(encoding="utf8"))
     return {ext: (role, codec, suffix) for role, ext, codec, suffix in lines}
@@ -342,6 +345,29 @@ def package(entries, stage, edition, compiler=None):
     (stage / "set.json").write_bytes((json.dumps(doc, sort_keys=True, indent=2, ensure_ascii=False)+"\n").encode())
 
 
+def verify_object(file, codec):
+    if file.suffix == ".rpk":
+        with file.open("rb") as stream:
+            magic, n = struct.unpack("<4sI", stream.read(8))
+            require(magic == b"RHP3" and 0 < n <= 32*1024**2, "Неверный заголовок RPK")
+            index = stream.read(n)
+            require(len(index) == n, "Неполный индекс RPK")
+            doc = json.loads(index)
+    elif file.suffix == ".json":
+        require(file.stat().st_size <= 16*1024**2, "Слишком большая таблица JSON")
+        doc = json.loads(file.read_bytes())
+    else:
+        with file.open("rb") as stream:
+            head = stream.read(12)
+        signatures = {".avi": head[:4] == b"RIFF" and head[8:12] == b"AVI ",
+                      ".wav": head[:4] == b"RIFF" and head[8:12] == b"WAVE",
+                      ".mid": head[:4] == b"MThd",
+                      ".mp3": head[:3] == b"ID3" or (len(head) > 1 and head[0] == 255 and head[1] & 224 == 224)}
+        require(signatures.get(file.suffix), "Неверное содержимое мультимедиа")
+        return
+    require(isinstance(doc, dict) and doc.get("schema") == codec, "Другая схема объекта " + file.name)
+
+
 def verify_package(dest, edition):
     path = dest / "set.json"
     info = local_file(path)
@@ -388,6 +414,8 @@ def verify_package(dest, edition):
                     for part in iter(lambda: stream.read(1024**2), b""):
                         check.update(part)
                 require(check.hexdigest() == digest, f"Изменился {alias}")
+                if compiled:
+                    verify_object(file, schema)
     require(objects == {p.name for p in folder.iterdir()}, "Опись объектов изменилась")
     return len(rows), total
 
@@ -399,6 +427,7 @@ def install(root, dest, edition, dry_run=False, legacy=False, compiler=None, *, 
     entries = inventory(root)
     require(not (legacy and v2), "Выберите одну версию пакета")
     if not dry_run and not legacy and not v2:
+        require(REGISTRY, "Для v3 нужен комплект импортёра из компонента Engine")
         compiler = compiler_path(compiler)
     else:
         compiler = None
