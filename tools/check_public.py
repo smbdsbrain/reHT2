@@ -9,6 +9,10 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 # Only these assets have a recorded origin in PROVENANCE.md.
 ASSETS = {
+    "apps/art/badge.png": "43d57743261b132c536f571f8aa8c7346afef252f6738e650c59227cc48fd0f4",
+    "apps/art/oswald-cyrillic.ttf": "b95c871547ffd49dab7965e4e818d9fd94d63a431fda24d8aef294393983e5c2",
+    "apps/art/oswald-latin.ttf": "4844a11fa0d8136594eb5a2b4e63f76affdc81bf35880fa42f8f5afe5a5755fd",
+    "apps/art/pass.png": "a2b36612c647987d02226fbf96749aee853e26ba13fc57f661e8d479eca4dda7",
     "site/assets/cyrillic.woff2": "3757007b20abb7bde46ad84500a9edc36095c7819b996f74f72a72a71edac4a8",
     "site/assets/latin.woff2": "3f9911e99640d103b5c696981bb31913f21a452d181b3e84704f5f56195e4fa5",
     "site/assets/pass.webp": "b70390fc45c7cc3e9164a6c1867f74484472fff4bd8ceefdb86c2390c87824c6",

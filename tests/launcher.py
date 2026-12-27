@@ -23,6 +23,8 @@ def fixture(root):
     ):
         binary = codec in ("library", "scene", "font")
         content = b"RHP3" if binary else b"{}"
+        if codec == "settings":
+            content = b'{"schema":"reht2.settings/1","sections":[{"id":"EFFECTS","entries":[["autgb","on"]]}]}'
         digest = hashlib.sha256(content).hexdigest()
         (objects / (digest + (".rpk" if binary else ".json"))).write_bytes(content)
         data[key] = dict(category=codec, size=len(content), sha256=digest, codec=f"reht2.{codec}/1")
@@ -46,7 +48,7 @@ def test(exe, work, roots, ids):
     def capture(program, *args):
         run(program, *args, "--capture", pictures)
         frames = set()
-        for name in ("graphics", "gameplay", "interface"):
+        for name in ("graphics", "gameplay", "interface", "truck", "sources"):
             file = pictures / (name + ".png")
             image = file.read_bytes()
             if not image.startswith(b"\x89PNG\r\n\x1a\n"):
@@ -64,24 +66,70 @@ def test(exe, work, roots, ids):
     empty = capture(local)
     asset = fixture(work / "данные")
     full = capture(local, "--set", "fixture")
-    if len(full) != 3 or full & empty:
-        raise RuntimeError("expected three separate settings pages")
+    if len(full) != 5 or full & empty:
+        raise RuntimeError("expected five separate settings pages")
     # The game is a separate process. Merely opening a page must not need its executable.
     asset.write_bytes(b"bad!")
     broken = capture(local)
     run(local, "--check-set", "--set", "fixture", error=True)
     if broken & full or broken == empty or profiles.exists() or selection.exists():
         raise RuntimeError("invalid catalog state or unexpected writes")
-    print("OK launcher: empty folder, three tabs, damaged set, no writes")
+    print("OK launcher: empty folder, five tabs, damaged set, no writes")
+
+    # Discover an extra Steam library. Only the installed build identifies a snapshot.
+    steam = work / "Steam"
+    library = work / "Библиотека Steam"
+    (steam / "steamapps").mkdir(parents=True)
+    (library / "steamapps/common/Test").mkdir(parents=True)
+    path = str(library).replace("\\", "\\\\")
+    (steam / "steamapps/libraryfolders.vdf").write_text(
+        f'"libraryfolders" {{ "1" {{ "path" "{path}" "apps" {{ "4487840" "0" }} }} }}', encoding="utf8")
+    manifest = library / "steamapps/appmanifest_4487840.acf"
+    acf = ('"AppState" { "appid" "4487840" "installdir" "Test" "StateFlags" "4" '
+           '"buildid" "654" "TargetBuildID" "999" }')
+    manifest.write_text(acf, encoding="utf8")
+    env["REHT2_STEAM_ROOT"] = str(steam)
+    if not run(local, "--list-sources").startswith(b"steam@654\t"):
+        raise RuntimeError("expected installed build in second library")
+    manifest.write_text(acf.replace('"4"', '"1026"'), encoding="utf8")
+    run(local, "--import", "steam", error=True)
+    manifest.write_text(acf.replace("4487840", "111"), encoding="utf8")
+    if run(local, "--list-sources") or profiles.exists():
+        raise RuntimeError("wrong app or import during update")
+
+    # Different builds coexist. A missing pin must never turn into an automatic upgrade.
+    catalog = work / "snapshots"
+    fixture(catalog)
+    game = exe.with_name("reht2" + exe.suffix)
+    for build in ("101", "202"):
+        folder = catalog / ("steam@" + build)
+        shutil.copytree(catalog / "набор", folder)
+        doc = json.loads((folder / "set.json").read_bytes())
+        doc.update(id="steam", provider="steam", version=build, steam=dict(appId="4487840", buildId=build))
+        (folder / "set.json").write_text(json.dumps(doc), encoding="utf8")
+    sets = run(game, "--sets", catalog, "--list-sets")
+    for build in ("101", "202"):
+        if f"steam@{build}\t{build}\tbase".encode() not in sets:
+            raise RuntimeError(sets)
+    choice = ["--sets", catalog, "--profile", profiles, "--set-settings", selection, "--check-set"]
+    run(exe, *choice, "--set", "steam", error=True)
+    (catalog / "steam@101").rename(work / "removed")
+    for old in ("steam@101", "steam"):
+        selection.write_bytes(f"reht2-selection\t1\n{old}\n".encode())
+        run(exe, *choice, error=True)
+        run(game, *choice, error=True)
+        selection.unlink()
+    print("OK launcher: external Steam library, updates, two builds, missing build")
     # Optional test with complete local installs. The child reports its own mounted ID.
     args = ["--profile", profiles, "--set-settings", selection]
     for root in roots:
         args.extend(["--sets", root])
     for key in ids:
         selected = json.loads(run(exe, *args, "--set", key, "--check-set"))
-        if selected["set"].split("@")[0] != key or not selected["maps"] or selection.exists():
+        if key not in (selected["set"], selected["set"].split("@")[0]) or not selected["maps"] or selection.exists():
             raise RuntimeError(selected)
-        selection.write_bytes(f"reht2-selection\t1\n{key}\n".encode())
+        pin = selected["set"] if selected["set"].startswith("steam@") and selected["set"] != "steam@1" else key
+        selection.write_bytes(f"reht2-selection\t1\n{pin}\n".encode())
         if json.loads(run(exe, *args, "--check-set")) != selected:
             raise RuntimeError("restored a different resource set")
         selection.unlink()

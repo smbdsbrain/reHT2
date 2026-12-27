@@ -277,7 +277,7 @@ if(NOT ANDROID AND NOT IOS)
     # and UI libraries without linking the simulation, RHI or audio to the launcher.
     target_compile_definitions(reht2 PRIVATE REHT2_DESKTOP_LAUNCHER)
     add_executable(reht2_launcher WIN32
-        ../apps/launcher.cpp ../apps/launcher_ui.cpp ../apps/game_set.cpp
+        ../apps/launcher.cpp ../apps/launcher_ui.cpp ../apps/launcher_sources.cpp ../apps/game_set.cpp
         src/core/UserSettings.cpp src/core/GameplayValues.cpp src/ui/DisplayOptions.cpp
         src/core/config/Field.cpp src/core/config/Section.cpp src/core/config/Traits.cpp src/core/config/Value.cpp
         src/platform/sdl/SdlDisplay.cpp
@@ -285,6 +285,11 @@ if(NOT ANDROID AND NOT IOS)
         src/third_party/imgui/imgui_tables.cpp src/third_party/imgui/imgui_widgets.cpp
         src/third_party/imgui/imgui_impl_sdl3.cpp src/third_party/imgui/misc/freetype/imgui_freetype.cpp
         "${CMAKE_BINARY_DIR}/generated/kNotoSansRegular.cpp")
+    set(art "${CMAKE_CURRENT_SOURCE_DIR}/../apps/art")
+    king_embed_file(reht2_launcher "${art}/pass.png" kPass)
+    king_embed_file(reht2_launcher "${art}/badge.png" kBadge)
+    king_embed_file(reht2_launcher "${art}/oswald-latin.ttf" kLatin)
+    king_embed_file(reht2_launcher "${art}/oswald-cyrillic.ttf" kCyrillic)
     target_include_directories(reht2_launcher PRIVATE src src/third_party/imgui ../apps)
     target_compile_definitions(reht2_launcher PRIVATE IMGUI_ENABLE_FREETYPE _CRT_SECURE_NO_WARNINGS)
     target_link_libraries(reht2_launcher PRIVATE reht2_sets SDL3::SDL3-static freetype)

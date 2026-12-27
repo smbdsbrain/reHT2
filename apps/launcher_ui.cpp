@@ -1,5 +1,13 @@
 
 #include "launcher.hpp"
+#include "game_set.hpp"
+#include <array>
+#include <chrono>
+#include <cstring>
+#include <future>
+#include <mutex>
+#include <optional>
+#include <memory>
 #include "platform/sdl/SdlVideo.h"
 
 #include "ui/DisplayOptions.h"
@@ -13,13 +21,22 @@
 #include <cstdio>
 #include <stdexcept>
 
+extern const uint8 kPass[];
+extern const uint32 kPassSize;
+extern const uint8 kBadge[];
+extern const uint32 kBadgeSize;
+extern const uint8 kLatin[];
+extern const uint32 kLatinSize;
+extern const uint8 kCyrillic[];
+extern const uint32 kCyrillicSize;
+
 namespace reht2::launcher {
 namespace {
-constexpr int W=996, H=680;
-constexpr float split=340, left=378, right=958, bottom=596;
-constexpr ImU32 bg=0xff211914, rail=0xff1a1310, panel=0xff30261f, line=0xff41342b;
+constexpr int W=1060, H=782;
+constexpr float split=329, left=357, right=1024, bottom=696;
+constexpr ImU32 bg=0xff171410, rail=0xff181612, panel=0xff312c28, line=0xff514a43;
 constexpr ImU32 white=0xfff8f6f3, muted=0xffb7a89c, dim=0xff948477;
-constexpr ImU32 gold=0xff53baff, dark=0xff1c1813, green=0xffb5d766, error=0xff8181fa;
+constexpr ImU32 gold=0xff48bfff, dark=0xff1c1813, green=0xff79d59b, error=0xff8181fa;
 using Color=ImU32;
 
 struct Canvas {
@@ -78,88 +95,139 @@ struct Canvas {
             ImGui::PopStyleVar();
         }
     }
+    void gradient(float x,float y,float w,float h,Color top,Color low) const {
+        draw->AddRectFilledMultiColor(pt(x,y),pt(x+w,y+h),top,top,low,low);
+    }
+    void plate(float x,float y,float w,float h,bool yellow=false,bool hot=false) const {
+        box(x,y+2,w,h,0x99000000,5);
+        box(x,y,w,h,0xff0a0908,5);
+        box(x+1,y+1,w-2,h-2,yellow?0xff349dea:0xff414041,4);
+        gradient(x+2,y+2,w-4,h/2-2,yellow?0xff79daff:0xff4c4a45,yellow?0xff39baff:0xff32302c);
+        gradient(x+2,y+h/2,w-4,h/2-2,yellow?0xff25a5f1:0xff292622,yellow?0xff46beff:0xff34322d);
+        box(x+3,y+1,w-6,1,yellow?0xffc7f1ff:0x50ffffff);
+        if (hot) { box(x+1,y+1,w-2,h-2,0x1affffff,4); border(x,y,w,h,gold,5); }
+    }
+    void bolt(float x,float y) const {
+        disk(x,y+1,5,0xff6f7473);
+        disk(x,y,5,0xff0b0c0a);
+        disk(x,y,3.8f,0xff595851);
+        stroke(x-2.7f,y+2.7f,x+2.7f,y-2.7f,dark,1.8f);
+    }
 };
 
-// A small vector landscape. It is also available on the very first launch, without any sets.
+enum class Browse { Steam, Gog, Cd, Iso, Root };
+struct Pick {
+    Browse kind;
+    std::string path, error;
+};
+struct Inbox {
+    std::mutex guard;
+    std::optional<Pick> result;
+};
+struct PendingPick {
+    std::shared_ptr<Inbox> inbox;
+    Browse kind;
+};
+void SDLCALL chosen(void* opaque,const char* const* list,int) {
+    std::unique_ptr<PendingPick> pick(static_cast<PendingPick*>(opaque));
+    std::lock_guard<std::mutex> lock(pick->inbox->guard);
+    pick->inbox->result=Pick{pick->kind,list&&*list?*list:"",list?"":SDL_GetError()};
+}
+
 void panorama(const Canvas& c) {
-    constexpr Color sky=0xff453226, sunset=0xff638ed4, sea=0xff635039, ridge=0xff59523f, night=0xff2e2119;
-    constexpr Color orange=0xff2663e7, shade=0xff214ab2, trim=0xff9ed5ff, glass=0xff523b24;
-    c.draw->PushClipRect(c.pt(0,0),c.pt(split,210),true);
-    c.draw->AddRectFilledMultiColor(c.pt(0,0),c.pt(split,146),sky,0xff695335,sunset,0xff74774a);
-    c.disk(251,77,39,0xff8ad9ff);
-    for (int i=0;i<5;++i) c.box(206+i*4.f,87+i*5.f,90,1+i*.7f,sunset);
-    c.tri(36,123,167,61,267,122,0xff82705c);
-    c.tri(95,124,213,74,332,125,0xff77705c);
-    c.tri(177,130,300,67,392,126,0xff77624a);
-    c.tri(178,88,213,74,198,88,0xffa4beb7);
-    c.tri(273,81,300,67,319,79,0xffa4beb7);
-    c.quad(0,71,166,123,151,143,0,141,ridge);
-    c.quad(113,131,259,92,336,129,103,145,ridge);
-    c.box(0,124,340,50,sea);
-    for (int i=0;i<36;++i) c.box(float((i*73)%340),125+(i*11)%33,7+(i*23)%32,1,0x5388d9ff);
-    for (int i=0;i<25;++i) {
-        const float x=280.f+i*3, y=122.f, h=10.f+(19*i)%35;
-        c.tri(x-6,y,x,y-h,x+6,y,night);
+    c.draw->AddImage(2,c.pt(0,0),c.pt(W,151),{0,.248f},{1,.676f});
+    c.draw->AddRectFilledMultiColor(c.pt(0,0),c.pt(660,151),0x6b0b0804,0,0,0x9b0b0804);
+    c.draw->AddImage(3,c.pt(28,20),c.pt(293,102));
+    c.text(37,118,"Открытый движок для «Дальнобойщиков 2»",white,c.bold);
+    c.gradient(0,150,W,3,0xff090806,0xffa3adb0);
+    c.gradient(0,153,W,5,0xff4b5055,0xff070809);
+}
+
+void open_profile(const fs::path& path) {
+    if (!fs::is_directory(path)) throw std::runtime_error("Сначала сохраните настройки набора");
+    const auto name=fs::canonical(path).generic_u8string();
+    std::string uri="file://";
+    if (name.front()!='/') uri+='/';
+    for (unsigned char ch:name) {
+        if ((ch>='a'&&ch<='z')||(ch>='A'&&ch<='Z')||(ch>='0'&&ch<='9')||std::strchr("/:-._~",ch))
+            uri+=static_cast<char>(ch);
+        else {
+            const char hex[]="0123456789ABCDEF";
+            uri+='%'; uri+=hex[ch/16]; uri+=hex[ch%16];
+        }
     }
-    c.quad(0,155,340,162,340,210,0,210,night);
-    c.quad(0,166,340,170,340,181,0,196,0xff382a20);
-    c.quad(0,203,340,174,340,177,0,208,0xff6592c6);
-    c.stroke(0,161,340,165,0xff947f57,2);
-    // Reefer, sleeper cab and fifth wheel.
-    c.quad(-8,83,147,94,147,154,-8,151,0xff756148);
-    c.quad(-8,84,144,95,144,100,-8,90,0xff94876b);
-    for (int i=0;i<19;++i) c.stroke(i*8.f,91+i*.58f,i*8.f,148,0xff604f39,2);
-    c.quad(-4,128,146,134,146,142,-4,138,0xff315fd8);
-    c.quad(146,94,160,91,160,152,146,155,night);
-    c.box(156,93,4,50,trim);
-    c.box(8,153,242,14,rail,3);
-    c.box(145,151,61,12,0xff9c9180,4);
-    c.box(147,154,58,3,trim);
-    c.box(168,88,4,69,rail);
-    c.stroke(169,89,169,123,trim,1.3f);
-    c.quad(176,85,216,89,222,147,176,154,shade);
-    c.quad(176,85,212,80,224,88,190,92,trim);
-    c.quad(180,92,213,90,218,148,180,152,orange);
-    c.quad(190,93,214,81,249,98,215,100,0xff3f98fa);
-    c.quad(201,98,248,98,267,150,201,152,orange);
-    c.quad(207,102,228,102,237,124,207,122,glass);
-    c.tri(209,103,226,103,209,116,0xffb0b49a);
-    c.quad(232,101,251,101,265,124,240,124,rail);
-    c.quad(235,103,250,103,258,115,242,112,0xff948460);
-    c.quad(180,132,260,127,275,133,180,139,gold);
-    c.quad(238,125,269,124,284,132,247,134,0xff489bff);
-    c.quad(237,132,282,132,285,156,237,157,orange);
-    c.box(262,134,21,23,rail,2);
-    for (int y=136;y<=154;y+=4) c.box(264,float(y),17,1,0xff9c978b);
-    c.box(247,144,11,7,trim,1);
-    c.box(251,156,39,8,0xff998d7e,2);
-    c.box(251,156,38,2,trim);
-    c.box(208,128,8,2,night);
-    c.stroke(224,111,234,107,rail,2);
-    c.box(232,104,5,13,rail,2);
-    for (float x : {12.f,43.f,111.f,142.f,233.f}) {
-        c.disk(x,161,16,0xff161111);
-        c.ring(x,161,12,0xff49382b,2);
-        c.disk(x,161,8,0xffc7b49c);
-        c.disk(x,161,5,night);
-        c.disk(x,161,2,trim);
-    }
-    for (int i=0;i<3;i++) {
-        const float x=18+11.f*i;
-        c.quad(x,54,x+12,27,x+20,27,x+8,54,gold);
-    }
-    c.text(65,38,"reHT2",white,c.logo);
-    c.draw->PopClipRect();
+    if (!SDL_OpenURL(uri.c_str())) throw std::runtime_error(SDL_GetError());
 }
 
 struct Screen {
     Launcher& app;
     Canvas c;
+    SDL_Window* window;
     std::vector<platform::MonitorInfo> displays;
     std::vector<std::vector<Size>> modes;
     std::vector<std::string> names;
-    int tab=0;
+    int tab=4;
     bool closed=false, popupWasOpen=false;
+    int truckGroup=-1;
+    std::array<std::array<char,4097>,3> locations{};
+    std::vector<SteamInstallation> steam;
+    int library=0;
+    SteamInstallation found;
+    bool browsing=false;
+    std::shared_ptr<Inbox> inbox=std::make_shared<Inbox>();
+    std::future<std::string> importing;
+    std::string notice;
+    bool waiting() const { return browsing || importing.valid(); }
+
+    void location(int i,const std::string& value) {
+        if (value.size()>=locations[i].size()) throw std::runtime_error("Слишком длинный путь");
+        SDL_strlcpy(locations[i].data(),value.c_str(),locations[i].size());
+        if (i==0) found=steam_installation(fs::u8path(value));
+    }
+
+    void scan() {
+        steam=locate_steam();
+        library=0;
+        if (!steam.empty()) location(0,steam[0].path.u8string());
+        else found=steam_installation(fs::u8path(locations[0].data()));
+    }
+
+    void browse(Browse kind) {
+        if (waiting()) return;
+        static const SDL_DialogFileFilter filter[]={{"Образ CD (ISO)","iso"},{"Все файлы","*"}};
+        auto* pick=new PendingPick{inbox,kind};
+        browsing=true;
+        if (kind==Browse::Iso) SDL_ShowOpenFileDialog(chosen,pick,window,filter,2,nullptr,false);
+        else SDL_ShowOpenFolderDialog(chosen,pick,window,nullptr,false);
+    }
+
+    void poll() {
+        std::optional<Pick> result;
+        {
+            std::lock_guard<std::mutex> lock(inbox->guard);
+            result.swap(inbox->result);
+        }
+        if (result) {
+            browsing=false;
+            app.message=result->error;
+            notice.clear();
+            if (!result->path.empty()) {
+                if (result->kind==Browse::Root) {
+                    const auto id=app.selected<0?"":app.packs[app.selected].id;
+                    app.add_root(fs::u8path(result->path));
+                    app.discover(id);
+                } else location(std::min(2,static_cast<int>(result->kind)),result->path);
+            }
+        }
+        if (importing.valid() && importing.wait_for(std::chrono::seconds(0))==std::future_status::ready) {
+            auto id=importing.get();
+            app.discover(id);
+            if (app.ready() && app.packs[app.selected].id==id) {
+                notice="Импорт завершён. Набор выбран.";
+                truckGroup=-1;
+            }
+        }
+    }
 
     void monitors() {
         displays=platform::EnumerateMonitors();
@@ -169,111 +237,89 @@ struct Screen {
         for (const auto& monitor : displays) modes.push_back(platform::EnumerateDisplayModes(monitor));
     }
 
-    void glyph(float x,float y,int symbol,Color ink) {
-        if (symbol==0) {
-            c.border(x-10,y-8,20,13,ink,2,1.6f);
-            c.stroke(x,y+5,x,y+9,ink,1.7f);
-            c.stroke(x-5,y+9,x+5,y+9,ink,1.7f);
-        } else if (symbol==1) {
-            c.ring(x,y,10,ink);
-            c.disk(x,y,3,ink);
-            c.stroke(x,y,x-9,y-2,ink,2);
-            c.stroke(x,y,x+9,y-2,ink,2);
-            c.stroke(x,y,x,y+9,ink,2);
-        } else {
-            c.border(x-10,y-8,20,16,ink,2,1.6f);
-            c.stroke(x-9,y-3,x+9,y-3,ink,1.5f);
-            c.stroke(x-3,y-3,x-3,y+8,ink,1.5f);
-        }
-    }
-
     void packs() {
-        panorama(c);
-        c.text(24,240,"Набор ресурсов",white,c.heading);
-        if (c.hit("reload",280,222,36,36)) {
-            const std::string id = app.selected<0 ? "" : app.packs[app.selected].id;
+        c.text(25,190,"Наборы ресурсов",white,c.heading);
+        if (c.hit("reload",274,172,40,36)) {
+            const std::string id=app.selected<0?"":app.packs[app.selected].id;
             app.discover(id);
+            scan();
+            notice.clear();
+            truckGroup=-1;
         }
-        const Color ink=c.hover()?white:muted;
-        c.draw->PathArcTo(c.pt(298,240),8*c.scale,-.3f,4.9f,30);
-        c.draw->PathStroke(ink,0,1.8f*c.scale);
-        c.tri(297,229,303,232,297,236,ink);
-        c.tip("Обновить список и перечитать настройки из профилей");
-        ImGui::SetCursorScreenPos(c.pt(0,266));
-        ImGui::BeginChild("packs",ImVec2(split*c.scale,320*c.scale),ImGuiChildFlags_None,
-                          ImGuiWindowFlags_NoBackground);
+        const auto refresh=c.hover()?gold:muted;
+        c.draw->PathArcTo(c.pt(294,190),8*c.scale,-.3f,4.9f,30);
+        c.draw->PathStroke(refresh,0,1.8f*c.scale);
+        c.tri(293,179,299,182,293,186,refresh);
+        c.tip("Перечитать каталоги наборов, профили и библиотеки Steam");
+        c.box(18,220,299,350,0xff0c0c09,6);
+        c.border(18,220,299,350,line,6);
+        ImGui::SetCursorScreenPos(c.pt(19,222));
+        ImGui::BeginChild("packs",ImVec2(297*c.scale,346*c.scale),ImGuiChildFlags_None,ImGuiWindowFlags_NoBackground);
         c.draw=ImGui::GetWindowDrawList();
         c.offset=-ImGui::GetScrollY();
         if (app.packs.empty()) {
-            c.text(24,297,"Наборы не найдены",white,c.bold);
-            c.text(24,332,"Импортируйте данные и обновите",muted,c.body);
-            c.text(24,354,"список наборов.",muted,c.body);
-            c.text(24,399,"Каталог поиска",muted,c.small);
-            const auto path=app.roots.front().u8string();
-            c.text(24,422,path,white,c.small,290);
-            c.hit("path",24,409,292,27);
-            c.tip(path);
+            c.text(37,262,"Нет установленных наборов",white,c.bold);
+            c.text(37,302,"Импортируйте свою копию игры",muted,c.body);
+            c.text(37,325,"или добавьте готовый набор.",muted,c.body);
         }
         for (int i=0;i<static_cast<int>(app.packs.size());++i) {
-            auto& pack=app.packs[i];
-            const float y=268.f+77*i;
+            const auto& pack=app.packs[i];
+            const auto& source=app.registry.find(pack.id);
+            float y=226+68.f*i;
             const bool ok=pack.problem.empty();
             ImGui::PushID(i);
-            if (c.hit("pack",20,y,300,68) && ok) {
+            if (c.hit("pack",24,y,284,64) && ok) {
                 app.selected=i;
                 app.message.clear();
+                notice.clear();
+                truckGroup=-1;
             }
             const bool selected=i==app.selected && ok;
-            const bool hovered=c.hover();
-            c.box(20,y,300,68,selected?0xff1f272c: hovered?panel:0xff261e18,9);
-            c.border(20,y,300,68,selected?gold: hovered?dim:line,9,selected?1.6f:1);
+            const bool hot=c.hover();
+            c.gradient(24,y,284,64,selected?0xff343e49:0xff343230,selected?0xff21262b:0xff22211f);
+            c.border(24,y,284,64,selected?gold:hot?muted:0xff484845,4,selected?1.5f:1.f);
+            if (selected) c.box(24,y+1,4,62,gold,2);
             const auto ink=selected?gold:ok?white:dim;
-            const float x=53, cy=y+34;
-            if (pack.id=="harbor") {
-                c.ring(x,cy-9,3,ink,2);
-                c.stroke(x,cy-6,x,cy+10,ink,2);
-                c.stroke(x-7,cy-3,x+7,cy-3,ink,2);
-                c.stroke(x-10,cy+3,x,cy+10,ink,2);
-                c.stroke(x+10,cy+3,x,cy+10,ink,2);
-                c.tri(x-12,cy,x-5,cy+2,x-11,cy+6,ink);
-                c.tri(x+12,cy,x+5,cy+2,x+11,cy+6,ink);
-            } else if (pack.id=="cd") {
-                c.ring(x,cy,12,ink); c.ring(x,cy,3,ink);
-                c.stroke(x-3,cy-5,x-6,cy-10,ink,2);
-                c.stroke(x+3,cy+5,x+6,cy+10,ink,2);
-            } else {
-                c.quad(x-12,cy-6,x,cy-12,x+12,cy-6,x,cy,ink);
-                for (float p : {-1.f,1.f}) {
-                    c.stroke(x,cy,x,cy+12,ink,1.6f);
-                    c.stroke(x+12*p,cy-6,x+12*p,cy+6,ink,1.6f);
-                    c.stroke(x,cy+12,x+12*p,cy+6,ink,1.6f);
-                }
-            }
-            c.text(81,y+22,pack.title,ink,c.bold,190);
-            std::string info=ok?("Версия "+pack.version+"    /    "+std::to_string(pack.roads)+" карт"):pack.problem;
-            c.text(81,y+46,info,ok?muted:error,c.small,196);
+            const float x=48,cy=y+32;
+            c.disk(x,cy,9,0xff0d0e0e);
+            c.ring(x,cy,9,selected?gold:dim,1.5f);
+            if (selected) c.disk(x,cy,5,gold);
+            if (!ok) c.center(x,cy,"!",error,c.small);
+            c.text(69,y+20,pack.title,ink,c.logo,217);
+            std::string info=pack.problem;
             if (ok) {
-                c.ring(292,cy,9,selected?gold:dim);
-                if (selected) c.disk(292,cy,5,gold);
-            } else {
-                c.ring(292,cy,9,error);
-                c.center(292,cy,"!",error,c.small);
+                if (source.steam_build) info="BuildID "+pack.version;
+                else if (pack.edition=="steam") info="Импорт без BuildID";
+                else if (pack.edition=="gog") info="Установленная копия";
+                else if (pack.edition=="cd") info="Диск или образ";
+                else if (pack.edition=="harbor") info="Северный порт";
+                else info=pack.id+" · "+pack.version;
             }
-            c.tip(ok?pack.id+"@"+pack.version+"\n"+app.registry.find(pack.id).root.u8string():pack.problem);
+            c.text(69,y+46,info,ok?muted:error,c.small,225);
+            c.tip(ok?source.root.u8string():pack.problem);
             ImGui::PopID();
         }
         ImGui::EndChild();
         c.offset=0;
         c.draw=ImGui::GetWindowDrawList();
+        if (button("mount","+  Добавить готовый набор",19,582,298,39)) browse(Browse::Root);
+        if (app.ready()) {
+            auto& pack=app.packs[app.selected];
+            c.text(24,647,"Профиль",muted,c.small);
+            if (c.hit("folder",152,632,159,27)) {
+                try { open_profile(pack.profile); } catch (const std::exception& e) { app.message=e.what(); }
+            }
+            c.text(190,647,"Открыть папку",c.hover()?white:gold,c.bold);
+            c.text(24,672,pack.saves?"Файлы сохранений · "+std::to_string(pack.saves):"Сохранений пока нет",white,c.small,284);
+            c.hit("profile",24,661,285,23);
+            c.tip(pack.profile.u8string()+"\nЗдесь хранятся сохранения и настройки выбранного набора.");
+        }
     }
 
     bool button(const char* id,const char* label,float x,float y,float w,float h,bool primary=false) {
         const bool pressed=c.hit(id,x,y,w,h);
-        const bool on=c.hover();
-        c.box(x,y,w,h,primary?(on?0xff7dd0ff:gold):(on?line:panel),8);
-        if (!primary) c.border(x,y,w,h,on?muted:line,8);
-        if (primary) c.tri(x+39,y+16,x+39,y+h-16,x+52,y+h/2,dark);
-        c.center(x+w/2+(primary?10:0),y+h/2,label,primary?dark:white,c.bold);
+        c.plate(x,y,w,h,primary,c.hover());
+        c.center(x+w/2,y+h/2,label,primary?dark:white,c.bold);
         return pressed;
     }
 
@@ -290,7 +336,7 @@ struct Screen {
         const bool hot=c.hover() && enabled;
         c.text(left,y,title,enabled?hot?gold:white:dim,c.body);
         const float x=right-38;
-        c.box(x,y-10,38,20,!enabled?panel:value?gold:hot?dim:0xff57493e,10);
+        c.box(x,y-10,38,20,!enabled?panel:value?gold:hot?dim:0xff645d56,10);
         c.disk(x+(value?28:10),y,7,!enabled?dim:value?dark:white);
         c.tip(hint);
         ImGui::EndDisabled();
@@ -445,31 +491,173 @@ struct Screen {
         slider("Иконки и подписи",559,hud.mapIconScale,HudSettings::kMapIconScaleMin,HudSettings::kMapIconScaleMax,labels.mMapIconScaleTip,true);
     }
 
-    void settings(Package& pack) {
-        c.text(left,40,"Настройки игры",white,c.heading);
-        if (c.hit("reset",right-137,21,137,37)) {
-            if (tab==0) pack.settings.graphics=GraphicsUserSettings{};
-            else if (tab==1) {
-                gUserSettings=UserSettings{};
-                pack.gameplay=GameplayValues::Current();
-            } else pack.settings.hud=HudSettings{};
-        }
-        c.text(right-134,40,"Сбросить вкладку",c.hover()?gold:muted,c.small);
-        c.box(left,114,right-left,1,line);
-        static constexpr const char* titles[]={"Графика","Геймплей","Интерфейс"};
+    void sources() {
+        static constexpr const char* labels[]={"Steam","GOG","CD"};
+        static constexpr const char* keys[]={"steam","gog","cd"};
         for (int i=0;i<3;i++) {
-            const float x=left+i*198.f;
-            if (c.hit(titles[i],x,65,182,50)) tab=i;
-            const auto ink=tab==i?gold:c.hover()?white:muted;
-            glyph(x+35,89,i,ink);
-            c.text(x+57,89,titles[i],ink,c.bold);
-            if (tab==i) c.box(x,112,182,3,gold,1);
+            ImGui::PushID(90+i);
+            const float top=151+i*111.f;
+            c.text(left,top,labels[i],white,c.logo);
+            if (i==0) {
+                std::string info=found.build.empty()?"Укажите каталог игры в steamapps/common":
+                                  found.ready?"Обнаружена сборка "+found.build:"Обновляется в Steam";
+                c.text(left+76,top,info,found.ready?green:muted,c.body);
+                if (steam.size()>1 && button("library","Другая библиотека",right-176,top-16,176,32)) {
+                    library=(library+1)%int(steam.size());
+                    location(0,steam[library].path.u8string());
+                }
+            } else c.text(left+76,top,i==1?"Папка установленной игры":"Корень диска, папка или ISO с Joliet",muted,c.body);
+            const float y=top+29;
+            const float width=right-left-(i==2?315:235);
+            ImGui::SetCursorScreenPos(c.pt(left,y));
+            ImGui::SetNextItemWidth(width*c.scale);
+            if (ImGui::InputTextWithHint("##path",i==2?"Путь к диску или образу":"Путь к игре",locations[i].data(),locations[i].size()) && !i)
+                found=steam_installation(fs::u8path(locations[0].data()));
+            c.tip(locations[i].data());
+            if (button("browse","Папка",left+width+8,y,87,36)) browse(static_cast<Browse>(i));
+            if (i==2 && button("iso","ISO",left+width+102,y,74,36)) browse(Browse::Iso);
+            const std::string key=keys[i];
+            const auto id=found.build.empty()||i!=0?key:"steam@"+found.build;
+            auto installed=std::find_if(app.packs.begin(),app.packs.end(),[&](const auto& pack) {
+                return pack.id==id && pack.problem.empty() &&
+                       ((i==0 && !found.build.empty()) || app.registry.find(id).root.parent_path()==app.store());
+            });
+            const bool exists=installed!=app.packs.end();
+            const bool selected=exists && installed-app.packs.begin()==app.selected;
+            if (button("add",selected?"Выбрано":exists?"Выбрать":"Импорт",right-132,y,132,36)) {
+                app.message.clear();
+                notice.clear();
+                if (exists) {
+                    app.selected=int(installed-app.packs.begin());
+                    truckGroup=-1;
+                } else if (!locations[i][0]) browse(static_cast<Browse>(i));
+                else {
+                    auto path=fs::absolute(fs::u8path(locations[i].data()));
+                    importing=std::async(std::launch::async,install_source,app.store(),key,path,
+                                          i==0?found.build:std::string{});
+                }
+            }
+            c.box(left,y+58,right-left,1,line);
+            ImGui::PopID();
         }
+        c.text(left,484,"Хранение наборов",white,c.logo);
+        c.text(left,515,"Каждая сборка Steam хранится отдельно. Для отката выберите её слева.",muted,c.body);
+        c.text(left,542,"Исходные файлы нужны только при импорте. Для него требуется Python 3.9+.",muted,c.body);
+        c.text(left,572,app.store().u8string(),gold,c.small,right-left-5);
+        c.hit("storage",left,559,right-left,26);
+        c.tip(app.store().u8string());
+    }
+
+    void truckOptions(Package& pack) {
+        if (pack.truck.empty()) {
+            c.text(left,180,"Параметры truck.ini доступны после импорта в набор v3.",white,c.body);
+            return;
+        }
+        std::vector<std::string> sections;
+        int primary=0;
+        for (const auto& section:pack.truck) {
+            if (game::fold(section.name)=="effects") primary=int(sections.size());
+            sections.push_back(section.name);
+        }
+        if (truckGroup<0 || truckGroup>=int(sections.size())) truckGroup=primary;
+        bool reset=combo("##section","Раздел truck.ini",152,sections,truckGroup,346);
+        c.text(left,194,"Значения сохраняются только в вашем профиле. Устаревшие ключи могут не действовать.",muted,c.small);
+        auto& section=pack.truck[truckGroup];
+        ImGui::SetCursorScreenPos(c.pt(left,218));
+        ImGui::BeginChild("values",ImVec2((right-left)*c.scale,362*c.scale),ImGuiChildFlags_None,
+                          ImGuiWindowFlags_NoBackground);
+        if (reset) ImGui::SetScrollY(0);
+        const float origin=c.offset;
+        c.offset-=ImGui::GetScrollY();
+        c.draw=ImGui::GetWindowDrawList();
+        static const std::map<std::string,std::string> names={
+            {"autgb","Автоматическая КПП"},{"sfxvol","Громкость эффектов"},{"midivol","Громкость музыки"},
+            {"engvol","Громкость двигателя"},{"skivol","Громкость шин"},{"sound","Звук"},
+            {"joystick","Джойстик"},{"xres","Ширина"},{"yres","Высота"},{"fullscreen","Полный экран"},
+            {"detail","Детализация"},{"fog","Туман"},{"steering_sence","Чувствительность руля"},
+            {"timestart","Начало дня"},{"trafs","Трафик"},{"lastp","Последний водитель"},
+            {"invert_x","Инверсия X"},{"invert_y","Инверсия Y"},{"invert_xy","Поменять оси"},
+            {"aicar","Машины ИИ"},{"arcad","Аркада"},{"lastplayer","Последний игрок"},
+            {"sens","Чувствительность"},{"power","Сила"},{"days","Длина дня"},{"weats","Погода"},
+            {"video","Видеорежим меню"},{"ambient","Фоновое освещение"},{"logo","Эмблема"},{"photo","Фото"}
+        };
+        int n=0;
+        for (auto& [key,value]:section.entries) {
+            const float y=240+47.f*n;
+            ImGui::PushID(n++);
+            const auto lookup=game::fold(key);
+            const auto label=names.find(lookup);
+            c.text(left+3,y,label==names.end()?key:label->second,white,c.body,229);
+            if (label!=names.end()) c.text(left+242,y,key,muted,c.small,122);
+            c.box(left,y+22,right-left-20,1,line);
+            ImGui::SetCursorScreenPos(c.pt(right-290,y-17));
+            ImGui::SetNextItemWidth(268*c.scale);
+            if (value=="on" || value=="off") {
+                int index=value=="on";
+                if (ImGui::Combo("##switch",&index,"Выкл.\0Вкл.\0")) {
+                    value=index?"on":"off";
+                    pack.truckEdited=true;
+                }
+            } else {
+                char buffer[4097];
+                SDL_strlcpy(buffer,value.c_str(),sizeof(buffer));
+                if (ImGui::InputText("##field",buffer,sizeof(buffer))) {
+                    value=buffer;
+                    pack.truckEdited=true;
+                }
+            }
+            c.tip(section.name+" / "+key);
+            ImGui::PopID();
+        }
+        ImGui::EndChild();
+        c.offset=origin;
+        c.draw=ImGui::GetWindowDrawList();
+    }
+
+    void settings() {
+        const bool ready=app.ready();
+        if (!ready) tab=4;
+        static constexpr const char* titles[]={"Графика","Геймплей","Интерфейс","truck.ini","Источники"};
+        static constexpr int order[]={4,0,1,2,3};
+        float x=left;
+        c.box(left,214,right-left,1,line);
+        for (const int index:order) {
+            const bool enabled=ready || index==4;
+            const float width=c.width(titles[index],c.logo)+23;
+            if (c.hit(titles[index],x,165,width,49) && enabled) { tab=index;notice.clear();app.message.clear(); }
+            const auto ink=!enabled?dim:tab==index?white:c.hover()?gold:muted;
+            c.center(x+width/2,189,titles[index],ink,c.logo);
+            if (tab==index) c.gradient(x,212,width,4,0xff80dcff,0xff1a94ed);
+            x+=width+9;
+        }
+        if (ready && tab!=4) {
+            auto& pack=app.packs[app.selected];
+            if (c.hit("reset",right-76,173,76,33)) {
+                if (tab==0) pack.settings.graphics=GraphicsUserSettings{};
+                if (tab==1) {
+                    gUserSettings=UserSettings{};
+                    pack.gameplay=GameplayValues::Current();
+                }
+                if (tab==2) pack.settings.hud=HudSettings{};
+                if (tab==3) { pack.truck=pack.defaults; pack.truckEdited=true; truckGroup=-1; }
+            }
+            c.text(right-68,190,"Сбросить",c.hover()?gold:muted,c.small);
+            c.tip("Вернуть исходные значения этой вкладки");
+        }
+        c.offset=104*c.scale;
         ImGui::PushID(tab);
-        if (tab==0) graphics(pack.settings.graphics);
-        else if (tab==1) gameplay(pack.gameplay);
-        else interfaceOptions(pack.settings.hud);
+        if (tab==4) sources();
+        else {
+            auto& pack=app.packs[app.selected];
+            ImGui::PushID(pack.id.c_str());
+            if (tab==0) graphics(pack.settings.graphics);
+            if (tab==1) gameplay(pack.gameplay);
+            if (tab==2) interfaceOptions(pack.settings.hud);
+            if (tab==3) truckOptions(pack);
+            ImGui::PopID();
+        }
         ImGui::PopID();
+        c.offset=0;
     }
 
     void frame() {
@@ -478,72 +666,68 @@ struct Screen {
         ImGui::Begin("reHT2",nullptr,ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoSavedSettings |
                      ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoScrollWithMouse);
         c.draw=ImGui::GetWindowDrawList();
-        c.box(0,0,W,H,bg);
-        c.box(0,0,split,bottom,rail);
+        c.gradient(0,0,W,H,0xff292520,bg);
+        c.gradient(0,158,split,bottom-158,0xff262422,rail);
+        c.box(split,158,1,bottom-158,line);
+        panorama(c);
+        ImGui::BeginDisabled(waiting());
         packs();
-        c.box(split,0,1,bottom,line);
+        settings();
         const bool ready=app.ready();
-        if (ready) settings(app.packs[app.selected]);
-        else {
-            c.text(left,53,"Установка ресурсов",white,c.heading);
-            c.text(left,110,"Сначала подготовьте совместимый набор.",white,c.body);
-            c.text(left,147,"Укажите каталог через --sets или положите набор в папку sets.",muted,c.body);
-            c.text(left,181,"Затем обновите список слева.",muted,c.body);
-            if (app.selected>=0) c.text(left,245,app.packs[app.selected].problem,error,c.body,540);
-        }
-
-        c.box(0,bottom,W,H-bottom,rail);
-        c.box(0,bottom,W,1,line);
+        c.gradient(0,bottom,W,H-bottom,0xff3d3b39,0xff1d1b19);
+        for (int i=1;i<H-bottom;i+=3) c.box(0,bottom+i,W,1,0x13000000);
+        c.box(0,bottom,W,1,0xff696866);
+        for (int dx:{12,W-12}) for (int y:{int(bottom+12),H-12}) c.bolt(dx,y);
         if (ready) {
             auto& show=app.packs[app.selected].settings.graphics.display.showDialog;
-            if (c.hit("skip",24,612,310,52)) show=!show;
-            c.box(26,627,21,21,show?panel:gold,5);
-            c.border(26,627,21,21,c.hover()?white:show?dim:gold,5);
-            if (!show) {
-                c.stroke(31,637,35,642,dark,2);
-                c.stroke(35,642,43,633,dark,2);
-            }
-            c.text(59,626,"Пропускать при запуске",white,c.body);
+            if (c.hit("skip",26,712,260,52)) show=!show;
+            c.box(30,727,22,22,show?rail:gold,3);
+            c.border(30,727,22,22,c.hover()?white:show?dim:gold,3);
+            if (!show) { c.stroke(35,737,39,742,dark,2); c.stroke(39,742,48,731,dark,2); }
+            c.text(64,727,"Пропускать при запуске",white,c.body);
 #ifdef _WIN32
-            c.text(59,650,"Для показа удерживайте Shift при старте",muted,c.small);
+            c.text(64,749,"Вернуть окно · Shift при старте",muted,c.small);
 #else
-            c.text(59,650,"Показать снова с ключом --choose-set",muted,c.small);
+            c.text(64,749,"Вернуть окно · --choose-set",muted,c.small);
 #endif
         }
-        if (!app.message.empty()) {
-            c.text(357,638,app.message,error,c.small,302);
-            c.hit("details",357,613,303,50);
+        if (waiting()) {
+            c.text(309,739,importing.valid()?"Импорт и проверка данных...":"Выбор пути...",gold,c.body);
+        } else if (!app.message.empty()) {
+            c.text(299,739,app.message,error,c.small,314);
+            c.hit("details",299,716,316,48);
             c.tip(app.message);
-        } else if (ready) {
-            c.disk(387,638,4,green);
-            c.text(400,638,"Готово к запуску",muted,c.body);
+        } else if (!notice.empty()) c.text(298,739,notice,green,c.body,312);
+        else if (ready) {
+            auto& pack=app.packs[app.selected];
+            c.disk(339,739,5,green);
+            c.text(353,739,pack.title+(app.registry.find(pack.id).steam_build?" · "+pack.version:"")+" · Готово",white,c.body,256);
         }
-        if (button("exit","Выход",671,613,113,49)) closed=true;
+
         const bool popupOpen=ImGui::IsPopupOpen("",ImGuiPopupFlags_AnyPopupId|ImGuiPopupFlags_AnyPopupLevel);
         const bool popup=popupOpen || popupWasOpen;
         popupWasOpen=popupOpen;
-        if (ImGui::IsKeyPressed(ImGuiKey_Escape,false) && !popup) closed=true;
-        bool start=false;
-        if (ready) {
-            start=button("play","Играть",797,613,161,49,true);
-            if (!popup && !ImGui::IsAnyItemActive() && !ImGui::GetIO().NavVisible &&
-                (ImGui::IsKeyPressed(ImGuiKey_Enter,false) || ImGui::IsKeyPressed(ImGuiKey_KeypadEnter,false)))
-                start=true;
-        } else {
-            c.box(797,613,161,49,panel,8);
-            c.center(878,638,"Играть",dim,c.bold);
-        }
+        if (button("exit","Выход",628,715,98,46)) closed=true;
+        if (ImGui::IsKeyPressed(ImGuiKey_Escape,false) && !popup && !waiting() && !ImGui::GetIO().WantTextInput) closed=true;
+        ImGui::BeginDisabled(!ready);
+        const bool saveOnly=button("save","Сохранить",737,715,128,46);
+        bool start=button("play","Играть",876,715,148,46,true);
+        ImGui::EndDisabled();
+        if (!ready) c.box(737,715,287,46,0x990c0906,5);
+        if (tab<3 && !popup && !ImGui::IsAnyItemActive() && !ImGui::GetIO().NavVisible &&
+            (ImGui::IsKeyPressed(ImGuiKey_Enter,false) || ImGui::IsKeyPressed(ImGuiKey_KeypadEnter,false)))
+            start=true;
+        ImGui::EndDisabled();
         ImGui::End();
-        if (start && !closed && app.capture.empty()) {
-            try { app.play(true); closed=true; }
-            catch (const std::exception& e) { app.message=e.what(); }
-            catch (const base::Diagnostic& d) { app.message=d.field+" "+d.reason; }
+        if (ready && !waiting() && !closed && app.capture.empty()) {
+            if (start) { app.play(true);closed=true; }
+            if (saveOnly) { app.persist();notice="Настройки сохранены";app.message.clear(); }
         }
     }
 };
 
 // The launcher uses a single font atlas. SDL's renderer also works without a desktop GL context.
-void render(SDL_Renderer* renderer, SDL_Texture* font) {
+void render(SDL_Renderer* renderer, SDL_Texture* font, SDL_Texture* pass, SDL_Texture* badge) {
     auto& data=*ImGui::GetDrawData();
     const float sx=data.FramebufferScale.x, sy=data.FramebufferScale.y;
     SDL_SetRenderDrawColor(renderer,20,25,33,255);
@@ -564,7 +748,8 @@ void render(SDL_Renderer* renderer, SDL_Texture* font) {
             SDL_SetRenderClipRect(renderer,&rect);
             const auto* v=vertices.data()+cmd.VtxOffset;
             constexpr auto stride=sizeof(SDL_Vertex);
-            if (!SDL_RenderGeometryRaw(renderer,font,&v->position.x,stride,&v->color,stride,&v->tex_coord.x,stride,
+            auto* texture=cmd.GetTexID()==2?pass:cmd.GetTexID()==3?badge:font;
+            if (!SDL_RenderGeometryRaw(renderer,texture,&v->position.x,stride,&v->color,stride,&v->tex_coord.x,stride,
                 int(vertices.size()-cmd.VtxOffset),list->IdxBuffer.Data+cmd.IdxOffset,cmd.ElemCount,sizeof(ImDrawIdx)))
                 throw std::runtime_error(SDL_GetError());
         }
@@ -583,13 +768,34 @@ ImFont* typeface(float pixels, bool bold) {
     return face;
 }
 
+ImFont* oswald(float pixels) {
+    auto* atlas=ImGui::GetIO().Fonts;
+    ImFontConfig spec;
+    spec.FontDataOwnedByAtlas=false;
+    const auto size=std::round(pixels);
+    auto* face=atlas->AddFontFromMemoryTTF(const_cast<uint8*>(kLatin),kLatinSize,size,&spec,atlas->GetGlyphRangesDefault());
+    spec.MergeMode=true;
+    atlas->AddFontFromMemoryTTF(const_cast<uint8*>(kCyrillic),kCyrillicSize,size,&spec,atlas->GetGlyphRangesCyrillic());
+    return face;
+}
+
+SDL_Texture* artwork(SDL_Renderer* renderer,const uint8* data,uint32 size) {
+    auto* surface=SDL_LoadPNG_IO(SDL_IOFromConstMem(data,size),true);
+    if (!surface) throw std::runtime_error(SDL_GetError());
+    auto* texture=SDL_CreateTextureFromSurface(renderer,surface);
+    SDL_DestroySurface(surface);
+    if (!texture) throw std::runtime_error(SDL_GetError());
+    SDL_SetTextureScaleMode(texture,SDL_SCALEMODE_LINEAR);
+    return texture;
+}
+
 void style(float scale) {
     auto& s=ImGui::GetStyle();
     s.WindowPadding={0,0};
     s.FramePadding={13,8};
     s.ItemSpacing={8,6};
     s.ScrollbarSize=10;
-    s.FrameRounding=s.PopupRounding=6;
+    s.FrameRounding=s.PopupRounding=3;
     s.WindowBorderSize=0;
     s.Colors[ImGuiCol_WindowBg]=ImGui::ColorConvertU32ToFloat4(bg);
     s.Colors[ImGuiCol_Text]=ImGui::ColorConvertU32ToFloat4(white);
@@ -597,6 +803,10 @@ void style(float scale) {
     s.Colors[ImGuiCol_FrameBg]=ImGui::ColorConvertU32ToFloat4(panel);
     s.Colors[ImGuiCol_FrameBgHovered]=ImGui::ColorConvertU32ToFloat4(line);
     s.Colors[ImGuiCol_FrameBgActive]=ImGui::ColorConvertU32ToFloat4(line);
+    s.Colors[ImGuiCol_Button]=ImGui::ColorConvertU32ToFloat4(line);
+    s.Colors[ImGuiCol_ButtonHovered]=ImGui::ColorConvertU32ToFloat4(0xff506676);
+    s.Colors[ImGuiCol_ButtonActive]=s.Colors[ImGuiCol_ButtonHovered];
+    s.Colors[ImGuiCol_TextSelectedBg]={.92f,.65f,.2f,.37f};
     s.Colors[ImGuiCol_Header]=ImGui::ColorConvertU32ToFloat4(0xff3d434a);
     s.Colors[ImGuiCol_HeaderHovered]=ImGui::ColorConvertU32ToFloat4(0xff495265);
     s.Colors[ImGuiCol_HeaderActive]=s.Colors[ImGuiCol_HeaderHovered];
@@ -609,11 +819,13 @@ void style(float scale) {
 struct Window {
     SDL_Window* window=nullptr;
     SDL_Renderer* renderer=nullptr;
-    SDL_Texture* font=nullptr;
+    SDL_Texture *font=nullptr, *pass=nullptr, *badge=nullptr;
     bool input=false;
     ~Window() {
         if (input) ImGui_ImplSDL3_Shutdown();
         if (ImGui::GetCurrentContext()) ImGui::DestroyContext();
+        if (badge) SDL_DestroyTexture(badge);
+        if (pass) SDL_DestroyTexture(pass);
         if (font) SDL_DestroyTexture(font);
         if (renderer) SDL_DestroyRenderer(renderer);
         if (window) SDL_DestroyWindow(window);
@@ -650,8 +862,10 @@ struct Window {
         const float density=std::max(1.f,SDL_GetWindowPixelDensity(window));
         io.FontGlobalScale=1/density;
         const float pixels=scale*density;
-        Canvas c{scale,typeface(18*pixels,false),typeface(15*pixels,false),typeface(18*pixels,true),
-                 typeface(25*pixels,true),typeface(39*pixels,true)};
+        pass=artwork(renderer,kPass,kPassSize);
+        badge=artwork(renderer,kBadge,kBadgeSize);
+        Canvas c{scale,typeface(19*pixels,false),typeface(16*pixels,false),oswald(22*pixels),
+                 oswald(32*pixels),oswald(25*pixels)};
         style(scale);
         input=ImGui_ImplSDL3_InitForSDLRenderer(window,renderer);
         if (!input) throw std::runtime_error(SDL_GetError());
@@ -672,7 +886,8 @@ int show(Launcher& app) {
     const bool capture=!app.capture.empty();
     if (capture) fs::create_directories(app.capture);
     Window window;
-    Screen screen{app,window.open(capture)};
+    Screen screen{app,window.open(capture),window.window};
+    screen.scan();
     screen.monitors();
     for (int frame=0;!screen.closed;++frame) {
         SDL_Event event;
@@ -685,21 +900,24 @@ int show(Launcher& app) {
             SDL_WaitEventTimeout(nullptr,100);
             continue;
         }
+        try { screen.poll(); } catch (const std::exception& e) { app.message=e.what(); }
         if (capture) screen.tab=frame/2;
         ImGui_ImplSDL3_NewFrame();
         ImGui::NewFrame();
-        screen.frame();
+        try { screen.frame(); }
+        catch (const std::exception& e) { app.message=e.what(); }
+        catch (const base::Diagnostic& d) { app.message=d.field+" "+d.reason; }
         ImGui::Render();
-        render(window.renderer,window.font);
+        render(window.renderer,window.font,window.pass,window.badge);
         if (capture && frame%2==1) {
-            static const char* names[]={"graphics.png","gameplay.png","interface.png"};
-            const auto path=app.capture/names[screen.tab];
+            static const char* names[]={"graphics.png","gameplay.png","interface.png","truck.png","sources.png"};
+            const auto path=app.capture/names[frame/2];
             auto* surface=SDL_RenderReadPixels(window.renderer,nullptr);
             if (!surface) throw std::runtime_error(SDL_GetError());
             const bool saved=SDL_SavePNG(surface,path.u8string().c_str());
             SDL_DestroySurface(surface);
             if (!saved) throw std::runtime_error(SDL_GetError());
-            if (screen.tab==2) break;
+            if (frame/2==4) break;
         }
         SDL_RenderPresent(window.renderer);
         if (frame==0 && !capture) SDL_ShowWindow(window.window);

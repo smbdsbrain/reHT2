@@ -48,7 +48,47 @@ fs::path config_path(const Package& pack) {
     return folder / "settings.json";
 }
 
-void load(Package& pack) {
+std::vector<TruckSection> truck_settings(const fs::path& path) {
+    const auto doc=read_json(path);
+    if (doc.at("schema")!="reht2.settings/1") throw std::runtime_error("Неизвестная схема truck.ini");
+    std::vector<TruckSection> result;
+    for (const auto& section:doc.at("sections")) {
+        TruckSection group{section.at("id").get<std::string>(),{}};
+        for (const auto& kv:section.at("entries")) {
+            auto key=kv.at(0).get<std::string>(), value=kv.at(1).get<std::string>();
+            if (key.size()>255 || value.size()>4096 || value.find('\0')!=value.npos)
+                throw std::runtime_error("Недопустимый параметр truck.ini");
+            group.entries.emplace_back(key,value);
+        }
+        result.push_back(std::move(group));
+    }
+    return result;
+}
+
+void save_truck(const Package& pack, const fs::path& installation) {
+    if (!pack.truckEdited) return;
+    auto sections=config::Json::array();
+    for (const auto& group:pack.truck)
+        sections.push_back({{"id",group.name},{"entries",group.entries}});
+    const auto text=config::Json{{"schema","reht2.settings/1"},{"sections",sections}}.dump(2)+"\n";
+    adapters::publish(installation,pack.profile/"truck.settings.json",
+        {reinterpret_cast<const std::uint8_t*>(text.data()),text.size()},[](base::ByteView bytes) {
+            const auto prior=config::Json::parse(bytes.data,bytes.data+bytes.size,nullptr,false);
+            return prior.is_object() && prior.value("schema","")=="reht2.settings/1";
+        },kMaxSettings);
+}
+
+void load(Package& pack,const adapters::Installation& source) {
+    if (fs::is_directory(pack.profile)) {
+        for (const auto& file:fs::directory_iterator(pack.profile))
+            if (file.is_regular_file() && game::fold(file.path().extension().u8string())==".pl1") ++pack.saves;
+    }
+    const auto it=source.objects.find("truck.ini");
+    if (it!=source.objects.end() && it->second.codec=="reht2.settings/1") {
+        pack.defaults=truck_settings(source.root/it->second.path());
+        const auto local=pack.profile/"truck.settings.json";
+        pack.truck=fs::exists(local)?truck_settings(local):pack.defaults;
+    }
     const auto path = config_path(pack);
     auto root = fs::exists(path) ? config::FromJson(read_json(path)) : config::Value::MakeObject();
     gUserSettings.Load(root, config::Context{path.u8string()});
@@ -98,6 +138,9 @@ void parse(Launcher& app, int argc, char** argv, std::string& requested) {
             return argv[i];
         };
         if (arg=="--sets") app.roots.push_back(fs::absolute(fs::u8path(next())));
+        else if (arg=="--import") app.importEdition=next();
+        else if (arg=="--source") app.source=fs::absolute(fs::u8path(next()));
+        else if (arg=="--list-sources") app.listSources=true;
         else if (arg=="--set") requested=next();
         else if (arg=="--profile") app.profiles=fs::absolute(fs::u8path(next()));
         else if (arg=="--set-settings") app.selection=fs::absolute(fs::u8path(next()));
@@ -129,34 +172,67 @@ void parse(Launcher& app, int argc, char** argv, std::string& requested) {
         app.profiles=fs::u8path(path.get());
     }
     if (app.selection.empty()) app.selection=app.profiles/"active.cfg";
+    const auto saved=app.profiles/"folders.json";
+    if (fs::is_regular_file(saved)) {
+        auto doc=read_json(saved);
+        if (doc.value("schema","")=="reht2.folders/1")
+            for (const auto& entry:doc.at("sets")) {
+                auto path=fs::u8path(entry.get<std::string>());
+                if (path.is_absolute()) app.extraRoots.push_back(std::move(path));
+            }
+    }
 }
 } // namespace
+
+void Launcher::add_root(const fs::path& path) {
+    auto root=fs::canonical(path);
+    if (fs::is_regular_file(root/"set.json") || fs::is_regular_file(root/"set.tsv")) root=root.parent_path();
+    if (game::games({root}).installed.empty()) throw std::runtime_error("В папке нет наборов reHT2");
+    if (std::find(extraRoots.begin(),extraRoots.end(),root)!=extraRoots.end()) return;
+    auto paths=config::Json::array();
+    for (const auto& p:extraRoots) paths.push_back(p.u8string());
+    paths.push_back(root.u8string());
+    const auto text=config::Json{{"schema","reht2.folders/1"},{"sets",paths}}.dump(2)+"\n";
+    fs::create_directories(profiles);
+    adapters::publish(path,profiles/"folders.json",{reinterpret_cast<const std::uint8_t*>(text.data()),text.size()},
+        [](base::ByteView bytes) {
+            const auto prior=config::Json::parse(bytes.data,bytes.data+bytes.size,nullptr,false);
+            return prior.is_object() && prior.value("schema","")=="reht2.folders/1";
+        },kMaxSettings);
+    extraRoots.push_back(root);
+}
 
 void Launcher::discover(const std::string& preferred) {
     // A removable drive or an empty installation must not hide the rest of the catalog.
     std::vector<fs::path> available;
     std::string warning;
-    for (const auto& root : roots) {
+    auto search=roots;
+    search.insert(search.end(),extraRoots.begin(),extraRoots.end());
+    for (const auto& root : search) {
         std::error_code ec;
         if (fs::is_directory(root,ec)) available.push_back(root);
         else if (warning.empty()) warning = "Недоступен каталог " + root.u8string();
     }
     registry = game::games(available);
+    if (fs::is_directory(store())) {
+        auto local=game::games({store()});
+        for (auto& pair:local.installed) registry.installed.insert_or_assign(pair.first,std::move(pair.second));
+        registry.problems.insert(registry.problems.end(),local.problems.begin(),local.problems.end());
+    }
     packs.clear();
     selected = -1;
     message.clear();
     for (const auto& [id, source] : registry.installed) {
         Package pack;
         pack.id = id;
-        pack.title = title(id);
+        pack.edition=source.manifest.id;
+        pack.title=title(pack.edition);
         pack.version = source.manifest.version;
         try {
             auto mount = adapters::mount(registry, {id, {}});
-            const auto objects = game::inspect(mount, source);
-            for (const auto& [key, file] : objects)
-                if (key.rfind("env/",0)==0 && key.size()>4 && key.compare(key.size()-4,4,".way")==0) ++pack.roads;
+            game::inspect(mount, source);
             pack.profile = game::profile_for(mount, source, profiles);
-            load(pack);
+            load(pack,source);
         } catch (const base::Diagnostic& d) {
             pack.problem = d.field + " " + d.reason;
         } catch (const std::exception& e) {
@@ -164,13 +240,40 @@ void Launcher::discover(const std::string& preferred) {
         }
         packs.push_back(std::move(pack));
     }
-    std::stable_partition(packs.begin(), packs.end(), [](const auto& p) { return p.problem.empty(); });
+    const auto rank=[&](const Package& p) {
+        if (!p.problem.empty()) return 3;
+        if (registry.find(p.id).steam_build) return 0;
+        return p.edition=="steam"?2:1;
+    };
+    std::stable_sort(packs.begin(),packs.end(),[&](const Package& a,const Package& b){
+        if (rank(a)!=rank(b)) return rank(a)<rank(b);
+        return rank(a)==0 && (a.version.size()!=b.version.size()?a.version.size()>b.version.size():a.version>b.version);
+    });
     for (int i=0; i<static_cast<int>(packs.size()); ++i)
         if (packs[i].id==preferred) selected=i;
-    if (selected<0 && !preferred.empty()) message="Набор «"+preferred+"» не найден";
+    if (selected<0 && !preferred.empty()) {
+        try {
+            const auto& unique=registry.find(preferred);
+            for (size_t i=0;i<packs.size();++i) if (packs[i].id==unique.selection_id()) selected=int(i);
+        } catch (const std::invalid_argument&) {
+            message="Выберите доступную сборку · "+preferred;
+        }
+    }
     if (selected<0 && !packs.empty()) selected=0;
     if (!registry.problems.empty() && message.empty()) message=registry.problems.front();
     if (message.empty() && !available.empty()) message=warning;
+}
+
+void Launcher::persist() {
+    if (!ready()) throw std::runtime_error("Выберите доступный набор");
+    auto& pack=packs[selected];
+    const auto& source=registry.find(pack.id);
+    game::inspect(adapters::mount(registry,{pack.id,{}}),source);
+    save(pack,source.root);
+    save_truck(pack,source.root);
+    fs::create_directories(selection.parent_path());
+    adapters::write_selection(registry,{pack.id,{}},selection);
+    pack.truckEdited=false;
 }
 
 int Launcher::play(bool applySettings) {
@@ -185,11 +288,11 @@ int Launcher::play(bool applySettings) {
         return game::spawn_sibling("reht2", args, true);
     }
     if (!fs::is_regular_file(game::sibling("reht2"))) throw std::runtime_error("Рядом с лаунчером нет reHT2");
-    auto mount = adapters::mount(registry, {pack.id, {}});
-    game::inspect(mount, source);
-    if (applySettings) save(pack, source.root);
-    fs::create_directories(selection.parent_path());
-    adapters::write_selection(registry, {pack.id, {}}, selection);
+    if (applySettings) persist();
+    else {
+        fs::create_directories(selection.parent_path());
+        adapters::write_selection(registry, {pack.id, {}}, selection);
+    }
     return game::spawn_sibling("reht2", args);
 }
 
@@ -197,7 +300,24 @@ int run(int argc, char** argv) {
     Launcher app;
     std::string requested;
     parse(app, argc, argv, requested);
-    if (requested.empty() && fs::is_regular_file(app.selection)) {
+    if (app.listSources) {
+        for (const auto& entry:locate_steam())
+            std::cout << "steam@" << entry.build << '\t' << entry.path.u8string() << '\n';
+        return 0;
+    }
+    if (!app.importEdition.empty()) {
+        std::string expected;
+        if (app.source.empty() && app.importEdition=="steam") {
+            auto found=locate_steam();
+            if (found.size()!=1) throw std::runtime_error("Укажите папку Steam через --source");
+            app.source=found.front().path;
+            expected=found.front().build;
+        }
+        std::cout << install_source(app.store(),app.importEdition,app.source,expected) << '\n';
+        return 0;
+    }
+    const bool restoring=requested.empty() && fs::is_regular_file(app.selection);
+    if (restoring) {
         try {
             const auto previous=adapters::read_selection(app.selection);
             if (previous.overlays.empty()) requested=previous.id;
@@ -206,6 +326,10 @@ int run(int argc, char** argv) {
         }
     }
     app.discover(requested);
+    if (app.selected>=0 && app.packs[app.selected].edition==requested && !app.registry.installed.count(requested)) {
+        if (restoring) app.message="Прежний набор недоступен. Выберите сборку";
+        else requested=app.packs[app.selected].id;
+    }
     if (app.check) {
         if (requested.empty()) throw std::runtime_error("Укажите --set или сохранённый выбор");
         if (app.selected<0 || app.packs[app.selected].id!=requested)
@@ -223,7 +347,8 @@ int run(int argc, char** argv) {
 int main(int argc, char** argv) try {
     if (argc==2 && std::string(argv[1])=="--help") {
         std::cout << "reht2_launcher [--sets DIR ...] [--profile DIR] [--set-settings FILE] [--set ID]\n"
-                     "               [--choose-set | --resume | --check-set | --capture DIR]\n";
+                     "               [--choose-set | --resume | --check-set | --capture DIR]\n"
+                     "               [--list-sources | --import steam|gog|cd [--source DIR_OR_ISO]]\n";
         return 0;
     }
     const int result = reht2::launcher::run(argc, argv);
