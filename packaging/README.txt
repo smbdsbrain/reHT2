@@ -1,4 +1,4 @@
-reHT2 · локальная консольная сборка
+reHT2 · архивная консольная сборка
 
 Распакуйте архив в отдельный каталог. Запускайте команды из него.
 Для независимых наборов укажите общий каталог их установки.
@@ -17,9 +17,9 @@ reHT2 · локальная консольная сборка
 Выберите одну команду, затем используйте .local/game/steam, .local/game/gog
 или .local/game/cd вместо ROOT. Под Linux команда Python обычно python3.
 
-  python import_game.py steam "папка установки Steam"
-  python import_game.py gog "папка установки GOG"
-  python import_game.py cd "путь к диску.iso"
+  python import_game.py steam "папка установки Steam" --legacy
+  python import_game.py gog "папка установки GOG" --legacy
+  python import_game.py cd "путь к диску.iso" --legacy
 
 Проверка скопированных файлов, например для Steam
   python import_game.py steam --verify

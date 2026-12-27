@@ -358,7 +358,7 @@ def main():
             require(source, f"Укажите источник или задайте {hint}")
             count, size = install(Path(source), dest, args.edition, args.dry_run, args.legacy)
         print(f"{args.edition} / {count} файлов / {size:,} байт")
-        if not args.dry_run:
+        if not args.dry_run and (dest / "set.json").is_file():
             print(f'Проверка движком — reht2 --sets "{dest.parent}" --set {args.edition} --check-set')
     except (ValueError, KeyError, TypeError, OSError, struct.error) as error:
         parser.error(str(error))

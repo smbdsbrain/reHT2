@@ -72,4 +72,12 @@ cmake --install build/Linux/enhanced --component Demo --prefix out/content
 out/game/bin/reht2 --sets out/content/sets --set harbor --headless
 ```
 
-`Engine` содержит программу и уведомления о лицензиях. `Demo` содержит только перечисленные в CMake файлы [демонстрации](../sets/LICENSE). Пользовательские импорты в компоненты не входят.
+`Engine` содержит программу, импортёр, схему полей техники и уведомления о лицензиях. `Demo` содержит только перечисленные в CMake файлы [демонстрации](../sets/LICENSE). Пользовательские импорты в компоненты не входят.
+
+Из установленной поставки можно создать набор без исходного дерева reHT2. Каталог `out/content/sets/steam` должен быть новым.
+
+```sh
+python out/game/tools/import_game.py steam "путь к игре" --out out/content/sets/steam
+python out/game/tools/import_game.py steam --out out/content/sets/steam --verify
+out/game/bin/reht2 --sets out/content/sets --set steam --check-set
+```
