@@ -4,6 +4,7 @@ from io import StringIO
 import json
 from pathlib import Path
 import struct
+import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
@@ -216,6 +217,27 @@ class ImportTests(unittest.TestCase):
 
 
 class PublicTests(unittest.TestCase):
+    def test_previous_blob_under_another_name(self):
+        with TemporaryDirectory() as repo, TemporaryDirectory() as outside:
+            def git(*args):
+                subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                                "-c", "commit.gpgsign=false", *args], cwd=repo, check=True,
+                               stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+            git("init", "--quiet")
+            old = Path(repo) / "old.dat"
+            old.write_bytes(b"synthetic\0fixture")
+            git("add", "old.dat")
+            git("commit", "-m", "temporary fixture")
+            git("rm", "old.dat")
+            git("commit", "-m", "removed")
+            copy = Path(outside) / "other.name"
+            with patch.object(public, "ROOT", Path(repo)):
+                copy.write_bytes(b"synthetic\0fixturE")
+                self.assertEqual(public.check_content([Path(outside)]), (1, 1, 1))
+                copy.write_bytes(b"synthetic\0fixture")
+                with self.assertRaisesRegex(ValueError, "В истории есть копия"):
+                    public.check_content([Path(outside)])
+
     def test_not_publishable(self):
         for name in ("site/game.iso", "apps/truck.b3d", "tests/profile.pl1", ".local/file.json",
                      "docs/../README.md", "coverage/reht2-local.json", "site/assets/pass.webp",

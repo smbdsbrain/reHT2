@@ -1,5 +1,6 @@
 """Проверка содержимого Git и локальный снимок для просмотра перед публикацией."""
 import argparse
+from collections import defaultdict
 from hashlib import sha256
 from pathlib import Path, PurePosixPath
 import re
@@ -95,6 +96,53 @@ def check_history():
         raise ValueError(f"в истории ветки обнаружены игровые ресурсы — {revision}")
 
 
+def check_content(directories):
+    """Match original files even when renamed or removed from HEAD. Never write Git objects."""
+    def git(*args, data=None):
+        return subprocess.check_output(["git", *args], cwd=ROOT, input=data)
+
+    if git("rev-parse", "--is-shallow-repository").strip() != b"false":
+        raise ValueError("Для сверки содержимого нужна полная история ветки")
+    ids = git("rev-list", "--objects", "--no-object-names", "HEAD")
+    rows = git("cat-file", "--batch-check=%(objectname) %(objecttype) %(objectsize)", data=ids)
+    by_size = defaultdict(set)
+    for row in rows.splitlines():
+        oid, kind, size = row.split()
+        if kind == b"blob":
+            by_size[int(size)].add(oid)
+
+    files = 0
+    compared = 0
+    for number, directory in enumerate(directories, 1):
+        if not directory.is_dir():
+            raise ValueError(f"Нет каталога для сверки № {number}")
+        before = files
+        candidates = []
+        for path in directory.rglob("*"):
+            if path.is_symlink() or not path.is_file():
+                continue
+            size = path.stat().st_size
+            if not size:
+                continue
+            files += 1
+            if size not in by_size:
+                continue
+            candidates.append((size, str(path.resolve())))
+        # Small batches fit Windows command lines. Without -w these files never enter .git.
+        for start in range(0, len(candidates), 16):
+            batch = candidates[start:start+16]
+            oids = git("hash-object", "--no-filters", "--", *(path for _, path in batch)).splitlines()
+            if len(oids) != len(batch):
+                raise ValueError("Неполный ответ git hash-object")
+            for (size, _), oid in zip(batch, oids):
+                compared += 1
+                if oid in by_size[size]:
+                    raise ValueError(f"В истории есть копия файла из каталога № {number} — {oid.decode()}")
+        if files == before:
+            raise ValueError(f"Нет непустых файлов в каталоге № {number}")
+    return files, compared, sum(map(len, by_size.values()))
+
+
 def candidates():
     listing = subprocess.check_output(
         ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"], cwd=ROOT)
@@ -153,10 +201,16 @@ def snapshot(files, dest):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, help="Новый локальный ZIP проверенных файлов")
+    parser.add_argument("--against", type=Path, action="append",
+                        help="Сверить историю с непустыми файлами каталога установки или набора. Можно повторять")
     args = parser.parse_args()
     try:
         check_history()
         entries = candidates()
+        if args.against:
+            total, compared, blobs = check_content(args.against)
+            print(f"Версий файлов в истории {blobs}, внешних файлов {total}, "
+                  f"совпадений размера {compared}, полных совпадений 0")
         print(f"Проверено {len(entries)} файлов, {sum(map(len, entries.values())):,} байт")
         if args.archive:
             snapshot(entries, args.archive)
