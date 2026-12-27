@@ -8,6 +8,7 @@
 #include "graphics/frame/FrameRenderer.h"
 #include "graphics/rhi/Device.h"
 #include "input/TouchControls.h"
+#include "input/MobileGamepad.h"
 #include "third_party/imgui/imgui.h"
 #include "third_party/imgui/imgui_impl_opengl3.h"
 #include "third_party/imgui/imgui_impl_sdl3.h"
@@ -237,6 +238,10 @@ void DebugUiInit(void* window, rhi::Device& device) {
             break;
     }
     if (platformReady) {
+#ifdef __ANDROID__
+        // Геймпадом владеет ввод игры, ImGui получает общий указатель.
+        ImGui_ImplSDL3_SetGamepadMode(ImGui_ImplSDL3_GamepadMode_Manual);
+#endif
         device.RunNative(&InitRenderer, &init, true);
     }
     if (!init.mReady) {
@@ -283,7 +288,11 @@ void DebugUiRender() {
 #ifdef __ANDROID__
     settings = settings || mobile::ControlsOpen();
 #endif
-    if (!sMenuVisible && !anyTool && !stats && !touch && !gbuffer && !settings) {
+    bool cursor = false;
+#ifdef __ANDROID__
+    cursor = mobile::GamepadCursorVisible();
+#endif
+    if (!sMenuVisible && !anyTool && !stats && !touch && !gbuffer && !settings && !cursor) {
         sCameraHalfWidth = 0;
         return;
     }
@@ -295,6 +304,11 @@ void DebugUiRender() {
     } else {
         io.ConfigFlags |= ImGuiConfigFlags_NoMouseCursorChange;
     }
+#ifdef __ANDROID__
+    // Вне модального окна направление и Enter получает обычное меню игры.
+    if (mobile::ControlsOpen()) io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
+    else io.ConfigFlags &= ~ImGuiConfigFlags_NavEnableKeyboard;
+#endif
     ImGui_ImplSDL3_NewFrame();
     io.MouseDrawCursor = sMenuVisible;
     ImGui::NewFrame();
@@ -323,6 +337,9 @@ void DebugUiRender() {
             tool.mDraw();
         }
     }
+#ifdef __ANDROID__
+    mobile::DrawGamepadCursor();
+#endif
     ImGui::Render();
     sDevice->RunNative(&RenderSnapshot, &TakeSnapshot(*ImGui::GetDrawData()), false);
     sCameraHalfWidth = 0;

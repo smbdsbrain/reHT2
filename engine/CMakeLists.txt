@@ -7,7 +7,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 option(KING_TEST_HARNESS "Build the scripted test harness into the game" OFF)
 
 file(
-        GLOB_RECURSE game_sources
+        GLOB_RECURSE game_sources CONFIGURE_DEPENDS
         ${CMAKE_CURRENT_SOURCE_DIR}/src/*.c
         ${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp
 )

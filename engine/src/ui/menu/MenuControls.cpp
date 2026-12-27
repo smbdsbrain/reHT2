@@ -465,7 +465,7 @@ MenuControls::MenuControls(ScreenElement* src)
     int inputDeviceId = 0;
     GetPrivateProfileInt2("EFFECTS", "control", 0, &inputDeviceId, gGameApp.mConfigFileName);
     mInputId = inputDeviceId;
-    if (mInputId >= gInputDeviceCount) {
+    if (mInputId < 0 || mInputId >= gInputDeviceCount) {
         mInputId = 0;
     }
     mInputId = ResolveInputDeviceId(mInputId);
@@ -629,9 +629,13 @@ void MenuControls::RefreshKeyNames() {
 void MenuControls::ApplyMobileInput() {
     RefreshKeyNames();
     const int id = ResolveInputDeviceId(gControlsSettings.touch ? 0 : mInputId);
-    if (id != mInputId) {
+    if (id != mInputId || gCurrentInputDevice.mJoyIndex != gInputDeviceRecords[id].mJoyIndex) {
         SwitchInputDevice(id);
-        WritePrivateProfileInt("EFFECTS", "control", id, gGameApp.mConfigFileName);
+#ifdef __ANDROID__
+        // Автоматическое подключение не меняет выбор профиля на диске.
+        if (!platform::IsMobileGamepad(gCurrentInputDevice.mJoyIndex))
+#endif
+            WritePrivateProfileInt("EFFECTS", "control", id, gGameApp.mConfigFileName);
     }
 }
 
@@ -749,7 +753,13 @@ int MenuControls::RenderMenu(GfxSurface* data) {
         if (const char* const keyName = GetKeyName(mBindings[slot])) {
             DrawMenuText(pGraphicsData, colX + listX + 107, y, gMatrix1Font, keyName, 4, 0);
         }
-        if (const char* const altName = GetKeyName(mBindingsAlt[slot])) {
+        if (const char* altName = GetKeyName(mBindingsAlt[slot])) {
+#ifdef __ANDROID__
+            if (platform::IsMobileGamepad(gCurrentInputDevice.mJoyIndex)) {
+                if (mBindingsAlt[slot] == input::PadButtonCode(platform::kPadButtonStart)) altName = "L3";
+                if (mBindingsAlt[slot] == input::PadButtonCode(platform::kPadButtonLeftStick)) altName = "L3 1s";
+            }
+#endif
             DrawMenuText(pGraphicsData, colX + listX + 145, y, gMatrix1Font, altName, 4, 0);
         }
     }

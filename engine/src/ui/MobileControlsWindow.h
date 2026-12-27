@@ -5,6 +5,7 @@ struct ImFont;
 #ifdef __ANDROID__
 namespace mobile {
 void OpenControls(bool inPause);
+void StepControlsTab(int direction);
 bool ControlsOpen();
 void DismissControls();
 bool HandleControlsEvent(const void* event);

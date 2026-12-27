@@ -5,7 +5,7 @@
 // в GamepadLayout.cpp.
 
 // Стик после мёртвой зоны и кривой отклика, -1..1
-float ApplyStickResponse(float value);
+float ApplyStickResponse(float value, float deadZone = .08f);
 // Курок после мёртвых зон, 0..1
 float ApplyTriggerResponse(float value);
 // Стик или курок как кнопка: отклонение после отклика за этим порогом

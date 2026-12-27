@@ -86,6 +86,7 @@ public:
     void SetMultiplayerMode(int mode) { mMultiplayerMode = mode; }
     // Номер текущего устройства ввода (0 - клавиатура)
     int GetInputId() const { return mInputId; }
+    bool IsBindingKey() const { return mEditedSlot >= 0; }
     void ApplyMobileInput();
     void SetInputId(int id) { mInputId = id; }
     TheGame* GetTheGame() const { return m_pTheGame; }

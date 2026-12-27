@@ -35,6 +35,8 @@
 #include "graphics/RenderStats.h"
 #include "graphics/frame/FrameRenderer.h"
 #include "input/GamepadLayout.h"
+#include "input/MobileGamepad.h"
+#include "input/ControlsSettings.h"
 #include "input/InputDevices.h"
 #include "input/InputEvents.h"
 #include "input/InputManager.h"
@@ -97,6 +99,10 @@ float PadAxisResponse(const JoyState& state, int32 padAxis) {
     if (padAxis >= platform::kPadAxisLeftTrigger) {
         return ApplyTriggerResponse(raw);
     }
+#ifdef __ANDROID__
+    if (platform::IsMobileGamepad(gCurrentInputDevice.mJoyIndex))
+        return ApplyStickResponse(raw, gControlsSettings.stickZone * .01f);
+#endif
     return ApplyStickResponse(raw);
 }
 
@@ -457,10 +463,16 @@ void GameApp::PollDeviceInput() {
     // Отметка времени в сотых долях секунды
     const float now = static_cast<float>(GameTimeMs() * 0.01);
 
+#ifdef __ANDROID__
+    mobile::PrepareGamepad();
+#endif
     gTouchControls.Update();
     if (gInputDevicesReady) {
         JoyState state {};
         if (joyReadState(&state, 0) == 0) {
+#ifdef __ANDROID__
+            mobile::RouteGamepad(state);
+#endif
             UpdateDeviceKeys(state, now);
             UpdateDeviceAxes(state);
         }
@@ -679,6 +691,12 @@ void GameApp::ProcessInputEvents() {
 }
 
 void GameApp::DrawCursor() {
+#ifdef __ANDROID__
+    if (mobile::GamepadCursorVisible()) {
+        platform::HideSystemCursor();
+        return;
+    }
+#endif
     // Курсор поверх кадра
     if (!(mInputScreen->bFlags & ScreenElement::kScreenCursor)) {
         platform::HideSystemCursor();

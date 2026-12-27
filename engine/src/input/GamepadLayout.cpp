@@ -13,7 +13,6 @@ using namespace input;
 
 // Доли хода. Внутренняя зона гасит дрейф стика у центра, внешняя добирает
 // полный ход у стиков, не доходящих до упора; между ними ход растягивается.
-constexpr float kStickDeadZone      = 0.08f;
 constexpr float kStickOuterDeadZone = 0.03f;
 // Кривая отклика стика: 1 - линейная, больше 1 - мягче у центра. Руль игра
 // дополнительно пропускает через свою кубическую кривую.
@@ -63,8 +62,8 @@ constexpr DefaultBinding kDefaultLayout[] = {
 
 } // namespace
 
-float ApplyStickResponse(float value) {
-    const float shaped = std::pow(Stretch(std::fabs(value), kStickDeadZone, kStickOuterDeadZone), kStickResponseExponent);
+float ApplyStickResponse(float value, float deadZone) {
+    const float shaped = std::pow(Stretch(std::fabs(value), deadZone, kStickOuterDeadZone), kStickResponseExponent);
     return value < 0.0f ? -shaped : shaped;
 }
 

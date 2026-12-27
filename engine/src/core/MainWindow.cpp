@@ -12,6 +12,7 @@
 #include "graphics/GraphicsDevice.h"
 #include "input/InputEvents.h"
 #include "input/TouchControls.h"
+#include "input/MobileGamepad.h"
 #include "platform/AudioDevice.h"
 #include "platform/Events.h"
 #include "platform/Platform.h"
@@ -176,6 +177,9 @@ bool OnWindowEvent(platform::WindowEvent& event) {
 
 // Отладочный слой видит сообщения окна вне загрузки
 bool DebugUiEventHook(const void* event) {
+#ifdef __ANDROID__
+    mobile::GamepadEvent(event);
+#endif
     return gTouchControls.HandleEvent(event) || (!IsGameLoading() && DebugUiHandleEvent(event));
 }
 

@@ -140,8 +140,15 @@ bool IsTouchControlsRecord(const InputDeviceRecord& record) {
 
 int32 ResolveInputDeviceId(int32 id) {
 #ifdef __ANDROID__
+    if (gControlsSettings.gamepad && platform::MobileGamepadId()) {
+        for (int32 i = 1; i < gInputDeviceCount; ++i) {
+            if (platform::IsMobileGamepad(gInputDeviceRecords[i].mJoyIndex)) return i;
+        }
+    }
+    // Старое числовое значение control могло указывать на подключённый
+    // только во время прошлого запуска геймпад. Учитываем настройки профиля.
+    if (id > 0 && id < gInputDeviceCount && IsGamepadRecord(gInputDeviceRecords[id])) id = 0;
     if (!gControlsSettings.touch) {
-        if (id > 0 && id < gInputDeviceCount && IsTouchControlsRecord(gInputDeviceRecords[id])) return 0;
         return id;
     }
 #endif

@@ -7,6 +7,8 @@
 #include "game/tasks/viewer/Viewer.h"
 #include "graphics/DisplayState.h"
 #include "input/ControlsSettings.h"
+#include "input/GamepadLayout.h"
+#include "input/MobileGamepad.h"
 #include "input/TouchControls.h"
 #include "platform/TitanKeyboard.h"
 #include "third_party/imgui/imgui.h"
@@ -37,7 +39,8 @@ enum class Action {
 };
 struct Editor {
     ControlsSettings draft;
-    bool open = false, inPause = false, buttons = false, failed = false;
+    bool open = false, inPause = false, scheme = false, failed = false;
+    int tab = 0;
     Action action = Action::None;
 };
 Editor editor;
@@ -92,9 +95,14 @@ struct Panel {
         draw->AddText(font, height, at, color, label);
     }
 
-    bool hit(float x, float y, float w, float h, const char* label) {
+    bool hit(float x, float y, float w, float h, const char* label, bool navigate = true) {
         ImGui::SetCursorScreenPos(pos(x - w / 2, y - h / 2));
-        return ImGui::InvisibleButton(label, {w * u, h * u});
+        const bool click = ImGui::InvisibleButton(label, {w * u, h * u}, navigate ? ImGuiButtonFlags_EnableNav : 0);
+        if (navigate && ImGui::IsItemFocused() && ImGui::GetIO().NavVisible) {
+            ImGui::GetForegroundDrawList()->AddRect(pos(x - w/2, y - h/2), pos(x + w/2, y + h/2),
+                                                    kSelected, 5 * u, 0, 2 * u);
+        }
+        return click;
     }
 
     // Чёрная клавиша с зелёной окантовкой и бликом вдоль верхнего края.
@@ -205,7 +213,7 @@ struct Panel {
             const auto c = ImGui::IsItemActive() ? kSelected : kGreen;
             draw->AddTriangle(pos(x + d * 5, y), pos(x - d * 4, y - 8), pos(x - d * 4, y + 8), c, 1.8f * u);
         }
-        hit((start + end) / 2, y, end - start + 14, 46, "track");
+        hit((start + end) / 2, y, end - start + 14, 46, "track", false);
         if (ImGui::IsItemActive() || ImGui::IsItemClicked()) {
             const float ratio = (ImGui::GetIO().MousePos.x - pos(start, y).x) / ((end - start) * u);
             value             = lo + int(std::lround(std::clamp(ratio, 0.0f, 1.0f) * (hi - lo)));
@@ -270,6 +278,58 @@ struct Panel {
         check(125, "РУЧНИК", s.handbrake);
     }
 
+    void gamepad(ControlsSettings& s) {
+        using namespace platform;
+        const auto& pad = GamepadSample();
+        if (editor.scheme) {
+            struct Hint { int button; const char *key, *action; };
+            const Hint hints[] = {
+                {kPadButtonSouth, "A", "Ручник"}, {kPadButtonEast, "B", "Сигнал"},
+                {kPadButtonWest, "X", "Двигатель"}, {kPadButtonNorth, "Y", "Камера"},
+                {kPadButtonLeftShoulder, "LB", "Назад / -"}, {kPadButtonRightShoulder, "RB", "Вперёд / +"},
+                {kPadButtonRightStick, "R3", "Взять груз"}, {kPadButtonLeftStick, "L3", "Зеркало"},
+                {kPadButtonLeftStick, "L3 1с", "Сброс груза"}, {kPadButtonBack, "View", "Карта"},
+                {kPadButtonStart, "Menu", "Пауза"}, {-1, "RS", "Обзор"},
+            };
+            for (int i = 0; i < 12; ++i) {
+                const auto& h = hints[i];
+                const float x = i < 6 ? -148 : 30, y = -109 + (i % 6) * 32;
+                const bool on = h.button >= 0 ? pad.mPadButtons[h.button] != 0 :
+                    std::abs(pad.mPadAxis[kPadAxisRightX]) + std::abs(pad.mPadAxis[kPadAxisRightY]) > 200;
+                key(x, y, 49, 24, 6, on, false);
+                text(x, y, h.key, on ? kSelected : kGreen, 18, 42);
+                text(x + 88, y, h.action, on ? kSelected : kWhite, 20, 109);
+            }
+            line(-174, 72, 174, 72, IM_COL32(87, 136, 73, 161));
+            text(0, 89, "В меню    LS   указатель      X   щелчок      B   назад", kDim, 18, 345);
+            return;
+        }
+        const char* name = MobileGamepadName();
+        const bool present = name && *name;
+        const auto light = present ? kGreen : kDim;
+        draw->AddCircleFilled(pos(-163, -110), 6 * u, IM_COL32(28, 63, 24, 255));
+        draw->AddCircleFilled(pos(-163, -110), 3.5f * u, light);
+        text(0, -110, present ? name : "Геймпад не подключён", present ? kWhite : kDim, 22, 300);
+        selector(-68, "ПОДКЛЮЧЕНИЕ", "ВЫКЛ.", "АВТО", s.gamepad);
+        slider(-19, "МЁРТВАЯ ЗОНА", s.stickZone, 0, 30);
+        line(-175, 6, 175, 6, IM_COL32(87, 136, 73, 161));
+        auto meter = [&](float x, const char* label, float value, bool center) {
+            text(x, 27, label, std::abs(value) > .01f ? kSelected : kWhite, 19, 110);
+            gradient(x, 50, 105, 14, 3, kDark, IM_COL32(55, 85, 43, 255));
+            line(x - 50, 50, x + 50, 50, kDark, 9);
+            const float p = center ? x : x - 49, end = p + value * (center ? 49 : 98);
+            line(p, 50, end, 50, kGreen, 6);
+            if (center) line(end, 42, end, 58, kSelected, 3);
+        };
+        meter(-118, "LT   ТОРМОЗ", ApplyTriggerResponse(pad.mPadAxis[kPadAxisLeftTrigger] * .001f), false);
+        meter(0, "LS   РУЛЬ", ApplyStickResponse(pad.mPadAxis[kPadAxisLeftX] * .001f, s.stickZone * .01f), true);
+        meter(118, "RT   ГАЗ", ApplyTriggerResponse(pad.mPadAxis[kPadAxisRightTrigger] * .001f), false);
+        text(0, 83, !s.gamepad ? "Управление геймпадом отключено." :
+             !present ? "Подключите геймпад по Bluetooth или USB." :
+             !gControlsSettings.gamepad ? "Нажмите «Применить» для подключения." :
+             "В меню   крестовина   выбор      A   ввод      B   назад", kDim, 19, 350);
+    }
+
     void pauseBezel() {
         // В рейсе маски главного меню нет. Рисуем отдельный прибор
         // поверх замороженного кадра, не обращаясь к выгруженным текстурам.
@@ -309,7 +369,7 @@ struct Panel {
         for (int d : {-1, 1}) {
             const float x = 127 * d;
             if (hit(x, -156, 44, 43, d < 0 ? "prev" : "next"))
-                editor.buttons = !editor.buttons;
+                StepControlsTab(d);
             if (editor.inPause) {
                 draw->AddCircleFilled(pos(x, -156), 14 * u, IM_COL32(11, 55, 20, 255));
                 draw->AddCircle(pos(x, -156), 14 * u, kGreen, 0, u);
@@ -317,22 +377,27 @@ struct Panel {
             const auto c = ImGui::IsItemActive() ? kSelected : kGreen;
             draw->AddTriangleFilled(pos(x + d * 7, -156), pos(x - d * 5, -163), pos(x - d * 5, -149), c);
         }
-        if (hit(-52, -156, 104, 43, "drive"))
-            editor.buttons = false;
-        if (hit(52, -156, 104, 43, "keys"))
-            editor.buttons = true;
-        const float tab = editor.buttons ? 52 : -52;
+        const char* tabs[] = {"ВОЖДЕНИЕ", "КНОПКИ", "ГЕЙМПАД"};
         if (editor.inPause)
             key(0, -156, 210, 29, 6, false, false);
-        gradient(tab, -156, 101, 25, 4, IM_COL32(50, 85, 29, 255), IM_COL32(12, 31, 9, 255));
-        text(-52, -156, "ВОЖДЕНИЕ", editor.buttons ? kGreen : kSelected, 21, 94);
-        text(52, -156, "КНОПКИ", editor.buttons ? kSelected : kGreen, 21, 94);
-        if (editor.buttons)
+        for (int i = 0; i < 3; ++i) {
+            const float x = (i - 1) * 69.f;
+            if (hit(x, -156, 69, 43, tabs[i])) StepControlsTab(i - editor.tab);
+            if (i == editor.tab)
+                gradient(x, -156, 68, 25, 4, IM_COL32(50, 85, 29, 255), IM_COL32(12, 31, 9, 255));
+            text(x, -156, tabs[i], i == editor.tab ? kSelected : kGreen, 18.5f, 64);
+        }
+        if (editor.tab == 2)
+            gamepad(editor.draft);
+        else if (editor.tab == 1)
             overlay(editor.draft);
         else
             driving(editor.draft);
         if (editor.failed) {
             text(0, 134, "Ошибка записи настроек", kSelected, 20, 245);
+        } else if (editor.tab == 2) {
+            if (button(0, 134, 212, 37, editor.scheme ? "К НАСТРОЙКАМ" : "СХЕМА КНОПОК"))
+                editor.scheme = !editor.scheme;
         } else if (button(0, 134, 212, 37, editor.inPause ? "КОРОБКА ПЕРЕДАЧ" : "НАЗНАЧЕНИЯ КЛАВИШ")) {
             editor.action = Action::Original;
         }
@@ -352,7 +417,13 @@ void OpenControls(bool inPause) {
     editor         = {};
     editor.draft   = gControlsSettings;
     editor.inPause = inPause;
+    if (editor.draft.gamepad && platform::MobileGamepadId()) editor.tab = 2;
     editor.open    = true;
+}
+
+void StepControlsTab(int direction) {
+    editor.tab = (editor.tab + direction + 3) % 3;
+    editor.scheme = false;
 }
 
 bool ControlsOpen() {
