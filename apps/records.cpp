@@ -12,6 +12,7 @@
 #include <reht2/adapters/output.hpp>
 #include <algorithm>
 #include <cmath>
+#include <SDL3/SDL_stdinc.h>
 #include <iostream>
 #include <memory>
 #include <stdexcept>
@@ -155,7 +156,8 @@ bool load_strings(std::vector<std::string>& strings) {
 bool load_settings(const char* alias,std::vector<Section>& sections) {
     const auto path=record_path(alias,"reht2.settings/1");
     if(path.empty()) return false;
-    const auto doc=document(path,"reht2.settings/1");
+    const auto user=settings_profile(alias);
+    const auto doc=document(!user.empty() && std::filesystem::exists(user) ? user : path,"reht2.settings/1");
     for(const auto& row:doc.at("sections")) {
         Section section{name(row.at("id"),255),{}};
         for(const auto& kv:row.at("entries"))
@@ -163,6 +165,46 @@ bool load_settings(const char* alias,std::vector<Section>& sections) {
         sections.push_back(std::move(section));
     }
     return true;
+}
+
+void write_setting(const char* alias,const char* section,const char* key,const char* value) {
+    const auto user=settings_profile(alias);
+    check(!user.empty(),"settings path");
+    std::vector<Section> sections;
+    load_settings(alias,sections);
+    const auto equal=[](const std::string& lhs,const char* rhs) {
+        return SDL_strcasecmp(lhs.c_str(),rhs)==0;
+    };
+    auto group=std::find_if(sections.begin(),sections.end(),[&](const Section& s){return equal(s.id,section);});
+    if (group==sections.end()) {
+        if (!key || !value) return;
+        sections.push_back({section,{}});
+        group=std::prev(sections.end());
+    }
+    if (!key) sections.erase(group);
+    else {
+        auto& entries=group->entries;
+        auto found=std::find_if(entries.begin(),entries.end(),[&](const auto& cell){return equal(cell.first,key);});
+        if (found==entries.end()) {
+            if (!value) return;
+            entries.emplace_back(key,value);
+        } else if (value) found->second=value;
+        else entries.erase(found);
+    }
+    Json records=Json::array();
+    for(const auto& item:sections) {
+        Json fields=Json::array();
+        for(const auto& cell:item.entries)
+            fields.push_back({FilePath::GameToUtf8(cell.first),FilePath::GameToUtf8(cell.second)});
+        records.push_back({{"id",FilePath::GameToUtf8(item.id)},{"entries",std::move(fields)}});
+    }
+    const auto bytes=Json{{"schema","reht2.settings/1"},{"sections",std::move(records)}}.dump(2)+"\n";
+    adapters::publish(record_path(alias,"reht2.settings/1").parent_path(),user,
+        {reinterpret_cast<const std::uint8_t*>(bytes.data()),bytes.size()},
+        [](base::ByteView prior){
+            const auto doc=Json::parse(prior.data,prior.data+prior.size,nullptr,false);
+            return doc.is_object() && doc.value("schema","")=="reht2.settings/1";
+        },16*1024*1024);
 }
 
 int import_tables() {

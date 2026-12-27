@@ -526,6 +526,7 @@ std::string NormalizePath(const char* path) {
 std::string ResolvePath(const char* path) {
     const auto resource = reht2::game::installed(path);
     if (!resource.empty()) return resource;
+    if (reht2::game::reserved_resource(path)) return {};
     return Resolve(path).mPath;
 }
 
@@ -558,6 +559,7 @@ FILE* OpenFile(const char* path, const char* mode) {
         const auto resource = reht2::game::installed(path);
         if (!resource.empty()) return fopen(resource.c_str(), mode);
     }
+    if (reht2::game::reserved_resource(path)) return nullptr;
 #ifdef KING_TEST_HARNESS
     if (IsWriteMode(mode)) {
         const std::string output = harness::MapOutputFile(path);
@@ -576,6 +578,7 @@ FILE* OpenFile(const char* path, const char* mode) {
 
 bool GetFileInfo(const char* path, int64* size, int64* modifyTime) {
     const std::string resolved = ResolvePath(path);
+    if (resolved.empty()) return false;
 #ifdef _WIN32
     struct _stat64 st;
     if (_stat64(resolved.c_str(), &st) != 0) {
@@ -649,7 +652,7 @@ std::vector<FileEntry> ListFiles(const char* directory, const char* wildcard) {
     std::vector<FileEntry> out;
     // Glob the logical aliases. The package may share one object between several names.
     const auto names = reht2::game::installed_names(directory);
-    if (!names.empty()) {
+    if (!names.empty() || reht2::game::reserved_resource(wildcard)) {
         const auto filter = NameKey(GameToUtf8(wildcard));
         for (const auto& name : names)
             if (MatchKey(NameKey(name), filter)) out.push_back({Utf8ToGame(name),false});

@@ -140,7 +140,9 @@ IniFile& GetIni(const char* fileName) {
     }
     int64 modifyTime = -1;
     int64 size       = -1;
-    if (!FilePath::GetFileInfo(fileName, &size, &modifyTime)) {
+    const auto profile = reht2::game::settings_profile(fileName);
+    const auto path = FilePath::Utf8ToGame(profile.u8string());
+    if (!FilePath::GetFileInfo(profile.empty() ? fileName : path.c_str(), &size, &modifyTime)) {
         modifyTime = -1;
         size       = -1;
     }
@@ -344,6 +346,15 @@ bool IniWriteString(const char* section, const char* key, const char* value, con
     fileName = harness::MapConfigFile(fileName);
 #endif
     std::lock_guard<std::mutex> lock(IniMutex());
+    if (!reht2::game::settings_profile(fileName).empty()) {
+        try {
+            reht2::game::write_setting(fileName, section, key, value);
+        } catch (const std::exception&) {
+            return false;
+        }
+        IniFiles().clear();
+        return true;
+    }
     std::string data;
     if (FILE* f = FilePath::OpenFile(fileName, "rb")) {
         char buf[4096];

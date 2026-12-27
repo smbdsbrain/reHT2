@@ -19,6 +19,8 @@ struct Section {
     std::vector<std::pair<std::string,std::string>> entries;
 };
 bool load_layers(const char*,std::vector<Layer>&);
+std::filesystem::path settings_profile(const char*);
+void write_setting(const char*,const char*,const char*,const char*);
 bool load_settings(const char*,std::vector<Section>&);
 bool load_strings(std::vector<std::string>&);
 bool load_heights(TerrainTile&,FILE*);

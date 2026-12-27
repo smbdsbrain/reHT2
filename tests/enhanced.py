@@ -184,13 +184,22 @@ def test(exe, work, options):
         run(*request, "--headless", "--set", edition)
         folder, = (profile / "headless").glob(edition + "@1-*")
         ini = folder / "truck.ini"
-        ini.write_bytes(runpy.run_path(str(HARNESS / "run.py"))["patch_ini"]((HARNESS / "truck.ini").read_bytes()))
+        controls = runpy.run_path(str(HARNESS / "run.py"))["patch_ini"]((HARNESS / "truck.ini").read_bytes())
+        if compiled:
+            defaults = runpy.run_path(str(ROOT / "tools/resource_codec.py"))["settings"](controls)
+            (folder / "truck.settings.json").write_text(json.dumps(defaults), encoding="utf8")
+        else:
+            ini.write_bytes(controls)
         def replay(ticks):
             return json.loads(run("--sets", root, "--profile", profile, "--set", edition,
                                   "--headless", "--ticks", str(ticks)))
         state = replay(80)
         check(state["ticks"] == 80 and state["players"] > 1 and state["graphics"] == "none", state)
         check(replay(10)["state"] != state["state"], "world did not change")
+        if compiled:
+            check(not list(folder.glob("*.ini")), "raw settings in v3 profile")
+            check(json.loads((folder / "truck.settings.json").read_bytes())["schema"]=="reht2.settings/1",
+                  "settings did not survive replay")
         print("OK", edition, "headless", state)
         results[edition].update(ticks=state["ticks"], players=state["players"], headless=state["state"])
         if options.evidence:

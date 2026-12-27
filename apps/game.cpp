@@ -30,6 +30,7 @@ namespace fs = std::filesystem;
 namespace {
 struct GameFiles {
     fs::path profile, vehicles;
+    bool compiled = false;
     std::map<std::string, fs::path> resources;
     std::map<std::string,std::string> codecs;
 };
@@ -113,6 +114,8 @@ GameFiles project(const adapters::Mounted& pack, const adapters::Installation& s
     }
     GameFiles files;
     files.profile = profile_for(pack, source, parent);
+    files.compiled = source.objects.count("truck.ini") &&
+                     source.objects.at("truck.ini").codec=="reht2.settings/1";
     for (const auto& pair : source.objects)
         if (pair.second.vehicles) files.vehicles=pack.root / pair.second.path();
     for (const auto& pair : names) {
@@ -286,6 +289,27 @@ fs::path record_path(const char* alias, const char* schema) {
     if (it==active->codecs.end() || it->second.empty()) return {};
     if (it->second!=schema) throw std::invalid_argument("unexpected schema for "+key);
     return active->resources.at(key);
+}
+
+fs::path settings_profile(const char* alias) {
+    if (!active || !active->compiled) return {};
+    const auto key = resource_key(alias);
+    const auto found = active->codecs.find(key);
+    if (found==active->codecs.end() || found->second!="reht2.settings/1") return {};
+    return active->profile / (fs::u8path(key).stem().u8string()+".settings.json");
+}
+
+bool reserved_resource(const char* path) {
+    if (!active || !active->compiled || !path || !*path) return false;
+    const auto file = fs::u8path(fold(FilePath::GameToUtf8(FilePath::NormalizePath(path))));
+    const auto ext = file.extension().u8string();
+    if (ext==".rmp" || ext==".tch") return true;
+    if (ext==".ini") return !settings_profile(path).empty();
+    if (ext==".txt") return file.filename()=="mess.txt";
+#define REHT2_RESOURCE(role, suffix, schema, storage) if (ext==suffix) return true;
+#include <reht2/formats/resources.inc>
+#undef REHT2_RESOURCE
+    return false;
 }
 
 std::string installed(const char* path) {
