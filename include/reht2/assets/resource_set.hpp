@@ -6,7 +6,7 @@ namespace reht2::assets {
 
 // API version of the decoded resources, independent of the application version.
 inline constexpr unsigned resource_api=1;
-enum class Provider { native, steam, gog, cd, overlay };
+enum class Provider { native, steam, gog, cd, overlay, compiled };
 struct Manifest {
     std::string id,version,base;
     Provider provider{};

@@ -1,3 +1,4 @@
+#include "records.hpp"
 #include "Locale.h"
 
 #include "core/StringHelpers.h"
@@ -13,13 +14,23 @@ static char* gLocalizationText[1000] = {};
 
 // 0x5D2B70. Первые три строки получают заглушку, затем из mess.txt берётся по
 // одной строке в кавычках на запись; `\NNN` - восьмеричный код символа
-static void LoadLocalizationText() {
+void LoadLocalizationText() {
     static const char kFallback[] = "Internal error, please contact ";
     for (int32 i = 0; i < 3; ++i) {
+        delete[] gLocalizationText[i];
         gLocalizationText[i] = new char[sizeof(kFallback)];
         strcpy(gLocalizationText[i], kFallback);
     }
 
+    std::vector<std::string> strings;
+    if (reht2::game::load_strings(strings)) {
+        for (size_t i = 0; i < strings.size(); ++i) {
+            delete[] gLocalizationText[i];
+            gLocalizationText[i] = new char[strings[i].size()+1];
+            strcpy(gLocalizationText[i], strings[i].c_str());
+        }
+        return;
+    }
     FILE* const file = FilePath::OpenFile("mess.txt", "r");
     if (!file) {
         return;
@@ -66,11 +77,6 @@ static void LoadLocalizationText() {
     fclose(file);
 }
 
-namespace {
-const struct LocalizationInit {
-    LocalizationInit() { LoadLocalizationText(); }
-} sLocalizationInit;
-} // namespace
 
 // 0x5D2DC0. Вне диапазона [0, 1000) - nullptr; строки, которой нет в mess.txt, - пустая строка
 const char* GetLocaleString(int id) {

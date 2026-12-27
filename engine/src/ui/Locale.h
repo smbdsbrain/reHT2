@@ -1,4 +1,5 @@
 #pragma once
+void LoadLocalizationText();
 
 #include "core/common.h"
 

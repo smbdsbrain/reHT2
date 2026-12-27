@@ -1,3 +1,4 @@
+#include "records.hpp"
 #include "io/Ini.h"
 
 #include "io/FilePath.h"
@@ -28,7 +29,7 @@ struct IniFile {
     CSimpleIniA mIni {false, true, false};
     bool mExists      = false;
     int64 mModifyTime = -1;
-    int64 mSize       = -1;
+    int64 mSize       = -2;
 };
 
 // Через функции и без разрушения: ini читаются из статических конструкторов
@@ -102,19 +103,33 @@ std::string HideDuplicateSections(const std::string& data) {
 void LoadIni(IniFile& file, const char* fileName) {
     file.mIni.Reset();
     file.mExists = false;
-    FILE* f      = FilePath::OpenFile(fileName, "rb");
-    if (!f) {
-        return;
+    if (FILE* f = FilePath::OpenFile(fileName, "rb")) {
+        std::string data;
+        char buf[4096];
+        size_t n;
+        while ((n = fread(buf, 1, sizeof(buf), f)) > 0) data.append(buf, n);
+        fclose(f);
+        file.mIni.LoadData(HideDuplicateSections(data));
+        file.mExists = true;
     }
-    std::string data;
-    char buf[4096];
-    size_t n;
-    while ((n = fread(buf, 1, sizeof(buf), f)) > 0) {
-        data.append(buf, n);
+    std::vector<reht2::game::Section> defaults;
+    if (reht2::game::load_settings(fileName, defaults)) {
+        for (const auto& section : defaults) {
+            for (const auto& entry : section.entries) {
+                if (!file.mIni.GetValue(section.id.c_str(), entry.first.c_str(), nullptr))
+                    file.mIni.SetValue(section.id.c_str(), entry.first.c_str(), entry.second.c_str());
+            }
+        }
+        // A compiled set has no installation directory. Keep all searches inside its namespace.
+        if (reht2::game::record_path(fileName, "reht2.settings/1") ==
+            reht2::game::record_path("truck.ini", "reht2.settings/1")) {
+            for (const char* key : {"home", "base", "movie", "source"})
+                file.mIni.SetValue("INSTALL", key, ".", nullptr, true);
+            file.mIni.SetValue("INSTALL", "music", "music", nullptr, true);
+            file.mIni.SetValue("INSTALL", "setup", "on", nullptr, true);
+        }
+        file.mExists = true;
     }
-    fclose(f);
-    file.mIni.LoadData(HideDuplicateSections(data));
-    file.mExists = true;
 }
 
 // Кэшированный файл, перечитанный при изменении на диске; под IniMutex
@@ -419,4 +434,9 @@ void IniForgetFile(const char* fileName) {
 #endif
     std::lock_guard<std::mutex> lock(IniMutex());
     IniFiles().erase(CacheKey(fileName));
+}
+
+void IniResetCache() {
+    std::lock_guard<std::mutex> lock(IniMutex());
+    IniFiles().clear();
 }

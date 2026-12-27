@@ -9,6 +9,8 @@
 #include "graphics/Material.h"
 #include "graphics/Texture.h"
 #include "io/FilePath.h"
+#include "ui/Font.h"
+#include "game/terrain/TerrainTile.h"
 #include <algorithm>
 #include <memory>
 
@@ -74,26 +76,39 @@ Mask* makeMask(const Bundle& data,const Json& item) {
 Texture* makeTexture(const Bundle& data,const Json& image,StreamManager* stream) {
     const int w=dimension(image.at("width")), h=dimension(image.at("height"));
     const auto& pixels=image.at("pixels");
-    const auto pos=data.offset(pixels,w*h*2);
+    const bool indexed=image.at("format")=="index8";
+    const int depth=indexed ? 1 : 2;
+    const auto pos=data.offset(pixels,w*h*depth);
     // Keep streamed buffers on disk. A fixed texture is owned by Texture.
     auto tex=std::make_unique<Texture>(key(image).c_str(),data.file,pos);
     tex->mWidth=w;
     tex->mHeight=h;
-    tex->mDepth=2;
+    tex->mDepth=depth;
+    if(indexed) {
+        uint8 rgb[768];
+        data.read(image.at("rgb"),rgb,768);
+        tex->mPalette=new GraphicsPalette;
+        for(int i=0;i<256;++i) {
+            auto& color=tex->mPalette->mColors[i];
+            color.r=rgb[i*3];
+            color.g=rgb[i*3+1];
+            color.b=rgb[i*3+2];
+        }
+    }
     tex->mStreamManager=stream;
     for(int dim=std::max(w,h);dim>1;dim>>=1) ++tex->mMaxMipLevels;
     const auto& type=image.at("format");
-    tex->mTextureFormat=type=="rgb565" ? Texture565 : type=="rgb555" ? Texture555 :
+    tex->mTextureFormat=indexed ? Texture8 : type=="rgb565" ? Texture565 : type=="rgb555" ? Texture555 :
                          type=="argb4444" ? Texture4444 : type=="rg8" ? TextureBump : TextureFormatInvalid;
     require_asset(tex->mTextureFormat!=TextureFormatInvalid,"pixel format");
     const auto usage=image.value("usage","static");
     if (usage=="static") {
-        tex->mImageData=new char[w*h*2];
-        data.read(pixels,tex->mImageData,w*h*2);
+        tex->mImageData=new char[w*h*depth];
+        data.read(pixels,tex->mImageData,w*h*depth);
         tex->mFlags=TEXTURE_LOADED;
     } else {
         tex->mFlags=TEXTURE_INITIALIZED;
-        if (stream) {
+        if (stream && !indexed) {
             tex->mFlags|=TEXTURE_STREAMED;
             tex->mOffset=pos-4;
             tex->sectionStart=reinterpret_cast<char*>(intptr_t(4));
@@ -165,6 +180,51 @@ void setMaterial(GameModule& module,Material& m,const Json& j) {
     if(j.value("alphamirr",false)) m.mFlags|=MATERIAL_HAS_ALPHAMIR;
     if(j.value("bumpcoord",false)) m.mFlags|=MATERIAL_HAS_BUMP;
 }
+}
+
+bool load_heights(TerrainTile& tile,FILE* file) {
+    Bundle data(file);
+    if(!data.open("reht2.heightfield/1")) return false;
+    require_asset(data.doc.at("width")==257 && data.doc.at("height")==257,"heightfield");
+    std::vector<float> heights(257*257);
+    data.read(data.doc.at("metres"),heights.data(),static_cast<int>(heights.size()*sizeof(float)));
+    for(unsigned i=0;i<heights.size();++i) tile.GetRecord(i).mHeight=heights[i];
+    return true;
+}
+
+bool load_font(FILE* file,Font& out,Texture*& texture) {
+    Bundle data(file);
+    if(!data.open("reht2.font/1")) return false;
+    const auto& d=data.doc;
+    const int w=dimension(d.at("width")),h=dimension(d.at("height"));
+    const auto& widths=d.at("advances");
+    const auto& offsets=d.at("bearings");
+    const int count=static_cast<int>(widths.size()), first=d.at("first");
+    require_asset(w<=255 && h<=255 && count>0 && count<=256 && first>=0 &&
+                  first<=256-count && offsets.size()==widths.size(),"font range");
+    out.mDefaultCharWidth=w;
+    out.mDefaultCharHeight=h;
+    out.mStartChar=first;
+    out.mNumChars=first+count-1;
+    out.mFlags=d.at("variable").get<bool>() ? Font::kProportional : 0;
+    out.mCharWidths=new uint8[count];
+    out.mCharOffsets=new uint8[count];
+    for(int i=0;i<count;++i) {
+        const int advance=widths.at(i), left=offsets.at(i);
+        require_asset(advance>=0 && advance<=w+1 && left>=0 && left<=w,"glyph");
+        out.mCharWidths[i]=static_cast<uint8>(advance);
+        out.mCharOffsets[i]=static_cast<uint8>(left);
+    }
+    const int size=count*h*((w+7)/8);
+    out.mBits=new uint8[size];
+    data.read(d.at("coverage"),out.mBits,size);
+    if(d.contains("atlas")) {
+        const auto& image=d.at("atlas");
+        require_asset(count==256 && image.at("width")==16*w && image.at("height")==16*(h+1) &&
+                      image.value("usage","static")=="static","font atlas");
+        texture=makeTexture(data,image,nullptr);
+    }
+    return true;
 }
 
 bool load_library(GameModule& module,FILE* file,bool stream) {

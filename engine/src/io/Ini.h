@@ -20,3 +20,5 @@ bool IniWriteString(const char* section, const char* key, const char* value, con
 
 // Сброс кэша файла после записи в обход IniWriteString
 void IniForgetFile(const char* fileName);
+
+void IniResetCache();

@@ -1,3 +1,4 @@
+#include "records.hpp"
 #include "core/TruckConfig.h"
 #include "game.hpp"
 
@@ -96,13 +97,12 @@ void ReadConfigFiles() {
     char message[300];
     char currentDir[204];
 
-    FILE* file = FilePath::OpenFile(kTruckIni, "rt");
-    if (!file) {
+    if (reht2::game::record_path(kTruckIni, "reht2.settings/1").empty() &&
+        !FilePath::FileExists(kTruckIni)) {
         platform::CurrentDirectory(currentDir, 0xC8u);
         sprintf(message, "\"%s\" was not found in %s", kTruckIni, currentDir);
-        WriteLogError(message); // фатален: уходит в "FATAL dynamic error"
+        WriteLogError(message);
     }
-    fclose(file);
 
     IniReadString("ENV", "prn_joy", "off", message, 0x10u, kTruckIni);
     gPrintJoy = strcmp(message, "on") == 0;

@@ -7,10 +7,31 @@
 namespace reht2::adapters {
 namespace {
 using Json = nlohmann::json;
-
 void require(bool ok, const std::string& field) {
     if (!ok) throw std::runtime_error("invalid set.json: " + field);
 }
+
+struct Format {
+    const char* role;
+    const char* extension;
+    const char* schema;
+    const char* storage;
+};
+constexpr Format formats[] = {
+#define REHT2_RESOURCE(role, ext, schema, storage) {role, ext, schema, storage},
+#include <reht2/formats/resources.inc>
+#undef REHT2_RESOURCE
+};
+
+std::string binding(const std::string& id, const std::string& codec) {
+    const auto slash=id.find('/');
+    const auto role=id.substr(0,slash);
+    require(slash!=id.npos && slash+1<id.size() && id[slash+1]!='/' && id.find('.')==id.npos,id);
+    for(const auto& type:formats)
+        if(role==type.role && codec==type.schema) return id.substr(slash+1)+type.extension;
+    throw std::invalid_argument("invalid resource type: "+id);
+}
+
 
 // Named fields have the same unit and range checks as v1. Keep a single decoder
 // of the vehicle, route and economy values, including its cross-reference checks.
@@ -37,6 +58,13 @@ std::string record(const std::string& kind, const Json& value) {
 }
 } // namespace
 
+std::string Object::path() const {
+    if(codec.empty()) return "objects/"+digest+".bin";
+    for(const auto& type:formats)
+        if(codec==type.schema) return "objects/"+digest+type.storage;
+    throw std::invalid_argument("unknown resource codec: "+codec);
+}
+
 Installation read_package(const std::filesystem::path& directory) {
     const auto bytes = read_file(directory/"set.json", 4*1024*1024);
     std::vector<std::set<std::string>> keys;
@@ -57,6 +85,7 @@ Installation read_package(const std::filesystem::path& directory) {
     const bool layer = fields.at("provider")=="overlay";
     if (layer) fields["base"]=doc.at("base").get<std::string>();
     const bool native = layer || fields.at("provider")=="native";
+    require(compiled ? !native : fields.at("provider")!="compiled", "provider/schema");
     if (native) {
         const auto& categories = doc.at("categories");
         require(categories.is_object() && !doc.contains("objects"), "categories");
@@ -79,8 +108,9 @@ Installation read_package(const std::filesystem::path& directory) {
     require(!doc.contains("categories") && table.is_object() && !table.empty() && table.size()<=4096,"objects");
     std::uint64_t total=0;
     for (const auto& pair : table.items()) {
-        const auto& alias=pair.key();
         const auto& value=pair.value();
+        const auto codec=value.value("codec",std::string{});
+        const auto alias=compiled ? binding(pair.key(),codec) : pair.key();
         require(!alias.empty() && alias.size()<=160 && alias.front()!='/' && alias.back()!='/' &&
                 alias.find_first_not_of("abcdefghijklmnopqrstuvwxyz0123456789_-./")==alias.npos &&
                 alias.find("..")==alias.npos && alias.find("//")==alias.npos,alias);
@@ -88,20 +118,12 @@ Installation read_package(const std::filesystem::path& directory) {
                    value.value("text",std::string{}),value.at("size").get<std::uint64_t>()};
         require(obj.digest.size()==64 && obj.digest.find_first_not_of("0123456789abcdef")==obj.digest.npos,alias);
         require(obj.size>0 && obj.size<=256*1024*1024 && (total+=obj.size)<=2147483648ULL,alias);
-        obj.codec=value.value("codec",std::string{});
-        std::string expected;
+        obj.codec=codec;
         if (alias=="vehicle.tech") {
-            expected="reht2.vehicles/1";
-            require(obj.category=="vehicles" && obj.size<=2*1024*1024,alias);
+            require(obj.category=="vehicles" && obj.size<=2*1024*1024 && codec=="reht2.vehicles/1",alias);
             obj.vehicles=true;
-        } else if (compiled) {
-            const auto ext=std::filesystem::path(alias).extension();
-            if (ext==".way") expected="reht2.roads/1";
-            if (ext==".b3d") expected="reht2.scene/1";
-            if (ext==".res") expected="reht2.library/1";
-            if (ext==".sch" || ext==".cnf") expected="reht2.table/1";
-        }
-        require(obj.codec==expected,"codec "+alias);
+        } else require(compiled || codec.empty(),"codec "+alias);
+        require(!compiled || !value.contains("text"),"raw settings");
         if (value.contains("text")) {
             require((alias=="truck.ini" || alias=="kmjin.ini") && obj.category=="settings" &&
                     !obj.text.empty() && obj.size<=128*1024,alias);

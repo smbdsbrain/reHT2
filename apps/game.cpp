@@ -1,5 +1,8 @@
 #include "game.hpp"
 #include "records.hpp"
+#include "ui/Locale.h"
+#include "io/Ini.h"
+#include <fstream>
 #include "core/Headless.h"
 #include <charconv>
 #include <iomanip>
@@ -84,6 +87,12 @@ GameFiles project(const adapters::Mounted& pack, const adapters::Installation& s
             const auto path = object.path();
             if (object.text.empty() && (!disk.count(path) || fs::file_size(pack.root / path) != object.size))
                 throw std::invalid_argument("missing or truncated object: " + alias);
+            if (fs::path(path).extension()==".rpk") {
+                std::ifstream input(pack.root / path, std::ios::binary);
+                char magic[4];
+                if (!input.read(magic,4) || std::string(magic,4)!="RHP3")
+                    throw std::invalid_argument("invalid compiled asset: "+alias);
+            }
             names.emplace(alias, path);
         }
     } else if (const auto report = disk.find("reht2-local.json"); report != disk.end()) {
@@ -110,7 +119,8 @@ GameFiles project(const adapters::Mounted& pack, const adapters::Installation& s
         const auto& key = pair.first;
         if (key.size() >= 4 && key.compare(key.size()-4,4,".pl1") == 0) continue;
         const auto relative = fs::u8path(pair.second);
-        if (key == "truck.ini" || key == "kmjin.ini") {
+        const bool structured = !source.objects.empty() && source.objects.at(key).codec=="reht2.settings/1";
+        if (!structured && (key == "truck.ini" || key == "kmjin.ini")) {
             // Original controls and video options are editable per profile.
             const auto target = files.profile / key;
             if (fs::is_symlink(target)) throw std::invalid_argument("profile file is a link");
@@ -233,6 +243,8 @@ int launch(std::vector<std::string> args) {
     fs::current_path(files.profile);
     active = &files;
     FilePath::InvalidateCache();
+    IniResetCache();
+    LoadLocalizationText();
     if (check) {
         const auto vehicles=load_vehicle_table();
         std::cout << "{\"set\":\"" << selected.manifest.key() << "\",\"assets\":" << files.resources.size()
@@ -278,7 +290,11 @@ fs::path record_path(const char* alias, const char* schema) {
 
 std::string installed(const char* path) {
     if (!active) return {};
-    const auto it = active->resources.find(resource_key(path));
+    const auto key = resource_key(path);
+    const auto type = active->codecs.find(key);
+    // Structured defaults are read through load_settings. Only user edits live in the profile.
+    if (type != active->codecs.end() && type->second == "reht2.settings/1") return {};
+    const auto it = active->resources.find(key);
     if (it == active->resources.end()) return {};
 #ifdef _WIN32
     return FilePath::Utf8ToGame(it->second.u8string());

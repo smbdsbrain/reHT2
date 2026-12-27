@@ -81,7 +81,7 @@ class ImportTests(unittest.TestCase):
         extra = {"kmjin.ini", "MENU.SFT", "D1.SFT", "mess.txt", "load.ovl", "trbn.bne"}
         for name in extra | {"profile.ini", "other.bne", "unrelated.txt", "steam_api.dll"}:
             (self.root / name).write_bytes(b"fixture")
-        count = game.install(self.root, self.dest, "steam")
+        count = game.install(self.root, self.dest, "steam", v2=True)
         self.assertEqual(len(game.REQUIRED) + len(extra), count[0])
         self.assertEqual(count, game.verify(self.dest, "steam"))
         manifest = json.loads((self.dest / "set.json").read_bytes())
@@ -98,7 +98,7 @@ class ImportTests(unittest.TestCase):
             game.verify(self.dest, "steam")
 
     def test_typed_vehicles(self):
-        game.install(self.root,self.dest,"steam")
+        game.install(self.root, self.dest, "steam", v2=True)
         row=json.loads((self.dest/"set.json").read_bytes())["objects"]["vehicle.tech"]
         self.assertEqual(row["codec"],"reht2.vehicles/1")
         payload=(self.dest/"objects"/(row["sha256"]+".json")).read_bytes()
@@ -114,7 +114,7 @@ class ImportTests(unittest.TestCase):
     def test_config_encoding_and_limits(self):
         ini = b"[TEST]\r\n" + "Порт".encode("cp1251")
         (self.root / "truck.ini").write_bytes(ini)
-        game.install(self.root, self.dest, "gog")
+        game.install(self.root, self.dest, "gog", v2=True)
         path = self.dest / "set.json"
         doc = json.loads(path.read_bytes())
         self.assertEqual(doc["objects"]["truck.ini"]["text"].encode("cp1251"), ini)
@@ -152,7 +152,7 @@ class ImportTests(unittest.TestCase):
     def test_cd(self):
         source = self.root.parent / "disc.iso"
         source.write_bytes(image())
-        count = game.install(source, self.dest, "cd")
+        count = game.install(source, self.dest, "cd", v2=True)
         self.assertEqual(game.verify(self.dest, "cd"), count)
         self.assertEqual(len(game.REQUIRED), count[0])
         rows = json.loads((self.dest / "set.json").read_bytes())["objects"]
@@ -166,7 +166,7 @@ class ImportTests(unittest.TestCase):
         for raw in (bytes(100), image()[:23*game.BLOCK], image()[:19*game.BLOCK+6]):
             source.write_bytes(raw)
             with self.assertRaises(ValueError):
-                game.install(source, self.dest, "cd")
+                game.install(source, self.dest, "cd", v2=True)
             self.assertFalse(self.dest.exists())
 
     def test_input_boundaries(self):
@@ -176,7 +176,7 @@ class ImportTests(unittest.TestCase):
             game.install(self.root, self.root / "sub", "gog")
         with patch.object(game, "copy_item", side_effect=OSError):
             with self.assertRaises(OSError):
-                game.install(self.root, self.dest, "gog")
+                game.install(self.root, self.dest, "gog", v2=True)
         self.assertFalse(self.dest.exists())
         (self.root / "vehicle.tech").unlink()
         with self.assertRaises(ValueError):

@@ -37,6 +37,7 @@ Manifest parse_manifest(std::string_view text) {
     }
     auto version=fields.extract("reht2-set");
     if (version.empty() || version.mapped()!="1") error("manifest","unsupported_version");
+    if (fields.count("provider") && fields.at("provider")=="compiled") error("provider","requires_v3");
     return manifest_fields(std::move(fields));
 }
 
@@ -53,6 +54,7 @@ Manifest manifest_fields(std::map<std::string,std::string> fields) {
     if (!name(m.id) || !name(m.version)) error("id/version","invalid");
     const auto type=take("provider");
     if (type=="native") m.provider=Provider::native;
+    else if (type=="compiled") m.provider=Provider::compiled;
     else if (type=="steam") m.provider=Provider::steam;
     else if (type=="gog") m.provider=Provider::gog;
     else if (type=="cd") m.provider=Provider::cd;

@@ -1,3 +1,4 @@
+#include "records.hpp"
 #include "game/world/OverlayModule.h"
 
 #include "audio/Sound.h"
@@ -139,13 +140,33 @@ OverlayModule::OverlayModule(const char* filename, GameModule* res, bool useComm
     if (!filename)
         return;
 
-    FILE* file = FilePath::OpenFile(filename, "r");
-    if (!file)
-        return;
+    std::vector<reht2::game::Layer> layers;
+    const bool native = reht2::game::load_layers(filename, layers);
+    FILE* file = native ? nullptr : FilePath::OpenFile(filename, "r");
+    if (!native && !file) return;
 
-    while (fgetsLine(tmpString, 70, file)) {
-        char* linePos       = tmpString;
-        const char* keyword = GameStrtok(&linePos);
+    size_t index = 0;
+    while (native ? index < layers.size() : fgetsLine(tmpString, 70, file) != nullptr) {
+        auto* layer = native ? &layers[index++] : nullptr;
+        size_t item = 0;
+        auto next = [&](char** tok) {
+            using Kind = OverayModuleSection;
+            if (!layer) return GetFileTypeInFileLine(file, tok);
+            if (item == layer->items.size()) return Kind::None;
+            auto& field = layer->items[item++];
+            *tok = field.second.data();
+            if (field.first == "child") return Kind::InvalidName1;
+            if (field.first == "image") return Kind::Image;
+            if (field.first == "mask") return Kind::Mask;
+            if (field.first == "audio") return Kind::Audio;
+            if (field.first == "palette") return Kind::Plm;
+            throw std::invalid_argument("invalid layer item");
+        };
+        char* linePos = tmpString;
+        const char* keyword = layer ? (layer->kind == "cluster" ? "CLUSTER" :
+                                       layer->kind == "overlay" ? "OVERLAY" : "ROOM")
+                                    : GameStrtok(&linePos);
+        auto layerName = [&]() { return layer ? layer->id.data() : GameStrtok(&linePos); };
         if (!keyword) {
             continue;
         }
@@ -156,7 +177,7 @@ OverlayModule::OverlayModule(const char* filename, GameModule* res, bool useComm
             int32 maxMasks          = 0;
             int32 maxTextures       = 0;
 
-            char* clusterNameTok = GameStrtok(&linePos);
+            char* clusterNameTok = layerName();
             if (!clusterNameTok) {
                 LogError("Cluster have not name.");
             }
@@ -170,7 +191,7 @@ OverlayModule::OverlayModule(const char* filename, GameModule* res, bool useComm
 
             while (true) {
                 char* tok                = nullptr;
-                OverayModuleSection type = GetFileTypeInFileLine(file, &tok);
+                OverayModuleSection type = next(&tok);
 
                 switch (type) {
                     case OverayModuleSection::None:
@@ -292,7 +313,7 @@ OverlayModule::OverlayModule(const char* filename, GameModule* res, bool useComm
 
         } else if (!strcmp(keyword, "OVERLAY")) {
             int32 count   = 0;
-            char* nameTok = GameStrtok(&linePos);
+            char* nameTok = layerName();
             if (!nameTok) {
                 nameTok = const_cast<char*>(emptyString);
             }
@@ -303,7 +324,7 @@ OverlayModule::OverlayModule(const char* filename, GameModule* res, bool useComm
             OverayModuleSection lastType;
             do {
                 char* tok = nullptr;
-                lastType  = GetFileTypeInFileLine(file, &tok);
+                lastType  = next(&tok);
                 if (lastType == OverayModuleSection::None) {
                     break;
                 }
@@ -353,7 +374,7 @@ OverlayModule::OverlayModule(const char* filename, GameModule* res, bool useComm
             }
 
         } else if (!strcmp(keyword, "ROOM")) {
-            char* roomNameTok = GameStrtok(&linePos);
+            char* roomNameTok = layerName();
             if (!roomNameTok) {
                 LogError("Room have not name.");
             }
@@ -373,7 +394,7 @@ OverlayModule::OverlayModule(const char* filename, GameModule* res, bool useComm
 
             while (true) {
                 char* tok                = nullptr;
-                OverayModuleSection type = GetFileTypeInFileLine(file, &tok);
+                OverayModuleSection type = next(&tok);
 
                 switch (type) {
                     case OverayModuleSection::None:
@@ -458,7 +479,7 @@ OverlayModule::OverlayModule(const char* filename, GameModule* res, bool useComm
     if (!Allocate(useCommonMem)) {
         LogError("Not enough memory for Overlay System.");
     }
-    fclose(file);
+    if (file) fclose(file);
 }
 
 // 0x5EE480 - каждому оверлею свой блок памяти размером с его крупнейшего ребёнка,

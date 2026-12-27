@@ -1,3 +1,7 @@
+#include "records.hpp"
+#include <memory>
+#include <algorithm>
+#include "graphics/GraphicsPalette.h"
 #include "Font.h"
 
 #include "core/Log.h"
@@ -163,6 +167,8 @@ static Font* LoadFontSft(FILE* file) {
 
 // 0x5E8DC0 - парсер .fon-шрифта: атлас глифов 16x16 распаковывается в 1bpp-битмап
 // и маску-поверхность с копией пикселей текстуры
+static Font* AttachAtlas(Font* font, Texture* tex);
+
 static Font* LoadFontFon(FILE* file) {
     Font* font         = new Font;
     font->mNumChars    = 0;
@@ -252,7 +258,11 @@ static Font* LoadFontFon(FILE* file) {
     }
     font->mFlags |= Font::kProportional;
 
-    // Маска - поверхность размером атласа, пиксели копируются как есть
+    return AttachAtlas(font, tex);
+}
+
+static Font* AttachAtlas(Font* font, Texture* tex) {
+    const int depth = tex->mDepth;
     const int depthMode = GetCurrentDepthMode();
 
     RenderSurface* const surface = gSurfaces.CreateSurface(tex->mWidth, tex->mHeight);
@@ -264,7 +274,13 @@ static Font* LoadFontFon(FILE* file) {
         font->mSurface = surface;
     } else {
         const int count = tex->mWidth * tex->mHeight;
-        if (depth == 4 && lock.mBytesPerPixel == 2) {
+        if (depth == 1 && tex->mPalette && lock.mBytesPerPixel == 2) {
+            uint16* dst = static_cast<uint16*>(lock.mData);
+            for (int i = 0; i < count; ++i) {
+                const auto& c = tex->mPalette->mColors[static_cast<uint8>(tex->mImageData[i])];
+                dst[i] = static_cast<uint16>(((c.r >> 3) << 10) | ((c.g >> 3) << 5) | (c.b >> 3));
+            }
+        } else if (depth == 4 && lock.mBytesPerPixel == 2) {
             const uint32* const src = reinterpret_cast<const uint32*>(tex->mImageData);
             uint16* const dst       = static_cast<uint16*>(lock.mData);
             for (int i = 0; i < count; ++i) {
@@ -272,7 +288,7 @@ static Font* LoadFontFon(FILE* file) {
             }
         } else {
             // Копия без учёта шага строки поверхности и с глубиной текущего режима, а не текстуры
-            memcpy(lock.mData, tex->mImageData, count * depthMode);
+            memcpy(lock.mData, tex->mImageData, count * std::min(depth, depthMode));
         }
         gSurfaces.UnlockSurface(surface);
         font->mSurface = surface;
@@ -290,6 +306,14 @@ Font* Font::LoadFromFile(const char* path) {
     if (!file) {
         gModuleLoadingError = kLoadErrorFileNotFound;
         return nullptr;
+    }
+
+    auto font = std::make_unique<Font>();
+    Texture* atlas = nullptr;
+    if (reht2::game::load_font(file, *font, atlas)) {
+        fclose(file);
+        if (atlas) return AttachAtlas(font.release(), atlas);
+        return font.release();
     }
 
     // Индекс последней '.'; нет точки - nullptr

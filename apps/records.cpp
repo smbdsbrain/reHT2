@@ -10,6 +10,7 @@
 #include "io/FilePath.h"
 #include "third_party/nlohmann/json.hpp"
 #include <reht2/adapters/output.hpp>
+#include <algorithm>
 #include <cmath>
 #include <iostream>
 #include <memory>
@@ -23,7 +24,7 @@ void check(bool valid, const char* field) {
     if (!valid) throw std::invalid_argument(std::string("invalid resource field: ")+field);
 }
 std::string text(const std::vector<char>& field) {
-    return field.empty() ? "" : FilePath::GameToUtf8(std::string(field.data(),strnlen(field.data(),field.size())));
+    return field.empty() ? "" : FilePath::GameToUtf8(std::string(field.begin(),std::find(field.begin(),field.end(),'\0')));
 }
 std::string name(const Json& value, size_t limit=127) {
     auto utf8=value.get<std::string>();
@@ -127,6 +128,42 @@ Json document(const std::filesystem::path& path,const char* schema) {
     return doc;
 }
 } // namespace
+
+bool load_layers(const char* alias,std::vector<Layer>& layers) {
+    const auto path=record_path(alias,"reht2.layers/1");
+    if(path.empty()) return false;
+    const auto doc=document(path,"reht2.layers/1");
+    for(const auto& row:doc.at("layers")) {
+        Layer layer{name(row.at("kind")),name(row.at("id"),63),{}};
+        check(layer.kind=="cluster" || layer.kind=="overlay" || layer.kind=="room","layer kind");
+        check(layer.kind=="overlay" || !layer.id.empty(),"layer id");
+        for(const auto& item:row.at("items"))
+            layer.items.emplace_back(name(item.at("kind")),name(item.at("id"),63));
+        layers.push_back(std::move(layer));
+    }
+    return true;
+}
+bool load_strings(std::vector<std::string>& strings) {
+    const auto path=record_path("mess.txt","reht2.strings/1");
+    if(path.empty()) return false;
+    const auto doc=document(path,"reht2.strings/1");
+    const auto& list=doc.at("strings");
+    check(list.is_array() && list.size()<=1000,"strings");
+    for(const auto& value:list) strings.push_back(name(value,119));
+    return true;
+}
+bool load_settings(const char* alias,std::vector<Section>& sections) {
+    const auto path=record_path(alias,"reht2.settings/1");
+    if(path.empty()) return false;
+    const auto doc=document(path,"reht2.settings/1");
+    for(const auto& row:doc.at("sections")) {
+        Section section{name(row.at("id"),255),{}};
+        for(const auto& kv:row.at("entries"))
+            section.entries.emplace_back(name(kv.at(0),255),name(kv.at(1),4096));
+        sections.push_back(std::move(section));
+    }
+    return true;
+}
 
 int import_tables() {
     std::string file;

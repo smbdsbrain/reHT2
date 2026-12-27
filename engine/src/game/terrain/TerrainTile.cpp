@@ -1,3 +1,4 @@
+#include "records.hpp"
 #include "game/terrain/TerrainTile.h"
 
 #include "io/GameFile.h"
@@ -25,6 +26,7 @@ int32 TerrainTile::ReadHeights(FILE* f) {
         return 0;
     }
     rewind(f);
+    if (reht2::game::load_heights(*this, f)) return 1;
     static const uint32 kCells = 257u * 257u;
     uint16 raw[257 * 257];
     for (uint32 i = 0; i < kCells; ++i) {

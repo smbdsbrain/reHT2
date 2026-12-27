@@ -161,7 +161,7 @@ def test(exe, work, options):
         rows = json.loads((root / "cd/set.json").read_bytes())["objects"]
         run("--sets", root, "--profile", work / "profiles", "--set", "cd",
             "--check-set", fail=b"missing kmjin.ini")
-        results["cd"] = dict(files=len(rows), maps=sum(k.endswith(".way") for k in rows),
+        results["cd"] = dict(files=len(rows), maps=sum(k.endswith(".way") or k.startswith("roads/") for k in rows),
                              missing="kmjin.ini")
     for edition in options.edition:
         root = options.originals.resolve()
@@ -170,13 +170,20 @@ def test(exe, work, options):
         selected = json.loads(run(*request, "--set", edition))
         check(selected["set"] == edition + "@1" and selected["maps"] > 0, selected)
         check(selected == json.loads(run(*request)), "saved selection")
-        check(len(list(profile.glob(edition + "@1-*/kmjin.ini"))) == 1, "profile")
+        doc = json.loads((root / edition / "set.json").read_bytes()) if (root / edition / "set.json").is_file() else {}
+        compiled = doc.get("schema") == "reht2.set/3"
+        check(len(list(profile.glob(edition + "@1-*/kmjin.ini"))) == int(not compiled), "profile")
+        if compiled:
+            check(all("codec" in row and "text" not in row for row in doc["objects"].values()), "opaque resource")
+            check(all("." not in key for key in doc["objects"]), "source file names")
+            check(not list((root / edition).rglob("*.bin")), "opaque files")
         run("--sets", root, "--profile", root / edition, "--set", edition, "--check-set", fail=b"profile inside")
         print("OK", selected)
         results[edition] = dict(maps=selected["maps"])
         # Both tests must start from the same controls and game settings.
         run(*request, "--headless", "--set", edition)
-        ini, = (profile / "headless").glob(edition + "@1-*/truck.ini")
+        folder, = (profile / "headless").glob(edition + "@1-*")
+        ini = folder / "truck.ini"
         ini.write_bytes(runpy.run_path(str(HARNESS / "run.py"))["patch_ini"]((HARNESS / "truck.ini").read_bytes()))
         def replay(ticks):
             return json.loads(run("--sets", root, "--profile", profile, "--set", edition,

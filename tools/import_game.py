@@ -13,7 +13,11 @@ import subprocess
 import tempfile
 
 
-DIRECTORIES = {"COMMON", "ENV", "MENV", "MTB", "MTR"}
+DATA_DIRS = {"COMMON", "ENV", "MENV", "MTB", "MTR"}
+VIDEO_DIRS = {"MOVIE", "MOVIES", "VIDEO"}
+VIDEO_NAMES = {"kotr.avi", "kotrdemo.avi", "kotrnewgame.avi"}
+TRACK_FORMATS = {".wav", ".mid", ".mp3"}
+DIRECTORIES = DATA_DIRS | VIDEO_DIRS | {"MUSIC"}
 EXTENSIONS = {".b3d", ".res", ".way", ".raw", ".cnf", ".sch", ".ovl"}
 ROOT_FILES = """vehicle.tech merchandise.sch evehicles.sch etrashboxes.sch restable.sch
 vd.sch names.sch ms.sch weather.ini truck.ini menu.fon large.fon menublk.fon
@@ -41,10 +45,14 @@ def require(ok, message):
 
 def supported(folder, name):
     if not folder:
-        return name.lower() in ROOT_FILES
+        return name.lower() in ROOT_FILES or name.lower() in VIDEO_NAMES
+    if folder.upper() in VIDEO_DIRS:
+        return name.lower() in VIDEO_NAMES
+    if folder.upper() == "MUSIC":
+        return Path(name).suffix.lower() in TRACK_FORMATS and not any(c in name for c in "/\\:\0")
     if not re.fullmatch(r"[a-zA-Z0-9_][a-zA-Z0-9_-]*\.[a-zA-Z0-9]+", name):
         return False
-    return (folder.upper() in DIRECTORIES and Path(name).suffix.lower() in EXTENSIONS
+    return (folder.upper() in DATA_DIRS and Path(name).suffix.lower() in EXTENSIONS
             and not re.fullmatch(r"CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9]", Path(name).stem.upper()))
 
 
@@ -154,8 +162,12 @@ def set_manifest(edition):
     return (f"reht2-set\t1\nengine\t1\nid\t{edition}\nversion\t1\nprovider\t{edition}\n").encode()
 
 
-def category(alias):
+def category(alias, compiled=False):
     ext = Path(alias).suffix
+    if ext in TRACK_FORMATS:
+        return "music"
+    if compiled and ext in (".avi", ".bne"):
+        return "video"
     if alias in ("truck.ini", "kmjin.ini"):
         return "settings"
     if alias in ("merchandise.sch", "restable.sch"):
@@ -215,15 +227,32 @@ def vehicle_table(data):
     return dict(schema="reht2.vehicles/1", vehicles=vehicles, props=props)
 
 
-FORMATS = {".way": "reht2.roads/1", ".sch": "reht2.table/1", ".cnf": "reht2.table/1",
-           ".res": "reht2.library/1", ".b3d": "reht2.scene/1",
-           ".tech": "reht2.vehicles/1"}
+def format_registry():
+    layout = Path(__file__).resolve().parents[1] / "include/reht2/formats/resources.inc"
+    lines = re.findall(r'REHT2_RESOURCE\("([^"]+)", "([^"]+)", "([^"]+)", "([^"]+)"\)',
+                       layout.read_text(encoding="utf8"))
+    return {ext: (role, codec, suffix) for role, ext, codec, suffix in lines}
+
+
+REGISTRY = format_registry()
+FORMATS = {ext: codec for ext, (_, codec, _) in REGISTRY.items()}
+SUFFIXES = {codec: suffix for _, codec, suffix in REGISTRY.values()}
+ROLES = {role: ext for ext, (role, _, _) in REGISTRY.items()}
+
+
+def logical_id(alias):
+    stem, _, ext = alias.rpartition(".")
+    return REGISTRY["."+ext][0]+"/"+stem
+
+
+def source_alias(key):
+    role, _, stem = key.partition("/")
+    require(role in ROLES and stem and "." not in stem, f"Неверный ключ {key}")
+    return stem+ROLES[role]
 
 
 def extension(row):
-    if row.get("codec") in {"reht2.library/1", "reht2.scene/1"}:
-        return ".rpk"
-    return ".json" if "codec" in row else ".bin"
+    return SUFFIXES[row["codec"]] if "codec" in row else ".bin"
 
 
 def compiler_path(explicit):
@@ -261,20 +290,32 @@ def package(entries, stage, edition, compiler=None):
     records = {}
     tables = import_tables(entries, stage, compiler) if compiler else {}
     pending = stage / "pending"
+    tracks = {name: f"music/track{i:04d}"+Path(name).suffix
+              for i, name in enumerate(sorted(k for k in entries if k.startswith("music/")))}
     for alias, item in sorted(entries.items(), key=lambda pair: pair[1].offset):
+        if compiler and alias.startswith("music/"):
+            alias = tracks[alias]
+        if compiler and alias.endswith(".avi"):
+            alias = Path(alias).name
+        if compiler and alias == "rnrnfo.scq":
+            # Installation metadata. No runtime consumer.
+            continue
         table = tables.pop(alias, None)
         digest = ""
         if table is None:
             digest = copy_item(Entry("pending", item.size, item.source, item.offset), stage)
-        row = dict(category=category(alias), size=item.size, sha256=digest)
-        if compiler and alias.endswith((".res", ".b3d")):
-            from resource_codec import library
-            from scene_codec import scene
-            convert = scene if alias.endswith(".b3d") else library
-            encoded = convert(pending.read_bytes())
+        row = dict(category=category(alias, bool(compiler)), size=item.size, sha256=digest)
+        if compiler and table is None and alias != "vehicle.tech":
+            from resource_codec import compile_asset
+            ext = Path(alias).suffix
+            require(ext in FORMATS and ext not in (".way", ".sch", ".cnf"), "Нет конвертера " + alias)
+            try:
+                encoded = compile_asset(ext, pending.read_bytes())
+            except (ValueError, KeyError, IndexError, struct.error) as error:
+                raise ValueError(f"{alias} — {error}") from error
             pending.write_bytes(encoded)
             digest = hashlib.sha256(encoded).hexdigest()
-            row.update(codec=FORMATS[Path(alias).suffix], size=len(encoded), sha256=digest, sourceSize=item.size)
+            row.update(codec=FORMATS[ext], size=len(encoded), sha256=digest, sourceSize=item.size)
         if alias == "vehicle.tech":
             require(item.size <= 2 * 1024**2, "Слишком большая таблица техники")
             table = vehicle_table(pending.read_bytes())
@@ -284,7 +325,7 @@ def package(entries, stage, edition, compiler=None):
             pending.write_bytes(encoded)
             digest = hashlib.sha256(encoded).hexdigest()
             row.update(codec=table["schema"], size=len(encoded), sha256=digest, sourceSize=item.size)
-        if row["category"] == "settings" and item.size <= 128 * 1024:
+        if not compiler and row["category"] == "settings" and item.size <= 128 * 1024:
             try:
                 row["text"] = pending.read_bytes().decode("cp1251")
             except UnicodeDecodeError:
@@ -294,7 +335,9 @@ def package(entries, stage, edition, compiler=None):
             pending.unlink()
         else:
             pending.rename(target)
-        records[alias] = row
+        key = logical_id(alias) if compiler else alias
+        require(key not in records, f"Две версии ресурса {key}")
+        records[key] = row
     doc = dict(schema="reht2.set/3" if compiler else "reht2.set/2", api=1, id=edition, version="1", provider=edition, objects=records)
     (stage / "set.json").write_bytes((json.dumps(doc, sort_keys=True, indent=2, ensure_ascii=False)+"\n").encode())
 
@@ -308,6 +351,9 @@ def verify_package(dest, edition):
     require((compiled or doc["schema"] == "reht2.set/2") and doc["api"] == 1 and doc["version"] == "1"
             and doc["id"] == doc["provider"] == edition, "Несовместимый набор")
     rows = doc["objects"]
+    if compiled:
+        require(isinstance(rows, dict), "Ожидается список ресурсов")
+        rows = {source_alias(key): row for key, row in rows.items()}
     require(isinstance(rows, dict) and REQUIRED <= rows.keys() and len(rows) <= 4096, "Неполная опись")
     folder = dest / "objects"
     require(stat.S_ISDIR(local_file(folder).st_mode), "Нет объектов")
@@ -316,11 +362,12 @@ def verify_package(dest, edition):
     for alias, row in rows.items():
         parent, _, name = alias.rpartition("/")
         require(alias == alias.lower() and alias == (parent + "/" if parent else "") + name
-                and supported(parent, name) and category(alias) == row["category"], "Неизвестная запись")
+                and supported(parent, name) and category(alias, compiled) == row["category"], "Неизвестная запись")
         digest, size = row["sha256"], row["size"]
         require(re.fullmatch(r"[a-f0-9]{64}", digest) and 0 < size <= 256 * 1024**2, "Ошибка записи")
         typed = "codec" in row
         schema = FORMATS.get(Path(alias).suffix) if compiled or alias == "vehicle.tech" else None
+        require(not compiled or (typed and "text" not in row), f"Нет преобразования {alias}")
         require(row.get("codec") == schema and typed == bool(schema), f"Неверный формат {alias}")
         if typed:
             require(0 < row["sourceSize"] <= 256 * 1024**2, f"Размер источника {alias}")
@@ -345,11 +392,16 @@ def verify_package(dest, edition):
     return len(rows), total
 
 
-def install(root, dest, edition, dry_run=False, legacy=False, compiler=None):
+def install(root, dest, edition, dry_run=False, legacy=False, compiler=None, *, v2=False):
     root, dest = root.resolve(strict=True), dest.absolute()
     require(not dest.is_symlink() and not dest.exists(), f"Каталог назначения уже существует — {dest}")
     require(root not in dest.resolve().parents and dest.resolve() != root, "Выберите папку вне установки игры")
     entries = inventory(root)
+    require(not (legacy and v2), "Выберите одну версию пакета")
+    if not dry_run and not legacy and not v2:
+        compiler = compiler_path(compiler)
+    else:
+        compiler = None
     if not dry_run:
         dest.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
@@ -361,9 +413,11 @@ def install(root, dest, edition, dry_run=False, legacy=False, compiler=None):
                 (stage / "set.tsv").write_bytes(set_manifest(edition))
             else:
                 package(entries, stage, edition, compiler)
-                verify_package(stage, edition)
+                summary = verify_package(stage, edition)
             require(not dest.exists() and not dest.is_symlink(), "Место назначения уже занято")
             stage.rename(dest)
+    if not dry_run and not legacy:
+        return summary
     return len(entries), sum(f.size for f in entries.values())
 
 
@@ -413,8 +467,9 @@ def main():
             hint = "HT2_" + args.edition.upper()
             source = args.source or os.getenv(hint)
             require(source, f"Укажите источник или задайте {hint}")
-            compiler = None if args.dry_run or args.legacy or args.v2 else compiler_path(args.engine)
-            count, size = install(Path(source), dest, args.edition, args.dry_run, args.legacy, compiler)
+            count, size = install(Path(source), dest, args.edition, args.dry_run, args.legacy, args.engine, v2=args.v2)
+        if not any((args.dry_run, args.verify, args.register, args.legacy, args.v2)):
+            print("Импорт v3. В пакет входят игровые ресурсы. Служебный rnrnfo.scq не используется.")
         print(f"{args.edition} / {count} файлов / {size:,} байт")
         if not args.dry_run and (dest / "set.json").is_file():
             print(f'Проверка движком — reht2 --sets "{dest.parent}" --set {args.edition} --check-set')

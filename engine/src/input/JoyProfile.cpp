@@ -1,3 +1,4 @@
+#include "records.hpp"
 #include "JoyProfile.h"
 
 #include "core/GameApp.h"
@@ -125,15 +126,26 @@ void JoyProfile::ReadAll() {
     profile->mNumAxes                  = 2;
     strcpy(profile->mRecord.mName, gGameApp.mLanguage == GameApp::kLangFrench ? "Manette deux axes" : "Two Axes Joystick");
 
-    FILE* const file = FilePath::OpenFile(kJoyIni, "rt");
-    if (!file) {
-        platform::CurrentDirectory(currentDir, 200);
-        sprintf(message, "\"%s\" was not found in %s", kJoyIni, currentDir);
-        WriteLogError(message); // не возвращается
-    }
-    fclose(file);
+    std::vector<reht2::game::Section> defaults;
+    if (reht2::game::load_settings(kJoyIni, defaults)) {
+        size_t pos = 0;
+        for (const auto& row : defaults) {
+            if (pos + row.id.size() + 2 > sizeof(sections)) break;
+            memcpy(sections + pos, row.id.c_str(), row.id.size() + 1);
+            pos += row.id.size() + 1;
+        }
+        sections[pos] = 0;
+    } else {
+        FILE* const file = FilePath::OpenFile(kJoyIni, "rt");
+        if (!file) {
+            platform::CurrentDirectory(currentDir, 200);
+            sprintf(message, "\"%s\" was not found in %s", kJoyIni, currentDir);
+            WriteLogError(message); // не возвращается
+        }
+        fclose(file);
 
-    ReadIniSectionNames(kUnset, sections, sizeof(sections), kJoyIni);
+        ReadIniSectionNames(kUnset, sections, sizeof(sections), kJoyIni);
+    }
     if (strcmp(kUnset, sections) == 0) {
         return;
     }

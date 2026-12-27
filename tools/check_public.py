@@ -21,6 +21,7 @@ SPECIAL = {".gitignore", ".gitattributes", "LICENSE", "research/reference/Contai
 SPECIAL.update("sets/harbor/" + name + ".tsv" for name in
                "boxes dash motor palette sky text type".split())
 SPECIAL.update({"sets/harbor/set.json", "sets/parcel/set.json", "sets/LICENSE"})
+SPECIAL.add("include/reht2/formats/resources.inc")
 DIRS = set(".github apps cmake coverage docs include research site src tests tools".split())
 TEXT = set(".md .cpp .hpp .cmake .py .sh .ps1 .json .tsv .svg .html .js .css .yml".split())
 BAD = re.compile(
