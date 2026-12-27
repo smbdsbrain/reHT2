@@ -19,8 +19,8 @@ SPECIAL = {".gitignore", ".gitattributes", "LICENSE", "research/reference/Contai
            "research/results/probe-gcc.txt", "research/results/probe-objects.txt",
            "research/results/probe-x64.txt", "research/results/probe-x86.txt"}
 SPECIAL.update("sets/harbor/" + name + ".tsv" for name in
-               "boxes dash freight motor palette road run set sky text truck type".split())
-SPECIAL.update({"sets/parcel/set.tsv", "sets/parcel/parcels.tsv", "sets/LICENSE"})
+               "boxes dash motor palette sky text type".split())
+SPECIAL.update({"sets/harbor/set.json", "sets/parcel/set.json", "sets/LICENSE"})
 DIRS = set(".github apps cmake coverage docs include research site src tests tools".split())
 TEXT = set(".md .cpp .hpp .cmake .py .sh .ps1 .json .tsv .svg .html .js .css .yml".split())
 BAD = re.compile(

@@ -4,10 +4,17 @@
 #include <filesystem>
 
 namespace reht2::adapters {
+struct Object {
+    std::string digest, category, text;
+    std::uint64_t size;
+    std::string path() const { return "objects/"+digest+".bin"; }
+};
 struct Installation {
     std::filesystem::path root;
     assets::Manifest manifest;
+    std::map<std::string,Object> objects;
 };
+[[nodiscard]] Installation read_package(const std::filesystem::path& directory);
 struct Registry {
     std::map<std::string,Installation> installed;
     std::vector<std::string> problems;

@@ -14,6 +14,7 @@ ROOT=Path(__file__).resolve().parents[1]
 FOLDER="reHT2-source"
 PROFILE="research/results/compare.json"
 FIXED=("LICENSE","tools/import_game.py","CMakeLists.txt","CMakePresets.json","tests/CMakeLists.txt","examples/flat.drive",
+       "engine/src/third_party/nlohmann/json.hpp","engine/src/third_party/nlohmann/LICENSE.MIT",
        "packaging/NOTICE.txt","packaging/README.txt","research/input_profile.py",PROFILE)
 PATTERNS={"apps":(".cpp",".hpp"),"cmake":(".cmake",),"include":(".hpp",),"src":(".cpp",),
           "tests":(".cpp",".hpp",".py",".cmake")}

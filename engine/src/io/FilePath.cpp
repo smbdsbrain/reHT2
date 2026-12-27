@@ -647,8 +647,14 @@ void ClearReadOnly(const char* path) {
 
 std::vector<FileEntry> ListFiles(const char* directory, const char* wildcard) {
     std::vector<FileEntry> out;
-    const auto resource = reht2::game::installed(directory);
-    if (!resource.empty()) directory = resource.c_str();
+    // Glob the logical aliases. The package may share one object between several names.
+    const auto names = reht2::game::installed_names(directory);
+    if (!names.empty()) {
+        const auto filter = NameKey(GameToUtf8(wildcard));
+        for (const auto& name : names)
+            if (MatchKey(NameKey(name), filter)) out.push_back({Utf8ToGame(name),false});
+        return out;
+    }
     if (!CaseMode()) {
 #ifdef _WIN32
         std::string pattern = directory && *directory ? NormalizePath(directory) : std::string();

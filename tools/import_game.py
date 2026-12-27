@@ -152,7 +152,83 @@ def set_manifest(edition):
     return (f"reht2-set\t1\nengine\t1\nid\t{edition}\nversion\t1\nprovider\t{edition}\n").encode()
 
 
-def install(root, dest, edition, dry_run=False):
+def category(alias):
+    ext = Path(alias).suffix
+    if alias in ("truck.ini", "kmjin.ini"):
+        return "settings"
+    if alias in ("merchandise.sch", "restable.sch"):
+        return "economy"
+    if alias in ("vehicle.tech", "evehicles.sch", "vd.sch", "common/trucks.b3d"):
+        return "vehicles"
+    return {".way": "map", ".raw": "terrain", ".b3d": "geometry", ".res": "materials",
+            ".fon": "font", ".sft": "ui", ".txt": "locale", ".ini": "climate"}.get(ext, "scenario")
+
+
+def package(entries, stage, edition):
+    # No source paths, executable files or profiles in the package. Object names are derived, never supplied.
+    folder = stage / "objects"
+    folder.mkdir(parents=True)
+    records = {}
+    pending = stage / "pending"
+    for alias, item in sorted(entries.items(), key=lambda pair: pair[1].offset):
+        digest = copy_item(Entry("pending", item.size, item.source, item.offset), stage)
+        row = dict(category=category(alias), size=item.size, sha256=digest)
+        if row["category"] == "settings" and item.size <= 128 * 1024:
+            try:
+                row["text"] = pending.read_bytes().decode("cp1251")
+            except UnicodeDecodeError:
+                pass  # Preserve opaque bytes of non-standard installations.
+        target = folder / (digest + ".bin")
+        if "text" in row or target.exists():
+            pending.unlink()
+        else:
+            pending.rename(target)
+        records[alias] = row
+    doc = dict(schema="reht2.set/2", api=1, id=edition, version="1", provider=edition, objects=records)
+    (stage / "set.json").write_bytes((json.dumps(doc, sort_keys=True, indent=2, ensure_ascii=False)+"\n").encode())
+
+
+def verify_package(dest, edition):
+    path = dest / "set.json"
+    info = local_file(path)
+    require(stat.S_ISREG(info.st_mode) and info.st_size <= 4 * 1024**2, "Некорректный set.json")
+    doc = json.loads(path.read_text(encoding="utf8"))
+    require(doc["schema"] == "reht2.set/2" and doc["api"] == 1 and doc["version"] == "1"
+            and doc["id"] == doc["provider"] == edition, "Несовместимый набор")
+    rows = doc["objects"]
+    require(isinstance(rows, dict) and REQUIRED <= rows.keys() and len(rows) <= 4096, "Неполная опись")
+    folder = dest / "objects"
+    require(stat.S_ISDIR(local_file(folder).st_mode), "Нет объектов")
+    objects = set()
+    total = 0
+    for alias, row in rows.items():
+        parent, _, name = alias.rpartition("/")
+        require(alias == alias.lower() and alias == (parent + "/" if parent else "") + name
+                and supported(parent, name) and category(alias) == row["category"], "Неизвестная запись")
+        digest, size = row["sha256"], row["size"]
+        require(re.fullmatch(r"[a-f0-9]{64}", digest) and 0 < size <= 256 * 1024**2, "Ошибка записи")
+        total += size
+        require(total <= LIMIT, "Слишком большой набор")
+        if "text" in row:
+            require(row["category"] == "settings" and size <= 128 * 1024, "Ошибка настроек")
+            raw = row["text"].encode("cp1251")
+            require(len(raw) == size and hashlib.sha256(raw).hexdigest() == digest, f"Изменился {alias}")
+        else:
+            file = folder / (digest + ".bin")
+            info = local_file(file)
+            require(stat.S_ISREG(info.st_mode) and info.st_size == size, f"Ошибка размера {alias}")
+            if file.name not in objects:
+                objects.add(file.name)
+                check = hashlib.sha256()
+                with file.open("rb") as stream:
+                    for part in iter(lambda: stream.read(1024**2), b""):
+                        check.update(part)
+                require(check.hexdigest() == digest, f"Изменился {alias}")
+    require(objects == {p.name for p in folder.iterdir()}, "Опись объектов изменилась")
+    return len(rows), total
+
+
+def install(root, dest, edition, dry_run=False, legacy=False):
     root, dest = root.resolve(strict=True), dest.absolute()
     require(not dest.is_symlink() and not dest.exists(), f"Каталог назначения уже существует — {dest}")
     require(root not in dest.resolve().parents and dest.resolve() != root, "Выберите папку вне установки игры")
@@ -161,16 +237,22 @@ def install(root, dest, edition, dry_run=False):
         dest.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
             stage = Path(tmp) / "game"
-            files = {item.name: copy_item(item, stage) for item in sorted(entries.values(), key=lambda e:e.offset)}
-            report = {"edition": edition, "files": files}
-            (stage / "reht2-local.json").write_text(json.dumps(report, sort_keys=True, indent=2)+"\n", encoding="utf8")
-            (stage / "set.tsv").write_bytes(set_manifest(edition))
+            if legacy:
+                files = {item.name: copy_item(item, stage) for item in sorted(entries.values(), key=lambda e:e.offset)}
+                report = {"edition": edition, "files": files}
+                (stage / "reht2-local.json").write_text(json.dumps(report, sort_keys=True, indent=2)+"\n", encoding="utf8")
+                (stage / "set.tsv").write_bytes(set_manifest(edition))
+            else:
+                package(entries, stage, edition)
+                verify_package(stage, edition)
             require(not dest.exists() and not dest.is_symlink(), "Место назначения уже занято")
             stage.rename(dest)
     return len(entries), sum(f.size for f in entries.values())
 
 
 def verify(dest, edition):
+    if (dest / "set.json").exists():
+        return verify_package(dest, edition)
     manifest = dest / "set.tsv"
     if manifest.exists():
         status = local_file(manifest)
@@ -194,6 +276,7 @@ def main():
     parser.add_argument("edition", choices=["steam", "gog", "cd"])
     parser.add_argument("source", type=Path, nargs="?", help="Папка игры или ISO диска с Joliet")
     parser.add_argument("--out", type=Path, help="Новая папка, по умолчанию .local/game/РЕДАКЦИЯ")
+    parser.add_argument("--legacy", action="store_true", help="Каталог v1 для архивных измерений")
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--verify", action="store_true", help="Сверить импорт с локальной описью")
     action.add_argument("--register", action="store_true", help="Проверить прежний импорт и добавить set.tsv")
@@ -204,17 +287,17 @@ def main():
         if args.verify or args.register:
             require(args.source is None, "Для проверки укажите --out без источника")
             count, size = verify(dest, args.edition)
-            if args.register and not (dest / "set.tsv").exists():
+            if args.register and not (dest / "set.tsv").exists() and not (dest / "set.json").exists():
                 with (dest / "set.tsv").open("xb") as stream:
                     stream.write(set_manifest(args.edition))
         else:
             hint = "HT2_" + args.edition.upper()
             source = args.source or os.getenv(hint)
             require(source, f"Укажите источник или задайте {hint}")
-            count, size = install(Path(source), dest, args.edition, args.dry_run)
+            count, size = install(Path(source), dest, args.edition, args.dry_run, args.legacy)
         print(f"{args.edition} / {count} файлов / {size:,} байт")
         if not args.dry_run:
-            print(f'Проверка движком — reht2_inspect "{dest}"')
+            print(f'Проверка движком — reht2 --sets "{dest.parent}" --set {args.edition} --check-set')
     except (ValueError, KeyError, TypeError, OSError, struct.error) as error:
         parser.error(str(error))
 

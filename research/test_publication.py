@@ -71,8 +71,30 @@ class ImportTests(unittest.TestCase):
         count = game.install(self.root, self.dest, "steam")
         self.assertEqual(len(game.REQUIRED) + len(extra), count[0])
         self.assertEqual(count, game.verify(self.dest, "steam"))
-        for name in extra:
-            self.assertTrue((self.dest / name).is_file())
+        manifest = json.loads((self.dest / "set.json").read_bytes())
+        self.assertEqual(manifest["schema"], "reht2.set/2")
+        rows = manifest["objects"]
+        self.assertEqual(set(rows), game.REQUIRED | {name.lower() for name in extra})
+        self.assertEqual(rows["kmjin.ini"]["text"], "fixture")
+        self.assertEqual(rows["menu.sft"]["sha256"], rows["load.ovl"]["sha256"])
+        self.assertEqual(len(list((self.dest / "objects").iterdir())), len(game.REQUIRED)+1)
+        self.assertFalse((self.dest / "vehicle.tech").exists())
+        object_file = self.dest / "objects" / (rows["menu.sft"]["sha256"] + ".bin")
+        object_file.write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "Изменился"):
+            game.verify(self.dest, "steam")
+
+    def test_config_encoding_and_limits(self):
+        ini = b"[TEST]\r\n" + "Порт".encode("cp1251")
+        (self.root / "truck.ini").write_bytes(ini)
+        game.install(self.root, self.dest, "gog")
+        path = self.dest / "set.json"
+        doc = json.loads(path.read_bytes())
+        self.assertEqual(doc["objects"]["truck.ini"]["text"].encode("cp1251"), ini)
+        doc["objects"]["vehicle.tech"]["sha256"] = "../bad"
+        path.write_text(json.dumps(doc), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            game.verify(self.dest, "gog")
 
     def test_selection_and_integrity(self):
         for edition in ("steam", "gog"):
@@ -80,7 +102,7 @@ class ImportTests(unittest.TestCase):
             count = game.install(self.root, dest, edition, dry_run=True)
             self.assertEqual(len(game.REQUIRED), count[0])
             self.assertFalse(dest.exists())
-            self.assertEqual(count, game.install(self.root, dest, edition))
+            self.assertEqual(count, game.install(self.root, dest, edition, legacy=True))
             self.assertEqual(count, game.verify(dest, edition))
             self.assertEqual({p.relative_to(dest).as_posix() for p in dest.rglob("*") if p.is_file()},
                              game.REQUIRED | {"reht2-local.json", "set.tsv"})
@@ -106,8 +128,10 @@ class ImportTests(unittest.TestCase):
         count = game.install(source, self.dest, "cd")
         self.assertEqual(game.verify(self.dest, "cd"), count)
         self.assertEqual(len(game.REQUIRED), count[0])
+        rows = json.loads((self.dest / "set.json").read_bytes())["objects"]
         for name in game.REQUIRED:
-            self.assertEqual((self.dest / name).read_bytes(), name.encode())
+            obj = self.dest / "objects" / (rows[name]["sha256"]+".bin")
+            self.assertEqual(obj.read_bytes(), name.encode())
 
     def test_bad_image(self):
         source = self.root.parent / "disc.iso"

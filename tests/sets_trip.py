@@ -95,34 +95,38 @@ def verify(program, root, runner):
         # A third party can rename every file and choose its own stops and body.
         other = packs / "island"
         (packs / "harbor").rename(other)
-        name = other / "set.tsv"
-        manifest = name.read_text().replace("harbor", "island").replace("1.0", "2.0")
-        (other / "run.tsv").write_bytes(b"YARD\tDOCK\tCedar\tCORK\t5\t3400\n")
-        truck = other / "truck.tsv"
-        truck.write_bytes(truck.read_bytes().replace(b"Kite", b"Cedar"))
+        name = other / "set.json"
+        manifest = json.loads(name.read_text())
+        manifest.update(id="island", version="2.0")
+        cats = manifest["categories"]
+        cats["scenario"].update({"from": "YARD", "to": "DOCK", "vehicle": "Cedar", "seed": 5, "opening": 3400})
+        cats["vehicles"]["id"] = "Cedar"
         palette = other / "palette.tsv"
         palette.write_bytes(palette.read_bytes().replace(b"44525c\t4b5962", b"texture\t0"))
         (other / "paint").write_bytes(bytes([0, 0, 2] + [0]*9 + [1, 0, 1, 0, 32, 40, 30, 40, 50, 255]))
-        manifest = manifest.rstrip()+"\ntexture\tpaint\n"
+        cats["texture"] = "paint"
         for index, file in enumerate(sorted(other.glob("*.tsv"))):
-            if file != name:
-                target = f"{index}.data"
-                manifest = manifest.replace(file.name, target)
-                file.rename(other / target)
+            target = f"{index}.data"
+            for key, source in cats.items():
+                if source == file.name:
+                    cats[key] = target
+            file.rename(other / target)
         # A silent original PCM fixture exercises the optional playlist decoder.
         with wave.open(str(other / "silence.wav"), "wb") as track:
             track.setparams((1, 2, 24000, 0, "NONE", ""))
             track.writeframes(bytes(2400))
-        name.write_text(manifest.rstrip()+"\nmusic\tsilence.wav\n")
+        cats["music"] = "silence.wav"
+        name.write_text(json.dumps(manifest))
         run(*config, "--ticks", "3", error="unavailable resource set")
         custom = run("--set", "island", "--mix")
         check(custom["job"]["phase"] == "paid" and custom["visual"]["root"] == "Cedar" and
               custom["job"]["from"] == "YARD" and custom["sound"]["tracks"] == 1, custom)
         run("--set", "island", "--run-load", "leg.rhtu", error="incompatible journey journal")
         run("--set", "island", "--overlay", "parcel", error="incompatible_base")
-        name.write_text(manifest.replace("engine\t1", "engine\t2"))
+        name.write_text(json.dumps(dict(manifest, api=2)))
         run("--set", "island", error="incompatible_api")
-        name.write_text(manifest.replace("geometry\t", "geometry\tmissing-"))
+        cats["geometry"] = "missing-file"
+        name.write_text(json.dumps(manifest))
         run("--set", "island", error="missing_resource")
         return first, new, custom
 

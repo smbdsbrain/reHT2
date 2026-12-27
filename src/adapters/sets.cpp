@@ -41,19 +41,26 @@ Registry discover(const std::vector<fs::path>& roots) {
         for (const auto& dir:fs::directory_iterator(path)) {
             if (!fs::is_directory(dir.symlink_status()) || fs::canonical(dir.path())!=dir.path()) continue;
             const auto file=dir.path()/"set.tsv";
-            if (!fs::is_regular_file(fs::symlink_status(file))) continue;
+            const auto json=dir.path()/"set.json";
+            if (!fs::exists(fs::symlink_status(json)) && !fs::is_regular_file(fs::symlink_status(file))) continue;
             try {
-                const auto bytes=read_file(file,8192);
-                auto m=assets::parse_manifest({reinterpret_cast<const char*>(bytes.data()),bytes.size()});
-                const auto id=m.id;
-                if (ambiguous.count(id) || !r.installed.emplace(id,Installation{dir.path(),std::move(m)}).second) {
+                Installation entry;
+                if (fs::exists(fs::symlink_status(json))) {
+                    if (fs::exists(file)) throw std::runtime_error("two manifests");
+                    entry=read_package(dir.path());
+                } else {
+                    const auto bytes=read_file(file,8192);
+                    entry={dir.path(),assets::parse_manifest({reinterpret_cast<const char*>(bytes.data()),bytes.size()}),{}};
+                }
+                const auto id=entry.manifest.id;
+                if (ambiguous.count(id) || !r.installed.emplace(id,std::move(entry)).second) {
                     ambiguous.insert(id);
                     r.installed.erase(id);
                     r.problems.push_back(id+": duplicate id");
                 }
             } catch (const base::Diagnostic& d) {
                 r.problems.push_back(dir.path().filename().u8string()+": "+d.field+" "+d.reason);
-            } catch (const std::runtime_error& e) {
+            } catch (const std::exception& e) {
                 r.problems.push_back(dir.path().filename().u8string()+": "+e.what());
             }
         }

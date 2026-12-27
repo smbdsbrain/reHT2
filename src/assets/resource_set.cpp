@@ -35,12 +35,17 @@ Manifest parse_manifest(std::string_view text) {
         const std::string key(row.substr(0,tab));
         if (!fields.emplace(key,row.substr(tab+1)).second) error(key,"duplicate");
     }
+    auto version=fields.extract("reht2-set");
+    if (version.empty() || version.mapped()!="1") error("manifest","unsupported_version");
+    return manifest_fields(std::move(fields));
+}
+
+Manifest manifest_fields(std::map<std::string,std::string> fields) {
     const auto take=[&](const char* key) {
         auto node=fields.extract(key);
         if (node.empty()) error(key,"missing");
         return std::move(node.mapped());
     };
-    if (take("reht2-set")!="1") error("manifest","unsupported_version");
     if (take("engine")!=std::to_string(resource_api)) error("engine","incompatible_api");
     Manifest m;
     m.id=take("id");
@@ -97,17 +102,22 @@ ResourceSet resolve(Layer root,const std::vector<Layer>& overlays) {
         if (!result.independent() && (i<common || category=="texture" || category=="climate")) error(category,"native_only");
         const auto& layer=*found->second;
         const auto& path=layer.manifest.files.at(category);
-        const auto file=layer.store.open(path);
-        if (!file) throw base::Diagnostic{path,0,category,"missing_resource"};
-        ports::ByteBuffer bytes;
-        if (ports::read_all(*file,512*1024,bytes)!=ports::IoError::none || bytes.empty())
-            throw base::Diagnostic{path,0,category,"invalid_size_or_read"};
+        auto& payload=result.contents[category];
+        const auto record=layer.manifest.records.find(category);
+        if (record!=layer.manifest.records.end()) {
+            payload=record->second;
+        } else {
+            const auto file=layer.store.open(path);
+            if (!file) throw base::Diagnostic{path,0,category,"missing_resource"};
+            ports::ByteBuffer bytes;
+            if (ports::read_all(*file,512*1024,bytes)!=ports::IoError::none || bytes.empty())
+                throw base::Diagnostic{path,0,category,"invalid_size_or_read"};
+            payload.assign(reinterpret_cast<const char*>(bytes.data()),bytes.size());
+        }
         key.field(category);
         key.field(layer.manifest.key());
         key.field(path);
-        auto& payload=result.contents[category];
-        payload.assign(reinterpret_cast<const char*>(bytes.data()),bytes.size());
-        key.word(bytes.size());
+        key.word(payload.size());
         key.field(payload);
     }
     result.fingerprint=key.value();

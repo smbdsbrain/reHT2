@@ -1,4 +1,5 @@
 #include "Log.h"
+#include "core/Headless.h"
 
 #include "GameApp.h"
 #include "game/tasks/viewer/Viewer.h" // DumpVehicleStatesLog
@@ -43,6 +44,11 @@ void ExitGameWithDebug(const char* info) {
     WriteDebugWarning(gExitMessage, 0);
     gExitCleanupCallback();
     FlushDebugLog();
+    if (gHeadless.active()) {
+        fprintf(stderr, "%s\n", info);
+        fflush(stderr);
+        std::_Exit(EXIT_FAILURE);
+    }
     std::_Exit(0);
 }
 

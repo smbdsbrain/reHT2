@@ -11,6 +11,7 @@ struct Manifest {
     std::string id,version,base;
     Provider provider{};
     std::map<std::string,std::string> files;
+    std::map<std::string,std::string> records;
     std::string key() const { return id+"@"+version; }
 };
 
@@ -23,6 +24,7 @@ struct ResourceSet {
 };
 
 [[nodiscard]] Manifest parse_manifest(std::string_view text);
+[[nodiscard]] Manifest manifest_fields(std::map<std::string,std::string> fields);
 struct Layer {
     const Manifest& manifest;
     const ports::IReadStore& store;

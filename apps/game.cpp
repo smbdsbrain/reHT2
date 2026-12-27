@@ -47,17 +47,24 @@ fs::path preferences() {
     return fs::u8path(path.get());
 }
 
-fs::path profile_for(const adapters::Mounted& pack, const fs::path& parent) {
-    // TECH and WAY are part of the save identity, including on an updated installation.
-    auto data = assets::load_catalog(*pack.store);
-    if (auto* problem = std::get_if<base::Diagnostic>(&data)) throw *problem;
+fs::path profile_for(const adapters::Mounted& pack, const adapters::Installation& source, const fs::path& parent) {
     assets::Fingerprint id;
     id.word(pack.resources.fingerprint);
-    id.word(std::get<assets::Catalog>(data).dataset_id);
+    if (source.objects.empty()) {
+        // Preserve the v1 TECH/WAY identity for existing profiles.
+        auto data = assets::load_catalog(*pack.store);
+        if (auto* problem = std::get_if<base::Diagnostic>(&data)) throw *problem;
+        id.word(std::get<assets::Catalog>(data).dataset_id);
+    } else {
+        for (const auto& entry : source.objects) {
+            id.field(entry.first);
+            id.field(entry.second.digest);
+        }
+    }
     const auto path = fs::weakly_canonical(fs::absolute(parent)) /
         (pack.resources.manifest.key() + "-" + std::to_string(id.value()));
     for (auto p = path; ; p = p.parent_path()) {
-        if (fs::exists(p / "set.tsv") || fs::exists(p / "vehicle.tech"))
+        if (fs::exists(p / "set.tsv") || fs::exists(p / "set.json") || fs::exists(p / "vehicle.tech"))
             throw std::invalid_argument("profile inside an installation");
         if (p == p.root_path()) break;
     }
@@ -67,46 +74,53 @@ fs::path profile_for(const adapters::Mounted& pack, const fs::path& parent) {
     return path;
 }
 
-GameFiles project(const adapters::Mounted& pack, const fs::path& parent) {
-    const auto& names = pack.store->index().names();
-    // A previous run of a different executable may have left player files in the import.
-    // Never serve those through the read-only mount while writing to another profile.
-    std::set<std::string> inventory;
-    const auto report = names.find("reht2-local.json");
-    if (report != names.end()) {
+GameFiles project(const adapters::Mounted& pack, const adapters::Installation& source, const fs::path& parent) {
+    const auto& disk = pack.store->index().names();
+    std::map<std::string,std::string> names;
+    if (!source.objects.empty()) {
+        for (const auto& [alias, object] : source.objects) {
+            const auto path = object.path();
+            if (object.text.empty() && (!disk.count(path) || fs::file_size(pack.root / path) != object.size))
+                throw std::invalid_argument("missing or truncated object: " + alias);
+            names.emplace(alias, path);
+        }
+    } else if (const auto report = disk.find("reht2-local.json"); report != disk.end()) {
         const auto bytes = adapters::read_file(pack.root / fs::u8path(report->second), 4 * 1024 * 1024);
         const auto info = nlohmann::json::parse(bytes, nullptr, false);
         if (!info.contains("files") || !info["files"].is_object())
             throw std::invalid_argument("invalid import inventory");
         for (const auto& entry : info["files"].items()) {
             const auto key = fold(entry.key());
-            if (!names.count(key)) throw std::invalid_argument("missing imported file: " + key);
-            inventory.emplace(key);
+            if (!disk.count(key)) throw std::invalid_argument("missing imported file: " + key);
+            names.emplace(key, disk.at(key));
         }
-    }
-    for (const char* file : {"truck.ini", "kmjin.ini", "menu.fon", "mess.txt", "common/common.res",
+    } else names = disk;
+    for (const char* file : {"vehicle.tech", "truck.ini", "kmjin.ini", "menu.fon", "mess.txt", "common/common.res",
                             "common/trucks.b3d", "merchandise.sch", "load.res", "env/bf.way"}) {
-        if (!names.count(file) || (report != names.end() && !inventory.count(file)))
+        if (!names.count(file))
             throw std::invalid_argument(std::string("missing ") + file + " (repeat tools/import_game.py in a new directory)");
     }
     GameFiles files;
-    files.profile = profile_for(pack, parent);
+    files.profile = profile_for(pack, source, parent);
     for (const auto& pair : names) {
         const auto& key = pair.first;
-        if (report != names.end() && !inventory.count(key)) continue;
         if (key.size() >= 4 && key.compare(key.size()-4,4,".pl1") == 0) continue;
         const auto relative = fs::u8path(pair.second);
         if (key == "truck.ini" || key == "kmjin.ini") {
             // Original controls and video options are editable per profile.
             const auto target = files.profile / key;
             if (fs::is_symlink(target)) throw std::invalid_argument("profile file is a link");
-            fs::copy_file(pack.root / relative, target, fs::copy_options::skip_existing);
+            if (fs::exists(target)) continue;
+            const auto it = source.objects.find(key);
+            if (it != source.objects.end() && !it->second.text.empty()) {
+                const auto bytes = FilePath::Utf8ToGame(it->second.text);
+                if (bytes.size()!=it->second.size) throw std::invalid_argument("invalid settings encoding");
+                adapters::publish(pack.root, target, {reinterpret_cast<const std::uint8_t*>(bytes.data()),bytes.size()});
+            } else fs::copy_file(pack.root / relative, target);
             continue;
         }
         if (key == "set.tsv" || key == "reht2-local.json") continue;
         files.resources.emplace(key, pack.root / relative);
-        for (auto dir = relative.parent_path(); !dir.empty(); dir = dir.parent_path())
-            files.resources.emplace(fold(dir.generic_u8string()), pack.root / dir);
     }
     return files;
 }
@@ -145,6 +159,10 @@ int launch(std::vector<std::string> args) {
         else pass.push_back(arg);
     }
     // Preserve the supplied test harness convention (working directory is the imported set).
+    if (roots.empty() && choice.id.empty() && !choose && settings.empty() && fs::is_regular_file("set.json")) {
+        choice.id = adapters::read_package(fs::current_path()).manifest.id;
+        roots.push_back(fs::current_path().parent_path());
+    }
     if (roots.empty() && choice.id.empty() && !choose && settings.empty() && fs::is_regular_file("set.tsv")) {
         const auto bytes = adapters::read_file("set.tsv", 8192);
         choice.id = assets::parse_manifest({reinterpret_cast<const char*>(bytes.data()), bytes.size()}).id;
@@ -198,7 +216,7 @@ int launch(std::vector<std::string> args) {
         SDL_SetHintWithPriority(SDL_HINT_VIDEO_DRIVER, "dummy", SDL_HINT_OVERRIDE);
         SDL_SetHintWithPriority(SDL_HINT_AUDIO_DRIVER, "dummy", SDL_HINT_OVERRIDE);
     }
-    const auto files = project(pack, profile);
+    const auto files = project(pack, selected, profile);
     if (!restore && !settings.empty()) adapters::write_selection(registry, choice, settings);
     std::string command;
     for (const auto& arg : pass) {
@@ -227,19 +245,37 @@ int launch(std::vector<std::string> args) {
 }
 } // namespace
 
-std::string installed(const char* path) {
+static std::string resource_key(const char* path) {
     if (!active || !path || !*path) return {};
     auto relative = fs::u8path(FilePath::GameToUtf8(FilePath::NormalizePath(path)));
     if (relative.is_absolute()) relative = relative.lexically_relative(active->profile);
     auto key = fold(relative.lexically_normal().generic_u8string());
     if (!key.empty() && key.back() == '/') key.pop_back();
-    const auto it = active->resources.find(key);
+    return key;
+}
+
+std::string installed(const char* path) {
+    if (!active) return {};
+    const auto it = active->resources.find(resource_key(path));
     if (it == active->resources.end()) return {};
 #ifdef _WIN32
     return FilePath::Utf8ToGame(it->second.u8string());
 #else
     return it->second.string();
 #endif
+}
+
+std::vector<std::string> installed_names(const char* directory) {
+    std::vector<std::string> names;
+    if (!active || !directory || !*directory) return names;
+    const auto prefix = resource_key(directory);
+    if (prefix.empty()) return names;
+    for (const auto& entry : active->resources) {
+        const auto relative = fs::u8path(entry.first);
+        if (relative.parent_path().generic_u8string() == prefix)
+            names.push_back(relative.filename().u8string());
+    }
+    return names;
 }
 
 int start(int argc, char** argv) try {
