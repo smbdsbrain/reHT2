@@ -60,10 +60,10 @@ class Item:
             return ("network",)
         return ("arcade", "sim")
 
-    def cells(self):
-        for edition in EDITIONS:
+    def cells(self, editions=EDITIONS, platforms=PLATFORMS):
+        for edition in editions:
             for mode in self.modes():
-                for platform in PLATFORMS:
+                for platform in platforms:
                     yield self.key, edition, mode, platform
 
 
@@ -291,7 +291,7 @@ def catalogue():
     return groups, tasks, types
 
 
-def results(tasks, path):
+def results(tasks, path, *, editions=EDITIONS, platforms=PLATFORMS):
     out = {}
     reports = set()
     with path.open(encoding="utf-8-sig", newline="") as stream:
@@ -301,7 +301,7 @@ def results(tasks, path):
             check(None not in r and all(s and s.strip() == s for s in r.values()), rows.line_num)
             cell = tuple(r[k] for k in FIELDS[:4])
             key, verdict = r["id"], r["verdict"]
-            check(key in tasks and cell in tasks[key].cells() and cell not in out, cell)
+            check(key in tasks and cell in tasks[key].cells(editions, platforms) and cell not in out, cell)
             check(verdict in VERDICTS[1:] and r["run"] != "-" and r["note"] != "-", cell)
             for column, needed in [("original", ("observed", "match", "different", "absent")),
                                    ("actual", ("internal", "match", "different", "absent"))]:

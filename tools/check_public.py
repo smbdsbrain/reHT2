@@ -92,7 +92,7 @@ def candidates():
     if len({s.casefold() for s in names}) != len(names):
         raise ValueError("коллизия имён")
     required = {*ASSETS, *SPECIAL, "README.md", "coverage/results.tsv", "coverage/scenarios.tsv",
-                "tools/import_game.py", "tools/build_site.py", "tools/check_public.py"}
+                "coverage/enhanced.tsv", "tools/import_game.py", "tools/build_site.py", "tools/check_public.py"}
     if required.difference(names):
         raise ValueError(f"не хватает файлов {sorted(required.difference(names))}")
     files = {}

@@ -288,11 +288,8 @@ dialog::backdrop{background:#060809c9;backdrop-filter:blur(4px)}
 
 /* Current runs are independent of the historical scenario verdicts. */
 #runs{margin-top:42px;padding-top:26px;border-top:1px solid #444d51;scroll-margin-top:12px}
-#runs>details{margin-top:18px}
-#runs>details>summary{cursor:pointer;color:var(--yellow);margin:14px 0}
-.scope a,.period{color:var(--yellow)}
 #open-runs{color:var(--yellow)}
-.current .scope a:hover,#open-runs:hover{color:white}
+#open-runs:hover{color:white}
 .current .lcd span{font-size:13px}
 .current .hero{height:clamp(245px,21vw,335px);min-height:0}
 .current .hero h1{width:min(26vw,320px)}

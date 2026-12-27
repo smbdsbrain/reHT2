@@ -4,7 +4,6 @@
 const packs = document.getElementById("pack-select");
 const hosts = document.getElementById("pack-platform");
 const results = document.getElementById("measurements");
-const money = new Intl.NumberFormat("ru", {minimumFractionDigits: 2, maximumFractionDigits: 2});
 
 function el(tag, text, className) {
   const part = document.createElement(tag);
@@ -26,24 +25,16 @@ function measure(row) {
     return card;
   }
   const sample = entries[0][1].values;
-  const format = row.version === 3
-    ? (row.imported ? "Импорт v3" : "Harbor v3 · Свои текстуры") + " · Объектов " + sample.files +
-      ", файлов дорожной сети " + sample.maps + (sample.vehicles ? ", описаний техники " + sample.vehicles : "")
-    : !row.imported
-    ? (row.id === "harbor" ? "JSON v2 · Независимый набор" : "JSON v2 · Замена экономики")
-    : "Импорт v2 · Файлов " + sample.files + ", файлов WAY " + sample.maps +
-      (sample.vehicles ? ", моделей техники " + sample.vehicles : "");
+  const format = (row.imported ? "Импорт v3" : "Harbor v3 · Свои текстуры") + " · Объектов " + sample.files +
+    ", файлов дорожной сети " + sample.maps + (sample.vehicles ? ", описаний техники " + sample.vehicles : "");
   line.append(el("p", format));
   const behavior = el("div");
   if (sample.missing) {
     behavior.append(el("strong", "Запуск заблокирован", "attention"), el("p", "В проверенной копии нет " + sample.missing + "."));
-  } else if (row.version === 3 || row.imported) {
+  } else {
     behavior.append(el("strong", "Запуск мира"), el("p", sample.ticks + " тактов, участников " + sample.players));
     if (new Set(entries.map(([, r]) => r.values.headless)).size > 1)
       behavior.append(el("p", "Хеши платформ различаются", "attention"));
-  } else {
-    behavior.append(el("strong", "Доставлено " + sample.kg + " кг"),
-      el("p", sample.ticks + " такта · выплата " + money.format(sample.credit / 1e6)));
   }
   line.append(behavior);
   const modes = new Set(entries.flatMap(([, r]) => r.outputs));
@@ -61,24 +52,18 @@ function measure(row) {
     } else {
       const modes = run.outputs.length ? "Сверено с " + run.outputs.join(" и ") : "Только без окна";
       item.append(el("span", modes));
-      if (run.values.headless) item.append(el("code", run.values.headless));
-      else item.append(el("span", "Выплата " + (run.values.credit / 1e6).toFixed(6).replace(".", ",")));
+      item.append(el("code", run.values.headless));
     }
     details.append(item);
   }
-  if (row.version === 3 && row.id === "harbor")
+  if (row.id === "harbor")
     details.append(el("p", "Основа этого пакета — импорт Steam v3. Заменены текстуры, спрайты и палитра меню. Модели и карта пока общие со Steam."));
-  if (row.version === 2 && row.id === "harbor") details.append(el("p", "Результат прямого рейса и продолжения с 170-го такта совпал."));
-  if (row.id === "harbor+parcel")
-    details.append(el("p", "Проверен отказ при попытке открыть запись базового набора."));
   card.append(details);
   return card;
 }
 
 function refresh(event) {
   results.replaceChildren(...data.sets.filter(row => !packs.value || row.id === packs.value).map(measure));
-  document.getElementById("previous").replaceChildren(...data.history
-    .filter(row => !packs.value || row.id === packs.value).map(measure));
   if (event) {
     const params = new URLSearchParams(location.hash.slice(1));
     for (const [key, value] of [["pack", packs.value], ["host", hosts.value]]) {

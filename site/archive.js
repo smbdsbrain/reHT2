@@ -5,9 +5,9 @@ const data = JSON.parse($('#matrix-data').textContent);
 $('#matrix-data').remove();
 const repo = 'https://github.com/smbdsbrain/reHT2';
 const preview = ['file:', ''].includes(location.protocol) || ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
-const statuses = data.sets ? ['Совпало','Отличается','Нет сверки','Не реализовано'] : ['Подтверждено','Отличается','Не протестировано','Не реализовано'];
+const statuses = data.sets ? ['Совпало','Отличается','Не проверено'] : ['Подтверждено','Отличается','Не протестировано','Не реализовано'];
 const editions = ['Steam','GOG','CD 8.0'];
-const types = ['ok','diff','wait','todo'];
+const types = ['ok','diff','wait','todo'].slice(0,statuses.length);
 const signs = ['check','alert','clock','cross'];
 const cls = ['green','amber','grey','red'];
 const fmt = n => n.toLocaleString('ru-RU').replace(/(\d)(?=(\d{3})+$)/g, '$1\u00a0');
@@ -103,20 +103,20 @@ function lcd(percent) {
 }
 const code = r=>Number(r[4][edition]);
 function displaySummary() {
-  const rows=data[mode], total=rows.length, counts=[0,0,0,0];
+  const rows=data[mode], total=rows.length, counts=statuses.map(()=>0);
   rows.forEach(r=> counts[code(r)]++);
   $$('[data-ed]').forEach(x=>x.setAttribute('aria-pressed',Number(x.dataset.ed)===edition));
   $$('[data-mode]').forEach(x=>{
     x.setAttribute('aria-pressed',x.dataset.mode===mode);
     x.querySelector('span').textContent=fmt(data[x.dataset.mode].length);
   });
-  const percent=(100*counts[0]/total).toFixed(1).replace('.',',');
+  const percent=(100*counts[0]/total).toFixed(1).replace(/\.0$/,'').replace('.',',');
   $('#digits').innerHTML=lcd(percent);
-  $('#metric').textContent=(data.sets?'Совпало в прошлых сравнениях · ':'Подтверждено ')+fmt(counts[0])+' из '+fmt(total)+' '+(mode==='cases'?'сценариев':'объектов');
+  $('#metric').textContent='Подтверждено '+fmt(counts[0])+' из '+fmt(total)+' '+(mode==='cases'?'сценариев':'объектов');
   $('#meter').setAttribute('aria-label',percent+'% подтверждено. '+counts.map((n,i)=>statuses[i]+' '+n).join(', '));
   $('#meter').innerHTML=counts.map((n,i)=>n?`<span class="${cls[i]}" style="flex:${n}"></span>`:'').join('');
   $('#legend').innerHTML=counts.map((n,i)=>`<button class="${cls[i]}" data-status="${i}" aria-pressed="${status===i}"><i></i>${statuses[i]} <b>${fmt(n)}</b></button>`).join('');
-  $('#cd-note').hidden=edition!==2;
+  if (!data.sets) $('#cd-note').hidden=edition!==2;
   const groups=[...new Set(rows.map(r=>r[1]))].sort((a,b)=>data.sections[a][0].localeCompare(data.sections[b][0],'ru'));
   if (!groups.includes(group)) group='';
   $('#group').innerHTML='<option value="">Все разделы</option>'+groups.map(k=>`<option value="${k}">${esc(data.sections[k][0])}</option>`).join('');
@@ -185,7 +185,7 @@ const verdicts={
   match:'Совпало с оригиналом', different:'Есть расхождение',internal:'Пройдены внутренние тесты',
   observed:'Есть запись оригинала', blocked:'Сравнение не завершено', absent:'Недоступно в этом режиме'
 };
-const names={sim:'Симулятор',arcade:'Аркада',network:'Сетевая игра',win32:'Windows 32',win64:'Windows 64',linux64:'Linux 64'};
+const names={sim:'Симулятор',arcade:'Аркада',network:'Сетевая игра',win32:'Windows 32',win64:'Windows 64',linux64:'Linux 64',...data.hosts};
 function openCard(row) {
   current=row[0];
   save();
@@ -197,7 +197,7 @@ function openCard(row) {
   const detail=generic ? [] : row[8][edition];
   const conditions=detail.map(([verdict,mode,hosts])=>`<li>${esc(verdicts[verdict])}<small>${names[mode]} · ${hosts.map(h=>names[h]).join(', ')}</small></li>`).join('');
   show(nameOf(row),`${esc(row[0])} &nbsp; / &nbsp; ${esc(data.sections[row[1]][0])} &nbsp; / &nbsp; ${editions[edition]}`,
-    (data.sets?'<p class="period">Сравнение до перехода на Enhanced</p>':'')+statusTag(status)+`<p>${esc((!generic && row[9][edition]) || notes[status])}</p>`+
+    statusTag(status)+`<p>${esc((!generic && row[9]?.[edition]) || notes[status])}</p>`+
     fields.map((v,i)=>`<h3>${keys[i]}</h3><p>${period(v)}</p>`).join('')+
     (conditions?`<ul class="evidence">${conditions}</ul>`:'')+
     `<button class="copy" id="link">Скопировать ссылку на проверку</button>`);
@@ -207,8 +207,11 @@ function openCard(row) {
     catch {button.textContent='Ссылка на проверку в адресной строке'}
   };
 }
-$('#meaning').onclick=()=>data.sets ? show('Как читается шкала','Прежние сравнения',
-  '<p>Зелёный сегмент показывает долю сценариев с подтверждённым совпадением в выбранном издании. Если хотя бы в одном режиме результат различался, сценарий отмечен жёлтым. Серым показаны сценарии без завершённого парного сравнения. Внутренние тесты не повышают процент.</p><p>Это наблюдения до перехода на Enhanced. Для текущего ядра откройте «Наборы и платформы».</p>') : show('Как считаем прогресс','Сравнение с оригиналом',
+$('#meaning').onclick=()=>data.sets ? show('Как считаем прогресс','Сравнение с оригиналом',
+  '<p>Процент показывает, в скольких сценариях reHT2 совпадает с выбранным изданием игры. Каждый сценарий учитывается один раз. Фильтры и поиск меняют только список карточек.</p>'+
+  statusTag(0)+'<p>При одинаковых условиях результат совпал с оригиналом. Расхождений в других проверенных режимах нет.</p>'+
+  statusTag(1)+'<p>Хотя бы в одном режиме результат отличается.</p>'+
+  statusTag(2)+'<p>Сравнение ещё не завершено. Проверки запуска и внутренние тесты движка учитываются отдельно.</p>') : show('Как считаем прогресс','Сравнение с оригиналом',
   '<p>Процент показывает долю подтверждённых проверок в выбранном издании и списке. Каждый пункт учитывается один раз. Фильтры и поиск меняют только список ниже.</p>'+
   ['Есть совпадение хотя бы в одном проверенном режиме и нет известных расхождений в этом издании.',
    'Найдено расхождение хотя бы в одном сравнении. Оно имеет приоритет над совпадениями.',
@@ -227,8 +230,8 @@ $('#about').onclick=about;
 if ($('#start')) $('#start').onclick=()=>{
   const game=['steam','gog','cd'][edition], example=game==='cd'?'путь/к/диску.iso':'путь/к/папке/игры';
   show('Как запустить reHT2',editions[edition]+' · Предварительная версия',
-    `<h3>Демонстрационный рейс без установки игры</h3>
-    <p>Для Linux нужны CMake 3.21+ и компилятор C++17. В каталоге исходников выполните</p>
+    `<h3>Демонстрационный рейс с отдельным набором</h3>
+    <p>Для архивного рейса нужны локальный пакет в sets/archive, CMake 3.21+ и компилятор C++17. В каталоге исходников выполните</p>
     <pre>cmake --preset headless
 cmake --build --preset headless --target reht2_trip
 build/Linux/headless/reht2_trip --sets sets/archive --set harbor --headless</pre>

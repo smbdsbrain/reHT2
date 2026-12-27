@@ -30,12 +30,11 @@
         <button data-ed="2" aria-pressed="false"><span data-icon="disc"></span>CD 8.0</button>
       </div>
     </div>
-    <p class="scope">Здесь собраны ключевые игровые ситуации. Индикатор показывает результаты прежних сравнений с оригиналом. <a href="#runs">Прогоны текущего ядра Enhanced</a> учитываются отдельно.</p>
     <section class="panel" aria-label="Общий прогресс">
       <i class="bolt tl"></i><i class="bolt tr"></i><i class="bolt bl"></i><i class="bolt br"></i>
       <div class="lcd">
         <div class="digits" id="digits" aria-hidden="true"></div>
-        <span>Сверено ранее</span>
+        <span>Совпадение</span>
       </div>
       <div class="progress">
         <div class="topline">
@@ -46,7 +45,6 @@
         <div class="legend" id="legend" role="group" aria-label="Фильтр по статусу"></div>
       </div>
     </section>
-    <p id="cd-note" hidden>Для CD 8.0 завершённых сравнений с оригиналом пока нет.</p>
     <div class="tools">
       <div class="modes">
         <button data-mode="cases" aria-pressed="true">Сценарии <span></span></button>
@@ -64,20 +62,18 @@
     <nav id="pages" aria-label="Страницы"></nav>
     <section id="runs">
     <div class="filters">
-      <h2>Прогоны Enhanced</h2>
+      <h2>Запуск на разных платформах</h2>
       <label>Набор<select id="pack-select"><option value="">Все наборы</option></select></label>
       <label>Платформа<select id="pack-platform"><option value="">Все платформы</option></select></label>
     </div>
-    <p class="scope">Здесь собраны результаты запусков reHT2 на ядре Enhanced. Сравнение с оригинальной игрой в эти прогоны не входит.</p>
+    <p class="scope">Здесь проверяем загрузку ресурсов и запуск игры. Эти проверки не влияют на процент совпадения с оригиналом.</p>
     <div class="grid-head" aria-hidden="true"><span>Набор</span><span>Формат и загрузка</span><span>Поведение</span><span>Платформы и вывод</span></div>
     <section id="measurements" aria-label="Результаты" aria-live="polite"></section>
-    <details>
-      <summary>Архив v2 · короткий рейс Harbor, Parcel и прошлые запуски</summary>
-      <section id="previous" aria-label="Архивные результаты v2"></section>
-    </details>
     </section>
     <section id="repeat">
-      <h3>Как повторить</h3>
+      <h3>Как проверить сценарий</h3>
+      <p>Выберите издание и откройте карточку. Повторите описанное действие в оригинале и в reHT2 при одинаковых условиях. Сопоставьте результаты и повторите контрольный случай из карточки.</p>
+      <h3>Как проверить запуск</h3>
       <p>Соберите цель <code>reht2</code> и выполните команду из корня проекта. Подставьте путь к программе вместо <code>EXE</code>.</p>
       <p>Для «Северного порта» сначала соберите пакет из своего импорта v3. На этапе генерации нужны NumPy и Pillow.</p>
       <pre>python tools/build_harbor.py --base SETS/steam
@@ -86,8 +82,6 @@ python tests/enhanced.py EXE --originals sets --edition harbor</pre>
       <pre>python tests/enhanced.py EXE --originals SETS --edition steam --edition gog</pre>
       <p>Движок сравнивает деньги, скорость и положение участников на одном такте. Разные хеши на разных системах означают расхождение в данных. По одному хешу нельзя судить о величине отклонения.</p>
       <p>Проверку неполного импорта CD можно повторить с параметрами <code>--originals SETS --probe-cd</code>. Для полного набора используйте <code>--edition cd</code>.</p>
-      <p>Старые сценарии и эталоны сохранены отдельно. Для локальной сборки исторической матрицы выполните</p>
-      <pre>python tools/build_site.py --archive --out .local/archive</pre>
     </section>
   </main>
   <footer class="wrap"><span>reHT2 <b>·</b> Независимый проект</span><button id="about">О проекте и лицензии</button><a href="#top">Наверх ↑</a></footer>

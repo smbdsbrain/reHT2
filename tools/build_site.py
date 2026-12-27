@@ -43,7 +43,7 @@ def state(verdicts, pending=False):
 
 def project(item, records, pending=False):
     flags, details = "", []
-    cells = list(item.cells())
+    cells = list(item.cells(EDITIONS, matrix.resource_sets.HOSTS))
     for edition in EDITIONS:
         by_result = {}
         for cell in cells:
@@ -160,19 +160,15 @@ def archive_data():
     # Put recognisable vehicles and routes ahead of low-level scene objects.
     order = "TECH VAR PAIR ROOM RIG WHEEL TRUCK CAB WX BULK OPT NPC GOOD".split()
     objects.sort(key=lambda i: order.index(i[3]) if i[3] in order else len(order))
-    for n, edition in enumerate(EDITIONS):
-        totals = Counter(STATUS[int(row[4][n])] for row in scenarios)
-        print(edition, {k: totals[k] for k in STATUS})
     return dict(sections=sections, cases=scenarios, objects=objects, kinds=kinds,
                 resources=matrix.resource_sets.matrix())
 
 
 def public_data():
-    # Keep one source for the instructions, verdict precedence and per-edition evidence.
-    groups, tasks, _ = matrix.catalogue()
-    records = matrix.results(tasks, DATA / "results.tsv")
-    notes = outcome_notes(records, "match", "confirmed.tsv")
-    notes.update(outcome_notes(records, "different", "differences.tsv", required=True))
+    # Share scenario instructions with the archive, never its results or descriptions.
+    groups, tasks, _ = matrix.cases()
+    records = matrix.results(tasks, DATA / "enhanced.tsv", editions=EDITIONS,
+                             platforms=matrix.resource_sets.HOSTS)
     sections = {key: [label, icon] for key, label, icon in read(SITE / "sections.tsv", "key section icon")}
     rows = {r[0]: r for r in read(DATA / "scenarios.tsv", "id category title summary action compare control pending")}
     keys = [key for key, in read(SITE / "key_checks.tsv", "id")]
@@ -183,11 +179,8 @@ def public_data():
         _, category, title, summary, action, compare, control, pending = rows[key]
         matrix.check(category in groups and category in sections and pending == "0", key)
         flags, detail = project(tasks[key], records)
-        matrix.check(any(v in {"internal", "match", "different"} for group in detail for v, _, _ in group),
-                     f"no reproducible result for {key}")
-        cases.append([key, category, title, summary, flags, action, compare, control, detail,
-                      [notes.get((key, ed)) for ed in EDITIONS]])
-    return dict(matrix.resource_sets.current(), cases=cases, sections=sections)
+        cases.append([key, category, title, summary, flags, action, compare, control, detail])
+    return dict(matrix.resource_sets.current(include_history=False), cases=cases, sections=sections)
 
 
 def board_script(archive=False):
@@ -220,8 +213,15 @@ def standalone(dest):
     dest.write_bytes(html.encode("utf8"))
 
 
+def report(data):
+    for n, edition in enumerate(EDITIONS):
+        totals = Counter(STATUS[int(row[4][n])] for row in data["cases"])
+        print("archive" if "objects" in data else "reHT2", edition, {k: totals[k] for k in STATUS})
+
+
 def build(out, archive=False):
     data = archive_data() if archive else public_data()
+    report(data)
     html = page(data, archive)
     out.mkdir(exist_ok=True, parents=True)
     allowed = {*FILES, "index.html"}
@@ -247,7 +247,8 @@ if __name__ == "__main__":
     parser.add_argument("--check", action="store_true", help="Validate the input tables without writing files")
     args = parser.parse_args()
     if args.check:
-        public_data()
-        archive_data()
+        current = public_data()
+        archive = archive_data()
+        report(archive if args.archive else current)
     else:
         build(args.out or ROOT / ".local" / ("archive" if args.archive else "pages"), args.archive)

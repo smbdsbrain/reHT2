@@ -252,6 +252,38 @@ class PublicTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "полная сборка"):
             public.snapshot({source: b"data"}, public.ROOT / ".local/public.zip")
 
+    def test_current_scenario_progress(self):
+        # The public board must work without the archive and ignore old matches on the same IDs.
+        with TemporaryDirectory() as temp, patch.object(site, "DATA", Path(temp)):
+            root = site.DATA
+            (root / "scenarios.tsv").write_bytes((public.ROOT / "coverage/scenarios.tsv").read_bytes())
+            proof = root / "evidence"
+            proof.mkdir()
+            (proof / "original.md").write_text("reference")
+            (proof / "current.md").write_text("game")
+            header = "\t".join(site.matrix.FIELDS) + "\n"
+            def paired(edition, mode, host, verdict):
+                return (f"DRIVE-02\t{edition}\t{mode}\t{host}\t{verdict}\tevidence/original.md"
+                        "\tevidence/current.md\ttest\tprivate note\n")
+            match = paired("steam", "sim", "win64", "match")
+            (root / "results.tsv").write_text(header + match)
+            journal = root / "enhanced.tsv"
+            journal.write_text(header)
+            fresh = site.public_data()
+            self.assertTrue(all(row[4] == "222" and not any(row[8]) for row in fresh["cases"]))
+            self.assertNotIn("Сверено ранее", site.page(fresh))
+            journal.write_text(header + match + paired("steam", "arcade", "linux64", "different")
+                               + paired("cd", "sim", "arm64", "match")
+                               + "DRIVE-02\tgog\tsim\twin32\tinternal\t-\tevidence/current.md\ttest\tprivate note\n")
+            current = site.public_data()
+            checked, = [row for row in current["cases"] if row[4] != "222"]
+            self.assertEqual(checked[0], "DRIVE-02")
+            self.assertEqual(checked[4], "120")
+            self.assertNotIn("private note", site.page(current))
+            journal.write_text(header + match.replace("evidence/original.md", "-"))
+            with self.assertRaises(ValueError):
+                site.public_data()
+
     def test_current(self):
         with TemporaryDirectory() as temp, redirect_stdout(StringIO()):
             out = Path(temp)
@@ -271,7 +303,8 @@ class PublicTests(unittest.TestCase):
             sets = {row["id"]:row["runs"] for row in board["sets"]}
             self.assertEqual(set(sets), {"harbor", "steam", "gog", "cd"})
             self.assertTrue(all(row["version"] == 3 for row in board["sets"]))
-            history = {row["id"]: row["runs"] for row in board["history"]}
+            self.assertNotIn("history", board)
+            history = {row["id"]: row["runs"] for row in site.matrix.resource_sets.current()["history"]}
             self.assertEqual(set(history), {"harbor", "harbor+parcel", "steam", "gog", "cd"})
             for key, runs in sets.items():
                 if key=="cd":

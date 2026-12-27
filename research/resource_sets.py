@@ -114,11 +114,12 @@ def validate_current(report):
     return f"game-v{report['schema']}-{host}-{api}.json"
 
 
-def current(directory=ROOT / "coverage/evidence"):
+def current(directory=ROOT / "coverage/evidence", *, include_history=True):
     """One row per measured set, with separate facts for every host and output path."""
     versions = {2: {}, 3: {}}
     backends = {"d3d11": "Direct3D 11", "gl": "OpenGL"}
-    for path in sorted(directory.glob("game-v[23]-*.json")):
+    pattern = "game-v[23]-*.json" if include_history else "game-v3-*.json"
+    for path in sorted(directory.glob(pattern)):
         report = json.loads(path.read_text(encoding="utf8"))
         require(validate_current(report) == path.name, path.name)
         host, api = report["platform"], report["api"]
@@ -145,7 +146,10 @@ def current(directory=ROOT / "coverage/evidence"):
                 for key in LABELS if key in entries]
 
     require(versions[3], "no verified v3 runs")
-    return dict(schema=3, hosts=HOSTS, sets=rows(3), history=rows(2))
+    result = dict(schema=3, hosts=HOSTS, sets=rows(3))
+    if include_history:
+        result["history"] = rows(2)
+    return result
 
 
 def validate_game(report):
