@@ -178,6 +178,7 @@ bool JoystickIsVirtual(int32 index);
 bool IsMobileGamepad(int32 index);
 void RefreshMobileGamepad();
 const char* MobileGamepadName();
+bool MobileGamepadHasRumble();
 uint32 MobileGamepadId();
 #endif
 // Стики -1..1, курки 0..1

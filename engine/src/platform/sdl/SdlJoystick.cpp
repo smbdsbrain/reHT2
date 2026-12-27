@@ -47,6 +47,7 @@ SDL_Gamepad* sGamepad    = nullptr;
 #ifdef __ANDROID__
 int32 sMobileSlot = -1;
 SDL_Gamepad* sMobilePad = nullptr;
+bool sMobileRumble = false;
 uint64 sNextScan = 0;
 #endif
 SDL_Haptic* sHaptic      = nullptr;
@@ -213,14 +214,21 @@ void PollVirtual(JoystickState* state) {
     }
 }
 
+SDL_Gamepad* SelectedPad() {
+#ifdef __ANDROID__
+    if (IsMobileGamepad(sSelected)) return sMobilePad;
+#endif
+    return sGamepad;
+}
+
 void CloseSelected() {
     if (sHaptic) {
         SDL_CloseHaptic(sHaptic);
         sHaptic = nullptr;
         ++sHapticGeneration;
     }
+    if (auto* pad = SelectedPad()) SDL_RumbleGamepad(pad, 0, 0, 0);
     if (sGamepad) {
-        SDL_RumbleGamepad(sGamepad, 0, 0, 0);
         SDL_CloseGamepad(sGamepad);
         sGamepad = nullptr;
     } else if (sJoystick) {
@@ -396,6 +404,10 @@ const char* MobileGamepadName() {
     return sMobilePad ? SDL_GetGamepadName(sMobilePad) : nullptr;
 }
 
+bool MobileGamepadHasRumble() {
+    return sMobilePad && sMobileRumble;
+}
+
 void RefreshMobileGamepad() {
     if (!sInitialized) return;
     const bool changed = sInputDevicesChanged.exchange(false);
@@ -423,9 +435,11 @@ void RefreshMobileGamepad() {
             continue;
         }
         sMobilePad = pad;
-        SDL_Log("Android gamepad connected: %s (%04x:%04x) LT=%d RT=%d", SDL_GetGamepadName(pad),
+        sMobileRumble = SDL_GetBooleanProperty(SDL_GetGamepadProperties(pad), SDL_PROP_GAMEPAD_CAP_RUMBLE_BOOLEAN, false);
+        SDL_Log("Android gamepad connected: %s (%04x:%04x) LT=%d RT=%d rumble=%d", SDL_GetGamepadName(pad),
                 SDL_GetGamepadVendor(pad), SDL_GetGamepadProduct(pad),
-                SDL_GamepadHasAxis(pad, SDL_GAMEPAD_AXIS_LEFT_TRIGGER), SDL_GamepadHasAxis(pad, SDL_GAMEPAD_AXIS_RIGHT_TRIGGER));
+                SDL_GamepadHasAxis(pad, SDL_GAMEPAD_AXIS_LEFT_TRIGGER), SDL_GamepadHasAxis(pad, SDL_GAMEPAD_AXIS_RIGHT_TRIGGER),
+                sMobileRumble);
         break;
     }
     SDL_free(pads);
@@ -442,8 +456,7 @@ int32 JoystickInit() {
         return kJoyResultFail;
     }
     sInitialized = true;
-    // Опрос - только SDL_UpdateJoysticks из JoystickPoll: события джойстика
-    // никто не разбирает, очередь SDL ими не забивается
+    // Оси читаем снимком. На Android ниже оставляем события для коротких нажатий.
     SDL_SetJoystickEventsEnabled(false);
     SDL_SetGamepadEventsEnabled(false);
 #ifdef __ANDROID__
@@ -559,8 +572,8 @@ int32 JoystickAcquire(bool acquire) {
         if (sHaptic) {
             SDL_StopHapticEffects(sHaptic);
         }
-        if (sGamepad) {
-            SDL_RumbleGamepad(sGamepad, 0, 0, 0);
+        if (auto* pad = SelectedPad()) {
+            SDL_RumbleGamepad(pad, 0, 0, 0);
         }
     }
     return kJoyResultOk;
@@ -594,13 +607,14 @@ int32 JoystickPoll(JoystickState* state) {
 }
 
 int32 JoystickRumble(float low, float high, uint32 durationMs) {
-    if (!sGamepad) {
+    auto* pad = SelectedPad();
+    if (!pad) {
         return kJoyResultNotInitialized;
     }
     const auto toMotor = [](float value) {
         return static_cast<Uint16>(std::lround(std::clamp(value, 0.0f, 1.0f) * 65535.0f));
     };
-    if (!SDL_RumbleGamepad(sGamepad, toMotor(low), toMotor(high), durationMs)) {
+    if (!SDL_RumbleGamepad(pad, toMotor(low), toMotor(high), durationMs)) {
         return kSdlResultUnsupported;
     }
     return kJoyResultOk;

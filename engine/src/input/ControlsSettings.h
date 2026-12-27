@@ -36,6 +36,7 @@ struct ControlsSettings : config::Section<ControlsSettings, config::Scope::User>
 #ifdef __ANDROID__
     CONFIG_FIELD(bool, titan, platform::IsTitanPhone(), ::config::Meta{}.WithLabel("Клавиатура Titan 2"))
     CONFIG_FIELD(bool, gamepad, true, ::config::Meta{}.WithLabel("Подключать геймпад автоматически"))
+    CONFIG_FIELD(bool, padRumble, true, ::config::Meta{}.WithLabel("Вибрация геймпада"))
     CONFIG_FIELD(int32, stickZone, 12, ::config::Meta{}.WithMin(0).WithMax(30).WithLabel("Мёртвая зона стика"))
 #endif
 };

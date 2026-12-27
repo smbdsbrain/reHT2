@@ -88,6 +88,7 @@ bool Driving() {
 
 void ResetPad() {
     if (dragging) Click(false);
+    if (platform::IsMobileGamepad(gCurrentJoyIndex)) platform::JoystickRumble(0, 0, 0);
     taps = 0;
     visible = false;
     inputPad = {};
@@ -142,6 +143,12 @@ void PrepareGamepad() {
     if ((main || Driving() || pause || ControlsOpen()) && (active != (device != 0))) {
         gMenuControls->ApplyMobileInput();
         if (gViewerInstance) gViewerInstance->ApplyCabInputFlags();
+    }
+    if (gJoyDeviceCaps && platform::IsMobileGamepad(gCurrentJoyIndex)) {
+        const bool enabled = device && focused && gControlsSettings.padRumble &&
+                             platform::IsMobileGamepad(gCurrentInputDevice.mJoyIndex) && platform::MobileGamepadHasRumble();
+        if (!enabled && gJoyDeviceCaps->mHasRumble) platform::JoystickRumble(0, 0, 0);
+        gJoyDeviceCaps->mHasRumble = enabled;
     }
 }
 

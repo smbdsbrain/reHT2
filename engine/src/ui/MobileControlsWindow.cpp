@@ -309,7 +309,13 @@ struct Panel {
         const auto light = present ? kGreen : kDim;
         draw->AddCircleFilled(pos(-163, -110), 6 * u, IM_COL32(28, 63, 24, 255));
         draw->AddCircleFilled(pos(-163, -110), 3.5f * u, light);
-        text(0, -110, present ? name : "Геймпад не подключён", present ? kWhite : kDim, 22, 300);
+        if (present && MobileGamepadHasRumble()) {
+            text(-55, -110, name, kWhite, 21, 194);
+            if (button(112, -109, 120, 32, s.padRumble ? "ВИБРО ВКЛ." : "ВИБРО ВЫКЛ.", s.padRumble))
+                s.padRumble = !s.padRumble;
+        } else {
+            text(0, -110, present ? name : "Геймпад не подключён", present ? kWhite : kDim, 22, 300);
+        }
         selector(-68, "ПОДКЛЮЧЕНИЕ", "ВЫКЛ.", "АВТО", s.gamepad);
         slider(-19, "МЁРТВАЯ ЗОНА", s.stickZone, 0, 30);
         line(-175, 6, 175, 6, IM_COL32(87, 136, 73, 161));
