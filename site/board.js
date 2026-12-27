@@ -26,7 +26,10 @@ function measure(row) {
     return card;
   }
   const sample = entries[0][1].values;
-  const format = !row.imported
+  const format = row.version === 3
+    ? (row.imported ? "Импорт v3" : "Harbor v3 · Свои текстуры") + " · Объектов " + sample.files +
+      ", карт " + sample.maps + (sample.vehicles ? ", описаний техники " + sample.vehicles : "")
+    : !row.imported
     ? (row.id === "harbor" ? "JSON v2 · Независимый набор" : "JSON v2 · Замена экономики")
     : "Импорт v2 · Файлов " + sample.files + ", карт WAY " + sample.maps +
       (sample.vehicles ? ", моделей техники " + sample.vehicles : "");
@@ -34,8 +37,8 @@ function measure(row) {
   const behavior = el("div");
   if (sample.missing) {
     behavior.append(el("strong", "Запуск заблокирован", "attention"), el("p", "В проверенной копии нет " + sample.missing + "."));
-  } else if (row.imported) {
-    behavior.append(el("strong", "Выезд из меню"), el("p", sample.ticks + " тактов, участников " + sample.players));
+  } else if (row.version === 3 || row.imported) {
+    behavior.append(el("strong", "Запуск мира"), el("p", sample.ticks + " тактов, участников " + sample.players));
     if (new Set(entries.map(([, r]) => r.values.headless)).size > 1)
       behavior.append(el("p", "Хеши платформ различаются", "attention"));
   } else {
@@ -63,7 +66,9 @@ function measure(row) {
     }
     details.append(item);
   }
-  if (row.id === "harbor") details.append(el("p", "Результат прямого рейса и продолжения с 170-го такта совпал."));
+  if (row.version === 3 && row.id === "harbor")
+    details.append(el("p", "Основа этого пакета — импорт Steam v3. Заменены текстуры, спрайты и палитра меню. Модели и карта пока общие со Steam."));
+  if (row.version === 2 && row.id === "harbor") details.append(el("p", "Результат прямого рейса и продолжения с 170-го такта совпал."));
   if (row.id === "harbor+parcel")
     details.append(el("p", "Проверен отказ при попытке открыть запись базового набора."));
   card.append(details);
@@ -72,6 +77,8 @@ function measure(row) {
 
 function refresh(event) {
   results.replaceChildren(...data.sets.filter(row => !packs.value || row.id === packs.value).map(measure));
+  document.getElementById("previous").replaceChildren(...data.history
+    .filter(row => !packs.value || row.id === packs.value).map(measure));
   const hash = [packs.value, hosts.value].join("/");
   if (event) history.replaceState(null, "", "#" + hash);
 }

@@ -190,15 +190,16 @@ def test(exe, work, options):
         results["cd"] = dict(files=len(rows), maps=sum(k.endswith(".way") or k.startswith("roads/") for k in rows),
                              missing="kmjin.ini")
     for edition in options.edition:
-        root = options.originals.resolve()
+        root = (options.harbor_root if edition == "harbor" and options.harbor_root else options.originals).resolve()
         profile = work / "profiles"
         request = ["--sets", sets, "--sets", root, "--profile", profile, "--set-settings", cfg, "--check-set"]
         selected = json.loads(run(*request, "--set", edition))
-        check(selected["set"] == edition + "@1" and selected["maps"] > 0, selected)
+        key = edition + ("@3" if edition == "harbor" else "@1")
+        check(selected["set"] == key and selected["maps"] > 0, selected)
         check(selected == json.loads(run(*request)), "saved selection")
         doc = json.loads((root / edition / "set.json").read_bytes()) if (root / edition / "set.json").is_file() else {}
         compiled = doc.get("schema") == "reht2.set/3"
-        check(len(list(profile.glob(edition + "@1-*/kmjin.ini"))) == int(not compiled), "profile")
+        check(len(list(profile.glob(key + "-*/kmjin.ini"))) == int(not compiled), "profile")
         if compiled:
             check(all("codec" in row and "text" not in row for row in doc["objects"].values()), "opaque resource")
             check(all("." not in key for key in doc["objects"]), "source file names")
@@ -208,7 +209,7 @@ def test(exe, work, options):
         results[edition] = dict(maps=selected["maps"])
         # Both tests must start from the same controls and game settings.
         run(*request, "--headless", "--set", edition)
-        folder, = (profile / "headless").glob(edition + "@1-*")
+        folder, = (profile / "headless").glob(key + "-*")
         ini = folder / "truck.ini"
         controls = runpy.run_path(str(HARNESS / "run.py"))["patch_ini"]((HARNESS / "truck.ini").read_bytes())
         if compiled:
@@ -229,9 +230,9 @@ def test(exe, work, options):
         print("OK", edition, "headless", state)
         results[edition].update(ticks=state["ticks"], players=state["players"], headless=state["state"])
         if options.evidence:
-            doc = json.loads((root / edition / "set.json").read_bytes())
-            check(doc["schema"]=="reht2.set/2", "v2 package required")
-            check(doc["objects"]["vehicle.tech"]["codec"] == "reht2.vehicles/1" and selected["vehicles"] > 0,
+            check(doc["schema"] == ("reht2.set/2" if options.archive_contract else "reht2.set/3"), "package schema")
+            role = "vehicles/vehicle" if compiled else "vehicle.tech"
+            check(doc["objects"][role]["codec"] == "reht2.vehicles/1" and selected["vehicles"] > 0,
                   "missing typed vehicles")
             results[edition]["files"] = len(doc["objects"])
             results[edition]["vehicles"] = selected["vehicles"]
@@ -241,6 +242,8 @@ def test(exe, work, options):
             results[edition].update(visual)
         if edition == "harbor":
             check(compiled and doc["provider"] == "compiled", "expected a full v3 Harbor package")
+            subprocess.run([sys.executable, ROOT / "tools/build_harbor.py", "--verify",
+                            "--out", root / edition], check=True)
             continue
         subprocess.run([sys.executable, ROOT / "tools/import_game.py", edition,
                         "--verify", "--out", root / edition], check=True)
@@ -248,16 +251,17 @@ def test(exe, work, options):
         tools = runpy.run_path(str(ROOT / "research/resource_sets.py"))
         host = tools["platform"](exe)
         check((host in ("armhf", "arm64")) == bool(options.emulator), "specify QEMU for ARM evidence")
-        report = dict(schema=2, platform=host, api=options.drive or "headless", samples=results)
+        report = dict(schema=2 if options.archive_contract else 3, platform=host,
+                      api=options.drive or "headless", samples=results)
         target = tools["validate_current"](report)
         options.evidence.mkdir(exist_ok=True, parents=True)
         text = json.dumps(report, indent=2, sort_keys=True) + "\n"
         (options.evidence / target).write_bytes(text.encode("ascii"))
 
 
-def drive(exe, root, edition, work, api, trace_dir):
+def drive(exe, root, edition, work, api, trace_dir, *, commands=DRIVE, ticks=80):
     script = work / "drive.txt"
-    script.write_text(DRIVE, encoding="ascii")
+    script.write_text(commands, encoding="ascii")
     settings = json.loads((HARNESS / "settings.json").read_text(encoding="utf8"))
     settings["graphics"]["display"].update(width=800, height=600)
     config = work / "settings.json"
@@ -269,7 +273,7 @@ def drive(exe, root, edition, work, api, trace_dir):
                     "--timeout", "240", *trace], check=True)
     log = (work / edition / "harness.log").read_text(encoding="utf8", errors="replace")
     states = re.findall(r"^state (\d+) players (\d+) rand \w+ hash (\w+)$", log, re.M)
-    check("gameframes 80 " in log and [int(s[0]) for s in states] == list(range(81)), "incomplete drive")
+    check(f"gameframes {ticks} " in log and [int(s[0]) for s in states] == list(range(ticks+1)), "incomplete drive")
     check(all(int(s[1]) > 1 for s in states) and len({s[2] for s in states}) > 1, "empty world")
     check(len(list((work / edition).glob("*.png"))) == 4, "missing frames")
     profiles = list((work / edition / "profiles").glob("*/*.pl1"))
@@ -288,17 +292,16 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("exe", type=Path)
     parser.add_argument("--originals", type=Path)
+    parser.add_argument("--harbor-root", type=Path, help="второй корень для совместного прогона")
     parser.add_argument("--evidence", type=Path, help="каталог для обезличенной сводки")
     parser.add_argument("--trace-dir", type=Path, help="новые локальные журналы участников для сравнения ОС")
-    parser.add_argument("--graphics", action="store_true", help="проверить рейс с контекстом GLES2")
+    parser.add_argument("--graphics", action="store_true", help="оконная проверка, по умолчанию с OpenGL")
     parser.add_argument("--emulator", nargs=argparse.REMAINDER, default=[])
     parser.add_argument("--edition", action="append", default=[], choices=("steam", "gog", "cd", "harbor"))
     parser.add_argument("--probe-cd", action="store_true", help="проверить неполный импорт CD без kmjin.ini")
     parser.add_argument("--drive", choices=("d3d11", "gl"), help="нужна сборка KING_TEST_HARNESS=ON")
     parser.add_argument("--archive-contract", action="store_true", help="только для архивного исполняемого файла v2")
     args = parser.parse_args()
-    if args.evidence:
-        args.archive_contract = True
     if args.graphics and not args.archive_contract:
         args.drive = args.drive or "gl"
     if args.drive and not args.edition:

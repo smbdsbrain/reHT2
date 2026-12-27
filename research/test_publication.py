@@ -233,18 +233,36 @@ class PublicTests(unittest.TestCase):
             self.assertNotIn("TRUCK.COMMON.TRUCKS",html)
             self.assertLess(len(html),50000)
             sets = {row["id"]:row["runs"] for row in board["sets"]}
-            self.assertEqual(set(sets),{"harbor","harbor+parcel","steam","gog","cd"})
+            self.assertEqual(set(sets), {"harbor", "steam", "gog", "cd"})
+            self.assertTrue(all(row["version"] == 3 for row in board["sets"]))
+            history = {row["id"]: row["runs"] for row in board["history"]}
+            self.assertEqual(set(history), {"harbor", "harbor+parcel", "steam", "gog", "cd"})
             for key, runs in sets.items():
                 if key=="cd":
                     self.assertTrue(all(entry["values"]["missing"]=="kmjin.ini" for entry in runs.values()))
                 else:
                     self.assertEqual(set(runs),set(board["hosts"]))
-            self.assertEqual(sets["harbor"]["win32"]["values"]["kg"],204)
-            self.assertEqual(sets["harbor+parcel"]["armhf"]["values"]["kg"],850)
-            self.assertEqual(set(sets["steam"]["win64"]["outputs"]),{"OpenGL","Direct3D 11"})
+            for host, run in sets["harbor"].items():
+                self.assertEqual(run["values"]["headless"], sets["steam"][host]["values"]["headless"])
+                self.assertEqual(run["values"]["headless"], sets["gog"][host]["values"]["headless"])
+                self.assertGreater(run["values"]["players"], 1)
+            self.assertIn("OpenGL", sets["harbor"]["linux64"]["outputs"])
+            self.assertEqual(history["harbor"]["win32"]["values"]["kg"],204)
+            self.assertEqual(history["harbor+parcel"]["armhf"]["values"]["kg"],850)
+            self.assertEqual(set(history["steam"]["win64"]["outputs"]),{"OpenGL","Direct3D 11"})
             self.assertEqual(sets["gog"]["arm64"]["outputs"],[])
             self.assertIn('id="pack-platform"',html)
             self.assertIn('id="pack-select"',html)
+            latest = public.ROOT/"coverage/evidence/game-v3-linux64-gl.json"
+            target = out/latest.name
+            target.write_bytes(latest.read_bytes())
+            site.matrix.resource_sets.current(out)
+            invalid = json.loads(latest.read_bytes())
+            invalid["samples"]["harbor"]["players"] = 0
+            target.write_text(json.dumps(invalid))
+            with self.assertRaises(ValueError):
+                site.matrix.resource_sets.current(out)
+            target.write_bytes(latest.read_bytes())
             sample=next((public.ROOT/"coverage/evidence").glob("game-v2-win64-gl.json"))
             doc=json.loads(sample.read_bytes())
             doc["samples"]["steam"]["headless"]="0"*16

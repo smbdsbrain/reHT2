@@ -30,11 +30,17 @@
     <p class="scope">Здесь собраны результаты запусков reHT2 на ядре Enhanced. Сравнение с оригинальной игрой в эти прогоны не входит.</p>
     <div class="grid-head" aria-hidden="true"><span>Набор</span><span>Формат и загрузка</span><span>Поведение</span><span>Платформы и вывод</span></div>
     <section id="measurements" aria-label="Результаты" aria-live="polite"></section>
+    <details>
+      <summary>Архив v2 · короткий рейс Harbor, Parcel и прошлые запуски</summary>
+      <section id="previous" aria-label="Архивные результаты v2"></section>
+    </details>
     <noscript>Для просмотра результатов включите JavaScript.</noscript>
     <section id="repeat">
       <h3>Как повторить</h3>
       <p>Соберите цель <code>reht2</code> и выполните команду из корня проекта. Подставьте путь к программе вместо <code>EXE</code>.</p>
-      <pre>python tests/enhanced.py EXE --graphics</pre>
+      <p>Для «Северного порта» сначала соберите пакет из своего импорта v3. На этапе генерации нужны NumPy и Pillow.</p>
+      <pre>python tools/build_harbor.py --base SETS/steam
+python tests/enhanced.py EXE --originals sets --edition harbor</pre>
       <p>Для Steam или GOG укажите каталог импортированных наборов вместо <code>SETS</code>. Для сравнения с оконным запуском соберите игру с <code>-DKING_TEST_HARNESS=ON</code> и добавьте <code>--drive gl</code> или <code>--drive d3d11</code> на Windows.</p>
       <pre>python tests/enhanced.py EXE --originals SETS --edition steam --edition gog</pre>
       <p>Движок сравнивает деньги, скорость и положение участников на одном такте. Разные хеши на разных системах означают расхождение в данных. По одному хешу нельзя судить о величине отклонения.</p>
@@ -43,7 +49,7 @@
       <pre>python tools/build_site.py --archive --out .local/archive</pre>
     </section>
   </main>
-  <footer class="wrap"><span>reHT2 · Наборы v2</span><a href="#top">Наверх ↑</a></footer>
+  <footer class="wrap"><span>reHT2 · Наборы v3</span><a href="#top">Наверх ↑</a></footer>
   <script type="application/json" id="matrix-data">@@BOARD@@</script>
 </body>
 </html>

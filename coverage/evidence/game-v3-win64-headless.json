@@ -1,0 +1,36 @@
+{
+  "api": "headless",
+  "platform": "win64",
+  "samples": {
+    "cd": {
+      "files": 299,
+      "maps": 41,
+      "missing": "kmjin.ini"
+    },
+    "gog": {
+      "files": 311,
+      "headless": "b43ba5d746e60d12",
+      "maps": 39,
+      "players": 110,
+      "ticks": 80,
+      "vehicles": 43
+    },
+    "harbor": {
+      "files": 311,
+      "headless": "b43ba5d746e60d12",
+      "maps": 39,
+      "players": 110,
+      "ticks": 80,
+      "vehicles": 43
+    },
+    "steam": {
+      "files": 311,
+      "headless": "b43ba5d746e60d12",
+      "maps": 39,
+      "players": 110,
+      "ticks": 80,
+      "vehicles": 43
+    }
+  },
+  "schema": 3
+}

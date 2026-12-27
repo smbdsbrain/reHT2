@@ -227,7 +227,7 @@ $('#start').onclick=()=>{
     <p>Для Linux нужны CMake 3.21+ и компилятор C++17. В каталоге исходников выполните</p>
     <pre>cmake --preset headless
 cmake --build --preset headless --target reht2_trip
-build/Linux/headless/reht2_trip --sets sets --set harbor --headless</pre>
+build/Linux/headless/reht2_trip --sets sets/archive --set harbor --headless</pre>
     <h3>Поездка на данных ${editions[edition]}</h3>
     <p>Для импорта нужны собственная копия игры и Python 3.9+. Для окна установите SDL2, EGL и OpenGL ES 2.0.</p>
     <h3>1. Подключите данные</h3>

@@ -1,0 +1,42 @@
+{
+  "api": "gl",
+  "platform": "linux64",
+  "samples": {
+    "cd": {
+      "files": 299,
+      "maps": 41,
+      "missing": "kmjin.ini"
+    },
+    "gog": {
+      "files": 311,
+      "frames": 80,
+      "headless": "9c612a8fc2eee4ef",
+      "maps": 39,
+      "players": 110,
+      "state": "9c612a8fc2eee4ef",
+      "ticks": 80,
+      "vehicles": 43
+    },
+    "harbor": {
+      "files": 311,
+      "frames": 80,
+      "headless": "9c612a8fc2eee4ef",
+      "maps": 39,
+      "players": 110,
+      "state": "9c612a8fc2eee4ef",
+      "ticks": 80,
+      "vehicles": 43
+    },
+    "steam": {
+      "files": 311,
+      "frames": 80,
+      "headless": "9c612a8fc2eee4ef",
+      "maps": 39,
+      "players": 110,
+      "state": "9c612a8fc2eee4ef",
+      "ticks": 80,
+      "vehicles": 43
+    }
+  },
+  "schema": 3
+}
