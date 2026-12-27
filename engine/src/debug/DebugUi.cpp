@@ -204,8 +204,14 @@ void DebugUiInit(void* window, rhi::Device& device) {
     io.Fonts->AddFontDefault(&defaultFont);
     ImFontConfig touchFont;
     touchFont.FontDataOwnedByAtlas = false;
-    touchFont.RasterizerDensity = density;
+    touchFont.RasterizerDensity    = density;
+#ifdef __ANDROID__
+    sTouchFont = io.Fonts->AddFontFromMemoryTTF(const_cast<uint8*>(kMobileLatin), kMobileLatinSize, 44.0f, &touchFont, io.Fonts->GetGlyphRangesDefault());
+    touchFont.MergeMode = true;
+    io.Fonts->AddFontFromMemoryTTF(const_cast<uint8*>(kMobileCyrillic), kMobileCyrillicSize, 44.0f, &touchFont, io.Fonts->GetGlyphRangesCyrillic());
+#else
     sTouchFont = io.Fonts->AddFontFromMemoryTTF(const_cast<uint8*>(kNotoSansRegular), static_cast<int32>(kNotoSansRegularSize), 40.0f, &touchFont, io.Fonts->GetGlyphRangesCyrillic());
+#endif
     ImFontConfig panelFont;
     panelFont.FontDataOwnedByAtlas = false;
     panelFont.RasterizerDensity    = density;

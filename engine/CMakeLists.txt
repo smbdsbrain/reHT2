@@ -152,6 +152,10 @@ endif()
 
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/EmbedFile.cmake)
 king_embed_file(reht2 ${CMAKE_CURRENT_SOURCE_DIR}/src/third_party/fonts/NotoSans-Regular.ttf kNotoSansRegular)
+if(ANDROID)
+    king_embed_file(reht2 "${CMAKE_CURRENT_SOURCE_DIR}/../apps/art/oswald-latin.ttf" kMobileLatin)
+    king_embed_file(reht2 "${CMAKE_CURRENT_SOURCE_DIR}/../apps/art/oswald-cyrillic.ttf" kMobileCyrillic)
+endif()
 # Шейдеры: исходники Slang в src/graphics/rhi/shaders, сгенерированное tools/shaders/build_shaders.py
 # лежит рядом в generated и вшивается в exe
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/ShaderStamp.cmake)

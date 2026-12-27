@@ -7,6 +7,9 @@ def notices = tasks.register('copyNotices', Sync) {
     from('../../..') {
         include 'LICENSE', 'packaging/NOTICE.txt', 'engine/LICENSE', 'engine/THIRD_PARTY.md', 'engine/README.md'
     }
+    from('../../../site/assets/OFL.txt') {
+        into 'oswald'
+    }
     from('../../src/third_party') {
         into 'engine/src/third_party'
         include 'SDL3/LICENSE.txt', 'freetype/LICENSE.TXT', 'freetype/docs/FTL.TXT',
