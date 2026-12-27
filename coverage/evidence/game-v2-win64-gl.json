@@ -1,0 +1,37 @@
+{
+  "api": "gl",
+  "platform": "win64",
+  "samples": {
+    "gog": {
+      "files": 312,
+      "frames": 80,
+      "headless": "b43ba5d746e60d12",
+      "maps": 39,
+      "players": 110,
+      "state": "b43ba5d746e60d12",
+      "ticks": 80
+    },
+    "harbor": {
+      "credit": 239174780,
+      "frames": 61,
+      "kg": 204,
+      "ticks": 364
+    },
+    "harbor+parcel": {
+      "credit": 622055401,
+      "frames": 0,
+      "kg": 850,
+      "ticks": 364
+    },
+    "steam": {
+      "files": 312,
+      "frames": 80,
+      "headless": "b43ba5d746e60d12",
+      "maps": 39,
+      "players": 110,
+      "state": "b43ba5d746e60d12",
+      "ticks": 80
+    }
+  },
+  "schema": 2
+}

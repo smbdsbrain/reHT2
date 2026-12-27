@@ -1,0 +1,33 @@
+{
+  "api": "headless",
+  "platform": "arm64",
+  "samples": {
+    "gog": {
+      "files": 312,
+      "headless": "0f58df065d360a3e",
+      "maps": 39,
+      "players": 110,
+      "ticks": 80
+    },
+    "harbor": {
+      "credit": 239174780,
+      "frames": 0,
+      "kg": 204,
+      "ticks": 364
+    },
+    "harbor+parcel": {
+      "credit": 622055401,
+      "frames": 0,
+      "kg": 850,
+      "ticks": 364
+    },
+    "steam": {
+      "files": 312,
+      "headless": "0f58df065d360a3e",
+      "maps": 39,
+      "players": 110,
+      "ticks": 80
+    }
+  },
+  "schema": 2
+}

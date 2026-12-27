@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 import runpy
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -63,7 +64,10 @@ def test(exe, work, options):
     run(*contract, "--overlay", "parcel", "--run-load", tape, fail=b"incompatible resource")
     run(*contract, "--ticks", "-1", fail=b"bad tick")
     run(*contract, "--capture", work / "capture.bmp", fail=b"headless capture")
-    results["harbor"] = dict(ticks=demo["ticks"], kg=demo["job"]["received"], frames=0)
+    def delivery(report):
+        return dict(ticks=report["ticks"], kg=int(report["job"]["received"]),
+                    credit=report["job"]["credit_micro"], frames=0)
+    results["harbor"] = delivery(demo)
     if options.graphics:
         image = work / "harbor.bmp"
         window = json.loads(run("--sets", sets, "--set", "harbor", "--capture", image))
@@ -76,7 +80,31 @@ def test(exe, work, options):
     layer = json.loads(run("--sets", sets, "--set-settings", cfg, "--headless"))
     check(layer["resources"]["overlays"] == ["parcel@1"] and layer["job"]["phase"] == "paid", "overlay")
     check(layer["job"]["received"] == 850 and layer["job"]["credit_micro"] != demo["job"]["credit_micro"], layer)
-    results["harbor+parcel"] = dict(ticks=layer["ticks"], kg=layer["job"]["received"], frames=0)
+    check(layer["job"]["credit_micro"] == 622055401, layer)
+    results["harbor+parcel"] = delivery(layer)
+    # Independent author, different IDs, file name, vehicle, map length and starting capital.
+    island = work / "isolated" / "third-party"
+    shutil.copytree(sets / "harbor", island)
+    descriptor = island / "set.json"
+    manifest = json.loads(descriptor.read_bytes())
+    cats = manifest["categories"]
+    manifest.update(id="island", version="2")
+    cats["map"]["length_m"] = 180
+    cats["scenario"].update({"from": "YARD", "to": "DOCK", "vehicle": "Cedar", "opening": 4000})
+    cats["vehicles"]["id"] = "Cedar"
+    (island / cats["geometry"]).rename(island / "scene.data")
+    cats["geometry"] = "scene.data"
+    descriptor.write_text(json.dumps(manifest),encoding="utf8")
+    independent = ["--sets", island.parent, "--set", "island", "--headless"]
+    sample = json.loads(run(*independent))
+    check(sample["engine"]=="enhanced" and sample["job"]["phase"]=="paid" and
+          sample["distance_m"]==180 and sample["job"]["balance_micro"]==4000000000+sample["job"]["credit_micro"]
+          and sample["ticks"] < demo["ticks"], sample)
+    descriptor.write_text(json.dumps(dict(manifest,api=999)),encoding="utf8")
+    run(*independent, fail=b"incompatible_api")
+    descriptor.write_text(json.dumps(manifest),encoding="utf8")
+    (island / "scene.data").unlink()
+    run(*independent, fail=b"missing_resource")
     dialog = ["--sets", sets, "--choose-set", "--set-settings", cfg, "--check-set"]
     before = cfg.read_bytes()
     run(*dialog, reply=b"0\n")
@@ -91,8 +119,18 @@ def test(exe, work, options):
     run("--sets", broken.parent, "--set", "steam", "--check-set", "--profile", work / "profiles", fail=b"missing")
     print("OK harbor, parcel, settings, missing inputs")
 
-    if options.edition:
-        check(options.originals, "--edition requires --originals DIR")
+    if options.edition or options.probe_cd:
+        check(options.originals, "--edition or --probe-cd requires --originals DIR")
+    if options.probe_cd:
+        check("cd" not in options.edition, "use either --edition cd or --probe-cd")
+        root = options.originals.resolve()
+        subprocess.run([sys.executable, ROOT / "tools/import_game.py", "cd",
+                        "--verify", "--out", root / "cd"], check=True)
+        rows = json.loads((root / "cd/set.json").read_bytes())["objects"]
+        run("--sets", root, "--profile", work / "profiles", "--set", "cd",
+            "--check-set", fail=b"missing kmjin.ini")
+        results["cd"] = dict(files=len(rows), maps=sum(k.endswith(".way") for k in rows),
+                             missing="kmjin.ini")
     for edition in options.edition:
         root = options.originals.resolve()
         profile = work / "profiles"
@@ -115,6 +153,11 @@ def test(exe, work, options):
         check(state["ticks"] == 80 and state["players"] > 1 and state["graphics"] == "none", state)
         check(replay(10)["state"] != state["state"], "world did not change")
         print("OK", edition, "headless", state)
+        results[edition].update(ticks=state["ticks"], players=state["players"], headless=state["state"])
+        if options.evidence:
+            doc = json.loads((root / edition / "set.json").read_bytes())
+            check(doc["schema"]=="reht2.set/2", "v2 package required")
+            results[edition]["files"] = len(doc["objects"])
         if options.drive:
             visual = drive(exe, root, edition, work, options.drive, options.trace_dir)
             check(all(visual[k] == state[k] for k in ("state", "players")), (state, visual))
@@ -125,8 +168,8 @@ def test(exe, work, options):
         tools = runpy.run_path(str(ROOT / "research/resource_sets.py"))
         host = tools["platform"](exe)
         check((host in ("armhf", "arm64")) == bool(options.emulator), "specify QEMU for ARM evidence")
-        report = dict(platform=host, api=options.drive or "selection", samples=results)
-        target = tools["validate_game"](report)
+        report = dict(schema=2, platform=host, api=options.drive or "headless", samples=results)
+        target = tools["validate_current"](report)
         options.evidence.mkdir(exist_ok=True, parents=True)
         text = json.dumps(report, indent=2, sort_keys=True) + "\n"
         (options.evidence / target).write_bytes(text.encode("ascii"))
@@ -170,6 +213,7 @@ if __name__ == "__main__":
     parser.add_argument("--graphics", action="store_true", help="проверить рейс с контекстом GLES2")
     parser.add_argument("--emulator", nargs=argparse.REMAINDER, default=[])
     parser.add_argument("--edition", action="append", default=[], choices=("steam", "gog", "cd"))
+    parser.add_argument("--probe-cd", action="store_true", help="проверить неполный импорт CD без kmjin.ini")
     parser.add_argument("--drive", choices=("d3d11", "gl"), help="нужна сборка KING_TEST_HARNESS=ON")
     args = parser.parse_args()
     if args.drive and not args.edition:

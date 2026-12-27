@@ -81,6 +81,68 @@ def validate(report):
                     and row["credit_micro"] > 0, key)
 
 
+def validate_current(report):
+    """Only observations emitted by the Enhanced v2 end-to-end test."""
+    host, api, samples = report["platform"], report["api"], report["samples"]
+    require(set(report) == {"platform", "schema", "api", "samples"} and report["schema"] == 2, "schema")
+    require(host in HOSTS and api in ("headless", "d3d11", "gl"), "platform or API")
+    require(api != "d3d11" or host.startswith("win"), api)
+    demos = {"harbor": (204, 239174780), "harbor+parcel": (850, 622055401)}
+    require(demos.keys() <= samples.keys() <= {*demos, *IMPORTED}, "incomplete sets")
+    require(api == "headless" or len(samples) > 2, "missing window")
+    for key, row in samples.items():
+        if key in demos:
+            require(set(row) == {"ticks", "kg", "frames", "credit"} and row["ticks"] == 364
+                    and (row["kg"], row["credit"]) == demos[key] and row["frames"] in (0, 61), key)
+            continue
+        if key == "cd" and "missing" in row:
+            require(set(row) == {"files", "maps", "missing"} and row["missing"] == "kmjin.ini"
+                    and 0 < row["maps"] < row["files"] <= 4096, key)
+            continue
+        required = {"files", "maps", "ticks", "players", "headless"}
+        if api != "headless":
+            required |= {"frames", "state"}
+            require(row["frames"] == row["ticks"] and row["state"] == row["headless"], key)
+        require(set(row) == required and 0 < row["maps"] < row["files"] <= 4096 and
+                row["ticks"] == 80 and row["players"] > 1 and len(row["headless"]) == 16 and
+                set(row["headless"]) <= set("0123456789abcdef"), key)
+    return f"game-v2-{host}-{api}.json"
+
+
+def current(directory=ROOT / "coverage/evidence"):
+    """One row per measured set, with separate facts for every host and output path."""
+    entries = {}
+    backends = {"d3d11": "Direct3D 11", "gl": "OpenGL"}
+    for path in sorted(directory.glob("game-v2-*.json")):
+        report = json.loads(path.read_text(encoding="utf8"))
+        require(validate_current(report) == path.name, path.name)
+        host, api = report["platform"], report["api"]
+        for key, sample in report["samples"].items():
+            runs = entries.setdefault(key, {})
+            if key not in IMPORTED:
+                observation = dict(ticks=sample["ticks"], kg=sample["kg"], credit=sample["credit"])
+                renderer = "OpenGL ES" if sample["frames"] else None
+            elif "missing" in sample:
+                observation = sample
+                renderer = None
+            else:
+                observation = {field: sample[field] for field in ("ticks", "players", "files", "maps", "headless")}
+                renderer = backends.get(api)
+            row = runs.setdefault(host, dict(values=observation, outputs=[]))
+            require(row["values"] == observation, f"conflicting measurements for {key} on {host}")
+            if renderer and renderer not in row["outputs"]:
+                row["outputs"].append(renderer)
+    require(entries, "no verified Enhanced runs")
+    rows = []
+    for key in LABELS:
+        if key not in entries:
+            continue
+        runs = entries[key]
+        rows.append(dict(id=key, title=LABELS[key], imported=key in IMPORTED,
+                         runs={k: runs[k] for k in HOSTS if k in runs}))
+    return dict(schema=2, hosts=HOSTS, sets=rows)
+
+
 def validate_game(report):
     host, api, samples = report["platform"], report["api"], report["samples"]
     require(set(report) == {"platform", "api", "samples"} and host in HOSTS, "game platform")
