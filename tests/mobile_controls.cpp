@@ -266,7 +266,56 @@ static void checkBindings() {
           hybrid.mPadButtons[platform::kPadButtonSouth], "hybrid axes or actions lost");
 }
 
+// Каждое действие по очереди ставим на каждую из 32 кнопок и сочетаний.
+// Повторяем путь SDL -> опрос -> таблица кодов, включая опасные действия.
+static void checkAllAssignments() {
+    using namespace mobile;
+    using namespace platform;
+    int codes[kActionCount];
+    std::fill_n(codes, kActionCount, input::kCodeUnbound);
+    CompleteBindings(codes);
+    for (auto& action : kBindings) {
+        for (auto& target : kBindings) {
+            std::swap(codes[action.action], codes[target.action]);
+            const GuardedKeys guard {codes[kActionSell], codes[kActionQuickSave], codes[kActionQuickLoad]};
+            JoystickState raw {};
+            bool mapped = false;
+            for (auto layer : {Layer::Base, Layer::View, Layer::Menu}) {
+                for (int i = 0; i < kKeysPerLayer; ++i) {
+                    if (PadCode(layer, i) != target.code) continue;
+                    mapped = true;
+                    raw.mPadButtons[kKeys[i]] = JoystickState::kButtonDown;
+                    if (layer == Layer::View) raw.mPadButtons[kPadButtonBack] = JoystickState::kButtonDown;
+                    if (layer == Layer::Menu) raw.mPadButtons[kPadButtonStart] = JoystickState::kButtonDown;
+                }
+            }
+            check(mapped, "no physical button for assignment");
+            PadInput pad;
+            JoystickState neutral {};
+            pad.route(neutral, PadMode::Drive, 0);
+            auto expect = [&](uint64 now, int expected) {
+                auto result = raw;
+                const auto cmd = pad.route(result, PadMode::Drive, now, 0, guard);
+                check(!cmd.pause && !cmd.back && !cmd.photo && !cmd.highBeam && !cmd.mirror, "unrelated command");
+                for (int i = 0; i < kPadButtonCount; ++i)
+                    check(bool(result.mPadButtons[i]) == (expected == input::PadButtonCode(i)), "wrong button");
+                for (int i = 0; i < kJoyButtonCount; ++i)
+                    check(bool(result.mButtons[i]) == (expected == input::kCodeJoyButtonFirst + i), "wrong chord");
+            };
+            const bool hold = NeedsHold(action.action);
+            expect(100, hold ? -1 : target.code);
+            expect(1099, hold ? -1 : target.code);
+            expect(1100, target.code);
+            expect(1200, hold ? -1 : target.code);
+            raw = {};
+            expect(1300, -1);
+            std::swap(codes[action.action], codes[target.action]);
+        }
+    }
+}
+
 int main() {
+    checkAllAssignments();
     checkBindings();
     checkPad();
     checkOptions();
