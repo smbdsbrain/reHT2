@@ -304,15 +304,12 @@ void DebugUiRender() {
     if (gbuffer) {
         DrawGBufferViewLabels(sPanelFont);
     }
-#ifdef __ANDROID__
-    if (mobile::ControlsOpen()) {
-        mobile::DrawControls(sTouchFont);
-    } else
-#endif
     if (settings) {
-        DrawGraphicsSettingsWindow(sPanelFont);
 #ifdef __ANDROID__
-        mobile::DrawPauseButtons(sTouchFont);
+        if (mobile::ControlsOpen()) mobile::DrawControls(sTouchFont);
+        else mobile::DrawSettings(sTouchFont);
+#else
+        DrawGraphicsSettingsWindow(sPanelFont);
 #endif
     }
     if (sMenuVisible) {
@@ -360,6 +357,14 @@ bool DebugUiHandleEvent(const void* event) {
     }
     ImGui_ImplSDL3_ProcessEvent(&sdlEvent);
     const ImGuiIO& io = ImGui::GetIO();
+#ifdef __ANDROID__
+    if (!sMenuVisible) {
+        if (sdlEvent.type == SDL_EVENT_MOUSE_MOTION)
+            return mobile::CapturesPointer(sdlEvent.motion.x, sdlEvent.motion.y);
+        if (sdlEvent.type == SDL_EVENT_MOUSE_BUTTON_DOWN || sdlEvent.type == SDL_EVENT_MOUSE_BUTTON_UP)
+            return mobile::CapturesPointer(sdlEvent.button.x, sdlEvent.button.y);
+    }
+#endif
     switch (sdlEvent.type) {
         case SDL_EVENT_MOUSE_MOTION:
         case SDL_EVENT_MOUSE_BUTTON_DOWN:

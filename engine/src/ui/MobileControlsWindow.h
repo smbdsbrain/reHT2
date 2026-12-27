@@ -6,9 +6,11 @@ struct ImFont;
 namespace mobile {
 void OpenControls(bool inPause);
 bool ControlsOpen();
+void DismissControls();
 bool HandleControlsEvent(const void* event);
+bool CapturesPointer(float x, float y);
 void DrawControls(ImFont* font);
-void DrawPauseButtons(ImFont* font);
+void DrawSettings(ImFont* font);
 void ApplyControls();
 }
 #endif

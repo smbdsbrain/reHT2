@@ -404,7 +404,12 @@ void ValidateLastDriverProfile() {
 void MainMenu::ProcessRender() {
     if (!gMenuNeedsInit) {
         if (!m_pCurrentActiveMenu) {
-            DrawTexture2(pGraphicsData, 0, 0, back_main_txr);
+            Texture* background = back_main_txr;
+#ifdef __ANDROID__
+            // Та же подложка под круглой маской, что у штатного редактора клавиш.
+            if (mobile::ControlsOpen()) background = gMenuControls->mSpriteData[Sprite::StateDefault].mTexture;
+#endif
+            DrawTexture2(pGraphicsData, 0, 0, background);
         }
         ScreenSprite::ProcessRender();
         return;
@@ -482,6 +487,12 @@ int MainMenu::ProcessEvents(void* controllerData) {
 
 // 0x527B20. Кнопки круглого главного меню.
 void MainMenu::SpriteClicked(int spriteId) {
+#ifdef __ANDROID__
+    if (mobile::ControlsOpen()) {
+        if (spriteId == kBtnControls) return;
+        mobile::DismissControls();
+    }
+#endif
     switch (spriteId) {
         case kBtnRecord:
             SetActiveMenu(gMenuRecord);
@@ -493,6 +504,7 @@ void MainMenu::SpriteClicked(int spriteId) {
         case kBtnControls:
 #ifdef __ANDROID__
             SetActiveMenu(nullptr);
+            SetMenuActiveCallback(nullptr, nullptr);
             mobile::OpenControls(false);
 #else
             SetActiveMenu(gMenuControls);

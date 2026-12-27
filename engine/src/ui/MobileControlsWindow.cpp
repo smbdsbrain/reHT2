@@ -5,11 +5,14 @@
 #include "core/Settings.h"
 #include "game/core/TheGame.h"
 #include "game/tasks/viewer/Viewer.h"
+#include "graphics/DisplayState.h"
 #include "input/ControlsSettings.h"
 #include "input/TouchControls.h"
 #include "platform/TitanKeyboard.h"
 #include "third_party/imgui/imgui.h"
 #include "third_party/imgui/imgui_impl_sdl3.h"
+#include "third_party/imgui/imgui_internal.h"
+#include "ui/GraphicsSettingsWindow.h"
 #include "ui/menu/MainMenu.h"
 #include "ui/menu/MenuControls.h"
 #include "ui/menu/ingame/MenuInGameCtrl.h"
@@ -24,7 +27,14 @@ namespace mobile {
 namespace {
 using Steer = ControlsSettings::Steer;
 
-enum class Action { None, Save, Cancel, Original, Resume, Open };
+enum class Action {
+    None,
+    Save,
+    Cancel,
+    Original,
+    Resume,
+    Open
+};
 struct Editor {
     ControlsSettings draft;
     bool open = false, inPause = false, buttons = false, failed = false;
@@ -32,12 +42,21 @@ struct Editor {
 };
 Editor editor;
 
-constexpr ImU32 white = IM_COL32(242, 245, 249, 255);
-constexpr ImU32 hint = IM_COL32(181, 198, 211, 255);
-constexpr ImU32 amber = IM_COL32(255, 190, 75, 255);
-constexpr ImU32 ink = IM_COL32(16, 25, 34, 255);
+// Центр и размеры в координатах меню 800 × 600. Рамку и подсветку
+// боковой кнопки в главном меню рисует само меню игры.
+constexpr ImU32 kGreen    = IM_COL32(133, 239, 143, 255);
+constexpr ImU32 kSelected = IM_COL32(255, 247, 142, 255);
+constexpr ImU32 kWhite    = IM_COL32(230, 239, 213, 255);
+constexpr ImU32 kDim      = IM_COL32(166, 199, 157, 255);
+constexpr ImU32 kDark     = IM_COL32(5, 11, 8, 255);
 
-// Одинаковые границы для отрисовки и приёма касания, включая квадратный экран.
+enum class Icon {
+    Wheel,
+    Arrows,
+    Gyro,
+    Keyboard
+};
+
 struct Panel {
     ImDrawList* draw;
     ImFont* font;
@@ -46,156 +65,444 @@ struct Panel {
 
     ImVec2 pos(float x, float y) const { return {origin.x + x * u, origin.y + y * u}; }
 
-    void text(float x, float y, const char* label, ImU32 color = white, float size = 3.4f, float width = 0) {
-        const float h = size * u;
-        ImVec2 at = pos(x, y);
-        if (width > 0) at.x += (width * u - font->CalcTextSizeA(h, 100000, 0, label).x) * 0.5f;
-        at.y -= h * 0.5f;
-        draw->AddText(font, h, at, color, label);
+    void line(float x, float y, float x2, float y2, ImU32 color, float thickness = 1) {
+        draw->AddLine(pos(x, y), pos(x2, y2), color, thickness * u);
     }
 
-    bool button(float x, float y, float w, const char* label, bool active = false, bool filled = false) {
-        const ImVec2 a = pos(x, y), b = pos(x + w, y + 11);
-        ImGui::SetCursorScreenPos(a);
-        const bool click = ImGui::InvisibleButton(label, ImVec2(w * u, 11 * u));
-        const bool down = ImGui::IsItemActive();
-        const ImU32 bg = filled ? amber : down ? IM_COL32(80, 84, 83, 255) :
-            active ? IM_COL32(75, 60, 36, 255) : IM_COL32(44, 58, 72, 254);
-        draw->AddRectFilled(a, b, bg, 2 * u);
-        if (active) draw->AddRect(a, b, amber, 2 * u, 0, 0.22f * u);
-        text(x, y + 5.45f, label, filled ? ink : active ? amber : white, 3.55f, w);
+    // Градиент на вершинах скруглённого прямоугольника. Альфа сглаженных
+    // краёв остаётся такой же, как при обычном AddRectFilled.
+    void gradient(float x, float y, float w, float h, float radius, ImU32 top, ImU32 bottom) {
+        const ImVec2 a  = pos(x - w / 2, y - h / 2);
+        const ImVec2 b  = pos(x + w / 2, y + h / 2);
+        const int first = draw->VtxBuffer.Size;
+        draw->AddRectFilled(a, b, top, radius * u);
+        ImGui::ShadeVertsLinearColorGradientKeepAlpha(draw, first, draw->VtxBuffer.Size, a, {a.x, b.y}, top, bottom);
+    }
+
+    void rim(float x, float y, float w, float h, float radius, ImU32 color, float thickness = 1) {
+        draw->AddRect(pos(x - w / 2, y - h / 2), pos(x + w / 2, y + h / 2), color, radius * u, 0, thickness * u);
+    }
+
+    void text(float x, float y, const char* label, ImU32 color, float size, float width) {
+        const float span   = font->CalcTextSizeA(1, 100000, 0, label).x;
+        const float height = std::min(size, width / span) * u;
+        const auto center  = pos(x, y);
+        const ImVec2 at {center.x - span * height / 2, center.y - height / 2};
+        draw->AddText(font, height, {at.x + u, at.y + u}, IM_COL32(0, 0, 0, 245), label);
+        draw->AddText(font, height, at, color, label);
+    }
+
+    bool hit(float x, float y, float w, float h, const char* label) {
+        ImGui::SetCursorScreenPos(pos(x - w / 2, y - h / 2));
+        return ImGui::InvisibleButton(label, {w * u, h * u});
+    }
+
+    // Чёрная клавиша с зелёной окантовкой и бликом вдоль верхнего края.
+    void key(float x, float y, float w, float h, float radius, bool lit, bool down) {
+        const auto glow = lit || down ? IM_COL32(64, 248, 80, 65) : IM_COL32(87, 190, 86, 33);
+        rim(x, y, w + 3, h + 3, radius + 1.5f, glow, 4);
+        rim(x, y, w, h, radius, glow, 5);
+        gradient(x, y, w, h, radius, lit ? IM_COL32(185, 241, 134, 255) : IM_COL32(133, 176, 116, 255), IM_COL32(43, 61, 43, 255));
+        gradient(x, y, w - 2, h - 2, radius - 1, IM_COL32(0, 5, 1, 255), IM_COL32(53, 105, 54, 255));
+        const auto top = down ? kDark : lit ? IM_COL32(54, 100, 44, 255)
+                                            : IM_COL32(27, 44, 29, 255);
+        gradient(x, y, w - 5, h - 5, radius - 2, top, kDark);
+        if (lit)
+            rim(x, y, w - 4, h - 4, radius - 2, IM_COL32(96, 238, 92, 175), 1.3f);
+        if (!down)
+            line(x - w / 2 + radius, y - h / 2 + 3, x + w / 2 - radius, y - h / 2 + 3, IM_COL32(195, 247, 172, 82));
+    }
+
+    bool button(float x, float y, float w, float h, const char* label, bool active = false) {
+        const bool click = hit(x, y, w + 4, h + 6, label);
+        const bool down  = ImGui::IsItemActive();
+        key(x, y, w, h, h / 2, active, down);
+        text(x, y + (down ? 1 : 0), label, active || down ? kSelected : kGreen, 23, w - h * .68f);
         return click;
     }
 
-    void slider(float y, const char* label, int& value, int lo, int hi, const char* suffix = "%") {
-        text(6, y, label);
-        const float x = 56, w = 72;
-        ImGui::SetCursorScreenPos(pos(x - 3, y - 5.5f));
-        ImGui::InvisibleButton(label, ImVec2((w + 6) * u, 11 * u));
-        if (ImGui::IsItemActive() || ImGui::IsItemClicked()) {
-            const float ratio = (ImGui::GetIO().MousePos.x - pos(x, y).x) / (w * u);
-            value = lo + int(std::lround(std::clamp(ratio, 0.0f, 1.0f) * (hi - lo)));
+    void icon(float x, float y, Icon symbol, ImU32 c) {
+        auto p       = [&](float dx, float dy) { return pos(x + dx, y + dy); };
+        auto segment = [&](float a, float b, float e, float f) { draw->AddLine(p(a, b), p(e, f), c, 2.4f * u); };
+        switch (symbol) {
+            case Icon::Wheel:
+                draw->AddCircle(p(0, 0), 14 * u, c, 32, 2.6f * u);
+                draw->AddCircleFilled(p(0, 0), 3.6f * u, c);
+                segment(-13, -3, 0, 0);
+                segment(0, 0, 13, -3);
+                segment(0, 0, 0, 13);
+                break;
+            case Icon::Arrows:
+                for (int d : {-1, 1}) {
+                    segment(d * 5, -10, d * 15, 0);
+                    segment(d * 15, 0, d * 5, 10);
+                    segment(d * 15, 0, d * 2, 0);
+                }
+                break;
+            case Icon::Gyro:
+                segment(-13, -3, 8, -11);
+                segment(8, -11, 13, 3);
+                segment(13, 3, -8, 11);
+                segment(-8, 11, -13, -3);
+                segment(6, -6, 8, 0);
+                for (int d : {-1, 1}) {
+                    const float start = d < 0 ? 3.14159f : 0;
+                    draw->PathArcTo(p(0, 0), 18 * u, start - .4f, start + .78f, 10);
+                    draw->PathStroke(c, 0, 1.8f * u);
+                    draw->AddTriangleFilled(p(11 * d, 15 * d), p(12 * d, 8 * d), p(18 * d, 13 * d), c);
+                }
+                break;
+            case Icon::Keyboard:
+                draw->AddRect(p(-17, -10), p(17, 10), c, 2 * u, 0, 2 * u);
+                for (int i = -2; i <= 2; ++i) {
+                    for (int j : {-5, 0})
+                        draw->AddRectFilled(p(i * 5 - 1.6f, j - 1.5f), p(i * 5 + 1.6f, j + 1.5f), c);
+                }
+                segment(-8, 5, 8, 5);
+                break;
         }
-        const float t = float(value - lo) / (hi - lo);
-        draw->AddRectFilled(pos(x, y - 0.55f), pos(x + w, y + 0.55f), IM_COL32(65, 82, 95, 255), u);
-        draw->AddRectFilled(pos(x, y - 0.55f), pos(x + w * t, y + 0.55f), amber, u);
-        draw->AddCircleFilled(pos(x + w * t, y), 2.45f * u, amber);
+    }
+
+    bool mode(float x, const char* name, Icon symbol, bool active) {
+        const bool click = hit(x, -83, 91, 83, name);
+        const bool down  = ImGui::IsItemActive();
+        key(x, -83, 86, 75, 7, active, down);
+        const ImU32 color = active || down ? kSelected : kGreen;
+        icon(x, -95 + int(down), symbol, color);
+        text(x, -63 + int(down), name, color, 19.5f, 77);
+        return click;
+    }
+
+    void selector(float y, const char* name, const char* a, const char* b, bool& right) {
+        text(-120, y, name, kWhite, 21, 124);
+        if (button(-1, y, 108, 38, a, !right))
+            right = false;
+        if (button(116, y, 108, 38, b, right))
+            right = true;
+    }
+
+    void check(float x, const char* name, bool& value) {
+        if (hit(x, 80, 116, 48, name))
+            value = !value;
+        const auto color = value ? kSelected : kDim;
+        gradient(x - 43, 80, 18, 18, 2, kDark, IM_COL32(50, 66, 42, 255));
+        rim(x - 43, 80, 18, 18, 2, value ? kSelected : kGreen, 1.4f);
+        if (value) {
+            line(x - 49, 78, x - 43, 84, kSelected, 2.5f);
+            line(x - 43, 84, x - 32, 69, kSelected, 2.5f);
+        }
+        text(x + 12, 80, name, color, 20, 78);
+    }
+
+    void slider(float y, const char* label, int& value, int lo, int hi, const char* suffix = "%") {
+        text(-117, y, label, kWhite, 20, 128);
+        constexpr float start = -18, end = 92;
+        ImGui::PushID(label);
+        for (int d : {-1, 1}) {
+            const float x = d < 0 ? start - 22 : end + 22;
+            if (hit(x, y, 28, 46, d < 0 ? "minus" : "plus"))
+                value = std::clamp(value + d, lo, hi);
+            const auto c = ImGui::IsItemActive() ? kSelected : kGreen;
+            draw->AddTriangle(pos(x + d * 5, y), pos(x - d * 4, y - 8), pos(x - d * 4, y + 8), c, 1.8f * u);
+        }
+        hit((start + end) / 2, y, end - start + 14, 46, "track");
+        if (ImGui::IsItemActive() || ImGui::IsItemClicked()) {
+            const float ratio = (ImGui::GetIO().MousePos.x - pos(start, y).x) / ((end - start) * u);
+            value             = lo + int(std::lround(std::clamp(ratio, 0.0f, 1.0f) * (hi - lo)));
+        }
+        ImGui::PopID();
+        const float k = start + (end - start) * (value - lo) / (hi - lo);
+        for (int i = 0; i <= 10; ++i) {
+            const float x = start + i * (end - start) / 10;
+            line(x, y - 5, x, y - (i % 5 ? 8 : 11), IM_COL32(155, 193, 139, 165));
+        }
+        gradient((start + end) / 2, y, end - start + 6, 8, 2, IM_COL32(0, 0, 0, 255), IM_COL32(113, 141, 98, 255));
+        line(start, y, end, y, kDark, 4);
+        line(start, y, k, y, kGreen, 2);
+        gradient(k, y, 13, 30, 3, IM_COL32(88, 174, 85, 255), kDark);
+        rim(k, y, 13, 30, 3, kDark, 1.5f);
+        line(k, y - 10, k, y + 6, kGreen, 4);
+        line(k, y - 10, k, y - 4, kWhite, 2.5f);
         char buf[32];
         std::snprintf(buf, sizeof(buf), "%d%s", value, suffix);
-        text(133, y, buf, amber, 3.4f);
+        text(153, y, buf, kSelected, 20, 47);
     }
 
     void driving(ControlsSettings& s) {
-        text(6, 21, "Рулевое управление", hint);
-        if (button(6, 25, 32, "Руль", s.touch && s.steer == Steer::Touch)) {
-            s.touch = true; s.steer = Steer::Touch;
-        }
-        if (button(40, 25, 32, "Стрелки", s.touch && s.steer == Steer::Arrows)) {
-            s.touch = true; s.steer = Steer::Arrows;
-        }
-        if (button(74, 25, 32, "Гироскоп", s.touch && (s.steer == Steer::Gyro || s.steer == Steer::Tilt))) {
-            s.touch = true; s.steer = Steer::Gyro;
-        }
-        if (button(108, 25, 34, "Без кнопок", !s.touch)) s.touch = false;
         const bool tilt = s.touch && (s.steer == Steer::Gyro || s.steer == Steer::Tilt);
-        const char* info = !s.touch ? "За рулём используйте клавиатуру или геймпад. Меню реагирует на касания." :
-            tilt ? "Поворачивайте телефон как руль. Коснитесь центра руля для калибровки." :
-            s.steer == Steer::Arrows ? "Удерживайте стрелку для поворота. Отпустите, чтобы выровнять колёса." :
-            "Ведите пальцем влево и вправо. Отпустите, чтобы выровнять колёса.";
-        text(6, 41, info, white, 3.05f);
-        if (tilt) {
-            slider(50, "Угол полного поворота", s.turnAngle, 15, 60, "°");
-            text(6, 55, "Без гироскопа работает наклон. Если датчиков нет, ведите пальцем по рулю.", hint, 2.8f);
+        if (mode(-136.5f, "РУЛЬ", Icon::Wheel, s.touch && s.steer == Steer::Touch)) {
+            s.touch = true;
+            s.steer = Steer::Touch;
         }
-        else if (s.touch) text(6, 51, "Чем выше касание педали, тем сильнее нажатие. Между педалями можно скользить.", hint, 2.95f);
-        text(6, 64.5f, "Раскладка клавиатуры", hint);
-        if (button(70, 59, 35, "Обычная", !s.titan)) s.titan = false;
-        if (button(107, 59, 35, "Titan 2", s.titan)) s.titan = true;
+        if (mode(-45.5f, "СТРЕЛКИ", Icon::Arrows, s.touch && s.steer == Steer::Arrows)) {
+            s.touch = true;
+            s.steer = Steer::Arrows;
+        }
+        if (mode(45.5f, "ГИРОСКОП", Icon::Gyro, tilt)) {
+            s.touch = true;
+            s.steer = Steer::Gyro;
+        }
+        if (mode(136.5f, "БЕЗ КНОПОК", Icon::Keyboard, !s.touch))
+            s.touch = false;
+        if (tilt) {
+            text(0, -22, "Поворачивайте телефон. Касание руля задаёт ноль.", kWhite, 20, 349);
+            slider(16, "УГОЛ ПОВОРОТА", s.turnAngle, 15, 60, "°");
+        } else {
+            const char* hint = !s.touch ? "Используйте клавиатуру или геймпад." : s.steer == Steer::Arrows ? "Для поворота удерживайте стрелку."
+                                                                                                           : "Ведите пальцем по рулю влево и вправо.";
+            text(0, -11, hint, kWhite, 21, 351);
+            text(0, 17, s.touch ? "Чем выше касание педали, тем сильнее нажатие." : "В меню можно по-прежнему нажимать на экран.", kDim, 19, 350);
+        }
+        line(-175, 42, 175, 42, IM_COL32(87, 136, 73, 161));
+        selector(75, "КЛАВИАТУРА", "ОБЫЧНАЯ", "TITAN 2", s.titan);
     }
 
     void overlay(ControlsSettings& s) {
-        slider(24, "Размер кнопок", s.size, 80, 120);
-        slider(37, "Непрозрачность", s.opacity, 20, 90);
-        text(6, 49, "Педали", hint);
-        if (button(40, 43.5f, 32, "Слева", s.leftHanded)) s.leftHanded = true;
-        if (button(74, 43.5f, 32, "Справа", !s.leftHanded)) s.leftHanded = false;
-        text(6, 64, "На экране", hint);
-        if (button(40, 58.5f, 32, "Передачи", s.gears)) s.gears = !s.gears;
-        if (button(74, 58.5f, 32, "Сигнал", s.horn)) s.horn = !s.horn;
-        if (button(108, 58.5f, 34, "Ручник", s.handbrake)) s.handbrake = !s.handbrake;
+        slider(-99, "РАЗМЕР", s.size, 80, 120);
+        slider(-45, "НЕПРОЗРАЧНОСТЬ", s.opacity, 20, 90);
+        line(-175, -17, 175, -17, IM_COL32(87, 136, 73, 161));
+        bool right = !s.leftHanded;
+        selector(16, "ПЕДАЛИ", "СЛЕВА", "СПРАВА", right);
+        s.leftHanded = !right;
+        line(-175, 49, 175, 49, IM_COL32(87, 136, 73, 161));
+        check(-117, "ПЕРЕДАЧИ", s.gears);
+        check(4, "СИГНАЛ", s.horn);
+        check(125, "РУЧНИК", s.handbrake);
     }
 
-    void show() {
-        draw->AddRectFilled(origin, pos(148, 94), ink, 4 * u);
-        draw->AddRect(origin, pos(148, 94), IM_COL32(91, 111, 130, 212), 4 * u, 0, 0.16f * u);
-        text(6, 9.5f, "Управление", white, 5.3f);
-        if (button(70, 4, 35, "Вождение", !editor.buttons)) editor.buttons = false;
-        if (button(107, 4, 35, "Кнопки", editor.buttons)) editor.buttons = true;
-        if (editor.buttons) overlay(editor.draft);
-        else driving(editor.draft);
-        if (editor.failed) text(6, 74, "Не удалось записать настройки профиля", amber, 3);
-        draw->AddLine(pos(6, 77), pos(142, 77), IM_COL32(60, 80, 98, 255), 0.15f * u);
-        if (button(6, 80, 41, editor.inPause ? "Коробка передач" : "Назначения клавиш")) editor.action = Action::Original;
-        if (button(76, 80, 30, "Отмена")) editor.action = Action::Cancel;
-        if (button(108, 80, 34, "Применить", false, true)) editor.action = Action::Save;
+    void pauseBezel() {
+        // В рейсе маски главного меню нет. Рисуем отдельный прибор
+        // поверх замороженного кадра, не обращаясь к выгруженным текстурам.
+        auto disc = [&](float radius, ImU32 top, ImU32 bottom) {
+            const int start = draw->VtxBuffer.Size;
+            draw->AddCircleFilled(origin, radius * u, top, 128);
+            ImGui::ShadeVertsLinearColorGradientKeepAlpha(draw, start, draw->VtxBuffer.Size, pos(-radius * .4f, -radius), pos(radius * .4f, radius), top, bottom);
+        };
+        disc(248, IM_COL32(13, 14, 11, 255), kDark);
+        disc(246, IM_COL32(255, 244, 211, 255), IM_COL32(70, 63, 52, 255));
+        disc(243, IM_COL32(95, 87, 76, 255), IM_COL32(226, 208, 175, 255));
+        disc(237, IM_COL32(42, 36, 29, 255), IM_COL32(255, 249, 228, 255));
+        disc(235, kDark, IM_COL32(32, 38, 19, 255));
+        draw->AddCircle(origin, 231 * u, IM_COL32(0, 2, 0, 185), 128, 5 * u);
+        for (int d : {-1, 1}) {
+            for (int i = -10; i <= 10; ++i) {
+                const float a = i * .041f;
+                const float x = d * std::cos(a), y = std::sin(a);
+                const float radius = i % 5 ? 218 : 210;
+                line(224 * x, 224 * y, radius * x, radius * y, i % 5 ? IM_COL32(125, 132, 97, 190) : kDim, 1.4f);
+            }
+        }
+    }
+
+    void display() {
+        // Заменяем только таблицу назначений в середине, оставляем фон
+        // меню, эмблему и металлическое кольцо текущего набора.
+        gradient(0, -11, 378, 246, 4, IM_COL32(13, 26, 17, 255), IM_COL32(22, 30, 15, 255));
+        const auto shade = IM_COL32(0, 3, 0, 130);
+        draw->AddRectFilledMultiColor(pos(-186, -131), pos(-140, 109), shade, 0, 0, shade);
+        draw->AddRectFilledMultiColor(pos(140, -131), pos(186, 109), 0, shade, shade, 0);
+        for (int y = -129; y < 111; y += 3)
+            line(-186, y, 186, y, IM_COL32(0, 4, 0, 52), .85f);
+        rim(0, -11, 377, 245, 4, IM_COL32(0, 7, 0, 255), 3);
+        rim(0, -11, 375, 243, 4, IM_COL32(102, 171, 90, 192), 1.2f);
+        text(0, -193, "УПРАВЛЕНИЕ", kWhite, 24, 168);
+        for (int d : {-1, 1}) {
+            const float x = 127 * d;
+            if (hit(x, -156, 44, 43, d < 0 ? "prev" : "next"))
+                editor.buttons = !editor.buttons;
+            if (editor.inPause) {
+                draw->AddCircleFilled(pos(x, -156), 14 * u, IM_COL32(11, 55, 20, 255));
+                draw->AddCircle(pos(x, -156), 14 * u, kGreen, 0, u);
+            }
+            const auto c = ImGui::IsItemActive() ? kSelected : kGreen;
+            draw->AddTriangleFilled(pos(x + d * 7, -156), pos(x - d * 5, -163), pos(x - d * 5, -149), c);
+        }
+        if (hit(-52, -156, 104, 43, "drive"))
+            editor.buttons = false;
+        if (hit(52, -156, 104, 43, "keys"))
+            editor.buttons = true;
+        const float tab = editor.buttons ? 52 : -52;
+        if (editor.inPause)
+            key(0, -156, 210, 29, 6, false, false);
+        gradient(tab, -156, 101, 25, 4, IM_COL32(50, 85, 29, 255), IM_COL32(12, 31, 9, 255));
+        text(-52, -156, "ВОЖДЕНИЕ", editor.buttons ? kGreen : kSelected, 21, 94);
+        text(52, -156, "КНОПКИ", editor.buttons ? kSelected : kGreen, 21, 94);
+        if (editor.buttons)
+            overlay(editor.draft);
+        else
+            driving(editor.draft);
+        if (editor.failed) {
+            text(0, 134, "Ошибка записи настроек", kSelected, 20, 245);
+        } else if (button(0, 134, 212, 37, editor.inPause ? "КОРОБКА ПЕРЕДАЧ" : "НАЗНАЧЕНИЯ КЛАВИШ")) {
+            editor.action = Action::Original;
+        }
+        // На подложке штатного редактора здесь одна клавиша. Закрываем
+        // её светящийся контур общей выемкой для пары кнопок.
+        if (!editor.inPause)
+            gradient(0, 186, 178, 61, 29, kDark, IM_COL32(0, 2, 0, 255));
+        if (button(-65, 184, 121, 43, "ОТМЕНА"))
+            editor.action = Action::Cancel;
+        if (button(65, 184, 121, 43, "ПРИМЕНИТЬ", true))
+            editor.action = Action::Save;
     }
 };
 } // namespace
 
 void OpenControls(bool inPause) {
-    editor = {};
-    editor.draft = gControlsSettings;
+    editor         = {};
+    editor.draft   = gControlsSettings;
     editor.inPause = inPause;
-    editor.open = true;
+    editor.open    = true;
 }
 
-bool ControlsOpen() { return editor.open; }
+bool ControlsOpen() {
+    return editor.open;
+}
+
+void DismissControls() {
+    editor.open   = false;
+    editor.action = Action::None;
+}
+
+// И рисование, и маршрутизация ввода учитывают поля кадра. В заезде
+// диалог остаётся модальным, в главном меню доступны боковые кнопки.
+static Panel MainPanel(ImDrawList* draw = nullptr, ImFont* font = nullptr) {
+    const auto scale = ImGui::GetIO().DisplayFramebufferScale;
+    const float w = gFrameViewWidth / scale.x, h = gFrameViewHeight / scale.y;
+    return {draw, font, {gFrameViewX / scale.x + w / 2, gFrameViewY / scale.y + 327 * h / 600}, std::min(w / 800, h / 600)};
+}
 
 static bool InPause() {
     return gTheGame && gTheGame->mMenuInGamePause && gGameApp.mInputScreen == gTheGame->mMenuInGamePause;
 }
 
-void DrawPauseButtons(ImFont* font) {
-    if (!InPause()) return;
+static void DrawPauseButtons(ImFont* font) {
+    if (!InPause())
+        return;
     const ImVec2 size = ImGui::GetIO().DisplaySize;
-    const float u = std::min(size.x / 154, size.y / 100);
-    const ImVec2 origin {size.x / 2 - 36 * u, 7 * u};
-    ImGui::SetNextWindowPos(origin);
-    ImGui::SetNextWindowSize({72 * u, 13 * u});
+    const float u     = std::min(size.x / 800, size.y / 540);
+    const ImVec2 center {size.x / 2, 73 * u};
+    ImGui::SetNextWindowPos({center.x - 194 * u, center.y - 36 * u});
+    ImGui::SetNextWindowSize({388 * u, 72 * u});
     const auto flags = ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoSavedSettings |
                        ImGuiWindowFlags_NoBackground | ImGuiWindowFlags_NoScrollWithMouse;
     if (ImGui::Begin("##MobilePause", nullptr, flags)) {
-        Panel panel {ImGui::GetWindowDrawList(), font, origin, u};
-        if (panel.button(1, 1, 34, "Продолжить", false, true)) editor.action = Action::Resume;
-        if (panel.button(37, 1, 34, "Управление")) editor.action = Action::Open;
+        Panel panel {ImGui::GetWindowDrawList(), font, center, u};
+        if (panel.button(-94, 0, 174, 53, "ПРОДОЛЖИТЬ", true))
+            editor.action = Action::Resume;
+        if (panel.button(94, 0, 174, 53, "УПРАВЛЕНИЕ"))
+            editor.action = Action::Open;
     }
     ImGui::End();
 }
 
+// Настройки экрана, рейса и интерфейса остаются общими с ПК.
+// Меняем размер и оформление только внутри этого окна на Android.
+void DrawSettings(ImFont* font) {
+    constexpr auto field    = IM_COL32(27, 49, 29, 246);
+    constexpr auto hover    = IM_COL32(53, 87, 42, 255);
+    constexpr auto selected = IM_COL32(56, 103, 47, 255);
+    constexpr auto edge     = IM_COL32(105, 156, 87, 224);
+    constexpr struct {
+        ImGuiCol slot;
+        ImU32 value;
+    } colors[] = {
+        {ImGuiCol_Text, kWhite},
+        {ImGuiCol_TextDisabled, kDim},
+        {ImGuiCol_Border, edge},
+        {ImGuiCol_PopupBg, kDark},
+        {ImGuiCol_FrameBg, field},
+        {ImGuiCol_FrameBgHovered, hover},
+        {ImGuiCol_FrameBgActive, selected},
+        {ImGuiCol_Button, field},
+        {ImGuiCol_ButtonHovered, hover},
+        {ImGuiCol_ButtonActive, selected},
+        {ImGuiCol_Header, field},
+        {ImGuiCol_HeaderHovered, hover},
+        {ImGuiCol_HeaderActive, selected},
+        {ImGuiCol_CheckMark, kSelected},
+        {ImGuiCol_SliderGrab, kGreen},
+        {ImGuiCol_SliderGrabActive, kSelected},
+        {ImGuiCol_Tab, field},
+        {ImGuiCol_TabDimmed, field},
+        {ImGuiCol_TabHovered, hover},
+        {ImGuiCol_TabSelected, selected},
+        {ImGuiCol_TabDimmedSelected, selected},
+        {ImGuiCol_TabSelectedOverline, kGreen},
+        {ImGuiCol_TabDimmedSelectedOverline, kGreen},
+    };
+    const auto size        = ImGui::GetIO().DisplaySize;
+    const float h          = InPause() ? std::min(size.x / 41, size.y / 30) : MainPanel().u * 15.5f;
+    const float savedScale = font->Scale;
+    font->Scale            = std::max(1.0f, h) / font->FontSize;
+    for (auto color : colors)
+        ImGui::PushStyleColor(color.slot, color.value);
+    ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, {h * .32f, h * .21f});
+    ImGui::PushStyleVar(ImGuiStyleVar_FrameBorderSize, std::max(1.0f, h * .04f));
+    ImGui::PushStyleVar(ImGuiStyleVar_FrameRounding, h * .18f);
+    ImGui::PushStyleVar(ImGuiStyleVar_GrabRounding, h * .12f);
+    ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, {h * .35f, h * .31f});
+    DrawGraphicsSettingsWindow(font);
+    ImGui::PopStyleVar(5);
+    ImGui::PopStyleColor(IM_ARRAYSIZE(colors));
+    font->Scale = savedScale;
+    DrawPauseButtons(font);
+}
+
+bool CapturesPointer(float x, float y) {
+    // У касания нет предварительного наведения. WantCaptureMouse может
+    // относиться к предыдущему касанию на другой стороне экрана.
+    if (ImGui::IsAnyItemActive() || ImGui::IsPopupOpen(nullptr, ImGuiPopupFlags_AnyPopup))
+        return true;
+    if (editor.open) {
+        if (editor.inPause)
+            return true;
+        const auto panel = MainPanel();
+        const float dx = x - panel.origin.x, dy = y - panel.origin.y;
+        return dx * dx + dy * dy <= 240 * 240 * panel.u * panel.u;
+    }
+    ImGuiWindow* window = nullptr;
+    ImGui::FindHoveredWindowEx({x, y}, true, &window, nullptr);
+    return window != nullptr;
+}
+
 bool HandleControlsEvent(const void* event) {
-    if (!editor.open) return false;
+    if (!editor.open)
+        return false;
     const auto& e = *static_cast<const SDL_Event*>(event);
     if (e.type == SDL_EVENT_KEY_DOWN && (e.key.scancode == SDL_SCANCODE_ESCAPE || e.key.scancode == SDL_SCANCODE_AC_BACK)) {
         editor.action = Action::Cancel;
     }
     ImGui_ImplSDL3_ProcessEvent(&e);
-    return e.type == SDL_EVENT_MOUSE_MOTION || e.type == SDL_EVENT_MOUSE_BUTTON_DOWN ||
-           e.type == SDL_EVENT_MOUSE_BUTTON_UP || e.type == SDL_EVENT_MOUSE_WHEEL ||
-           e.type == SDL_EVENT_KEY_DOWN || e.type == SDL_EVENT_KEY_UP || e.type == SDL_EVENT_TEXT_INPUT;
+    if (e.type == SDL_EVENT_MOUSE_MOTION)
+        return CapturesPointer(e.motion.x, e.motion.y);
+    if (e.type == SDL_EVENT_MOUSE_BUTTON_DOWN || e.type == SDL_EVENT_MOUSE_BUTTON_UP)
+        return CapturesPointer(e.button.x, e.button.y);
+    return e.type == SDL_EVENT_MOUSE_WHEEL || e.type == SDL_EVENT_KEY_DOWN ||
+           e.type == SDL_EVENT_KEY_UP || e.type == SDL_EVENT_TEXT_INPUT;
 }
 
 void DrawControls(ImFont* font) {
-    const ImVec2 size = ImGui::GetIO().DisplaySize;
-    const float u = std::min(size.x / 154, size.y / 100);
+    const ImGuiIO& io = ImGui::GetIO();
+    const ImVec2 size = io.DisplaySize;
     ImGui::SetNextWindowPos({0, 0});
     ImGui::SetNextWindowSize(size);
     const auto flags = ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoSavedSettings |
                        ImGuiWindowFlags_NoBackground | ImGuiWindowFlags_NoScrollWithMouse;
     if (ImGui::Begin("##MobileControls", nullptr, flags)) {
         ImDrawList* draw = ImGui::GetWindowDrawList();
-        draw->AddRectFilled({0, 0}, size, IM_COL32(3, 10, 17, 179));
-        Panel panel {draw, font, {(size.x - 148 * u) / 2, (size.y - 94 * u) / 2}, u};
-        panel.show();
+        if (editor.inPause) {
+            const float u = std::min(size.x, size.y) / 514;
+            const ImVec2 center {size.x / 2, size.y / 2};
+            draw->AddRectFilled({0, 0}, size, IM_COL32(0, 4, 0, 159));
+            Panel panel {draw, font, center, u};
+            panel.pauseBezel();
+            panel.display();
+        } else {
+            auto panel = MainPanel(draw, font);
+            if (panel.u > 0)
+                panel.display();
+        }
     }
     ImGui::End();
 }
@@ -203,27 +510,31 @@ void DrawControls(ImFont* font) {
 // Смена устройства и переходы между экранами происходят вне отрисовки.
 void ApplyControls() {
     const auto action = editor.action;
-    editor.action = Action::None;
-    if (action == Action::None) return;
+    editor.action     = Action::None;
+    if (action == Action::None)
+        return;
     if (!editor.open) {
         if (InPause()) {
-            if (action == Action::Resume) gTheGame->PauseMenuCommand(MenuInGamePause::kBtnEscape);
-            if (action == Action::Open) OpenControls(true);
+            if (action == Action::Resume)
+                gTheGame->PauseMenuCommand(MenuInGamePause::kBtnEscape);
+            if (action == Action::Open)
+                OpenControls(true);
         }
         return;
     }
     if (action == Action::Save) {
         const auto previous = gControlsSettings;
-        gControlsSettings = editor.draft;
+        gControlsSettings   = editor.draft;
         if (!SaveSettings()) {
             gControlsSettings = previous;
-            editor.failed = true;
+            editor.failed     = true;
             return;
         }
         gTouchControls.ApplySettings();
         platform::ApplyTitanKeyboard();
         gMenuControls->ApplyMobileInput();
-        if (gViewerInstance) gViewerInstance->ApplyCabInputFlags();
+        if (gViewerInstance)
+            gViewerInstance->ApplyCabInputFlags();
     } else if (action == Action::Original) {
         if (editor.inPause) {
             gTheGame->mMenuInGamePause->SetActive();
