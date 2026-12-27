@@ -28,7 +28,8 @@ function measure(row) {
   const sample = entries[0][1].values;
   const format = !row.imported
     ? (row.id === "harbor" ? "JSON v2 · Независимый набор" : "JSON v2 · Замена экономики")
-    : "Импорт v2 · Файлов " + sample.files + ", карт WAY " + sample.maps;
+    : "Импорт v2 · Файлов " + sample.files + ", карт WAY " + sample.maps +
+      (sample.vehicles ? ", моделей техники " + sample.vehicles : "");
   line.append(el("p", format));
   const behavior = el("div");
   if (sample.missing) {

@@ -99,7 +99,8 @@ def validate_current(report):
             require(set(row) == {"files", "maps", "missing"} and row["missing"] == "kmjin.ini"
                     and 0 < row["maps"] < row["files"] <= 4096, key)
             continue
-        required = {"files", "maps", "ticks", "players", "headless"}
+        required = {"files", "maps", "ticks", "players", "headless", "vehicles"}
+        require(0 < row["vehicles"] <= 80, "invalid vehicle count")
         if api != "headless":
             required |= {"frames", "state"}
             require(row["frames"] == row["ticks"] and row["state"] == row["headless"], key)
@@ -126,7 +127,7 @@ def current(directory=ROOT / "coverage/evidence"):
                 observation = sample
                 renderer = None
             else:
-                observation = {field: sample[field] for field in ("ticks", "players", "files", "maps", "headless")}
+                observation = {field: sample[field] for field in ("ticks", "players", "files", "maps", "vehicles", "headless")}
                 renderer = backends.get(api)
             row = runs.setdefault(host, dict(values=observation, outputs=[]))
             require(row["values"] == observation, f"conflicting measurements for {key} on {host}")

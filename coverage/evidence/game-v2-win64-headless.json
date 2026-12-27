@@ -12,7 +12,8 @@
       "headless": "b43ba5d746e60d12",
       "maps": 39,
       "players": 110,
-      "ticks": 80
+      "ticks": 80,
+      "vehicles": 43
     },
     "harbor": {
       "credit": 239174780,
@@ -31,7 +32,8 @@
       "headless": "b43ba5d746e60d12",
       "maps": 39,
       "players": 110,
-      "ticks": 80
+      "ticks": 80,
+      "vehicles": 43
     }
   },
   "schema": 2

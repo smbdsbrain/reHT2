@@ -157,7 +157,10 @@ def test(exe, work, options):
         if options.evidence:
             doc = json.loads((root / edition / "set.json").read_bytes())
             check(doc["schema"]=="reht2.set/2", "v2 package required")
+            check(doc["objects"]["vehicle.tech"]["codec"] == "reht2.vehicles/1" and selected["vehicles"] > 0,
+                  "missing typed vehicles")
             results[edition]["files"] = len(doc["objects"])
+            results[edition]["vehicles"] = selected["vehicles"]
         if options.drive:
             visual = drive(exe, root, edition, work, options.drive, options.trace_dir)
             check(all(visual[k] == state[k] for k in ("state", "players")), (state, visual))
