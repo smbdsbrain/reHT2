@@ -151,13 +151,14 @@ else()
     endif()
     install(FILES LICENSE packaging/NOTICE.txt DESTINATION . COMPONENT Engine)
 endif()
-if(EXISTS "${PROJECT_SOURCE_DIR}/sets/harbor/set.json")
+if(REHT2_ENHANCED)
+    # Only the artwork generator ships. A local v3 package supplies all non-texture data.
+    install(FILES tools/build_harbor.py tools/harbor_art.py tools/harbor_ui.py
+                  tools/resource_codec.py tools/import_game.py DESTINATION tools COMPONENT Demo EXCLUDE_FROM_ALL)
+    install(FILES include/reht2/formats/resources.inc DESTINATION include/reht2/formats COMPONENT Demo EXCLUDE_FROM_ALL)
+    install(FILES engine/src/third_party/fonts/NotoSans-Regular.ttf engine/src/third_party/fonts/OFL.txt
+            DESTINATION tools/fonts COMPONENT Demo EXCLUDE_FROM_ALL)
     install(FILES sets/LICENSE DESTINATION sets COMPONENT Demo EXCLUDE_FROM_ALL)
-    foreach(file IN ITEMS boxes dash motor palette sky text type)
-        install(FILES sets/harbor/${file}.tsv DESTINATION sets/harbor COMPONENT Demo EXCLUDE_FROM_ALL)
-    endforeach()
-    install(FILES sets/harbor/set.json DESTINATION sets/harbor COMPONENT Demo EXCLUDE_FROM_ALL)
-    install(FILES sets/parcel/set.json DESTINATION sets/parcel COMPONENT Demo EXCLUDE_FROM_ALL)
 endif()
 
 cmake_language(DEFER CALL include cmake/CheckCore.cmake)

@@ -2,6 +2,7 @@
 /build/
 /.local/
 /sets/harbor/
+/sets/.harbor-*/
 __pycache__/
 *.py[cod]
 /game/

@@ -371,14 +371,16 @@ def verify_object(file, codec):
     require(isinstance(doc, dict) and doc.get("schema") == codec, "Другая схема объекта " + file.name)
 
 
-def verify_package(dest, edition):
+def verify_package(dest, edition, *, authored_version=None):
     path = dest / "set.json"
     info = local_file(path)
     require(stat.S_ISREG(info.st_mode) and info.st_size <= 4 * 1024**2, "Некорректный set.json")
     doc = json.loads(path.read_text(encoding="utf8"))
     compiled = doc["schema"] == "reht2.set/3"
-    require((compiled or doc["schema"] == "reht2.set/2") and doc["api"] == 1 and doc["version"] == "1"
-            and doc["id"] == doc["provider"] == edition, "Несовместимый набор")
+    provider = "compiled" if authored_version else edition
+    require((compiled or (not authored_version and doc["schema"] == "reht2.set/2")) and doc["api"] == 1
+            and doc["version"] == (authored_version or "1") and doc["id"] == edition
+            and doc["provider"] == provider, "Несовместимый набор")
     rows = doc["objects"]
     if compiled:
         require(isinstance(rows, dict), "Ожидается список ресурсов")
@@ -398,9 +400,9 @@ def verify_package(dest, edition):
         schema = FORMATS.get(Path(alias).suffix) if compiled or alias == "vehicle.tech" else None
         require(not compiled or (typed and "text" not in row), f"Нет преобразования {alias}")
         require(row.get("codec") == schema and typed == bool(schema), f"Неверный формат {alias}")
-        if typed:
+        if typed and not authored_version:
             require(0 < row["sourceSize"] <= 256 * 1024**2, f"Размер источника {alias}")
-        total += row["sourceSize"] if typed else size
+        total += row["sourceSize"] if typed and not authored_version else size
         require(total <= LIMIT, "Слишком большой набор")
         if "text" in row:
             require(row["category"] == "settings" and size <= 128 * 1024, "Ошибка настроек")
