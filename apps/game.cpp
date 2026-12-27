@@ -155,6 +155,7 @@ int launch(std::vector<std::string> args) {
     }
     if (!choice.overlays.empty()) throw std::invalid_argument("legacy overlay requires the archived CLI");
     const auto& selected = registry.find(choice.id);
+    if (restore && choice.id!=selected.selection_id()) throw std::invalid_argument("saved set unavailable, select a build");
     const auto pack = adapters::mount(registry, choice);
     if (profile.empty()) profile = preferences();
     if (headless) profile /= "headless";

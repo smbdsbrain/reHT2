@@ -161,6 +161,31 @@ class ImportTests(unittest.TestCase):
             obj = self.dest / "objects" / (rows[name]["sha256"]+".bin")
             self.assertEqual(obj.read_bytes(), name.encode())
 
+    def test_unplayable_iso_is_not_installed(self):
+        source = self.root.parent / "disc.iso"
+        source.write_bytes(image())
+        with self.assertRaisesRegex(ValueError, "kmjin.ini"):
+            game.install(source, self.dest, "cd", playable=True)
+        self.assertFalse(self.dest.exists())
+
+    def test_installed_steam_build_only(self):
+        apps = self.root.parent / "steamapps"
+        copy = apps / "common" / "Game"
+        copy.mkdir(parents=True)
+        path = apps / "appmanifest_4487840.acf"
+        acf = ('"AppState" { "appid" "4487840" "installdir" "Game" "buildid" "567" '
+               '"TargetBuildID" "999" "StateFlags" "4" "Extra" { "buildid" "000" } }')
+        path.write_text(acf, encoding="utf-8-sig")
+        self.assertEqual(game.steam_build(copy), "567")
+        self.assertIsNone(game.steam_build(copy.parent / "Another"))
+        with self.assertRaisesRegex(ValueError, "изменилась"):
+            game.install(copy, self.dest, "steam", expected_build="999")
+        for bad in (acf.replace('"4"', '"1026"'), acf.replace("4487840", "111"), acf.replace("567", "0")):
+            path.write_text(bad, encoding="utf8")
+            with self.assertRaises(ValueError):
+                game.steam_build(copy)
+        self.assertFalse(self.dest.exists())
+
     def test_bad_image(self):
         source = self.root.parent / "disc.iso"
         for raw in (bytes(100), image()[:23*game.BLOCK], image()[:19*game.BLOCK+6]):

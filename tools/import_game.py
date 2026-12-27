@@ -563,7 +563,8 @@ def main():
                 missing = missing_startup_roles(doc["objects"])
                 if missing:
                     print("Неполный набор. Для запуска не хватает " + ", ".join(missing))
-            print(f'Проверка движком — reht2 --sets "{dest.parent}" --set {args.edition} --check-set')
+            key = args.edition + ("@" + doc["steam"]["buildId"] if "steam" in doc else "")
+            print(f'Проверка движком — reht2 --sets "{dest.parent}" --set {key} --check-set')
     except (ValueError, IndexError, KeyError, TypeError, OSError, struct.error, subprocess.SubprocessError) as error:
         parser.error(str(error))
 

@@ -195,19 +195,22 @@ def test(exe, work, options):
         profile = work / "Профили игрока"
         request = ["--sets", sets, "--sets", root, "--profile", profile, "--set-settings", cfg, "--check-set"]
         selected = json.loads(run(*request, "--set", edition))
-        metadata = root / edition / "set.json"
-        build = json.loads(metadata.read_bytes()).get("steam", {}).get("buildId") if metadata.exists() else None
+        source = root / edition
+        if edition == "steam" and (root / selected["set"] / "set.json").is_file():
+            source = root / selected["set"]
+        metadata = source / "set.json"
+        doc = json.loads(metadata.read_bytes()) if metadata.is_file() else {}
+        build = doc.get("steam", {}).get("buildId")
         key = edition + "@" + (build or ("3" if edition == "harbor" else "1"))
         check(selected["set"] == key and selected["maps"] > 0, selected)
         check(selected == json.loads(run(*request)), "saved selection")
-        doc = json.loads((root / edition / "set.json").read_bytes()) if (root / edition / "set.json").is_file() else {}
         compiled = doc.get("schema") == "reht2.set/3"
         check(len(list(profile.glob(key + "-*/kmjin.ini"))) == int(not compiled), "profile")
         if compiled:
             check(all("codec" in row and "text" not in row for row in doc["objects"].values()), "opaque resource")
             check(all("." not in key for key in doc["objects"]), "source file names")
-            check(not list((root / edition).rglob("*.bin")), "opaque files")
-        run("--sets", root, "--profile", root / edition, "--set", edition, "--check-set", fail=b"profile inside")
+            check(not list(source.rglob("*.bin")), "opaque files")
+        run("--sets", root, "--profile", source, "--set", edition, "--check-set", fail=b"profile inside")
         print("OK", selected)
         results[edition] = dict(maps=selected["maps"])
         # Both tests must start from the same controls and game settings.
@@ -249,7 +252,7 @@ def test(exe, work, options):
                             "--out", root / edition], check=True)
             continue
         subprocess.run([sys.executable, ROOT / "tools/import_game.py", edition,
-                        "--verify", "--out", root / edition], check=True)
+                        "--verify", "--out", source], check=True)
     if options.evidence:
         tools = runpy.run_path(str(ROOT / "research/resource_sets.py"))
         host = tools["platform"](exe)
