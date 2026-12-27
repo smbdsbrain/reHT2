@@ -85,6 +85,16 @@ def check(name, data, *, private=False):
         raise ValueError(f"проверьте локальный путь или секрет в {name}, строка {line}")
 
 
+def check_history():
+    # A removed package would still be reachable by cloning the branch.
+    patterns = ("sets/**", "harbor/**", "parcel/**", "objects/**", "set.json", "set.tsv", "*.rpk")
+    revision = subprocess.check_output(
+        ["git", "rev-list", "--full-history", "-1", "HEAD", "--",
+         *(":(icase,glob)**/" + pattern for pattern in patterns)], cwd=ROOT, text=True).strip()
+    if revision:
+        raise ValueError(f"в истории ветки обнаружены игровые ресурсы — {revision}")
+
+
 def candidates():
     listing = subprocess.check_output(
         ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"], cwd=ROOT)
@@ -145,6 +155,7 @@ if __name__ == "__main__":
     parser.add_argument("--archive", type=Path, help="Новый локальный ZIP проверенных файлов")
     args = parser.parse_args()
     try:
+        check_history()
         entries = candidates()
         print(f"Проверено {len(entries)} файлов, {sum(map(len, entries.values())):,} байт")
         if args.archive:

@@ -7,6 +7,12 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 option(REHT2_SANITIZE "Instrument native tests with ASan and UBSan" OFF)
 option(REHT2_GLES2 "Enable interactive viewer and OpenGL ES 2.0 pixel tests" OFF)
 option(REHT2_PACKAGE "Build the standalone command line archive" OFF)
+# CPack's source target walks the working directory, including files ignored by Git.
+# Define the exclusions before bundled dependencies can create their own CPack config.
+list(APPEND CPACK_SOURCE_IGNORE_FILES
+    "/[.]git/" "/[.]refs/" "/[.]local/" "/_site/" "/build/" "/dist/" "/__pycache__/"
+    "/[Ss][Ee][Tt][Ss]/" "/[Hh]arbor/" "/[Pp]arcel/" "/objects/"
+    "/set[.](json|tsv)$" "[.]rpk$" "[.](iso|cue|mdf)$")
 # The previous simulator is available only in a separate research build.
 set(game_default ON)
 if(REHT2_PACKAGE OR REHT2_GLES2 OR REHT2_SANITIZE)
