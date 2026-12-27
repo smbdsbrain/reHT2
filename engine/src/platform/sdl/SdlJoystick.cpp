@@ -408,6 +408,12 @@ bool MobileGamepadHasRumble() {
     return sMobilePad && sMobileRumble;
 }
 
+bool TestMobileRumble(float level, uint32 durationMs) {
+    if (!MobileGamepadHasRumble()) return false;
+    const auto value = static_cast<Uint16>(std::lround(std::clamp(level, 0.f, 1.f) * 65535.f));
+    return SDL_RumbleGamepad(sMobilePad, value, value, durationMs);
+}
+
 void RefreshMobileGamepad() {
     if (!sInitialized) return;
     const bool changed = sInputDevicesChanged.exchange(false);

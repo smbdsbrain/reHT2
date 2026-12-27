@@ -3,6 +3,9 @@
 #include "core/GameClock.h"
 #include "input/InputPoll.h"
 #include "platform/Joystick.h"
+#ifdef __ANDROID__
+#include "input/ControlsSettings.h"
+#endif
 
 #include <algorithm>
 #include <cmath>
@@ -86,7 +89,12 @@ void GamepadRumble::Update(int32 active) {
 }
 
 void GamepadRumble::Send(float low, float high) {
-    platform::JoystickRumble(low, high, low == 0.0f && high == 0.0f ? 0 : kHoldMs);
+    float gain = 1.f;
+#ifdef __ANDROID__
+    if (platform::IsMobileGamepad(gCurrentJoyIndex))
+        gain = gControlsSettings.padRumble ? gControlsSettings.padStrength * .01f : 0.f;
+#endif
+    platform::JoystickRumble(low * gain, high * gain, !gain || (low == 0.0f && high == 0.0f) ? 0 : kHoldMs);
     mSentLow  = low;
     mSentHigh = high;
     mSentAtMs = GameTimeMs();

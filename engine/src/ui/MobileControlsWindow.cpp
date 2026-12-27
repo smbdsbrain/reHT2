@@ -39,11 +39,18 @@ enum class Action {
 };
 struct Editor {
     ControlsSettings draft;
-    bool open = false, inPause = false, scheme = false, failed = false;
+    bool open = false, inPause = false, scheme = false, failed = false, vibration = false;
+    uint64 testedUntil = 0;
+    bool testFailed = false;
     int tab = 0;
     Action action = Action::None;
 };
 Editor editor;
+
+void StopTest() {
+    if (editor.testedUntil) platform::TestMobileRumble(0, 0);
+    editor.testedUntil = 0;
+}
 
 // Центр и размеры в координатах меню 800 × 600. Рамку и подсветку
 // боковой кнопки в главном меню рисует само меню игры.
@@ -202,14 +209,14 @@ struct Panel {
         text(x + 12, 80, name, color, 20, 78);
     }
 
-    void slider(float y, const char* label, int& value, int lo, int hi, const char* suffix = "%") {
+    void slider(float y, const char* label, int& value, int lo, int hi, const char* suffix = "%", int step = 1) {
         text(-117, y, label, kWhite, 20, 128);
         constexpr float start = -18, end = 92;
         ImGui::PushID(label);
         for (int d : {-1, 1}) {
             const float x = d < 0 ? start - 22 : end + 22;
             if (hit(x, y, 28, 46, d < 0 ? "minus" : "plus"))
-                value = std::clamp(value + d, lo, hi);
+                value = std::clamp(value + d*step, lo, hi);
             const auto c = ImGui::IsItemActive() ? kSelected : kGreen;
             draw->AddTriangle(pos(x + d * 5, y), pos(x - d * 4, y - 8), pos(x - d * 4, y + 8), c, 1.8f * u);
         }
@@ -281,6 +288,28 @@ struct Panel {
     void gamepad(ControlsSettings& s) {
         using namespace platform;
         const auto& pad = GamepadSample();
+        if (editor.vibration) {
+            const bool available = MobileGamepadHasRumble();
+            const auto time = SDL_GetTicks();
+            text(0, -108, "ВИБРАЦИЯ ГЕЙМПАДА", kWhite, 23, 330);
+            const bool wasOn = s.padRumble;
+            selector(-65, "ОТДАЧА", "ВЫКЛ.", "ВКЛ.", s.padRumble);
+            const int strength = s.padStrength;
+            slider(-14, "СИЛА", s.padStrength, 0, 100, "%", 5);
+            if (strength != s.padStrength || wasOn != s.padRumble || !available) StopTest();
+            const bool enabled = available && s.padRumble && s.padStrength > 0;
+            if (button(0, 39, 200, 39, "ПРОВЕРИТЬ", enabled && editor.testedUntil > time) && enabled) {
+                editor.testFailed = !TestMobileRumble(s.padStrength * .01f, 450);
+                editor.testedUntil = time + 1450;
+                SDL_Log("Gamepad rumble test %d%%: %s", s.padStrength, editor.testFailed ? "failed" : "sent");
+            }
+            const char* status = !MobileGamepadId() ? "Подключите геймпад." : !available ? "Геймпад не поддерживает вибрацию." :
+                !enabled ? "Включите отдачу и увеличьте силу." :
+                editor.testedUntil <= time ? "Один короткий импульс на обоих моторах." :
+                editor.testFailed ? "Не удалось запустить вибрацию." : "Импульс отправлен";
+            text(0, 84, status, editor.testedUntil > time ? kSelected : kDim, 19, 343);
+            return;
+        }
         if (editor.scheme) {
             struct Hint { int button; const char *key, *action; };
             const Hint hints[] = {
@@ -309,13 +338,8 @@ struct Panel {
         const auto light = present ? kGreen : kDim;
         draw->AddCircleFilled(pos(-163, -110), 6 * u, IM_COL32(28, 63, 24, 255));
         draw->AddCircleFilled(pos(-163, -110), 3.5f * u, light);
-        if (present && MobileGamepadHasRumble()) {
-            text(-55, -110, name, kWhite, 21, 194);
-            if (button(112, -109, 120, 32, s.padRumble ? "ВИБРО ВКЛ." : "ВИБРО ВЫКЛ.", s.padRumble))
-                s.padRumble = !s.padRumble;
-        } else {
-            text(0, -110, present ? name : "Геймпад не подключён", present ? kWhite : kDim, 22, 300);
-        }
+        text(-55, -110, present ? name : "Нет геймпада", present ? kWhite : kDim, 21, 194);
+        if (button(112, -109, 120, 32, "ВИБРАЦИЯ")) editor.vibration = true;
         selector(-68, "ПОДКЛЮЧЕНИЕ", "ВЫКЛ.", "АВТО", s.gamepad);
         slider(-19, "МЁРТВАЯ ЗОНА", s.stickZone, 0, 30);
         line(-175, 6, 175, 6, IM_COL32(87, 136, 73, 161));
@@ -402,8 +426,11 @@ struct Panel {
         if (editor.failed) {
             text(0, 134, "Ошибка записи настроек", kSelected, 20, 245);
         } else if (editor.tab == 2) {
-            if (button(0, 134, 212, 37, editor.scheme ? "К НАСТРОЙКАМ" : "СХЕМА КНОПОК"))
-                editor.scheme = !editor.scheme;
+            if (button(0, 134, 212, 37, editor.scheme || editor.vibration ? "К НАСТРОЙКАМ" : "СХЕМА КНОПОК")) {
+                StopTest();
+                editor.scheme = !editor.scheme && !editor.vibration;
+                editor.vibration = false;
+            }
         } else if (button(0, 134, 212, 37, editor.inPause ? "КОРОБКА ПЕРЕДАЧ" : "НАЗНАЧЕНИЯ КЛАВИШ")) {
             editor.action = Action::Original;
         }
@@ -428,6 +455,8 @@ void OpenControls(bool inPause) {
 }
 
 void StepControlsTab(int direction) {
+    StopTest();
+    editor.vibration = false;
     editor.tab = (editor.tab + direction + 3) % 3;
     editor.scheme = false;
 }
@@ -437,6 +466,7 @@ bool ControlsOpen() {
 }
 
 void DismissControls() {
+    StopTest();
     editor.open   = false;
     editor.action = Action::None;
 }
@@ -548,7 +578,8 @@ bool HandleControlsEvent(const void* event) {
         return false;
     const auto& e = *static_cast<const SDL_Event*>(event);
     if (e.type == SDL_EVENT_KEY_DOWN && (e.key.scancode == SDL_SCANCODE_ESCAPE || e.key.scancode == SDL_SCANCODE_AC_BACK)) {
-        editor.action = Action::Cancel;
+        if (editor.scheme || editor.vibration) StepControlsTab(0);
+        else editor.action = Action::Cancel;
     }
     ImGui_ImplSDL3_ProcessEvent(&e);
     if (e.type == SDL_EVENT_MOUSE_MOTION)
@@ -599,6 +630,7 @@ void ApplyControls() {
         }
         return;
     }
+    StopTest();
     if (action == Action::Save) {
         const auto previous = gControlsSettings;
         gControlsSettings   = editor.draft;

@@ -179,6 +179,7 @@ bool IsMobileGamepad(int32 index);
 void RefreshMobileGamepad();
 const char* MobileGamepadName();
 bool MobileGamepadHasRumble();
+bool TestMobileRumble(float level, uint32 durationMs);
 uint32 MobileGamepadId();
 #endif
 // Стики -1..1, курки 0..1
