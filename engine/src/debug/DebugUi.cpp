@@ -290,7 +290,7 @@ void DebugUiRender() {
 #endif
     bool cursor = false;
 #ifdef __ANDROID__
-    cursor = mobile::GamepadCursorVisible();
+    cursor = mobile::GamepadOverlayVisible();
 #endif
     if (!sMenuVisible && !anyTool && !stats && !touch && !gbuffer && !settings && !cursor) {
         sCameraHalfWidth = 0;
@@ -338,7 +338,7 @@ void DebugUiRender() {
         }
     }
 #ifdef __ANDROID__
-    mobile::DrawGamepadCursor();
+    mobile::DrawGamepadOverlay(sTouchFont);
 #endif
     ImGui::Render();
     sDevice->RunNative(&RenderSnapshot, &TakeSnapshot(*ImGui::GetDrawData()), false);

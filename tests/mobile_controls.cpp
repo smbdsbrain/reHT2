@@ -1,5 +1,5 @@
 #include "input/TouchLayout.h"
-#include "input/MobilePadInput.h"
+#include "input/MobileBindings.h"
 
 #include <cstdlib>
 #include <iostream>
@@ -139,9 +139,11 @@ static void checkPad() {
     raw.mPadAxis[kPadAxisRightX] = 400;
     raw.mPadAxis[kPadAxisLeftTrigger] = 230;
     raw.mPadAxis[kPadAxisRightTrigger] = 770;
-    raw.mPadButtons[kPadButtonSouth] = 128;
     raw.mPadButtons[kPadButtonStart] = 128;
-    check(frame(PadMode::Drive, 80).back && !game.mPadButtons[kPadButtonStart], "start pauses");
+    check(!frame(PadMode::Drive, 80).back && !game.mPadButtons[kPadButtonStart], "wait for combination");
+    raw.mPadButtons[kPadButtonStart] = 0;
+    check(frame(PadMode::Drive, 85).back, "tap start pauses");
+    raw.mPadButtons[kPadButtonSouth] = 128;
     check(!frame(PadMode::Drive, 90).back && game.mPadButtons[kPadButtonSouth] &&
           game.mPadAxis[kPadAxisLeftX] == -730 && game.mPadAxis[kPadAxisRightX] == 400 &&
           game.mPadAxis[kPadAxisLeftTrigger] == 230 && game.mPadAxis[kPadAxisRightTrigger] == 770, "analog controls");
@@ -156,8 +158,7 @@ static void checkPad() {
     frame(PadMode::Drive, 210);
     check(!game.mPadButtons[kPadButtonLeftStick], "instant cargo drop");
     raw = {};
-    frame(PadMode::Drive, 280);
-    check(game.mPadButtons[kPadButtonStart] && !game.mPadButtons[kPadButtonLeftStick], "short LS mirror");
+    check(frame(PadMode::Drive, 280).mirror && !game.mPadButtons[kPadButtonLeftStick], "short LS mirror");
     raw.mPadButtons[kPadButtonLeftStick] = 128;
     frame(PadMode::Drive, 300);
     frame(PadMode::Drive, 1299);
@@ -167,8 +168,7 @@ static void checkPad() {
     frame(PadMode::Drive, 1550);
     check(!game.mPadButtons[kPadButtonLeftStick], "repeated drop");
     raw = {};
-    frame(PadMode::Drive, 1600);
-    check(!game.mPadButtons[kPadButtonStart], "mirror after drop");
+    check(!frame(PadMode::Drive, 1600).mirror, "mirror after drop");
     frame(PadMode::Bind, 1800);
     raw.mPadButtons[kPadButtonEast] = 128;
     check(!frame(PadMode::Bind, 1900).back && game.mPadButtons[kPadButtonEast], "bind B without leaving");
@@ -188,9 +188,78 @@ static void checkPad() {
     raw.mPadButtons[kPadButtonDpadDown] = 128;
     check(frame(PadMode::Drive, 2610).arrow == Arrow::None &&
           game.mPadButtons[kPadButtonDpadDown], "in-game D-pad action");
+    raw = {};
+    for (int modifier : {kPadButtonBack, kPadButtonStart}) {
+        frame(PadMode::Drive, 2700);
+        raw.mPadButtons[modifier] = 128;
+        raw.mPadButtons[kPadButtonSouth] = 128;
+        frame(PadMode::Drive, 2800);
+        const int slot = modifier == kPadButtonBack ? 0 : kKeysPerLayer;
+        check(game.mButtons[slot] && !game.mPadButtons[kPadButtonSouth], "modifier chord");
+        raw.mPadButtons[modifier] = 0;
+        check(!frame(PadMode::Drive, 2810).back && game.mButtons[slot] && !game.mPadButtons[kPadButtonSouth] &&
+              !game.mPadButtons[kPadButtonBack], "modifier released first");
+        raw = {};
+    }
+    frame(PadMode::Drive, 2900);
+    raw.mPadButtons[kPadButtonBack] = 128;
+    frame(PadMode::Drive, 3000);
+    check(frame(PadMode::Drive, 3400).legend == Layer::View, "View legend");
+    raw.mPadButtons[kPadButtonRightStick] = 128;
+    frame(PadMode::Drive, 3500);
+    check(!game.mButtons[7] && !game.mPadButtons[kPadButtonRightStick], "no accidental quick load or buy");
+    const auto held = frame(PadMode::Drive, 4000);
+    check(held.holdingCode == PadCode(Layer::View, 7) && std::abs(held.progress - .5f) < .001f, "hold indicator");
+    frame(PadMode::Drive, 4500);
+    check(game.mButtons[7], "guarded quick load");
+    raw = {};
+    frame(PadMode::Drive, 4550);
+    check(!game.mPadButtons[kPadButtonBack], "no map on chord release");
+    raw.mPadButtons[kPadButtonBack] = raw.mPadButtons[kPadButtonLeftStick] = 128;
+    frame(PadMode::Drive, 4600);
+    raw.mPadButtons[kPadButtonBack] = 0;
+    frame(PadMode::Drive, 4800);
+    check(frame(PadMode::Drive, 5600).holdingCode < 0 && !game.mButtons[6] &&
+          !game.mPadButtons[kPadButtonLeftStick], "released modifier still saved or dropped");
+    raw = {};
+    frame(PadMode::Drive, 5650);
+    auto drop = [&](uint64 t) {
+        game = {};
+        game.mPadButtons[kPadButtonEast] = 128;
+        pad.route(game, PadMode::Drive, t, 0, {input::PadButtonCode(kPadButtonEast)});
+        return game.mPadButtons[kPadButtonEast];
+    };
+    check(!drop(6000) && !drop(6999) && drop(7000) && !drop(7100), "remapped drop still requires a hold");
+}
+
+static void checkBindings() {
+    using namespace mobile;
+    int codes[kActionCount];
+    std::fill_n(codes, kActionCount, input::kCodeUnbound);
+    codes[kActionTv] = input::PadButtonCode(platform::kPadButtonStart);
+    CompleteBindings(codes);
+    for (auto& b : kBindings) {
+        check(codes[b.action] == b.code, "old profile upgrade");
+        check(std::count(codes, codes + kActionCount, b.code) == 1, "duplicate command");
+        platform::JoystickState sample {};
+        PressCode(sample, b.code);
+        check(b.code >= input::kCodePadFirst ? sample.mPadButtons[b.code - input::kCodePadFirst] :
+            sample.mButtons[b.code - input::kCodeJoyButtonFirst], "unreachable code");
+    }
+    std::swap(codes[kActionBuy], codes[kActionRadio]);
+    std::swap(codes[kActionSell], codes[kActionHandbrake]);
+    CompleteBindings(codes);
+    check(codes[kActionBuy] == PadCode(Layer::View, 1) && codes[kActionSell] == PadCode(Layer::Base, 0), "reset custom mapping");
+    platform::JoystickState hybrid {};
+    hybrid.mPadAxis[platform::kPadAxisRightTrigger] = 742;
+    PressCode(hybrid, codes[kActionBuy]);
+    PressCode(hybrid, codes[kActionSell]);
+    check(hybrid.mPadAxis[platform::kPadAxisRightTrigger] == 742 && hybrid.mButtons[1] &&
+          hybrid.mPadButtons[platform::kPadButtonSouth], "hybrid axes or actions lost");
 }
 
 int main() {
+    checkBindings();
     checkPad();
     checkOptions();
     checkMotion();

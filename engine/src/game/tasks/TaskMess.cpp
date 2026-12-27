@@ -5,6 +5,9 @@
 #include "game/world/NamedResourceStorage.h"
 #include "input/InputDeviceRecord.h"
 #include "input/InputManager.h"
+#ifdef __ANDROID__
+#include "input/MobileBindings.h"
+#endif
 #include "platform/TitanKeyboard.h"
 #include "ui/menu/MenuControls.h"
 
@@ -70,6 +73,16 @@ std::string BindKeyHints(const char* text) {
             const bool showKey = key != defaultKey || (platform::UsesTitanKeyboard() &&
                 (token.mAction == kActionBuy || token.mAction == kActionSell));
             const char* const name = showKey ? GetKeyName(key) : nullptr;
+#ifdef __ANDROID__
+            if (gMenuControls && platform::IsMobileGamepad(gCurrentInputDevice.mJoyIndex)) {
+                if (auto* button = mobile::ButtonName(gMenuControls->GetAltBinding(token.mAction), true)) {
+                    out += std::string("<") + button + (token.mAction == kActionSell ? " 1s>" : ">");
+                    text += len;
+                    replaced = true;
+                    break;
+                }
+            }
+#endif
             out += name ? std::string("<") + name + ">" : std::string(token.mText);
             text += len;
             replaced = true;

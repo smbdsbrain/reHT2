@@ -14,6 +14,9 @@
 #include "graphics/Texture.h"
 #include "input/ControlsSettings.h"
 #include "input/GamepadLayout.h"
+#ifdef __ANDROID__
+#include "input/MobileBindings.h"
+#endif
 #include "input/InputDevices.h"
 #include "input/InputManager.h"
 #include "io/ConfigHelpers.h"
@@ -130,6 +133,10 @@ void MenuControls::ResetControlBinding() {
 // расставить указатели записей, разложить коды осей обратно на индекс + инверсию
 // и отметить задействованные клавиши.
 void MenuControls::RebuildControlsList() {
+#ifdef __ANDROID__
+    if (platform::IsMobileGamepad(gCurrentInputDevice.mJoyIndex))
+        mobile::CompleteBindings(mBindingsAlt);
+#endif
     if (IsTouchControlsRecord(gCurrentInputDevice)) {
         // Дополнительные кнопки виртуальной панели, в том числе у старых профилей.
         mBindingsAlt[kActionState] = input::PadButtonCode(platform::kPadButtonMisc1);
@@ -756,8 +763,7 @@ int MenuControls::RenderMenu(GfxSurface* data) {
         if (const char* altName = GetKeyName(mBindingsAlt[slot])) {
 #ifdef __ANDROID__
             if (platform::IsMobileGamepad(gCurrentInputDevice.mJoyIndex)) {
-                if (mBindingsAlt[slot] == input::PadButtonCode(platform::kPadButtonStart)) altName = "L3";
-                if (mBindingsAlt[slot] == input::PadButtonCode(platform::kPadButtonLeftStick)) altName = "L3 1s";
+                if (auto* label = mobile::ButtonName(mBindingsAlt[slot], true)) altName = label;
             }
 #endif
             DrawMenuText(pGraphicsData, colX + listX + 145, y, gMatrix1Font, altName, 4, 0);

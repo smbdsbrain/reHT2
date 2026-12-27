@@ -88,6 +88,9 @@ public:
     int GetInputId() const { return mInputId; }
     bool IsBindingKey() const { return mEditedSlot >= 0; }
     void ApplyMobileInput();
+#ifdef __ANDROID__
+    int GetAltBinding(int index) const { return mBindingsAlt[index]; }
+#endif
     void SetInputId(int id) { mInputId = id; }
     TheGame* GetTheGame() const { return m_pTheGame; }
     // Сбрасывается в null при выходе из игры (RestoreGraphicsForMainMenu)

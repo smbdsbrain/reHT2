@@ -9,15 +9,16 @@
 #include "input/InputDevices.h"
 #include "input/InputManager.h"
 #include "input/InputPoll.h"
-#include "input/MobilePadInput.h"
+#include "input/MobileBindings.h"
 #include "platform/Window.h"
 #include "third_party/imgui/imgui.h"
 #include "ui/MobileControlsWindow.h"
 #include "ui/menu/MainMenu.h"
 #include "ui/menu/MenuControls.h"
+#include "ui/menu/ingame/InGameMenu.h"
 #include "ui/menu/ingame/MenuInGamePause.h"
-
 #include <SDL3/SDL.h>
+#include <cstdio>
 
 namespace mobile {
 namespace {
@@ -27,6 +28,14 @@ uint32 device = 0, taps = 0;
 bool focused = true, visible = false, dragging = false;
 float px = -1, py = -1;
 uint64 lastUpdate = 0;
+Layer legend = Layer::Base;
+const char* holding = nullptr;
+float progress = 0;
+constexpr struct { int action; const char* text; } kPanels[] = {
+    {kActionHelp, "F1  Помощь"}, {kActionScore, "F2  Рейтинг"}, {kActionState, "F3  Статус"},
+    {kActionMyCompany, "F4  Фирма"}, {kActionRadio, "F5  Рация"}, {-1, "Закрыть"}
+};
+int selected = -1, pending = -1;
 
 SDL_Window* Window() {
     return static_cast<SDL_Window*>(platform::MainWindowSdlWindow());
@@ -82,8 +91,13 @@ void MoveCursor(const PadActions& actions, float dt) {
     if (actions.click) Click(true);
 }
 
+bool PanelOpen() {
+    return gTheGame && gGameApp.mInputScreen == gTheGame && gPauseScreenshot &&
+           gMenuControls && gMenuControls->IsAnyHudPanelOpen();
+}
+
 bool Driving() {
-    return gTheGame && gViewerInstance && gGameApp.mInputScreen == gTheGame && !gGameApp.mGamePause;
+    return gTheGame && gViewerInstance && gGameApp.mInputScreen == gTheGame && !gGameApp.mGamePause && !PanelOpen();
 }
 
 void ResetPad() {
@@ -91,6 +105,9 @@ void ResetPad() {
     if (platform::IsMobileGamepad(gCurrentJoyIndex)) platform::JoystickRumble(0, 0, 0);
     taps = 0;
     visible = false;
+    selected = pending = -1;
+    legend = Layer::Base;
+    holding = nullptr;
     inputPad = {};
     sample = {};
     // Удалить и одноразовые команды прошлого устройства, не трогая клавиатуру.
@@ -140,7 +157,7 @@ void PrepareGamepad() {
     const bool main = gMenuMain && gGameApp.mInputScreen == gMenuMain && !gMenuMain->m_pCurrentActiveMenu;
     const bool pause = gTheGame && gTheGame->mMenuInGamePause && gGameApp.mInputScreen == gTheGame->mMenuInGamePause;
     const bool active = platform::IsMobileGamepad(gCurrentInputDevice.mJoyIndex);
-    if ((main || Driving() || pause || ControlsOpen()) && (active != (device != 0))) {
+    if ((main || Driving() || PanelOpen() || pause || gGameApp.mGamePause || ControlsOpen()) && (active != (device != 0))) {
         gMenuControls->ApplyMobileInput();
         if (gViewerInstance) gViewerInstance->ApplyCabInputFlags();
     }
@@ -172,9 +189,48 @@ void RouteGamepad(platform::JoystickState& state) {
     const uint64 now = SDL_GetTicks();
     const float dt = std::min(now - lastUpdate, uint64(50)) * .001f;
     lastUpdate = now;
-    const PadActions actions = inputPad.route(state, mode, now, taps);
+    auto code = [](int action) { return gMenuControls->GetAltBinding(action); };
+    GuardedKeys guard;
+    if (gMenuControls) guard = {code(kActionSell), code(kActionQuickSave), code(kActionQuickLoad)};
+    const PadActions actions = inputPad.route(state, mode, now, taps, guard);
+    legend = actions.legend;
+    holding = nullptr;
+    if (actions.holdingCode != -1) {
+        holding = actions.holdingCode == guard.sell ? "Сброс груза" :
+                  actions.holdingCode == guard.save ? "Быстрое сохранение" : "Быстрая загрузка";
+        progress = actions.progress;
+    }
     taps = 0;
     if (actions.release) Click(false);
+    if (mode == PadMode::Menu && gGameApp.mGamePause) {
+        if (actions.enter || actions.back) Key(SDL_SCANCODE_PAUSE, SDLK_PAUSE);
+        return;
+    }
+    if (mode == PadMode::Menu && PanelOpen()) {
+        visible = false;
+        const int current = gMenuControls->IsHudControlsPanelOpen() ? 0 : gMenuControls->IsHudRatingPanelOpen() ? 1 : 2;
+        if (selected < 0) selected = current;
+        const int count = int(std::size(kPanels));
+        if (actions.arrow == Arrow::Up || actions.arrow == Arrow::Left) selected = (selected + count - 1) % count;
+        if (actions.arrow == Arrow::Down || actions.arrow == Arrow::Right) selected = (selected + 1) % count;
+        if (actions.back || actions.enter) {
+            pending = actions.enter && selected != current ? kPanels[selected].action : -1;
+            Key(SDL_SCANCODE_ESCAPE, SDLK_ESCAPE);
+        }
+        return;
+    }
+    selected = -1;
+    if (mode == PadMode::Drive && gMenuControls) {
+        if (pending >= 0) PressCode(state, code(pending));
+        if (actions.mirror) PressCode(state, code(kActionTv));
+        if (actions.highBeam) {
+            PressCode(state, code(kActionAccel2));
+            PressCode(state, code(kActionBeams));
+        }
+        if (actions.photo) Key(SDL_SCANCODE_F6, SDLK_F6);
+        if (actions.pause) Key(SDL_SCANCODE_PAUSE, SDLK_PAUSE);
+    }
+    pending = -1;
     if (mode == PadMode::Menu) {
         MoveCursor(actions, dt);
         if (actions.arrow != Arrow::None) visible = false;
@@ -197,14 +253,71 @@ const platform::JoystickState& GamepadSample() {
     return sample;
 }
 
+bool GamepadActive() {
+    return device && focused && platform::IsMobileGamepad(gCurrentInputDevice.mJoyIndex);
+}
+
 bool GamepadCursorVisible() {
     return visible;
 }
 
-void DrawGamepadCursor() {
-    if (!visible) return;
+bool GamepadOverlayVisible() {
+    return visible || selected >= 0 || legend != Layer::Base || holding;
+}
+
+void DrawGamepadOverlay(ImFont* font) {
     ImDrawList* draw = ImGui::GetForegroundDrawList();
-    const float u = ImGui::GetIO().DisplaySize.y / 600.f;
+    const auto size = ImGui::GetIO().DisplaySize;
+    const float u = std::min(size.y / 600.f, size.x / 780.f);
+    const auto green = IM_COL32(145, 247, 145, 255), amber = IM_COL32(255, 242, 129, 255);
+    auto pos = [&](float x, float y) { return ImVec2(size.x/2 + x*u, size.y + y*u); };
+    auto plate = [&](float w, float h) {
+        draw->AddRectFilled(pos(-w, -h), pos(w, -17), IM_COL32(4, 17, 7, 231), 7*u);
+        draw->AddRect(pos(-w, -h), pos(w, -17), IM_COL32(113, 179, 107, 235), 7*u, 0, u);
+    };
+    auto label = [&](float x, float y, const char* text, float width, ImU32 color) {
+        const float span = font->CalcTextSizeA(1, 100000, 0, text).x;
+        const float height = std::min(20.f, width/span);
+        draw->AddText(font, height*u, pos(x - span*height/2, y - height/2), color, text);
+    };
+    if (selected >= 0 && PanelOpen()) {
+        plate(362, 84);
+        for (int i = 0; i < int(std::size(kPanels)); ++i) {
+            const float x = (i - 2.5f)*118;
+            if (i == selected) draw->AddRectFilled(pos(x-57,-79), pos(x+57,-49), IM_COL32(56,99,44,255), 3*u);
+            label(x, -64, kPanels[i].text, 108, i == selected ? amber : green);
+        }
+        label(0, -34, "Крестовина   выбор       A   открыть / закрыть       B   в рейс", 647, green);
+    }
+    if (legend != Layer::Base && Driving()) {
+        plate(240, 244);
+        label(0, -223, legend == Layer::View ? "УДЕРЖИВАЙТЕ VIEW" : "УДЕРЖИВАЙТЕ MENU", 400, amber);
+        for (int i = 0; i < kKeysPerLayer; ++i) {
+            const int code = PadCode(legend, i);
+            const char* name = nullptr;
+            char caption[80];
+            for (auto& b : kBindings) {
+                if (gMenuControls->GetAltBinding(b.action) != code) continue;
+                std::snprintf(caption, sizeof(caption), "%s%s", b.label, NeedsHold(b.action) ? "  1 с" : "");
+                name = caption;
+            }
+            if (code == PadCode(Layer::View, 8)) name = "Дальний свет";
+            if (code == PadCode(Layer::View, 9)) name = "Пауза";
+            if (code == PadCode(Layer::View, 10)) name = "Снимок F6";
+            if (code == PadCode(Layer::Menu, 11)) name = "Карта";
+            const float x = i < 6 ? -116 : 116, y = -192 + (i % 6)*31;
+            label(x-74, y, ButtonName(PadCode(Layer::Base, i)), 69, amber);
+            label(x+35, y, name ? name : "-", 142, green);
+        }
+    }
+    if (holding && Driving()) {
+        const float y = legend == Layer::Base ? -83.f : -281.f;
+        draw->AddRectFilled(pos(-114, y-18), pos(114, y+28), IM_COL32(4,17,7,231), 6*u);
+        label(0, y, holding, 210, amber);
+        draw->AddLine(pos(-99, y+17), pos(99, y+17), IM_COL32(56,99,44,255), 4*u);
+        draw->AddLine(pos(-99, y+17), pos(-99 + progress*198, y+17), amber, 4*u);
+    }
+    if (!visible) return;
     const ImVec2 p {px, py};
     const auto color = dragging ? IM_COL32(255, 246, 122, 255) : IM_COL32(153, 255, 143, 255);
     const float r = (dragging ? 7 : 10) * u;
