@@ -7,7 +7,6 @@
 #include <charconv>
 #include <iomanip>
 #include "selection.hpp"
-#include "contract.hpp"
 
 #include <reht2/adapters/sets.hpp>
 #include <reht2/adapters/output.hpp>
@@ -150,7 +149,7 @@ int launch(std::vector<std::string> args) {
         std::cout << "reht2 --sets DIR [--sets DIR ...] --list-sets\n"
                      "reht2 --sets DIR (--set ID | --choose-set) [--profile DIR] [--set-settings FILE]\n"
                      "reht2 --sets DIR --set-settings FILE [--check-set]\n"
-                     "reht2 --set harbor [--headless] [--overlay parcel] [--pilot]\n";
+                     "reht2 --sets DIR --set ID --headless [--ticks N]\n";
         return 0;
     }
     const auto has = [&](const char* key) { return std::find(args.begin(), args.end(), key) != args.end(); };
@@ -190,6 +189,13 @@ int launch(std::vector<std::string> args) {
     }
     if (roots.empty()) roots.emplace_back("sets");
     auto registry = adapters::discover(roots);
+    // Historical short-route manifests are fixtures for the archived CLI only.
+    for (auto it = registry.installed.begin(); it != registry.installed.end();) {
+        const auto provider = it->second.manifest.provider;
+        if (provider == assets::Provider::native || provider == assets::Provider::overlay)
+            it = registry.installed.erase(it);
+        else ++it;
+    }
     for (const auto& issue : registry.problems) std::cerr << "Resource set: " << issue << '\n';
     if (has("--list-sets")) {
         for (const auto& pair : registry.installed) {
@@ -208,19 +214,9 @@ int launch(std::vector<std::string> args) {
         if (!selected) return 0;
         choice = *selected;
     }
+    if (!choice.overlays.empty()) throw std::invalid_argument("legacy overlay requires the archived CLI");
     const auto& selected = registry.find(choice.id);
     const auto pack = adapters::mount(registry, choice);
-    if (pack.resources.independent()) {
-        auto provider = assets::drive_provider(*pack.store, &pack.resources);
-        if (!restore && !settings.empty()) adapters::write_selection(registry, choice, settings);
-        if (check) {
-            std::cout << nlohmann::json{{"set", selected.manifest.key()}, {"engine", "enhanced"}} << '\n';
-            return 0;
-        }
-        return run_contract(pack, *provider, pass, headless);
-    }
-    if (!pack.resources.contents.empty())
-        throw std::invalid_argument("full game does not yet support replacing original categories");
     if (profile.empty()) profile = preferences();
     if (headless) profile /= "headless";
     if (headless && !check) {

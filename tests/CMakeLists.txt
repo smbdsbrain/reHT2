@@ -7,7 +7,7 @@ endfunction()
 if(REHT2_ENHANCED)
     add_test(NAME enhanced.binary COMMAND reht2 --help)
     find_package(Python3 COMPONENTS Interpreter QUIET)
-    if(EXISTS "${PROJECT_SOURCE_DIR}/sets/harbor/set.json" AND Python3_Interpreter_FOUND
+    if(Python3_Interpreter_FOUND
        AND (NOT CMAKE_CROSSCOMPILING OR CMAKE_CROSSCOMPILING_EMULATOR))
         add_test(NAME enhanced.selection COMMAND "${Python3_EXECUTABLE}"
             "${CMAKE_CURRENT_SOURCE_DIR}/enhanced.py" "$<TARGET_FILE:reht2>"
@@ -24,18 +24,18 @@ reht2_test(way reht2_formats)
 reht2_test(catalog reht2_assets reht2_memory)
 reht2_test(sets reht2_sets)
 reht2_test(gamepad reht2_session reht2_presentation)
-if(EXISTS "${PROJECT_SOURCE_DIR}/sets/harbor/set.json")
-    add_test(NAME sets.provider COMMAND test_sets "${PROJECT_SOURCE_DIR}/sets")
-    add_test(NAME sets.delivery COMMAND reht2_trip --sets "${PROJECT_SOURCE_DIR}/sets" --set harbor --headless)
+if(EXISTS "${PROJECT_SOURCE_DIR}/sets/archive/harbor/set.json")
+    add_test(NAME sets.provider COMMAND test_sets "${PROJECT_SOURCE_DIR}/sets/archive")
+    add_test(NAME sets.delivery COMMAND reht2_trip --sets "${PROJECT_SOURCE_DIR}/sets/archive" --set harbor --headless)
     set_tests_properties(sets.delivery PROPERTIES PASS_REGULAR_EXPRESSION "phase\":\"paid")
     find_package(Python3 3.9 QUIET COMPONENTS Interpreter)
     if(Python3_Interpreter_FOUND AND (NOT CMAKE_CROSSCOMPILING OR CMAKE_CROSSCOMPILING_EMULATOR))
         add_test(NAME sets.trip COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/sets_trip.py"
-            "$<TARGET_FILE:reht2_trip>" "${PROJECT_SOURCE_DIR}/sets" --runner ${CMAKE_CROSSCOMPILING_EMULATOR})
+            "$<TARGET_FILE:reht2_trip>" "${PROJECT_SOURCE_DIR}/sets/archive" --runner ${CMAKE_CROSSCOMPILING_EMULATOR})
         set_tests_properties(sets.trip PROPERTIES TIMEOUT 150)
         if(REHT2_GLES2 AND NOT CMAKE_CROSSCOMPILING)
             add_test(NAME sets.render COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/sets_render.py"
-                "$<TARGET_FILE:reht2_trip>" "${PROJECT_SOURCE_DIR}/sets")
+                "$<TARGET_FILE:reht2_trip>" "${PROJECT_SOURCE_DIR}/sets/archive")
             set_tests_properties(sets.render PROPERTIES TIMEOUT 250 LABELS graphics)
         endif()
     endif()

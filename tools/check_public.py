@@ -18,9 +18,9 @@ SPECIAL = {".gitignore", ".gitattributes", "LICENSE", "research/reference/Contai
            "packaging/NOTICE.txt", "packaging/README.txt", "packaging/SOURCE.txt", "site/assets/OFL.txt",
            "research/results/probe-gcc.txt", "research/results/probe-objects.txt",
            "research/results/probe-x64.txt", "research/results/probe-x86.txt"}
-SPECIAL.update("sets/harbor/" + name + ".tsv" for name in
+SPECIAL.update("sets/archive/harbor/" + name + ".tsv" for name in
                "boxes dash motor palette sky text type".split())
-SPECIAL.update({"sets/harbor/set.json", "sets/parcel/set.json", "sets/LICENSE"})
+SPECIAL.update({"sets/archive/harbor/set.json", "sets/archive/parcel/set.json", "sets/LICENSE"})
 SPECIAL.add("include/reht2/formats/resources.inc")
 DIRS = set(".github apps cmake coverage docs include research site src tests tools".split())
 TEXT = set(".md .cpp .hpp .cmake .py .sh .ps1 .json .tsv .svg .html .js .css .yml".split())

@@ -122,6 +122,8 @@ def game_command(args):
                           else ROOT / ".local/game" / args.edition)).resolve()
     if not program.is_file():
         raise ValueError(f"Соберите reht2 или задайте --program. Ожидался {program}")
+    if not data.is_dir() and args.edition == "harbor":
+        raise ValueError("Соберите Harbor через python tools/build_harbor.py --base ПУТЬ_К_НАБОРУ_V3")
     if not data.is_dir():
         raise ValueError(f"Импортируйте набор или задайте --data. Ожидался {data}")
     if (data / "set.json").is_file():

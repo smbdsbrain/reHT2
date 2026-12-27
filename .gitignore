@@ -1,6 +1,7 @@
 /.refs/
 /build/
 /.local/
+/sets/harbor/
 __pycache__/
 *.py[cod]
 /game/

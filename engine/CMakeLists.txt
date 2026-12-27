@@ -270,9 +270,9 @@ set_target_properties(reht2 PROPERTIES MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CO
 set_target_properties(reht2 PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED YES)
 target_sources(reht2 PRIVATE ../apps/game.cpp ../apps/vehicle_pack.cpp ../apps/records.cpp ../apps/library.cpp ../apps/scene.cpp)
 target_include_directories(reht2 PRIVATE ../apps)
-target_link_libraries(reht2 PRIVATE reht2_sets reht2_presentation)
-target_sources(reht2 PRIVATE ../apps/selection.cpp ../apps/sdl3_drive.cpp ../src/adapters/gles2.cpp)
-set_source_files_properties(../apps/selection.cpp ../src/adapters/gles2.cpp
+target_link_libraries(reht2 PRIVATE reht2_sets)
+target_sources(reht2 PRIVATE ../apps/selection.cpp)
+set_source_files_properties(../apps/selection.cpp
     PROPERTIES COMPILE_DEFINITIONS REHT2_SDL3=1)
 set_target_properties(reht2 PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
 set_property(DIRECTORY PROPERTY VS_STARTUP_PROJECT reht2)

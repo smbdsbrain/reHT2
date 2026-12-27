@@ -70,86 +70,112 @@ def test(exe, work, options):
             check(proc.returncode != 0 and fail in proc.stderr, (args, proc.stderr))
         return proc.stdout
 
-    sets = ROOT / "sets"
-    cfg = work / "choice.cfg"
-    listing = run("--sets", sets, "--list-sets")
-    check(b"harbor\t1.0\tbase" in listing and b"parcel\t1\tharbor@1.0" in listing, listing)
-    demo = json.loads(run("--sets", sets, "--set", "harbor", "--headless"))
-    check(demo["engine"] == "enhanced" and demo["ticks"] == 364 and demo["distance_m"] == 240, demo)
-    check(demo["job"] == dict(phase="paid", received=204, credit_micro=239174780,
-                              balance_micro=3239174780), demo)
-    tape = work / "run.json"
-    contract = ["--sets", sets, "--set", "harbor", "--headless"]
-    part = json.loads(run(*contract, "--ticks", "170", "--run-save", tape))
-    check(part["job"]["phase"] == "transit" and 100 < part["distance_m"] < 120, part)
-    check(json.loads(run(*contract, "--run-load", tape)) == demo, "different resumed order")
-    run(*contract, "--overlay", "parcel", "--run-load", tape, fail=b"incompatible resource")
-    run(*contract, "--ticks", "-1", fail=b"bad tick")
-    run(*contract, "--capture", work / "capture.bmp", fail=b"headless capture")
-    def delivery(report):
-        return dict(ticks=report["ticks"], kg=int(report["job"]["received"]),
-                    credit=report["job"]["credit_micro"], frames=0)
-    results["harbor"] = delivery(demo)
-    if options.graphics:
-        image = work / "harbor.bmp"
-        window = json.loads(run("--sets", sets, "--set", "harbor", "--capture", image))
-        check(window["job"] == demo["job"] and window["ticks"] == demo["ticks"], "different delivery")
-        check(window["graphics"].startswith("OpenGL ES") and window["frames"] > 1, "inactive renderer")
-        check(image.stat().st_size > 1024 and image.read_bytes()[:2] == b"BM", "capture")
-        run("--sets", sets, "--set", "harbor", "--ticks", "180", "--capture", work / "bridge.bmp")
-        check_bridge(work / "bridge.bmp")
-        print("OK", window["graphics"], window["frames"], "frames, bridge visible")
-        results["harbor"]["frames"] = window["frames"]
-    run("--sets", sets, "--set", "harbor", "--overlay", "parcel", "--check-set", "--set-settings", cfg)
-    layer = json.loads(run("--sets", sets, "--set-settings", cfg, "--headless"))
-    check(layer["resources"]["overlays"] == ["parcel@1"] and layer["job"]["phase"] == "paid", "overlay")
-    check(layer["job"]["received"] == 850 and layer["job"]["credit_micro"] != demo["job"]["credit_micro"], layer)
-    check(layer["job"]["credit_micro"] == 622055401, layer)
-    results["harbor+parcel"] = delivery(layer)
-    # Independent author, different IDs, file name, vehicle, map length and starting capital.
-    island = work / "isolated" / "third-party"
-    shutil.copytree(sets / "harbor", island)
-    descriptor = island / "set.json"
-    manifest = json.loads(descriptor.read_bytes())
-    cats = manifest["categories"]
-    manifest.update(id="island", version="2")
-    cats["map"]["length_m"] = 180
-    cats["scenario"].update({"from": "YARD", "to": "DOCK", "vehicle": "Cedar", "opening": 4000})
-    cats["vehicles"]["id"] = "Cedar"
-    (island / cats["geometry"]).rename(island / "scene.data")
-    cats["geometry"] = "scene.data"
-    descriptor.write_text(json.dumps(manifest),encoding="utf8")
-    independent = ["--sets", island.parent, "--set", "island", "--headless"]
-    sample = json.loads(run(*independent))
-    check(sample["engine"]=="enhanced" and sample["job"]["phase"]=="paid" and
-          sample["distance_m"]==180 and sample["job"]["balance_micro"]==4000000000+sample["job"]["credit_micro"]
-          and sample["ticks"] < demo["ticks"], sample)
-    # A town allowance of 100 m yields 10 s. At 33 ms per tick the order expires on tick 304.
-    cats["map"]["length_m"] = 300
-    cats["economy"]["deadline_m"] = 100
-    descriptor.write_text(json.dumps(manifest),encoding="utf8")
-    expired = json.loads(run(*independent))
-    check(expired["ticks"] == 304 and expired["job"]["phase"] == "expired"
-          and expired["job"]["received"] == 0 and expired["job"]["credit_micro"] < 0
-          and expired["job"]["balance_micro"] == 4000000000+expired["job"]["credit_micro"], expired)
-    descriptor.write_text(json.dumps(dict(manifest,api=999)),encoding="utf8")
-    run(*independent, fail=b"incompatible_api")
-    descriptor.write_text(json.dumps(manifest),encoding="utf8")
-    (island / "scene.data").unlink()
-    run(*independent, fail=b"missing_resource")
-    dialog = ["--sets", sets, "--choose-set", "--set-settings", cfg, "--check-set"]
-    before = cfg.read_bytes()
-    run(*dialog, reply=b"0\n")
-    check(cfg.read_bytes() == before, "cancel changed settings")
-    run(*dialog, reply=b"1\n1\n")
-    base = json.loads(run("--sets", sets, "--set-settings", cfg, "--headless"))
-    check(base["resources"] == demo["resources"], "settings did not switch back to base")
-    run("--sets", sets, "--overlay", "parcel", "--check-set", fail=b"missing base")
+    if options.archive_contract:
+        sets = ROOT / "sets/archive"
+        cfg = work / "choice.cfg"
+        listing = run("--sets", sets, "--list-sets")
+        check(b"harbor\t1.0\tbase" in listing and b"parcel\t1\tharbor@1.0" in listing, listing)
+        demo = json.loads(run("--sets", sets, "--set", "harbor", "--headless"))
+        check(demo["engine"] == "enhanced" and demo["ticks"] == 364 and demo["distance_m"] == 240, demo)
+        check(demo["job"] == dict(phase="paid", received=204, credit_micro=239174780,
+                                  balance_micro=3239174780), demo)
+        tape = work / "run.json"
+        contract = ["--sets", sets, "--set", "harbor", "--headless"]
+        part = json.loads(run(*contract, "--ticks", "170", "--run-save", tape))
+        check(part["job"]["phase"] == "transit" and 100 < part["distance_m"] < 120, part)
+        check(json.loads(run(*contract, "--run-load", tape)) == demo, "different resumed order")
+        run(*contract, "--overlay", "parcel", "--run-load", tape, fail=b"incompatible resource")
+        run(*contract, "--ticks", "-1", fail=b"bad tick")
+        run(*contract, "--capture", work / "capture.bmp", fail=b"headless capture")
+        def delivery(report):
+            return dict(ticks=report["ticks"], kg=int(report["job"]["received"]),
+                        credit=report["job"]["credit_micro"], frames=0)
+        results["harbor"] = delivery(demo)
+        if options.graphics:
+            image = work / "harbor.bmp"
+            window = json.loads(run("--sets", sets, "--set", "harbor", "--capture", image))
+            check(window["job"] == demo["job"] and window["ticks"] == demo["ticks"], "different delivery")
+            check(window["graphics"].startswith("OpenGL ES") and window["frames"] > 1, "inactive renderer")
+            check(image.stat().st_size > 1024 and image.read_bytes()[:2] == b"BM", "capture")
+            run("--sets", sets, "--set", "harbor", "--ticks", "180", "--capture", work / "bridge.bmp")
+            check_bridge(work / "bridge.bmp")
+            print("OK", window["graphics"], window["frames"], "frames, bridge visible")
+            results["harbor"]["frames"] = window["frames"]
+        run("--sets", sets, "--set", "harbor", "--overlay", "parcel", "--check-set", "--set-settings", cfg)
+        layer = json.loads(run("--sets", sets, "--set-settings", cfg, "--headless"))
+        check(layer["resources"]["overlays"] == ["parcel@1"] and layer["job"]["phase"] == "paid", "overlay")
+        check(layer["job"]["received"] == 850 and layer["job"]["credit_micro"] != demo["job"]["credit_micro"], layer)
+        check(layer["job"]["credit_micro"] == 622055401, layer)
+        results["harbor+parcel"] = delivery(layer)
+        # Independent author, different IDs, file name, vehicle, map length and starting capital.
+        island = work / "isolated" / "third-party"
+        shutil.copytree(sets / "harbor", island)
+        descriptor = island / "set.json"
+        manifest = json.loads(descriptor.read_bytes())
+        cats = manifest["categories"]
+        manifest.update(id="island", version="2")
+        cats["map"]["length_m"] = 180
+        cats["scenario"].update({"from": "YARD", "to": "DOCK", "vehicle": "Cedar", "opening": 4000})
+        cats["vehicles"]["id"] = "Cedar"
+        (island / cats["geometry"]).rename(island / "scene.data")
+        cats["geometry"] = "scene.data"
+        descriptor.write_text(json.dumps(manifest),encoding="utf8")
+        independent = ["--sets", island.parent, "--set", "island", "--headless"]
+        sample = json.loads(run(*independent))
+        check(sample["engine"]=="enhanced" and sample["job"]["phase"]=="paid" and
+              sample["distance_m"]==180 and sample["job"]["balance_micro"]==4000000000+sample["job"]["credit_micro"]
+              and sample["ticks"] < demo["ticks"], sample)
+        # A town allowance of 100 m yields 10 s. At 33 ms per tick the order expires on tick 304.
+        cats["map"]["length_m"] = 300
+        cats["economy"]["deadline_m"] = 100
+        descriptor.write_text(json.dumps(manifest),encoding="utf8")
+        expired = json.loads(run(*independent))
+        check(expired["ticks"] == 304 and expired["job"]["phase"] == "expired"
+              and expired["job"]["received"] == 0 and expired["job"]["credit_micro"] < 0
+              and expired["job"]["balance_micro"] == 4000000000+expired["job"]["credit_micro"], expired)
+        descriptor.write_text(json.dumps(dict(manifest,api=999)),encoding="utf8")
+        run(*independent, fail=b"incompatible_api")
+        descriptor.write_text(json.dumps(manifest),encoding="utf8")
+        (island / "scene.data").unlink()
+        run(*independent, fail=b"missing_resource")
+        dialog = ["--sets", sets, "--choose-set", "--set-settings", cfg, "--check-set"]
+        before = cfg.read_bytes()
+        run(*dialog, reply=b"0\n")
+        check(cfg.read_bytes() == before, "cancel changed settings")
+        run(*dialog, reply=b"1\n1\n")
+        base = json.loads(run("--sets", sets, "--set-settings", cfg, "--headless"))
+        check(base["resources"] == demo["resources"], "settings did not switch back to base")
+        run("--sets", sets, "--overlay", "parcel", "--check-set", fail=b"missing base")
+    else:
+        sets = work / "registry"
+        cfg = work / "choice.cfg"
+        sets.mkdir()
+        # A non-playable fixture exercises the same provider as the game without shipping assets.
+        for key in ["harbor", "river"]:
+            entry = sets / key
+            entry.mkdir()
+            manifest = dict(schema="reht2.set/3", api=1, id=key, version="3", provider="compiled",
+                            objects={"strings/mess": dict(category="locale", size=8,
+                                     sha256="0"*64, codec="reht2.strings/1")})
+            (entry / "set.json").write_text(json.dumps(manifest), encoding="utf8")
+        listing = run("--sets", sets, "--list-sets")
+        check(b"harbor\t3\tbase" in listing and b"river\t3\tbase" in listing, listing)
+        check(not run("--sets", ROOT / "sets/archive", "--list-sets"), "archived demo offered in game")
+        dialog = ["--sets", sets, "--choose-set", "--set-settings", cfg, "--check-set"]
+        run(*dialog, reply=b"0\n")
+        check(not cfg.exists(), "cancel committed selection")
+        run(*dialog, reply=b"1\n", fail=b"missing or truncated")
+        check(not cfg.exists(), "invalid set committed selection")
+        run("--sets", sets, "--set", "harbor", "--headless", fail=b"missing or truncated")
+        run("--sets", sets, "--set", "harbor", "--headless", "--ticks", "-1", fail=b"bad tick")
+        run("--sets", sets, "--overlay", "parcel", "--check-set", fail=b"missing base")
+        sets = work / "empty"
+        sets.mkdir()
     broken = work / "missing/steam"
     broken.mkdir(parents=True)
     (broken / "set.tsv").write_text("reht2-set\t1\nengine\t1\nid\tsteam\nversion\t1\nprovider\tsteam\n", encoding="utf8")
     run("--sets", broken.parent, "--set", "steam", "--check-set", "--profile", work / "profiles", fail=b"missing")
-    print("OK harbor, parcel, settings, missing inputs")
+    print("OK selection, cancellation, missing inputs")
 
     if options.edition or options.probe_cd:
         check(options.originals, "--edition or --probe-cd requires --originals DIR")
@@ -213,6 +239,9 @@ def test(exe, work, options):
             visual = drive(exe, root, edition, work, options.drive, options.trace_dir)
             check(all(visual[k] == state[k] for k in ("state", "players")), (state, visual))
             results[edition].update(visual)
+        if edition == "harbor":
+            check(compiled and doc["provider"] == "compiled", "expected a full v3 Harbor package")
+            continue
         subprocess.run([sys.executable, ROOT / "tools/import_game.py", edition,
                         "--verify", "--out", root / edition], check=True)
     if options.evidence:
@@ -263,10 +292,15 @@ if __name__ == "__main__":
     parser.add_argument("--trace-dir", type=Path, help="новые локальные журналы участников для сравнения ОС")
     parser.add_argument("--graphics", action="store_true", help="проверить рейс с контекстом GLES2")
     parser.add_argument("--emulator", nargs=argparse.REMAINDER, default=[])
-    parser.add_argument("--edition", action="append", default=[], choices=("steam", "gog", "cd"))
+    parser.add_argument("--edition", action="append", default=[], choices=("steam", "gog", "cd", "harbor"))
     parser.add_argument("--probe-cd", action="store_true", help="проверить неполный импорт CD без kmjin.ini")
     parser.add_argument("--drive", choices=("d3d11", "gl"), help="нужна сборка KING_TEST_HARNESS=ON")
+    parser.add_argument("--archive-contract", action="store_true", help="только для архивного исполняемого файла v2")
     args = parser.parse_args()
+    if args.evidence:
+        args.archive_contract = True
+    if args.graphics and not args.archive_contract:
+        args.drive = args.drive or "gl"
     if args.drive and not args.edition:
         parser.error("--drive requires --edition")
     if args.trace_dir and not args.drive:
