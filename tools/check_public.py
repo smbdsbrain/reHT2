@@ -38,9 +38,10 @@ BAD = re.compile(
 
 
 # Библиотеки, готовые шейдеры, конфигурации и документация импорта 022f5929
-# с проверенными изменениями конфигурации Android, значка и строк приложения.
+# с проверенными изменениями конфигурации Android, значка, строк приложения
+# и упаковки лицензии Oswald в APK.
 # Учитываются имена и содержимое. Эти файлы не входят в публичный архив.
-ENGINE_INPUTS = "3fa3d8fa1b373de1a0f52d7ba1beabcaa368dbb98870bdd7152cb26dfb13a93e"
+ENGINE_INPUTS = "52e7f7c703b4dc5c92a9406b82efcbcbc891dbdf73056b43933d31e7513118a2"
 ANDROID_SOURCES = {"engine/android/app/src/main/java/com/king/enhanced/" + name
                    for name in ("MainActivity.java", "TitanKeyboard.java", "TitanPointer.java")}
 
