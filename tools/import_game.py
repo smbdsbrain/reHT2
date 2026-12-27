@@ -309,7 +309,10 @@ def package(entries, stage, edition, compiler=None):
             digest = copy_item(Entry("pending", item.size, item.source, item.offset), stage)
         row = dict(category=category(alias, bool(compiler)), size=item.size, sha256=digest)
         if compiler and table is None and alias != "vehicle.tech":
-            from resource_codec import compile_asset
+            if __package__:
+                from .resource_codec import compile_asset
+            else:
+                from resource_codec import compile_asset
             ext = Path(alias).suffix
             require(ext in FORMATS and ext not in (".way", ".sch", ".cnf"), "Нет конвертера " + alias)
             try:
@@ -383,7 +386,7 @@ def verify_package(dest, edition):
     require(isinstance(rows, dict) and REQUIRED <= rows.keys() and len(rows) <= 4096, "Неполная опись")
     folder = dest / "objects"
     require(stat.S_ISDIR(local_file(folder).st_mode), "Нет объектов")
-    objects = set()
+    objects = {}
     total = 0
     for alias, row in rows.items():
         parent, _, name = alias.rpartition("/")
@@ -407,8 +410,10 @@ def verify_package(dest, edition):
             file = folder / (digest + extension(row))
             info = local_file(file)
             require(stat.S_ISREG(info.st_mode) and info.st_size == size, f"Ошибка размера {alias}")
-            if file.name not in objects:
-                objects.add(file.name)
+            if file.name in objects:
+                require(objects[file.name] == schema, f"Две схемы одного объекта {alias}")
+            else:
+                objects[file.name] = schema
                 check = hashlib.sha256()
                 with file.open("rb") as stream:
                     for part in iter(lambda: stream.read(1024**2), b""):
@@ -416,7 +421,7 @@ def verify_package(dest, edition):
                 require(check.hexdigest() == digest, f"Изменился {alias}")
                 if compiled:
                     verify_object(file, schema)
-    require(objects == {p.name for p in folder.iterdir()}, "Опись объектов изменилась")
+    require(objects.keys() == {p.name for p in folder.iterdir()}, "Опись объектов изменилась")
     return len(rows), total
 
 
@@ -499,10 +504,17 @@ def main():
             count, size = install(Path(source), dest, args.edition, args.dry_run, args.legacy, args.engine, v2=args.v2)
         if not any((args.dry_run, args.verify, args.register, args.legacy, args.v2)):
             print("Импорт v3. В пакет входят игровые ресурсы. Служебный rnrnfo.scq не используется.")
-        print(f"{args.edition} / {count} файлов / {size:,} байт")
+        print(f"{args.edition} / {count} файлов / {size:,} байт исходных данных")
         if not args.dry_run and (dest / "set.json").is_file():
+            doc = json.loads((dest / "set.json").read_bytes())
+            if doc["schema"] == "reht2.set/3":
+                required = {"settings/kmjin", "settings/truck", "strings/mess", "libraries/load",
+                            "layers/load", "fonts/menu", "fonts/large"}
+                missing = sorted(required - doc["objects"].keys())
+                if missing:
+                    print("Неполный набор. Для запуска не хватает " + ", ".join(missing))
             print(f'Проверка движком — reht2 --sets "{dest.parent}" --set {args.edition} --check-set')
-    except (ValueError, KeyError, TypeError, OSError, struct.error) as error:
+    except (ValueError, KeyError, TypeError, OSError, struct.error, subprocess.TimeoutExpired) as error:
         parser.error(str(error))
 
 

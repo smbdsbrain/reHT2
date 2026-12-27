@@ -15,6 +15,9 @@ __pycache__/
 *.iso
 *.cue
 *.bin
+*.rpk
+**/objects/*.json
+*.settings.json
 *.mdf
 *.zip
 *.rar
@@ -43,6 +46,7 @@ mess.txt
 *.wav
 *.ogg
 *.mp3
+*.mid
 *.avi
 *.mp4
 *.bmp

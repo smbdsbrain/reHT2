@@ -299,7 +299,10 @@ def settings(data):
 
 def compile_asset(ext, data):
     if ext == ".b3d":
-        from scene_codec import scene
+        if __package__:
+            from .scene_codec import scene
+        else:
+            from scene_codec import scene
         return scene(data)
     if ext in (".mid", ".wav", ".mp3"):
         valid = {".mid": data[:4] == b"MThd",

@@ -37,6 +37,8 @@ class ImportTests(unittest.TestCase):
                          (0,0,0,0,0,1,1, 1,1,0,0,4,1, 1,-3,5,2, 0))
         with self.assertRaises(ValueError):
             scene(src[:-8] + words(0, 222))
+        with self.assertRaises(ValueError):
+            scene(bytes(24))
 
     def test_palette_and_layer(self):
         # A two-row palette texture with bottom-up storage and two opaque colours.

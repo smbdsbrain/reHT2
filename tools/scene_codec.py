@@ -1,7 +1,10 @@
 """Import scene graphs. Each node has independent columns and ordered child groups."""
 import struct
 
-from resource_codec import Bundle, require
+if __package__:
+    from .resource_codec import Bundle, require
+else:
+    from resource_codec import Bundle, require
 
 
 KINDS = """placeholder camera partition group instance attachment mesh mesh_local
@@ -196,7 +199,9 @@ class Scene:
         require(remaining == 0, "Число дочерних узлов")
 
     def compile(self):
+        require(len(self.data) >= 24 and self.data[:4].lower() == b"b3d\0", "Сигнатура сцены")
         mats, start = struct.unpack_from("<I4xI", self.data, 8)
+        require(start >= 6 and (not mats or mats >= 6), "Смещение разделов сцены")
         self.pos = 4*mats
         materials = [self.name() for _ in range(self.word())] if mats else []
         roots = 0
