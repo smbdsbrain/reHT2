@@ -1,4 +1,5 @@
 #include "game/economy/AiTown.h"
+#include "game/economy/OrderRoute.h"
 
 #include "core/GameHeap.h"            // gPoolFreeListsText
 #include "core/Log.h"                 // WriteDebugWarning
@@ -226,7 +227,7 @@ AI_Town* LoadTownFromScheme(SchemeValue entry) {
 
 // 0x41B570 - mBaseValue = кеш расстояния города погрузки до города
 // назначения * 0.1.
-static void SetTownOrderBaseValue(TownOrder* order, const AI_Town* from) {
+void SetTownOrderBaseValue(TownOrder* order, const AI_Town* from) {
     order->mBaseValue = from->mRouteDistanceCache[static_cast<size_t>(order->mDestTownId)] * 0.1;
 }
 

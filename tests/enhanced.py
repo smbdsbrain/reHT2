@@ -100,6 +100,14 @@ def test(exe, work, options):
     check(sample["engine"]=="enhanced" and sample["job"]["phase"]=="paid" and
           sample["distance_m"]==180 and sample["job"]["balance_micro"]==4000000000+sample["job"]["credit_micro"]
           and sample["ticks"] < demo["ticks"], sample)
+    # A town allowance of 100 m yields 10 s. At 33 ms per tick the order expires on tick 304.
+    cats["map"]["length_m"] = 300
+    cats["economy"]["deadline_m"] = 100
+    descriptor.write_text(json.dumps(manifest),encoding="utf8")
+    expired = json.loads(run(*independent))
+    check(expired["ticks"] == 304 and expired["job"]["phase"] == "expired"
+          and expired["job"]["received"] == 0 and expired["job"]["credit_micro"] < 0
+          and expired["job"]["balance_micro"] == 4000000000+expired["job"]["credit_micro"], expired)
     descriptor.write_text(json.dumps(dict(manifest,api=999)),encoding="utf8")
     run(*independent, fail=b"incompatible_api")
     descriptor.write_text(json.dumps(manifest),encoding="utf8")

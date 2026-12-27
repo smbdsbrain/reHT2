@@ -3,6 +3,10 @@
 #include "game/ai/Player.h"
 #include "game/ai/ProcessMove.h"
 #include "game/economy/Merchandise.h"
+#include "game/economy/OrderRoute.h"
+#include "game/vehicle/VehicleGlobals.h"
+#include "game/vehicle/tech/TechData.h"
+#include "game/vehicle/tech/TechDataLoader.h"
 #include "game/economy/PeriodicJob.h"
 #include "game/economy/VehicleOrders.h"
 #include "game/road/RoadGlobals.h"
@@ -10,6 +14,7 @@
 #include "game/road/dNode.h"
 #include "game/road/dRoad.h"
 #include "game/world/WorldLoad.h"
+#include <algorithm>
 #include <cmath>
 #include <stdexcept>
 
@@ -43,6 +48,23 @@ ContractWorld::ContractWorld(const reht2::assets::Contract& data, const reht2::m
     gEVehicles.push_back(vehicle);
     vehicle->mIndex = 0;
     vehicle->mKind = EVehicle::kLorry;
+    vehicle->mTechIndex = 0;
+    gTechDataCount = 1;
+    auto& tech = gTechData[0];
+    tech.mTechClass = kTechClassLorries;
+    tech.mMass = truck.mass_kg;
+    tech.mWheelRadius = truck.wheel_radius_m;
+    tech.mBrakePower = truck.brake_power_raw;
+    tech.mMaxRotMomentum = truck.max_torque_nm;
+    tech.mFuelTank = truck.tank_l;
+    tech.mGearsCount = static_cast<int>(truck.num_gear_raw);
+    tech.mRearAxleCoeff = truck.final_drive;
+    tech.mReverseTransCoeff = truck.ratios[0];
+    std::copy_n(truck.ratios.begin()+1,14,tech.mGearTransCoeff);
+    tech.mCargoPickLoad = static_cast<float>(truck.capacity.kg);
+    // Native descriptions give volume, not dimensions. Only their product enters the load calculation.
+    tech.mBodyHeight = 1;
+    tech.mBodySquare = static_cast<float>(truck.capacity.m3);
     auto name = truck.key;
     driver = InitNewPlayerByName(name.data());
     driver->mRole = kRoleTrucker;
@@ -60,15 +82,25 @@ ContractWorld::ContractWorld(const reht2::assets::Contract& data, const reht2::m
     goods.mValueScale = data.product.unit_value;
     goods.mRewardDiscount = data.product.pricing;
     goods.mDurability = data.product.resistance;
+    gTowns.push_back(new AI_Town(data.road.from.c_str()));
+    gTowns.push_back(new AI_Town(data.road.to.c_str()));
+    for (int i=0; i<2; ++i) {
+        auto& town=*gTowns[static_cast<std::size_t>(i)];
+        town.mTownId = town.mUnloadNodeId = town.mCenterNodeId = i;
+        gNodes[static_cast<std::size_t>(i)]->mTownIndex=i;
+    }
+    const auto distances=data.road.pricing.value_or(reht2::model::FreightDistances{road->mLength,road->mLength});
+    gTowns.front()->mRouteDistanceCache={0,distances.town_m};
+    TownOrder cargo{};
+    cargo.mDestTownId = 1;
+    cargo.mMerchId = 0;
+    cargo.mMerch2Id = -1;
+    SetTownOrderBaseValue(&cargo,gTowns.front());
+    double volume, quantity;
+    CalcOrderCapacity(vehicle->mIndex, &payload, &volume, &quantity, &goods);
     auto& order = driver->mTractorOrders->mOrders.emplace_back();
-    order.mMerchId = 0;
-    order.mStatus = DeliveryOrder::kStatusTownOrder;
-    order.mIntegrity = 1;
-    order.mPickupPos = start;
-    order.mRouteDistance = road->mLength;
-    payload = truck.capacity.kg;
-    double volume = truck.capacity.m3;
-    FitCapacityToMerchandise(&payload, &volume, &order.mQuantity, &goods);
+    InitTownCargo(&order, &cargo, 0, start, quantity);
+    order.mRouteDistance = distances.load_m;
     CalcOrderReward(driver->mThePool, &order, 0, 0);
 }
 

@@ -1487,7 +1487,7 @@ void ProcessMove(PlayerId p, bool stopped) {
     if ((ai.mFlags & AI_Player::kFlagVrDriven) == 0 && !speedHidden() && !stopped) {
         double d = LimitAdvanceByLeader(ai, PrescribeAdvance(p));
         AdvancePlayer(p, &d);
-        if (ai.mVrId != -1) VrPlayerMessage(p, kVrMsgResetPose, nullptr);
+        VrPlayerMessage(p, kVrMsgResetPose, nullptr);
     }
 
     StateDumpMark("\r\nCOMPL:");

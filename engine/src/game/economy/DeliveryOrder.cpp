@@ -1,4 +1,5 @@
 #include "game/economy/DeliveryOrder.h"
+#include "game/economy/OrderRoute.h"
 
 #include "core/GameHeap.h"
 #include "game/ai/AiWorldStart.h"       // RouteLengthBetweenPositions
@@ -369,7 +370,7 @@ void RefreshOrderForPlayer(PlayerId player, DeliveryOrder* order, int32 evehInde
 
 // Заполнение заказа по грузу и прибыль заказа.
 
-void InitOrderFromCargo(DeliveryOrder* order, const TownOrder* cargo, int32 pickupTownId, PositionId pos, double count) {
+void InitTownCargo(DeliveryOrder* order, const TownOrder* cargo, int32 pickupTownId, PositionId pos, double count) {
     order->mMerchId      = cargo->mMerchId;
     order->mMerch2Id     = cargo->mMerch2Id;
     order->mMerchSwapped = cargo->mMerchSwapped;
@@ -387,6 +388,12 @@ void InitOrderFromCargo(DeliveryOrder* order, const TownOrder* cargo, int32 pick
         PrintAimsLog(0, 512, kAiOrdrFile, kAiOrdrId, 244, "Q<0", gPoolFreeListsText, gPoolFreeListsText);
     }
 
+    order->mDeliveryTime  = cargo->mBaseValue;
+}
+
+void InitOrderFromCargo(DeliveryOrder* order, const TownOrder* cargo, int32 pickupTownId, PositionId pos, double count) {
+    InitTownCargo(order, cargo, pickupTownId, pos, count);
+
     // Негодный индекс города назначения уходит в тот же фатальный ассерт.
     const AI_Town* const dest = FindTownByIndex(order->mDestTownId);
     const int32 destNodeId    = dest ? dest->mUnloadNodeId : -1;
@@ -397,7 +404,6 @@ void InitOrderFromCargo(DeliveryOrder* order, const TownOrder* cargo, int32 pick
     double routeLen = 0.0;
     RouteLengthBetweenPositions(0, order->mPickupPos, PositionId(destNodeId), &routeLen);
     order->mRouteDistance = routeLen;
-    order->mDeliveryTime  = cargo->mBaseValue;
 }
 
 double GetOrderProfit(const DeliveryOrder* order, double elapsed, uint8 flag, double* outReward, double* outDamage) {
