@@ -9,6 +9,7 @@ if(REHT2_ENHANCED)
     find_package(Python3 COMPONENTS Interpreter QUIET)
     if(Python3_Interpreter_FOUND
        AND (NOT CMAKE_CROSSCOMPILING OR CMAKE_CROSSCOMPILING_EMULATOR))
+        add_test(NAME enhanced.android_tools COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/android_tools.py")
         add_test(NAME enhanced.artwork COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/harbor_assets.py")
         add_test(NAME enhanced.selection COMMAND "${Python3_EXECUTABLE}"
             "${CMAKE_CURRENT_SOURCE_DIR}/enhanced.py" "$<TARGET_FILE:reht2>"

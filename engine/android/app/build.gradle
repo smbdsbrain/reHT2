@@ -2,10 +2,25 @@ plugins {
     id 'com.android.application'
 }
 
+// Only notices belong in the APK. No game installation or resource catalog.
+def notices = tasks.register('copyNotices', Sync) {
+    from('../../..') {
+        include 'LICENSE', 'packaging/NOTICE.txt', 'engine/LICENSE', 'engine/THIRD_PARTY.md', 'engine/README.md'
+    }
+    from('../../src/third_party') {
+        into 'engine/src/third_party'
+        include 'SDL3/LICENSE.txt', 'freetype/LICENSE.TXT', 'freetype/docs/FTL.TXT',
+                'enet/LICENSE', 'imgui/LICENSE.txt', 'miniaudio/LICENSE', 'nlohmann/LICENSE.MIT',
+                'simpleini/LICENCE.txt', 'fonts/OFL.txt'
+    }
+    into layout.buildDirectory.dir('generated/reht2Notices/licenses')
+}
+
 android {
     namespace = "com.king.enhanced"
     compileSdkVersion 35
     ndkVersion = providers.gradleProperty('reht2Ndk').getOrElse('27.1.12297006')
+    sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/reht2Notices'))
     defaultConfig {
         applicationId "org.reht2.game"
         minSdkVersion 26
@@ -44,7 +59,6 @@ android {
             version '3.22.1'
         }
     }
-    lint {
-        abortOnError = false
-    }
 }
+
+preBuild.dependsOn(notices)
