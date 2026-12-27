@@ -338,6 +338,15 @@ bool MenuGraphics::HasDisplayFrameSize() const {
 
 bool MenuGraphics::GetGameFrameSize(int32& width, int32& height) const {
     if (gDisplaySettings.frameSize == DisplaySettings::FrameSize::Monitor) {
+#ifdef __ANDROID__
+        // За время запуска Android может сменить ориентацию поверхности.
+        const Size surface = platform::GetMainWindowClientSize();
+        if (surface.width > 0 && surface.height > 0) {
+            width = surface.width;
+            height = surface.height;
+            return true;
+        }
+#endif
         width  = gDisplaySettings.monitorRect.right - gDisplaySettings.monitorRect.left;
         height = gDisplaySettings.monitorRect.bottom - gDisplaySettings.monitorRect.top;
         return true;

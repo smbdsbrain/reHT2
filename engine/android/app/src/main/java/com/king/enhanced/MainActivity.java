@@ -1,6 +1,7 @@
 package com.king.enhanced;
 
 import android.app.AlertDialog;
+import android.content.pm.ActivityInfo;
 import android.os.Build;
 import android.os.Bundle;
 import android.system.ErrnoException;
@@ -15,12 +16,17 @@ import java.io.File;
 import org.libsdl.app.SDLActivity;
 
 public class MainActivity extends SDLActivity implements TitanKeyboard.Output {
+    private static final boolean TITAN = "Unihertz".equalsIgnoreCase(Build.MANUFACTURER)
+            && "Titan 2".equalsIgnoreCase(Build.MODEL);
     private TitanKeyboard keyboard;
     private TitanPointer pointer;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        if ("Unihertz".equalsIgnoreCase(Build.MANUFACTURER) && "Titan 2".equalsIgnoreCase(Build.MODEL)) {
+        // SDL запрашивает размеры экрана уже на первой поверхности.
+        setRequestedOrientation(TITAN ? ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+                : ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
+        if (TITAN) {
             // Задать умолчания до создания объектов настроек в libmain.so.
             try {
                 Os.setenv("REHT2_TITAN2", "1", true);
