@@ -6,7 +6,7 @@
 // и идентификаторы и scheme-загрузчики (LoadAiSchemeFiles, LoadRestable, LoadMerchandiseTable,
 // LoadEVehiclesFromScheme, LoadTrashBoxesFromScheme)
 
-// 0x4359A0 - собрать полный путь каталога, положить в gWayDirPrefix, запомнить два callback,
+// 0x4359A0 - положить каталог уровня в gWayDirPrefix, запомнить два callback,
 // засечь время и прогнать 13 загрузчиков. Возврат всегда 0
 // 0x5105F0 - один тик полосы загрузки
 void DrawLoadingBar();

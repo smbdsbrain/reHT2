@@ -18,9 +18,7 @@
 #include "game/road/WayRegistry.h"
 #include "game/scheme/SchemeError.h"
 
-#include <filesystem>
 #include <string.h>
-#include <system_error>
 #include <vector>
 
 // 0x4359A0 - загрузка всех ресурсов каталога уровня
@@ -120,16 +118,6 @@ static void InitIdsInNodes() {
     }
 }
 
-// Полный путь каталога dir с завершающим '\'. Ошибка - пустой путь
-static void BuildFullPath(std::vector<char>& path, const char* dir) {
-    std::error_code error;
-    const std::string full = std::filesystem::absolute(dir, error).string();
-    path.assign(full.begin(), full.end());
-    if (!path.empty() && path.back() != '\\') {
-        path.push_back('\\');
-    }
-}
-
 // 0x4359A0
 int TheGame_LoadResourcesFromPath(const char* path, RacePlayerEventFn eventHandler, RacePlayerCallback callback) {
     const LoadTimer timer("TheGame_LoadResourcesFromPath");
@@ -140,10 +128,11 @@ int TheGame_LoadResourcesFromPath(const char* path, RacePlayerEventFn eventHandl
     gRacePlayerCallback     = callback;
     gRacePlayerEventHandler = eventHandler;
 
-    {
-        std::vector<char> dirPath;
-        BuildFullPath(dirPath, path);
-        gWayDirPrefix = dirPath;
+    // Это каталог внутри набора. Присоединение пути профиля в кодировке ОС
+    // ломало поиск дорог при последующем преобразовании игровых имён из CP1251.
+    gWayDirPrefix.assign(path, path + strlen(path));
+    if (!gWayDirPrefix.empty() && gWayDirPrefix.back() != '\\') {
+        gWayDirPrefix.push_back('\\');
     }
 
     gPrevTickTime = GetAiGameTime();

@@ -191,7 +191,8 @@ def test(exe, work, options):
                              missing="kmjin.ini")
     for edition in options.edition:
         root = (options.harbor_root if edition == "harbor" and options.harbor_root else options.originals).resolve()
-        profile = work / "profiles"
+        # The world must resolve roads even when the OS path is not a game-encoded string.
+        profile = work / "Профили игрока"
         request = ["--sets", sets, "--sets", root, "--profile", profile, "--set-settings", cfg, "--check-set"]
         selected = json.loads(run(*request, "--set", edition))
         key = edition + ("@3" if edition == "harbor" else "@1")
