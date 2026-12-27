@@ -114,11 +114,43 @@ def check_launch(cmd, career):
             print("Свободная поездка и движение проверены")
 
 
+def game_command(args):
+    default = (ROOT / "build/Windows/enhanced-x64/Release/reht2.exe" if os.name == "nt"
+               else ROOT / "build/Linux/enhanced/reht2")
+    program = (args.program or default).resolve()
+    data = (args.data or (ROOT / "sets/harbor" if args.edition == "harbor"
+                          else ROOT / ".local/game" / args.edition)).resolve()
+    if not program.is_file():
+        raise ValueError(f"Соберите reht2 или задайте --program. Ожидался {program}")
+    if not data.is_dir():
+        raise ValueError(f"Импортируйте набор или задайте --data. Ожидался {data}")
+    if (data / "set.json").is_file():
+        manifest = json.loads((data / "set.json").read_bytes())
+        key = manifest["id"]
+    elif (data / "set.tsv").is_file():
+        fields = dict(s.split("\t", 1) for s in (data / "set.tsv").read_text(encoding="utf8").splitlines() if s)
+        key = fields["id"]
+    else:
+        raise ValueError("Нет set.json или set.tsv в каталоге набора")
+    if key != args.edition:
+        raise ValueError("Набор не соответствует выбранному изданию")
+    cmd = [program, "--sets", data.parent, "--set", key]
+    if args.profile:
+        cmd.extend(["--profile", args.profile.resolve()])
+    if args.check:
+        cmd.append("--check-set")
+    elif args.headless:
+        cmd.append("--headless")
+    return cmd
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("edition", choices=["steam", "gog", "cd"])
+    parser.add_argument("edition", choices=["steam", "gog", "cd", "harbor"])
+    parser.add_argument("--archive", action="store_true", help="Повторить измерение исторического reht2_trip")
+    parser.add_argument("--headless", action="store_true", help="Выполнить проверку мира Enhanced без вывода")
     parser.add_argument("--data", type=Path, help="Каталог импортированной игры")
-    parser.add_argument("--program", type=Path, default=executable(), help="Собранный reht2_trip")
+    parser.add_argument("--program", type=Path, help="Собранный reht2 или архивный reht2_trip с --archive")
     parser.add_argument("--profile", type=Path, help="Отдельный каталог настроек и сохранения")
     parser.add_argument("--screen", type=int, default=3, choices=range(5), help="Начальное разрешение, 2 для 800×600")
     parser.add_argument("--career", action="store_true", help="Начать или продолжить карьеру")
@@ -130,12 +162,25 @@ def main():
     args = parser.parse_args()
     default = ROOT / ".local/play" / args.edition / ("career" if args.career else "drive")
     try:
+        if not args.archive:
+            if args.table_dir or args.supply or args.from_save:
+                parser.error("Для исторических RHTO и PL1 нужен --archive")
+            cmd = game_command(args)
+            if args.headless or args.check:
+                result = subprocess.run(cmd, capture_output=True)
+                sys.stdout.buffer.write(result.stdout)
+                sys.stderr.buffer.write(result.stderr)
+                return result.returncode
+            return subprocess.call(cmd)
+        if args.headless or args.edition == "harbor":
+            parser.error("Для --headless и harbor используйте основную сборку")
+        args.program = args.program or executable()
         cmd = command(args, (args.profile or default).resolve())
         if args.check:
             check_launch(cmd, args.career)
             return 0
         return subprocess.call(cmd)
-    except (OSError, ValueError, subprocess.SubprocessError) as error:
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
         print(f"reHT2 • {error}", file=sys.stderr)
         return 1
 

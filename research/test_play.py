@@ -11,6 +11,16 @@ import play
 
 
 class LaunchTests(unittest.TestCase):
+    def test_game_command(self):
+        (self.data/"set.json").write_text('{"id":"steam"}')
+        args = argparse.Namespace(program=self.program, data=self.data, edition="steam", profile=self.profile,
+                                  check=False, headless=True)
+        cmd = play.game_command(args)
+        self.assertEqual(cmd,[self.program,"--sets",self.data.parent,"--set","steam","--profile",self.profile,"--headless"])
+        args.edition = "gog"
+        with self.assertRaises(ValueError):
+            play.game_command(args)
+
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
