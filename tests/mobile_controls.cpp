@@ -1,4 +1,5 @@
 #include "input/TouchLayout.h"
+#include "input/MobilePadInput.h"
 
 #include <cstdlib>
 #include <iostream>
@@ -103,7 +104,94 @@ static void checkMotion() {
           "invalid sample");
 }
 
+static void checkPad() {
+    using namespace mobile;
+    using namespace platform;
+    PadInput pad;
+    JoystickState raw {};
+    JoystickState game {};
+    auto frame = [&](PadMode mode, uint64 now, uint32 taps = 0) {
+        game = raw;
+        return pad.route(game, mode, now, taps);
+    };
+    frame(PadMode::Menu, 0);
+    raw.mPadAxis[kPadAxisLeftX] = 110;
+    check(frame(PadMode::Menu, 1).dx == 0, "menu drift");
+    raw.mPadAxis[kPadAxisLeftX] = -800;
+    raw.mPadButtons[kPadButtonDpadDown] = 128;
+    const auto motion = frame(PadMode::Menu, 12);
+    check(motion.dx < 0 && motion.dy == 0 && motion.arrow == Arrow::Down && !game.mPadAxis[kPadAxisLeftX] &&
+          !game.mPadButtons[kPadButtonDpadDown], "menu leaked into driving");
+    raw = {};
+    check(frame(PadMode::Menu, 20, PadInput::bit(kPadButtonRightShoulder)).tab == 1, "short RB");
+    raw.mPadButtons[kPadButtonWest] = 128;
+    check(frame(PadMode::Menu, 30).click && !frame(PadMode::Menu, 40).click, "pointer click edge");
+    raw.mPadButtons[kPadButtonSouth] = 128;
+    check(frame(PadMode::Menu, 41).enter && !frame(PadMode::Menu, 44).enter, "A is Enter, once");
+    raw.mPadAxis[kPadAxisRightTrigger] = 800;
+    check(frame(PadMode::Drive, 50).release && !game.mPadButtons[kPadButtonSouth] &&
+          !game.mPadAxis[kPadAxisRightTrigger], "resume with A/RT");
+    frame(PadMode::Drive, 60);
+    check(!game.mPadButtons[kPadButtonSouth] && !game.mPadAxis[kPadAxisRightTrigger], "A/RT still held");
+    raw = {};
+    frame(PadMode::Drive, 70);
+    raw.mPadAxis[kPadAxisLeftX] = -730;
+    raw.mPadAxis[kPadAxisRightX] = 400;
+    raw.mPadAxis[kPadAxisLeftTrigger] = 230;
+    raw.mPadAxis[kPadAxisRightTrigger] = 770;
+    raw.mPadButtons[kPadButtonSouth] = 128;
+    raw.mPadButtons[kPadButtonStart] = 128;
+    check(frame(PadMode::Drive, 80).back && !game.mPadButtons[kPadButtonStart], "start pauses");
+    check(!frame(PadMode::Drive, 90).back && game.mPadButtons[kPadButtonSouth] &&
+          game.mPadAxis[kPadAxisLeftX] == -730 && game.mPadAxis[kPadAxisRightX] == 400 &&
+          game.mPadAxis[kPadAxisLeftTrigger] == 230 && game.mPadAxis[kPadAxisRightTrigger] == 770, "analog controls");
+    frame(PadMode::Off, 100);
+    check(!game.mPadAxis[kPadAxisRightTrigger] && !game.mPadButtons[kPadButtonSouth], "focus lost");
+    check(!frame(PadMode::Menu, 130).click && !frame(PadMode::Menu, 180).back, "stale buttons");
+    raw = {};
+    frame(PadMode::Drive, 200);
+    frame(PadMode::Drive, 205, PadInput::bit(kPadButtonRightStick));
+    check(game.mPadButtons[kPadButtonRightStick] != 0, "brief cargo action");
+    raw.mPadButtons[kPadButtonLeftStick] = 128;
+    frame(PadMode::Drive, 210);
+    check(!game.mPadButtons[kPadButtonLeftStick], "instant cargo drop");
+    raw = {};
+    frame(PadMode::Drive, 280);
+    check(game.mPadButtons[kPadButtonStart] && !game.mPadButtons[kPadButtonLeftStick], "short LS mirror");
+    raw.mPadButtons[kPadButtonLeftStick] = 128;
+    frame(PadMode::Drive, 300);
+    frame(PadMode::Drive, 1299);
+    check(!game.mPadButtons[kPadButtonLeftStick], "premature drop");
+    frame(PadMode::Drive, 1300);
+    check(game.mPadButtons[kPadButtonLeftStick] != 0, "hold LS");
+    frame(PadMode::Drive, 1550);
+    check(!game.mPadButtons[kPadButtonLeftStick], "repeated drop");
+    raw = {};
+    frame(PadMode::Drive, 1600);
+    check(!game.mPadButtons[kPadButtonStart], "mirror after drop");
+    frame(PadMode::Bind, 1800);
+    raw.mPadButtons[kPadButtonEast] = 128;
+    check(!frame(PadMode::Bind, 1900).back && game.mPadButtons[kPadButtonEast], "bind B without leaving");
+    raw = {};
+    frame(PadMode::Menu, 2000);
+    raw.mPadButtons[kPadButtonDpadUp] = 128;
+    check(frame(PadMode::Menu, 2010).arrow == Arrow::Up &&
+          frame(PadMode::Menu, 2399).arrow == Arrow::None &&
+          frame(PadMode::Menu, 2400).arrow == Arrow::Up &&
+          frame(PadMode::Menu, 2525).arrow == Arrow::Up, "D-pad key repeat");
+    raw = {};
+    raw.mPadButtons[kPadButtonDpadLeft] = 128;
+    check(frame(PadMode::Menu, 2540).arrow == Arrow::Left, "reverse immediately");
+    raw = {};
+    check(frame(PadMode::Menu, 2550, PadInput::bit(kPadButtonDpadRight)).arrow == Arrow::Right, "brief right");
+    frame(PadMode::Drive, 2600);
+    raw.mPadButtons[kPadButtonDpadDown] = 128;
+    check(frame(PadMode::Drive, 2610).arrow == Arrow::None &&
+          game.mPadButtons[kPadButtonDpadDown], "in-game D-pad action");
+}
+
 int main() {
+    checkPad();
     checkOptions();
     checkMotion();
 }
