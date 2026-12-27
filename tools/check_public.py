@@ -25,6 +25,7 @@ SPECIAL = {".gitignore", ".gitattributes", "LICENSE", "research/reference/Contai
            "research/results/probe-gcc.txt", "research/results/probe-objects.txt",
            "research/results/probe-x64.txt", "research/results/probe-x86.txt"}
 SPECIAL.add("include/reht2/formats/resources.inc")
+SPECIAL.add("tests/android/TitanKeyboardTest.java")
 DIRS = set(".github apps cmake coverage docs include research site src tests tools".split())
 TEXT = set(".md .cpp .hpp .cmake .py .sh .ps1 .json .tsv .svg .html .js .css .yml".split())
 BAD = re.compile(
@@ -36,14 +37,17 @@ BAD = re.compile(
     rb"|\b(?:AKIA|ASIA)[A-Z0-9]{16}\b", re.I)
 
 
-# Библиотеки, готовые шейдеры, конфигурации и документация импорта 022f5929.
+# Библиотеки, готовые шейдеры, конфигурации и документация импорта 022f5929
+# с проверенными изменениями конфигурации Android, значка и строк приложения.
 # Учитываются имена и содержимое. Эти файлы не входят в публичный архив.
-ENGINE_INPUTS = "9776c0e23ead9fc462c299cac66340437c1344733d511e4d3ea31794865a7aeb"
+ENGINE_INPUTS = "3fa3d8fa1b373de1a0f52d7ba1beabcaa368dbb98870bdd7152cb26dfb13a93e"
+ANDROID_SOURCES = {"engine/android/app/src/main/java/com/king/enhanced/" + name
+                   for name in ("MainActivity.java", "TitanKeyboard.java", "TitanPointer.java")}
 
 
 def local_source(name):
     """Файлы для дальнейшей работы над движком. Данные и зависимости сюда не входят."""
-    return name == "engine/CMakeLists.txt" or (
+    return name == "engine/CMakeLists.txt" or name in ANDROID_SOURCES or (
         name.startswith(("engine/src/", "engine/tools/", "engine/cmake/"))
         and not name.startswith("engine/src/third_party/")
         and PurePosixPath(name).suffix in {".cpp", ".c", ".h", ".hpp", ".cmake", ".py", ".mm"}

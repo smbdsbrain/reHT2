@@ -275,6 +275,22 @@ class PublicTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "полная сборка"):
             public.snapshot({source: b"data"}, public.ROOT / ".local/public.zip")
 
+    def test_android_sources(self):
+        public.check("tests/android/TitanKeyboardTest.java", b"class TitanKeyboardTest {}")
+        java = "engine/android/app/src/main/java/"
+        for cls in ("MainActivity", "TitanKeyboard", "TitanPointer"):
+            path = java + "com/king/enhanced/" + cls + ".java"
+            public.check(path, b"class Example {}", private=True)
+            with self.assertRaises(ValueError):
+                public.check(path, b"class Example {}")
+            with self.assertRaises(ValueError):
+                public.check(path, b"binary\0", private=True)
+        self.assertFalse(public.local_source(java + "org/libsdl/app/SDLActivity.java"))
+        self.assertFalse(public.local_source("engine/android/app/build.gradle"))
+        for path in ("tests/android/Game.java", "tests/android/app.apk", "tools/debug.keystore"):
+            with self.assertRaises(ValueError):
+                public.check(path, b"example")
+
     def test_current_scenario_progress(self):
         # The public board must work without the archive and ignore old matches on the same IDs.
         with TemporaryDirectory() as temp, patch.object(site, "DATA", Path(temp)):
