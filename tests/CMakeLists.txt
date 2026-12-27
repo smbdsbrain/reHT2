@@ -5,6 +5,9 @@ function(reht2_test name)
 endfunction()
 
 if(REHT2_ENHANCED)
+    add_executable(test_mobile_controls mobile_controls.cpp)
+    target_include_directories(test_mobile_controls PRIVATE "${PROJECT_SOURCE_DIR}/engine/src")
+    add_test(NAME enhanced.mobile_controls COMMAND test_mobile_controls)
     add_test(NAME enhanced.binary COMMAND reht2 --help)
     find_package(Python3 COMPONENTS Interpreter QUIET)
     if(Python3_Interpreter_FOUND
