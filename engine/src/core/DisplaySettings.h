@@ -47,8 +47,3 @@ int32 GetShadowLevel();
 int32 GetReflectionLevel();
 void ApplyShadowLevel(int32 level);
 void ApplyReflectionLevel(int32 level);
-
-// Окно выбора монитора и разрешения; показывается, если не отключено, и всегда
-// при зажатом Shift или ключе -display в commandLine. Выбор сохраняется в
-// config/settings.json. false - игрок выбрал выход
-bool RunDisplayDialog(const char* commandLine);

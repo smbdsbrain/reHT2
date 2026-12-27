@@ -173,42 +173,4 @@ enum class DisplayFrameSize : uint8 {
     GameMenu, // режим из настроек графики игры
 };
 
-struct DisplayChoice {
-    int32 monitor              = 0;
-    DisplayFrameSize frameSize = DisplayFrameSize::Monitor;
-    int32 width                = 0;
-    int32 height               = 0;
-    bool windowed              = false;
-    bool vsync                 = true;
-    bool showDialog            = true;
-    bool noLod                 = true;
-    // Пункт режима освещения показывается; deferredLighting - выбран deferred
-    bool lightingChoice   = false;
-    bool deferredLighting = false;
-    // Уровни теней и отражений улучшенной графики: 0 - выкл, 1-4 - low, medium, high, ultra
-    int32 shadowLevel     = 3;
-    int32 reflectionLevel = 3;
-    bool ssr              = true;
-    bool paintReflections = true;
-    // Вкладка "Геймплей"
-    GameplayValues gameplay;
-    // Вкладка "Интерфейс"
-    double topBarScale  = 1.0;
-    double sideScale    = 1.0;
-    double bottomScale  = 1.0;
-    double mapLineScale = 1.0;
-    double mapIconScale = 1.0;
-    double mapSize      = 1.0;
-    double minimapSize  = 1.0;
-};
-
-enum class DisplayDialogResult : uint8 {
-    Accepted,    // choice заполнен выбором игрока
-    Cancelled,   // игрок выбрал выход
-    Unavailable, // окна выбора нет на платформе или оно не открылось
-};
-// Модальное окно выбора монитора и разрешения. choice на входе - текущие
-// настройки, на выходе (Accepted) - выбор
-DisplayDialogResult RunDisplayDialog(const std::vector<MonitorInfo>& monitors, DisplayChoice& choice);
-
 } // namespace platform

@@ -117,6 +117,8 @@ def check_launch(cmd, career):
 def game_command(args):
     default = (ROOT / "build/Windows/enhanced-x64/Release/reht2.exe" if os.name == "nt"
                else ROOT / "build/Linux/enhanced/reht2")
+    if not (args.check or args.headless):
+        default = default.with_name("reht2_launcher" + default.suffix)
     program = (args.program or default).resolve()
     data = (args.data or (ROOT / "sets/harbor" if args.edition == "harbor"
                           else ROOT / ".local/game" / args.edition)).resolve()
@@ -137,6 +139,10 @@ def game_command(args):
     if key != args.edition:
         raise ValueError("Набор не соответствует выбранному изданию")
     cmd = [program, "--sets", data.parent, "--set", key]
+    if not (args.program or args.check or args.headless):
+        other = ROOT / (".local/sets" if key == "harbor" else "sets")
+        if other.is_dir() and other.resolve() != data.parent:
+            cmd.extend(["--sets", other])
     if args.profile:
         cmd.extend(["--profile", args.profile.resolve()])
     if args.check:

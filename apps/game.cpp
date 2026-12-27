@@ -1,4 +1,6 @@
 #include "game.hpp"
+#include "game_set.hpp"
+#include "launch_process.hpp"
 #include "records.hpp"
 #include "ui/Locale.h"
 #include "io/Ini.h"
@@ -36,13 +38,6 @@ struct GameFiles {
 // Populated before the first game resource is opened. No I/O during static initialisation.
 const GameFiles* active = nullptr;
 
-std::string fold(std::string key) {
-    for (char& ch : key) {
-        if (ch >= 'A' && ch <= 'Z') ch = static_cast<char>(ch + ('a' - 'A'));
-    }
-    return key;
-}
-
 fs::path preferences() {
 #ifndef REHT2_NO_EXTERNAL_SCRIPTS
     if (const auto* out = std::getenv("KING_HARNESS_OUT")) return fs::absolute(fs::u8path(out));
@@ -52,67 +47,11 @@ fs::path preferences() {
     return fs::u8path(path.get());
 }
 
-fs::path profile_for(const adapters::Mounted& pack, const adapters::Installation& source, const fs::path& parent) {
-    assets::Fingerprint id;
-    id.word(pack.resources.fingerprint);
-    if (source.objects.empty()) {
-        // Preserve the v1 TECH/WAY identity for existing profiles.
-        auto data = assets::load_catalog(*pack.store);
-        if (auto* problem = std::get_if<base::Diagnostic>(&data)) throw *problem;
-        id.word(std::get<assets::Catalog>(data).dataset_id);
-    } else {
-        for (const auto& entry : source.objects) {
-            id.field(entry.first);
-            id.field(entry.second.digest);
-        }
-    }
-    const auto path = fs::weakly_canonical(fs::absolute(parent)) /
-        (pack.resources.manifest.key() + "-" + std::to_string(id.value()));
-    for (auto p = path; ; p = p.parent_path()) {
-        if (fs::exists(p / "set.tsv") || fs::exists(p / "set.json") || fs::exists(p / "vehicle.tech"))
-            throw std::invalid_argument("profile inside an installation");
-        if (p == p.root_path()) break;
-    }
-    if (fs::is_symlink(path)) throw std::invalid_argument("profile is a link");
-    fs::create_directories(path);
-    if (fs::canonical(path) != path) throw std::invalid_argument("profile redirects to another directory");
-    return path;
-}
-
 GameFiles project(const adapters::Mounted& pack, const adapters::Installation& source, const fs::path& parent) {
-    const auto& disk = pack.store->index().names();
-    std::map<std::string,std::string> names;
-    if (!source.objects.empty()) {
-        for (const auto& [alias, object] : source.objects) {
-            const auto path = object.path();
-            if (object.text.empty() && (!disk.count(path) || fs::file_size(pack.root / path) != object.size))
-                throw std::invalid_argument("missing or truncated object: " + alias);
-            if (fs::path(path).extension()==".rpk") {
-                std::ifstream input(pack.root / path, std::ios::binary);
-                char magic[4];
-                if (!input.read(magic,4) || std::string(magic,4)!="RHP3")
-                    throw std::invalid_argument("invalid compiled asset: "+alias);
-            }
-            names.emplace(alias, path);
-        }
-    } else if (const auto report = disk.find("reht2-local.json"); report != disk.end()) {
-        const auto bytes = adapters::read_file(pack.root / fs::u8path(report->second), 4 * 1024 * 1024);
-        const auto info = nlohmann::json::parse(bytes, nullptr, false);
-        if (!info.contains("files") || !info["files"].is_object())
-            throw std::invalid_argument("invalid import inventory");
-        for (const auto& entry : info["files"].items()) {
-            const auto key = fold(entry.key());
-            if (!disk.count(key)) throw std::invalid_argument("missing imported file: " + key);
-            names.emplace(key, disk.at(key));
-        }
-    } else names = disk;
-    for (const char* file : {"vehicle.tech", "truck.ini", "kmjin.ini", "menu.fon", "mess.txt", "common/common.res",
-                            "common/trucks.b3d", "merchandise.sch", "load.res", "env/bf.way"}) {
-        if (!names.count(file))
-            throw std::invalid_argument(std::string("missing ") + file + " (repeat tools/import_game.py in a new directory)");
-    }
+    const auto names = inspect(pack, source);
     GameFiles files;
     files.profile = profile_for(pack, source, parent);
+    prepare_profile(files.profile);
     files.compiled = source.objects.count("truck.ini") &&
                      source.objects.at("truck.ini").codec=="reht2.settings/1";
     for (const auto& pair : source.objects)
@@ -187,15 +126,18 @@ int launch(std::vector<std::string> args) {
         choice.id = assets::parse_manifest({reinterpret_cast<const char*>(bytes.data()), bytes.size()}).id;
         roots.push_back(fs::current_path().parent_path());
     }
-    if (roots.empty()) roots.emplace_back("sets");
-    auto registry = adapters::discover(roots);
-    // Historical short-route manifests are fixtures for the archived CLI only.
-    for (auto it = registry.installed.begin(); it != registry.installed.end();) {
-        const auto provider = it->second.manifest.provider;
-        if (provider == assets::Provider::native || provider == assets::Provider::overlay)
-            it = registry.installed.erase(it);
-        else ++it;
+    if (choose && (!choice.id.empty() || !choice.overlays.empty()))
+        throw std::invalid_argument("choose --choose-set or an explicit selection");
+    if (choice.id.empty() && !choice.overlays.empty()) throw std::invalid_argument("missing base set");
+#if defined(REHT2_DESKTOP_LAUNCHER)
+    if (!check && !headless && !has("--list-sets") &&
+        (choose || (choice.id.empty() && settings.empty()) || has("-display") || has("/display"))) {
+        std::vector<std::string> request(args.begin()+1, args.end());
+        return spawn_sibling("reht2_launcher", request);
     }
+#endif
+    if (roots.empty()) roots.emplace_back("sets");
+    auto registry = games(roots);
     for (const auto& issue : registry.problems) std::cerr << "Resource set: " << issue << '\n';
     if (has("--list-sets")) {
         for (const auto& pair : registry.installed) {
@@ -204,13 +146,10 @@ int launch(std::vector<std::string> args) {
         }
         return registry.problems.empty() ? 0 : 1;
     }
-    if (choose && (!choice.id.empty() || !choice.overlays.empty()))
-        throw std::invalid_argument("choose --choose-set or an explicit selection");
-    if (choice.id.empty() && !choice.overlays.empty()) throw std::invalid_argument("missing base set");
     const bool restore = choice.id.empty() && !choose && !settings.empty();
     if (restore) choice = adapters::read_selection(settings);
     if (choice.id.empty()) {
-        const auto selected = trip::choose_set(registry, check || headless);
+        const auto selected = trip::choose_set(registry, true);
         if (!selected) return 0;
         choice = *selected;
     }

@@ -271,9 +271,31 @@ set_target_properties(reht2 PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED YES
 target_sources(reht2 PRIVATE ../apps/game.cpp ../apps/vehicle_pack.cpp ../apps/records.cpp ../apps/library.cpp ../apps/scene.cpp)
 target_include_directories(reht2 PRIVATE ../apps)
 target_link_libraries(reht2 PRIVATE reht2_sets)
-target_sources(reht2 PRIVATE ../apps/selection.cpp)
-set_source_files_properties(../apps/selection.cpp
-    PROPERTIES COMPILE_DEFINITIONS REHT2_SDL3=1)
+target_sources(reht2 PRIVATE ../apps/game_set.cpp ../apps/selection.cpp)
+if(NOT ANDROID AND NOT IOS)
+    # A separate desktop process. Reuse Enhanced settings, the monitor enumerator
+    # and UI libraries without linking the simulation, RHI or audio to the launcher.
+    target_compile_definitions(reht2 PRIVATE REHT2_DESKTOP_LAUNCHER)
+    add_executable(reht2_launcher WIN32
+        ../apps/launcher.cpp ../apps/launcher_ui.cpp ../apps/game_set.cpp
+        src/core/UserSettings.cpp src/core/GameplayValues.cpp src/ui/DisplayOptions.cpp
+        src/core/config/Field.cpp src/core/config/Section.cpp src/core/config/Traits.cpp src/core/config/Value.cpp
+        src/platform/sdl/SdlDisplay.cpp
+        src/third_party/imgui/imgui.cpp src/third_party/imgui/imgui_draw.cpp
+        src/third_party/imgui/imgui_tables.cpp src/third_party/imgui/imgui_widgets.cpp
+        src/third_party/imgui/imgui_impl_sdl3.cpp src/third_party/imgui/misc/freetype/imgui_freetype.cpp
+        "${CMAKE_BINARY_DIR}/generated/kNotoSansRegular.cpp")
+    target_include_directories(reht2_launcher PRIVATE src src/third_party/imgui ../apps)
+    target_compile_definitions(reht2_launcher PRIVATE IMGUI_ENABLE_FREETYPE _CRT_SECURE_NO_WARNINGS)
+    target_link_libraries(reht2_launcher PRIVATE reht2_sets SDL3::SDL3-static freetype)
+    if(MSVC)
+        target_compile_options(reht2_launcher PRIVATE /utf-8)
+    else()
+        target_compile_options(reht2_launcher PRIVATE -fsigned-char)
+    endif()
+    set_target_properties(reht2_launcher PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED YES
+        RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
+endif()
 set_target_properties(reht2 PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
 set_property(DIRECTORY PROPERTY VS_STARTUP_PROJECT reht2)
 if(ANDROID)

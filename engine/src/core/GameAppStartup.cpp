@@ -503,12 +503,9 @@ int GameMain(const char* commandLine) {
 
     DebugLog("%s %s", kProductName, kGameVersion);
     LoadSettings();
+    ResolveDisplaySettings();
     // Steam требует инициализации до создания устройства рендера, иначе не работает оверлей
     steam::Init();
-    if (!RunDisplayDialog(commandLine)) {
-        steam::Shutdown();
-        return 0;
-    }
 
     int32 exitCode = -1;
     if (app->Init()) {

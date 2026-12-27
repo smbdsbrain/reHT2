@@ -3,9 +3,7 @@
 #include <charconv>
 #include <iostream>
 #include <stdexcept>
-#if defined(REHT2_SDL3)
-#include <SDL3/SDL.h>
-#elif defined(REHT2_GLES2)
+#if defined(REHT2_GLES2)
 #define SDL_MAIN_HANDLED
 #include <SDL.h>
 #endif
@@ -15,11 +13,9 @@ namespace {
 using OptionsList = std::vector<std::string>;
 
 std::optional<std::size_t> ask(const std::string& title, const OptionsList& items, bool headless) {
-#if defined(REHT2_GLES2) || defined(REHT2_SDL3)
+#if defined(REHT2_GLES2)
     if (!headless) {
-#ifndef REHT2_SDL3
         SDL_SetMainReady();
-#endif
         constexpr std::size_t page = 4;
         std::size_t start = 0;
         for (;;) {
@@ -32,11 +28,7 @@ std::optional<std::size_t> ask(const std::string& title, const OptionsList& item
             const SDL_MessageBoxData dialog{SDL_MESSAGEBOX_INFORMATION, nullptr, "reHT2",
                 title.c_str(), static_cast<int>(buttons.size()), buttons.data(), nullptr};
             int selected = -1;
-#ifdef REHT2_SDL3
-            if (!SDL_ShowMessageBox(&dialog, &selected)) throw std::runtime_error(SDL_GetError());
-#else
             if (SDL_ShowMessageBox(&dialog, &selected) != 0) throw std::runtime_error(SDL_GetError());
-#endif
             if (selected == -2) {
                 start = start+count == items.size() ? 0 : start+count;
                 continue;
