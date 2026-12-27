@@ -323,6 +323,12 @@ void MenuControls::WriteControlsToProfile() {
             return;
         }
         stream->Read(mBindings, 0x178);
+        // Ранние профили сохраняли клавиатурные умолчания до выбора
+        // виртуального геймпада. Не трогаем заданные водителем привязки.
+        if (IsTouchControlsRecord(gCurrentInputDevice) &&
+            std::all_of(std::begin(mBindingsAlt), std::end(mBindingsAlt), [](int key) { return key < 0; })) {
+            FillGamepadDefaultBindings(mBindingsAlt, kActionCount);
+        }
     } else {
         // старый (или пустой) профиль - перезалить дефолтами и проставить версию
         file.reset();
@@ -441,9 +447,6 @@ MenuControls::MenuControls(ScreenElement* src)
     mSpriteData[2]                = gDefaultStateDataTmp;
     mSpriteData[3]                = gDefaultStateDataTmp;
 
-    // прочитать привязки клавиатуры (устройство 0) из рантайм-таблиц ввода
-    ResetControlBinding();
-
     char retStr[80];
     IniReadString("EFFECTS", "demo", "off", retStr, 60, gGameApp.mConfigFileName);
     if (!strcmp(retStr, "on")) {
@@ -457,7 +460,8 @@ MenuControls::MenuControls(ScreenElement* src)
         mInputId = 0;
     }
     mInputId = ResolveInputDeviceId(mInputId);
-    SelectInputDevice(mInputId);
+    // У нового водителя эти привязки сразу записываются в профиль.
+    ResetControlBinding();
 
     SpriteContainer* pageContainer = new SpriteContainer("MENU", 0);
     pageContainer->AddChild(Sprite::CreateButtonAtPos("c\\canc", kBtnCancel, 323, 490));
