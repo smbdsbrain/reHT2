@@ -1,6 +1,6 @@
 "use strict";
 
-const data = JSON.parse(document.getElementById("matrix-data").textContent);
+// The shared card renderer has already decoded the board payload.
 const packs = document.getElementById("pack-select");
 const hosts = document.getElementById("pack-platform");
 const results = document.getElementById("measurements");
@@ -28,10 +28,10 @@ function measure(row) {
   const sample = entries[0][1].values;
   const format = row.version === 3
     ? (row.imported ? "Импорт v3" : "Harbor v3 · Свои текстуры") + " · Объектов " + sample.files +
-      ", карт " + sample.maps + (sample.vehicles ? ", описаний техники " + sample.vehicles : "")
+      ", файлов дорожной сети " + sample.maps + (sample.vehicles ? ", описаний техники " + sample.vehicles : "")
     : !row.imported
     ? (row.id === "harbor" ? "JSON v2 · Независимый набор" : "JSON v2 · Замена экономики")
-    : "Импорт v2 · Файлов " + sample.files + ", карт WAY " + sample.maps +
+    : "Импорт v2 · Файлов " + sample.files + ", файлов WAY " + sample.maps +
       (sample.vehicles ? ", моделей техники " + sample.vehicles : "");
   line.append(el("p", format));
   const behavior = el("div");
@@ -79,13 +79,22 @@ function refresh(event) {
   results.replaceChildren(...data.sets.filter(row => !packs.value || row.id === packs.value).map(measure));
   document.getElementById("previous").replaceChildren(...data.history
     .filter(row => !packs.value || row.id === packs.value).map(measure));
-  const hash = [packs.value, hosts.value].join("/");
-  if (event) history.replaceState(null, "", "#" + hash);
+  if (event) {
+    const params = new URLSearchParams(location.hash.slice(1));
+    for (const [key, value] of [["pack", packs.value], ["host", hosts.value]]) {
+      if (value) params.set(key, value);
+      else params.delete(key);
+    }
+    history.replaceState(null, "", "#" + (params.toString() || "runs"));
+  }
 }
 
 for (const row of data.sets) packs.add(new Option(row.title, row.id));
 for (const [key, name] of Object.entries(data.hosts)) hosts.add(new Option(name, key));
-const [pack, platform] = location.hash.slice(1).split("/");
+const saved = new URLSearchParams(location.hash.slice(1));
+const [oldPack, oldHost] = location.hash.slice(1).split("/");
+const pack = saved.get("pack") || oldPack, platform = saved.get("host") || oldHost;
+document.getElementById("open-runs").onclick = () => document.getElementById("runs").scrollIntoView();
 if (data.sets.some(row => row.id === pack)) packs.value = pack;
 if (Object.hasOwn(data.hosts, platform)) hosts.value = platform;
 packs.addEventListener("change", refresh);

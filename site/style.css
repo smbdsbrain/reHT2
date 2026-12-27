@@ -286,14 +286,21 @@ dialog::backdrop{background:#060809c9;backdrop-filter:blur(4px)}
   .switch button{padding-inline:5px}
 }
 
-/* Compact run report. The historical dashboard retains its own layout. */
+/* Current runs are independent of the historical scenario verdicts. */
+#runs{margin-top:42px;padding-top:26px;border-top:1px solid #444d51;scroll-margin-top:12px}
+#runs>details{margin-top:18px}
+#runs>details>summary{cursor:pointer;color:var(--yellow);margin:14px 0}
+.scope a,.period{color:var(--yellow)}
+#open-runs{color:var(--yellow)}
+.current .scope a:hover,#open-runs:hover{color:white}
+.current .lcd span{font-size:13px}
 .current .hero{height:clamp(245px,21vw,335px);min-height:0}
 .current .hero h1{width:min(26vw,320px)}
 .current .hero p{margin:8px 0 18px;font-size:19px}
-.filters{display:flex;align-items:end;gap:14px;flex-wrap:wrap}
-.filters h2{flex:1}
-.filters label{color:#c3c9cc;font-size:14px;font-weight:600;display:grid;gap:5px}
-.filters select{background:#242b2f;color:#faf8ee;border:1px solid #525b60;border-radius:4px;padding:8px 12px;max-width:100%;font-size:15px}
+#runs .filters{display:flex;align-items:end;gap:14px;flex-wrap:wrap}
+#runs .filters h2{flex:1}
+#runs .filters label{color:#c3c9cc;font-size:14px;font-weight:600;display:grid;gap:5px}
+#runs .filters select{background:#242b2f;color:#faf8ee;border:1px solid #525b60;border-radius:4px;padding:8px 12px;max-width:100%;font-size:15px}
 .scope{color:#c2cacc;margin:14px 0 24px;text-wrap:pretty}
 .grid-head,.summary-row{display:grid;grid-template-columns:1fr 1.04fr 1.23fr 1fr;gap:20px;align-items:start;padding:15px 20px}
 .grid-head{background:#101518;color:#b9c3c7;font-weight:600;font-size:14px;border:1px solid #414a50;border-bottom:0;border-radius:6px 6px 0 0}
@@ -314,12 +321,12 @@ dialog::backdrop{background:#060809c9;backdrop-filter:blur(4px)}
 #repeat p{margin:10px 0}
 #repeat pre{overflow:auto;background:#111719;color:#fff1d2;padding:13px;border-left:3px solid var(--yellow);font-size:14px}
 @media(max-width:900px){
- .filters h2{flex-basis:100%}.filters label{flex:1;min-width:0}
+ #runs .filters h2{flex-basis:100%}#runs .filters label{flex:1;min-width:0}
  .grid-head{display:none}.summary-row{grid-template-columns:1fr 1fr;gap:12px}.no-run{grid-column:span 1}
  .current .hero h1{width:230px}.current .hero p{font-size:17px}
 }
 @media(max-width:600px){
- .filters label{flex-basis:100%}.summary-row,.observation{grid-template-columns:1fr;gap:7px}
+ #runs .filters label{flex-basis:100%}.summary-row,.observation{grid-template-columns:1fr;gap:7px}
  .summary-row{padding:14px 16px}.measurement details{padding-inline:16px}
  .measurement{margin-bottom:10px;border-radius:6px}.current .plate{padding-inline:14px}
  .observation{gap:2px}.current .hero h1{width:195px}.current .hero p{max-width:270px}

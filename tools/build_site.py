@@ -168,7 +168,33 @@ def archive_data():
 
 
 def public_data():
-    return matrix.resource_sets.current()
+    # Keep one source for the instructions, verdict precedence and per-edition evidence.
+    groups, tasks, _ = matrix.catalogue()
+    records = matrix.results(tasks, DATA / "results.tsv")
+    notes = outcome_notes(records, "match", "confirmed.tsv")
+    notes.update(outcome_notes(records, "different", "differences.tsv", required=True))
+    sections = {key: [label, icon] for key, label, icon in read(SITE / "sections.tsv", "key section icon")}
+    rows = {r[0]: r for r in read(DATA / "scenarios.tsv", "id category title summary action compare control pending")}
+    keys = [key for key, in read(SITE / "key_checks.tsv", "id")]
+    matrix.check(100 <= len(keys) <= 250 and len(keys) == len(set(keys)), "key scenario count or duplicates")
+    cases = []
+    for key in keys:
+        matrix.check(key in rows and key in tasks and tasks[key].kind == "CASE", key)
+        _, category, title, summary, action, compare, control, pending = rows[key]
+        matrix.check(category in groups and category in sections and pending == "0", key)
+        flags, detail = project(tasks[key], records)
+        matrix.check(any(v in {"internal", "match", "different"} for group in detail for v, _, _ in group),
+                     f"no reproducible result for {key}")
+        cases.append([key, category, title, summary, flags, action, compare, control, detail,
+                      [notes.get((key, ed)) for ed in EDITIONS]])
+    return dict(matrix.resource_sets.current(), cases=cases, sections=sections)
+
+
+def board_script(archive=False):
+    shared = (SITE / "archive.js").read_text(encoding="utf8")
+    if archive:
+        return shared
+    return shared + "\n;(() => {\n" + (SITE / "board.js").read_text(encoding="utf8") + "\n})();"
 
 
 def page(data, archive=False):
@@ -181,7 +207,7 @@ def page(data, archive=False):
 def standalone(dest):
     html = page(public_data())
     css = (SITE / "style.css").read_text(encoding="utf8")
-    script = (SITE / "board.js").read_text(encoding="utf8")
+    script = board_script()
     html = html.replace('<link rel="stylesheet" href="style.css">', "<style>"+css+"</style>")
     html = html.replace('<script defer src="board.js"></script>', "")
     html = html.replace("</body>", "<script>"+script+"</script></body>")
@@ -207,10 +233,10 @@ def build(out, archive=False):
         dest = out / name
         matrix.check(src.resolve() == src and src.is_file(), name)
         dest.parent.mkdir(exist_ok=True)
-        dest.write_bytes(src.read_bytes())
+        dest.write_bytes(board_script(archive).encode("utf8") if name == "board.js" else src.read_bytes())
     (out / "index.html").write_bytes(html.encode("utf8"))
     summary = (f"{len(data['cases'])} scenarios, {len(data['objects'])} objects" if archive
-               else f"{len(data['sets'])} sets, {sum(len(s['runs']) for s in data['sets'])} observations")
+               else f"{len(data['cases'])} key scenarios, {len(data['sets'])} sets, {sum(len(s['runs']) for s in data['sets'])} observations")
     print(f"{summary} -> {out / 'index.html'}")
 
 

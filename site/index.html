@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#14191c">
-  <title>reHT2 · Проверенные наборы и платформы</title>
+  <title>reHT2 · Матрица совместимости</title>
   <link rel="icon" href="badge.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script defer src="board.js"></script>
@@ -17,13 +17,54 @@
       <p>Открытый движок для «Дальнобойщиков 2»</p>
       <nav aria-label="О проекте">
         <a class="plate gold" href="#repeat">Как повторить</a>
-        <a class="plate" href="https://github.com/smbdsbrain/reHT2" rel="noopener">GitHub ↗</a>
+        <a class="plate" id="github" href="https://github.com/smbdsbrain/reHT2" rel="noopener">GitHub ↗</a>
       </nav>
     </div>
   </header>
   <main class="wrap" id="matrix">
-    <div class="filters">
+    <div class="intro">
       <h2>Матрица совместимости</h2>
+      <div class="edition switch" role="group" aria-label="Исходная игра">
+        <button data-ed="0" aria-pressed="true"><span data-icon="steam"></span>Steam</button>
+        <button data-ed="1" aria-pressed="false"><span data-icon="gog"></span>GOG</button>
+        <button data-ed="2" aria-pressed="false"><span data-icon="disc"></span>CD 8.0</button>
+      </div>
+    </div>
+    <p class="scope">Здесь собраны ключевые игровые ситуации. Индикатор показывает результаты прежних сравнений с оригиналом. <a href="#runs">Прогоны текущего ядра Enhanced</a> учитываются отдельно.</p>
+    <section class="panel" aria-label="Общий прогресс">
+      <i class="bolt tl"></i><i class="bolt tr"></i><i class="bolt bl"></i><i class="bolt br"></i>
+      <div class="lcd">
+        <div class="digits" id="digits" aria-hidden="true"></div>
+        <span>Сверено ранее</span>
+      </div>
+      <div class="progress">
+        <div class="topline">
+          <strong id="metric"></strong>
+          <button id="meaning" aria-label="Как считаем прогресс"><span data-icon="info"></span>Как считаем</button>
+        </div>
+        <div class="meter" role="img" id="meter"></div>
+        <div class="legend" id="legend" role="group" aria-label="Фильтр по статусу"></div>
+      </div>
+    </section>
+    <p id="cd-note" hidden>Для CD 8.0 завершённых сравнений с оригиналом пока нет.</p>
+    <div class="tools">
+      <div class="modes">
+        <button data-mode="cases" aria-pressed="true">Сценарии <span></span></button>
+        <button id="open-runs">Наборы и платформы</button>
+      </div>
+      <div class="filters">
+        <div class="select"><span data-icon="filter"></span><select id="group" aria-label="Раздел"></select><span data-icon="down"></span></div>
+        <label class="search"><span data-icon="search"></span><input id="query" type="search" maxlength="96" placeholder="Поиск по проверкам" aria-label="Поиск по проверкам"><kbd>/</kbd></label>
+      </div>
+    </div>
+    <div class="result" hidden><span id="found" role="status"></span><button data-reset>Сбросить фильтры <span data-icon="cross"></span></button></div>
+    <noscript>Для поиска и фильтров включите JavaScript. Исходные данные доступны в каталоге coverage репозитория.</noscript>
+    <section id="cards" aria-label="Проверки"></section>
+    <div id="empty" hidden><h3>Проверок не найдено</h3><button class="plate" data-reset>Показать все проверки</button></div>
+    <nav id="pages" aria-label="Страницы"></nav>
+    <section id="runs">
+    <div class="filters">
+      <h2>Прогоны Enhanced</h2>
       <label>Набор<select id="pack-select"><option value="">Все наборы</option></select></label>
       <label>Платформа<select id="pack-platform"><option value="">Все платформы</option></select></label>
     </div>
@@ -34,7 +75,7 @@
       <summary>Архив v2 · короткий рейс Harbor, Parcel и прошлые запуски</summary>
       <section id="previous" aria-label="Архивные результаты v2"></section>
     </details>
-    <noscript>Для просмотра результатов включите JavaScript.</noscript>
+    </section>
     <section id="repeat">
       <h3>Как повторить</h3>
       <p>Соберите цель <code>reht2</code> и выполните команду из корня проекта. Подставьте путь к программе вместо <code>EXE</code>.</p>
@@ -49,7 +90,11 @@ python tests/enhanced.py EXE --originals sets --edition harbor</pre>
       <pre>python tools/build_site.py --archive --out .local/archive</pre>
     </section>
   </main>
-  <footer class="wrap"><span>reHT2 · Наборы v3</span><a href="#top">Наверх ↑</a></footer>
+  <footer class="wrap"><span>reHT2 <b>·</b> Независимый проект</span><button id="about">О проекте и лицензии</button><a href="#top">Наверх ↑</a></footer>
+  <dialog id="dialog" aria-labelledby="modal-heading">
+    <form method="dialog"><button class="close" aria-label="Закрыть"><span data-icon="cross"></span></button></form>
+    <div id="detail"></div>
+  </dialog>
   <script type="application/json" id="matrix-data">@@BOARD@@</script>
 </body>
 </html>

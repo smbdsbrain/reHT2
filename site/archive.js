@@ -5,7 +5,7 @@ const data = JSON.parse($('#matrix-data').textContent);
 $('#matrix-data').remove();
 const repo = 'https://github.com/smbdsbrain/reHT2';
 const preview = ['file:', ''].includes(location.protocol) || ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
-const statuses = ['Подтверждено','Отличается','Не протестировано','Не реализовано'];
+const statuses = data.sets ? ['Совпало','Отличается','Нет сверки','Не реализовано'] : ['Подтверждено','Отличается','Не протестировано','Не реализовано'];
 const editions = ['Steam','GOG','CD 8.0'];
 const types = ['ok','diff','wait','todo'];
 const signs = ['check','alert','clock','cross'];
@@ -84,7 +84,7 @@ function setupResources({sets,hosts,game}) {
   program.onchange=pack.onchange=host.onchange=draw;
   draw();
 }
-setupResources(data.resources);
+if (data.resources) setupResources(data.resources);
 const PAGE=12;
 let mode='cases', edition=0, status=-1, page=1, group='', filtered=[], current='';
 const query=$('#query'), dialog=$('#dialog');
@@ -112,7 +112,7 @@ function displaySummary() {
   });
   const percent=(100*counts[0]/total).toFixed(1).replace('.',',');
   $('#digits').innerHTML=lcd(percent);
-  $('#metric').textContent='Подтверждено '+fmt(counts[0])+' из '+fmt(total)+' '+(mode==='cases'?'сценариев':'объектов');
+  $('#metric').textContent=(data.sets?'Совпало в прошлых сравнениях · ':'Подтверждено ')+fmt(counts[0])+' из '+fmt(total)+' '+(mode==='cases'?'сценариев':'объектов');
   $('#meter').setAttribute('aria-label',percent+'% подтверждено. '+counts.map((n,i)=>statuses[i]+' '+n).join(', '));
   $('#meter').innerHTML=counts.map((n,i)=>n?`<span class="${cls[i]}" style="flex:${n}"></span>`:'').join('');
   $('#legend').innerHTML=counts.map((n,i)=>`<button class="${cls[i]}" data-status="${i}" aria-pressed="${status===i}"><i></i>${statuses[i]} <b>${fmt(n)}</b></button>`).join('');
@@ -157,6 +157,9 @@ function drawCards() {
 }
 function save() {
   const p=new URLSearchParams();
+  if (data.sets) {
+    for (const [k,v] of new URLSearchParams(location.hash.slice(1))) if (k==='pack'||k==='host') p.set(k,v);
+  }
   if (edition) p.set('game',['steam','gog','cd'][edition]);
   if (mode!=='cases') p.set('list',mode);
   if (status>=0) p.set('status',types[status]);
@@ -193,8 +196,8 @@ function openCard(row) {
     'Завершённой сверки с этой версией игры пока нет.','Полная проверка ещё не реализована. Отдельные части механики могут работать.'];
   const detail=generic ? [] : row[8][edition];
   const conditions=detail.map(([verdict,mode,hosts])=>`<li>${esc(verdicts[verdict])}<small>${names[mode]} · ${hosts.map(h=>names[h]).join(', ')}</small></li>`).join('');
-  show(nameOf(row),`${esc(data.sections[row[1]][0])} &nbsp; / &nbsp; ${editions[edition]}`,
-    statusTag(status)+`<p>${esc((!generic && row[9][edition]) || notes[status])}</p>`+
+  show(nameOf(row),`${esc(row[0])} &nbsp; / &nbsp; ${esc(data.sections[row[1]][0])} &nbsp; / &nbsp; ${editions[edition]}`,
+    (data.sets?'<p class="period">Сравнение до перехода на Enhanced</p>':'')+statusTag(status)+`<p>${esc((!generic && row[9][edition]) || notes[status])}</p>`+
     fields.map((v,i)=>`<h3>${keys[i]}</h3><p>${period(v)}</p>`).join('')+
     (conditions?`<ul class="evidence">${conditions}</ul>`:'')+
     `<button class="copy" id="link">Скопировать ссылку на проверку</button>`);
@@ -204,7 +207,8 @@ function openCard(row) {
     catch {button.textContent='Ссылка на проверку в адресной строке'}
   };
 }
-$('#meaning').onclick=()=>show('Как считаем прогресс','Сравнение с оригиналом',
+$('#meaning').onclick=()=>data.sets ? show('Как читается шкала','Прежние сравнения',
+  '<p>Зелёный сегмент показывает долю сценариев с подтверждённым совпадением в выбранном издании. Если хотя бы в одном режиме результат различался, сценарий отмечен жёлтым. Серым показаны сценарии без завершённого парного сравнения. Внутренние тесты не повышают процент.</p><p>Это наблюдения до перехода на Enhanced. Для текущего ядра откройте «Наборы и платформы».</p>') : show('Как считаем прогресс','Сравнение с оригиналом',
   '<p>Процент показывает долю подтверждённых проверок в выбранном издании и списке. Каждый пункт учитывается один раз. Фильтры и поиск меняют только список ниже.</p>'+
   ['Есть совпадение хотя бы в одном проверенном режиме и нет известных расхождений в этом издании.',
    'Найдено расхождение хотя бы в одном сравнении. Оно имеет приоритет над совпадениями.',
@@ -220,7 +224,7 @@ function about() {
 }
 if (preview) $('#github').onclick=e=>{e.preventDefault();about()};
 $('#about').onclick=about;
-$('#start').onclick=()=>{
+if ($('#start')) $('#start').onclick=()=>{
   const game=['steam','gog','cd'][edition], example=game==='cd'?'путь/к/диску.iso':'путь/к/папке/игры';
   show('Как запустить reHT2',editions[edition]+' · Предварительная версия',
     `<h3>Демонстрационный рейс без установки игры</h3>
@@ -276,7 +280,7 @@ $('#pages').onclick=e=>{
 function load() {
   const p=new URLSearchParams(location.hash.slice(1));
   edition=Math.max(0,['steam','gog','cd'].indexOf(p.get('game')));
-  mode=p.get('list')==='objects'?'objects':'cases';
+  mode=data.objects && p.get('list')==='objects'?'objects':'cases';
   status=types.indexOf(p.get('status'));
   group=p.get('group')||'';
   page=Math.floor(Number(p.get('page')))||1;

@@ -229,9 +229,14 @@ class PublicTests(unittest.TestCase):
             board = json.loads(html.split('id="matrix-data">',1)[1].split('</script>',1)[0])
             self.assertEqual(board,site.public_data())
             self.assertNotIn("objects",board)
-            self.assertNotIn("cases",board)
+            keys = {c[0] for c in board["cases"]}
+            self.assertEqual(len(keys), len(board["cases"]))
+            self.assertTrue(100 <= len(keys) <= 250)
+            self.assertTrue({"DRIVE-02", "TRAFFIC-01", "HITCH-02", "SAVE-03", "REF-15"} <= keys)
+            self.assertTrue(all(len(c[4]) == len(c[8]) == 3 and all(c[5:8]) for c in board["cases"]))
+            self.assertTrue(all('id="'+k+'"' in html for k in ("cards", "query", "pages", "dialog")))
             self.assertNotIn("TRUCK.COMMON.TRUCKS",html)
-            self.assertLess(len(html),50000)
+            self.assertLess(len(html.encode("utf8")), 350000)
             sets = {row["id"]:row["runs"] for row in board["sets"]}
             self.assertEqual(set(sets), {"harbor", "steam", "gog", "cd"})
             self.assertTrue(all(row["version"] == 3 for row in board["sets"]))
