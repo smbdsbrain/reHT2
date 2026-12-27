@@ -5,7 +5,7 @@
 
 #if defined(__ANDROID__)
 #include "platform/TitanKeyboard.h"
-inline const bool kDefaultTouchControls = !platform::IsTitanPhone();
+inline const bool kDefaultTouchControls = platform::HasTouchScreen() && !platform::IsTitanPhone();
 #elif defined(SDL_PLATFORM_IOS)
 inline constexpr bool kDefaultTouchControls = true;
 #else
@@ -38,6 +38,7 @@ struct ControlsSettings : config::Section<ControlsSettings, config::Scope::User>
     CONFIG_FIELD(bool, gamepad, true, ::config::Meta{}.WithLabel("Подключать геймпад автоматически"))
     CONFIG_FIELD(bool, padRumble, true, ::config::Meta{}.WithLabel("Вибрация геймпада"))
     CONFIG_FIELD(int32, padStrength, 100, ::config::Meta{}.WithMin(0).WithMax(100).WithLabel("Сила вибрации"))
+    CONFIG_FIELD(bool, padOverlay, false, ::config::Meta{}.WithLabel("Кнопки поверх игры с геймпадом"))
     CONFIG_FIELD(int32, stickZone, 12, ::config::Meta{}.WithMin(0).WithMax(30).WithLabel("Мёртвая зона стика"))
 #endif
 };

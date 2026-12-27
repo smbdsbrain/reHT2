@@ -35,6 +35,7 @@ struct Options {
     Steering steering = Steering::Wheel;
     int size = 100;
     bool pedalLeft = false, gears = true, horn = true, handbrake = true;
+    bool auxiliary = false;
     bool more = false, offer = false, cargo = false, tractor = false, hitch = false, engineOff = false, single = true;
 };
 
@@ -73,7 +74,10 @@ struct Layout {
         } else {
             button(Wheel, left + 4 * s, bottom - 37 * s, 36, 36);
         }
-        if (o.pedalLeft) {
+        if (o.auxiliary) {
+            for (int id = Wheel; id <= Horn; ++id) rect[id] = {};
+            rect[Left] = rect[Right] = rect[Center] = {};
+        } else if (o.pedalLeft) {
             for (auto& r : rect) if (r.w) r.x = center * 2 - r.x - r.w;
             std::swap(rect[Left], rect[Right]);
             std::swap(rect[GearDown], rect[GearUp]);
@@ -86,6 +90,7 @@ struct Layout {
         if (o.engineOff && !o.more) button(Engine, right - 40 * s, top, 12, 12);
         if (o.offer) button(Buy, center - 15 * s, top, 30, 12);
         else if (o.tractor && o.hitch && !o.more) button(Trailer, center - 15 * s, top, 30, 12);
+        else if (o.auxiliary && o.cargo && !o.more) button(Sell, center - 15 * s, top, 30, 12);
         if (o.more) {
             constexpr int columns = 5;
             const float row = std::min(14 * s, (bottom - top - 59 * s) / 2);

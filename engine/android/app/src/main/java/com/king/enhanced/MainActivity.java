@@ -28,13 +28,13 @@ public class MainActivity extends SDLActivity implements TitanKeyboard.Output, I
         // SDL запрашивает размеры экрана уже на первой поверхности.
         setRequestedOrientation(TITAN ? ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
                 : ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
-        if (TITAN) {
-            // Задать умолчания до создания объектов настроек в libmain.so.
-            try {
-                Os.setenv("REHT2_TITAN2", "1", true);
-            } catch (ErrnoException e) {
-                throw new IllegalStateException(e);
-            }
+        // Задать умолчания до создания объектов настроек в libmain.so.
+        try {
+            if (TITAN) Os.setenv("REHT2_TITAN2", "1", true);
+            boolean touch = getPackageManager().hasSystemFeature(android.content.pm.PackageManager.FEATURE_TOUCHSCREEN);
+            Os.setenv("REHT2_NO_TOUCH", touch ? "0" : "1", true);
+        } catch (ErrnoException e) {
+            throw new IllegalStateException(e);
         }
         super.onCreate(savedInstanceState);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);

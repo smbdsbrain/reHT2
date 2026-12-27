@@ -10,6 +10,8 @@
 #include "input/InputManager.h"
 #include "input/InputPoll.h"
 #include "input/MobileBindings.h"
+#include "input/TouchControls.h"
+#include "platform/TitanKeyboard.h"
 #include "platform/Window.h"
 #include "third_party/imgui/imgui.h"
 #include "ui/MobileControlsWindow.h"
@@ -147,7 +149,7 @@ void GamepadEvent(const void* event) {
 
 void PrepareGamepad() {
     platform::RefreshMobileGamepad();
-    const uint32 id = gControlsSettings.gamepad ? platform::MobileGamepadId() : 0;
+    const uint32 id = (gControlsSettings.gamepad || !platform::HasTouchScreen()) ? platform::MobileGamepadId() : 0;
     if (device != id) {
         ResetPad();
         device = id;
@@ -229,6 +231,7 @@ void RouteGamepad(platform::JoystickState& state) {
         }
         if (actions.photo) Key(SDL_SCANCODE_F6, SDLK_F6);
         if (actions.pause) Key(SDL_SCANCODE_PAUSE, SDLK_PAUSE);
+        gTouchControls.MergeButtons(state);
     }
     pending = -1;
     if (mode == PadMode::Menu) {

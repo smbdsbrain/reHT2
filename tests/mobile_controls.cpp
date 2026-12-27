@@ -18,15 +18,19 @@ static void checkLayout(Rect area, const Options& o) {
     Layout layout;
     layout.Build(area, o);
     const auto& r = layout.rect;
-    check(bool(r[Center].w) == (o.steering == Steering::Gyro), "gyro calibration");
-    check(bool(r[Wheel].w) == (o.steering == Steering::Wheel), "wheel");
-    check(bool(r[Left].w) == (o.steering == Steering::Arrows), "arrows");
+    check(bool(r[Center].w) == (!o.auxiliary && o.steering == Steering::Gyro), "gyro calibration");
+    check(bool(r[Wheel].w) == (!o.auxiliary && o.steering == Steering::Wheel), "wheel");
+    check(bool(r[Left].w) == (!o.auxiliary && o.steering == Steering::Arrows), "arrows");
     if (r[Left].w) check(r[Left].x < r[Right].x, "swapped arrows");
-    check((r[Gas].x < r[Brake].x) == o.pedalLeft, "pedal side");
-    check(r[GearDown].x < r[GearUp].x, "swapped gears");
+    if (o.auxiliary) {
+        for (int id = Wheel; id <= Horn; ++id) check(!r[id].w, "pad mode has driving controls");
+    } else {
+        check((r[Gas].x < r[Brake].x) == o.pedalLeft, "pedal side");
+        check(r[GearDown].x < r[GearUp].x, "swapped gears");
+    }
     check(bool(r[Buy].w) == o.offer, "context");
     check(bool(r[Trailer].w) == (o.tractor && (o.more || (o.hitch && !o.offer))), "trailer");
-    check(bool(r[Sell].w) == (o.more && o.cargo), "drop");
+    check(bool(r[Sell].w) == (o.cargo && (o.more || (o.auxiliary && !o.offer && !(o.tractor && o.hitch)))), "drop");
     check(bool(r[Save].w) == (o.more && o.single), "save");
     check(bool(r[Engine].w) == (o.more || o.engineOff), "engine");
     for (int i = 0; i < Count; ++i) {
@@ -64,6 +68,10 @@ static void checkOptions() {
                     o.cargo = flags & 32;
                     o.tractor = true;
                     o.hitch = o.cargo;
+                    checkLayout(area, o);
+                    o.auxiliary = true;
+                    checkLayout(area, o);
+                    o.hitch = false;
                     checkLayout(area, o);
                 }
             }

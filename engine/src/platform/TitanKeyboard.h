@@ -18,6 +18,11 @@ inline bool IsTitanPhone() {
 }
 
 #ifdef __ANDROID__
+inline bool HasTouchScreen() {
+    static const char* const flag = std::getenv("REHT2_NO_TOUCH");
+    return !flag || *flag != '1';
+}
+
 bool UsesTitanKeyboard();
 void ApplyTitanKeyboard();
 #else

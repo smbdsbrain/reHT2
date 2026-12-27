@@ -4,6 +4,7 @@
 
 struct ImFont;
 struct SDL_Sensor;
+namespace platform { struct JoystickState; }
 
 // Экранное управление для сенсорного экрана: руль, педали и кнопки поверх
 // кадра. Игре оно видно виртуальным геймпадом platform::kVirtualPadName с его
@@ -20,6 +21,9 @@ public:
     bool HandleEvent(const void* event);
     // Видно ли управление сейчас (условие проверяется заново)
     bool IsVisible() const;
+#ifdef __ANDROID__
+    void MergeButtons(platform::JoystickState& state) const;
+#endif
     // Внутри кадра imgui
     void Draw(ImFont* font);
 
@@ -63,6 +67,7 @@ private:
 
     float mValue[touch::Count] {};
     bool mHeld[touch::Count] {};
+    bool mPressed[touch::Count] {};
     uint8 mTapFrames[touch::Count] {};
     Finger mFingers[kMaxFingers];
 };

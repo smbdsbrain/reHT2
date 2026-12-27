@@ -17,6 +17,10 @@
 #include "third_party/imgui/imgui.h"
 #include "ui/hud/HudLayout.h"
 #include "ui/menu/MenuControls.h"
+#ifdef __ANDROID__
+#include "input/MobilePadInput.h"
+#include "ui/menu/ingame/InGameMenu.h"
+#endif
 
 #include <SDL3/SDL.h>
 #include <algorithm>
@@ -56,6 +60,7 @@ constexpr uint64 kDropDelay = 1000;
 struct ControlDesc {
     const char* mLabel;
     int32 mPadButton;
+    int32 mAction = -1;
 };
 
 constexpr ControlDesc kControls[] = {
@@ -64,21 +69,21 @@ constexpr ControlDesc kControls[] = {
     {"−", platform::kPadButtonLeftShoulder},
     {"P", platform::kPadButtonSouth},
     {"", platform::kPadButtonEast},
-    {"МОТОР", platform::kPadButtonWest},
-    {"", platform::kPadButtonDpadUp},
-    {"ДВОРНИКИ", platform::kPadButtonDpadDown},
-    {"СЦЕПКА", platform::kPadButtonDpadRight},
-    {"ПЕЙДЖЕР", platform::kPadButtonDpadLeft},
-    {"", platform::kPadButtonBack},
-    {"", platform::kPadButtonNorth},
-    {"", platform::kPadButtonRightStick},
-    {"СБРОС 1 с", platform::kPadButtonLeftStick},
+    {"МОТОР", platform::kPadButtonWest, kActionStartEngine},
+    {"", platform::kPadButtonDpadUp, kActionBeams},
+    {"ДВОРНИКИ", platform::kPadButtonDpadDown, kActionWiper},
+    {"СЦЕПКА", platform::kPadButtonDpadRight, kActionAttachTrailer},
+    {"ПЕЙДЖЕР", platform::kPadButtonDpadLeft, kActionPagerNext},
+    {"", platform::kPadButtonBack, kActionMap},
+    {"", platform::kPadButtonNorth, kActionOutsideView},
+    {"", platform::kPadButtonRightStick, kActionBuy},
+    {"СБРОС 1 с", platform::kPadButtonLeftStick, kActionSell},
     {"", -1}, {"", -1}, {"", -1}, {"", -1},
-    {"ЗЕРКАЛО", platform::kPadButtonStart},
-    {"СТАТУС", platform::kPadButtonMisc1},
-    {"ФИРМА", platform::kPadButtonMisc2},
-    {"РАЦИЯ", platform::kPadButtonMisc3},
-    {"СОХРАНИТЬ", platform::kPadButtonMisc4},
+    {"ЗЕРКАЛО", platform::kPadButtonStart, kActionTv},
+    {"СТАТУС", platform::kPadButtonMisc1, kActionState},
+    {"ФИРМА", platform::kPadButtonMisc2, kActionMyCompany},
+    {"РАЦИЯ", platform::kPadButtonMisc3, kActionRadio},
+    {"СОХРАНИТЬ", platform::kPadButtonMisc4, kActionQuickSave},
     {"Ноль", -1},
 };
 static_assert(sizeof(kControls) / sizeof(*kControls) == C::Count);
@@ -191,14 +196,25 @@ float TouchControls::ReadSteering() {
     return mMotion.Sample(dt, gravity[0], gravity[1], gravity[2], rate[2], gyro, gControlsSettings.turnAngle);
 }
 
+static bool AuxiliaryButtons() {
+#ifdef __ANDROID__
+    return platform::HasTouchScreen() && gControlsSettings.padOverlay && platform::IsMobileGamepad(gCurrentInputDevice.mJoyIndex);
+#else
+    return false;
+#endif
+}
+
 bool TouchControls::IsVisible() const {
-    if (!mEnabled || !mFocused || IsGameLoading() || !gTheGame || !gViewerInstance || !gViewerInstance->mAttachedVehicle) {
+    if (!mFocused || IsGameLoading() || !gTheGame || !gViewerInstance || !gViewerInstance->mAttachedVehicle) {
         return false;
     }
     if (gGameApp.mInputScreen != gTheGame || gGameApp.mGamePause != 0) {
         return false;
     }
-    return IsTouchControlsRecord(gCurrentInputDevice);
+#ifdef __ANDROID__
+    if (gPauseScreenshot && gMenuControls->IsAnyHudPanelOpen()) return false;
+#endif
+    return (mEnabled && IsTouchControlsRecord(gCurrentInputDevice)) || AuxiliaryButtons();
 }
 
 void TouchControls::UpdateLayout() {
@@ -254,17 +270,31 @@ void TouchControls::PushState() {
         const int button = kControls[i].mPadButton;
         if (button < 0) continue;
         const bool held = i != C::Sell && mHeld[i] && mLayout.rect[i].w > 0;
-        platform::VirtualPadSetButton(static_cast<platform::GamepadButton>(button), held || mTapFrames[i]);
+        mPressed[i] = held || mTapFrames[i];
+        if (!mOptions.auxiliary) platform::VirtualPadSetButton(static_cast<platform::GamepadButton>(button), mPressed[i]);
         if (mTapFrames[i]) --mTapFrames[i];
     }
 }
+
+#ifdef __ANDROID__
+void TouchControls::MergeButtons(platform::JoystickState& state) const {
+    if (!mWasVisible || !mOptions.auxiliary) return;
+    for (int i = 0; i < C::Count; ++i) {
+        if (mPressed[i] && kControls[i].mAction >= 0)
+            mobile::PressCode(state, gMenuControls->GetAltBinding(kControls[i].mAction));
+    }
+}
+#endif
 
 void TouchControls::Update() {
     if (!IsVisible()) {
         if (mWasVisible) ReleaseAll();
         return;
     }
-    if (!mWasVisible) StartMotion();
+    const bool auxiliary = AuxiliaryButtons();
+    if (mWasVisible && mOptions.auxiliary != auxiliary) ReleaseAll();
+    mOptions.auxiliary = auxiliary;
+    if (!mWasVisible && !auxiliary) StartMotion();
     mWasVisible = true;
     UpdateLayout();
     if (mDropSince && SDL_GetTicks() - mDropSince >= kDropDelay) {
@@ -272,7 +302,7 @@ void TouchControls::Update() {
         mDropSince = 0;
         mOptions.more = false;
     }
-    mValue[C::Wheel] = ReadSteering();
+    if (!auxiliary) mValue[C::Wheel] = ReadSteering();
     PushState();
 }
 
@@ -370,7 +400,7 @@ bool TouchControls::HandleEvent(const void* event) {
     } else if (sdlEvent.type == SDL_EVENT_WINDOW_FOCUS_GAINED || sdlEvent.type == SDL_EVENT_DID_ENTER_FOREGROUND) {
         mFocused = true;
     }
-    if (!mEnabled) return false;
+    if (!mEnabled && !AuxiliaryButtons()) return false;
     switch (sdlEvent.type) {
         case SDL_EVENT_MOUSE_BUTTON_DOWN:
         case SDL_EVENT_MOUSE_BUTTON_UP:
@@ -602,9 +632,11 @@ void TouchControls::DrawSteer(ImFont* font) {
 
 void TouchControls::Draw(ImFont* font) {
     if (!mWasVisible || !IsVisible()) return;
-    DrawSteer(font);
-    DrawPedal(font, C::Gas);
-    DrawPedal(font, C::Brake);
+    if (!mOptions.auxiliary) {
+        DrawSteer(font);
+        DrawPedal(font, C::Gas);
+        DrawPedal(font, C::Brake);
+    }
     for (int id = C::GearUp; id < C::Count; ++id) {
         if (mLayout.rect[id].w && id != C::Center) DrawButton(font, id);
     }

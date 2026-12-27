@@ -386,7 +386,8 @@ struct Panel {
         draw->AddCircleFilled(pos(-163, -110), 3.5f * u, light);
         text(-55, -110, present ? name : "Нет геймпада", present ? kWhite : kDim, 21, 194);
         if (button(112, -109, 120, 32, "ВИБРАЦИЯ")) editor.vibration = true;
-        selector(-68, "ПОДКЛЮЧЕНИЕ", "ВЫКЛ.", "АВТО", s.gamepad);
+        if (HasTouchScreen()) selector(-68, "ПОДКЛЮЧЕНИЕ", "ВЫКЛ.", "АВТО", s.gamepad);
+        else text(0, -68, "Подключение геймпада автоматически", kGreen, 19, 339);
         slider(-19, "МЁРТВАЯ ЗОНА", s.stickZone, 0, 30);
         line(-175, 6, 175, 6, IM_COL32(87, 136, 73, 161));
         auto meter = [&](float x, const char* label, float value, bool center) {
@@ -400,10 +401,8 @@ struct Panel {
         meter(-118, "LT   ТОРМОЗ", ApplyTriggerResponse(pad.mPadAxis[kPadAxisLeftTrigger] * .001f), false);
         meter(0, "LS   РУЛЬ", ApplyStickResponse(pad.mPadAxis[kPadAxisLeftX] * .001f, s.stickZone * .01f), true);
         meter(118, "RT   ГАЗ", ApplyTriggerResponse(pad.mPadAxis[kPadAxisRightTrigger] * .001f), false);
-        text(0, 83, !s.gamepad ? "Управление геймпадом отключено." :
-             !present ? "Подключите геймпад по Bluetooth или USB." :
-             !gControlsSettings.gamepad ? "Нажмите «Применить» для подключения." :
-             "В меню   крестовина   выбор      A   ввод      B   назад", kDim, 19, 350);
+        if (HasTouchScreen()) selector(83, "НА ЭКРАНЕ", "СКРЫТЬ", "КНОПКИ", s.padOverlay);
+        else text(0, 83, "Для подсказок удерживайте View или Menu", kDim, 19, 346);
     }
 
     void pauseBezel() {
@@ -499,6 +498,7 @@ void OpenControls(bool inPause) {
     editor         = {};
     editor.draft   = gControlsSettings;
     editor.inPause = inPause;
+    if (!platform::HasTouchScreen()) editor.draft.gamepad = true;
     if (editor.draft.gamepad && platform::MobileGamepadId()) editor.tab = 2;
     editor.open    = true;
 }
