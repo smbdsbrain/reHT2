@@ -31,6 +31,7 @@ struct TruckRig {
     float rear=0,width=0,height=0,front=0;
     std::size_t park=0,pause=0,restart=0;
     SpeedUnit speed=SpeedUnit::kmh;
+    float route_metres=0;
 };
 
 // The freight overlay and other vehicles precede the player's meshes.
@@ -58,7 +59,13 @@ void show_bill(TruckFrame&,const BillPanel&,const BillReading&,float aspect);
 void show_driver(TruckFrame&,const model::Scene&,const TruckRig&,const model::TruckPose&,
                  double distance,bool visible,unsigned lamps);
 
-[[nodiscard]] TruckRig append_truck(model::Scene& scene, float radius,bool open=false,PanelUnits units={SpeedUnit::kmh,true,false});
+struct TruckRoute {
+    const model::Itinerary* road=nullptr;
+    const model::BitmapFont* font=nullptr;
+};
+[[nodiscard]] TruckRig append_truck(model::Scene& scene, float radius,bool open=false,
+                                    PanelUnits units={SpeedUnit::kmh,true,false},
+                                    TruckRoute route={});
 void install_vehicle(model::Scene&,TruckRig&,model::VisualModel exterior,model::VisualModel cabin);
 struct Viewpoint {
     model::Sight sight{};

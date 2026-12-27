@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import runpy
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -35,6 +36,27 @@ g80 quit
 def check(value, context):
     if not value:
         raise RuntimeError(context)
+
+
+def check_bridge(path):
+    # At tick 180 the left lane must be grey asphalt. A legacy sea plane at z=0 hid it.
+    raw = path.read_bytes()
+    offset, _, w, h, _, depth = struct.unpack_from("<IIiiHH", raw, 10)
+    check(raw[:2] == b"BM" and depth == 32 and w > 0 and h != 0, "invalid bridge capture")
+    check(len(raw) >= offset + 4*w*abs(h), "truncated bridge capture")
+
+    def sample(x, y):
+        row = y*abs(h)//600
+        if h > 0:
+            row = h - row - 1
+        i = offset + 4*(row*w + x*w//800)
+        return raw[i:i+3]
+
+    lane = [sample(x, y) for x in range(220, 320, 10) for y in range(370, 460, 10)]
+    check(sum(45 < min(c) and max(c) < 180 and max(c)-min(c) < 45 for c in lane) >= 80,
+          "left lane covered or missing")
+    sea = sample(70, 300)
+    check(max(sea)-min(sea) > 50, "missing water outside the bridge")
 
 
 def test(exe, work, options):
@@ -74,7 +96,9 @@ def test(exe, work, options):
         check(window["job"] == demo["job"] and window["ticks"] == demo["ticks"], "different delivery")
         check(window["graphics"].startswith("OpenGL ES") and window["frames"] > 1, "inactive renderer")
         check(image.stat().st_size > 1024 and image.read_bytes()[:2] == b"BM", "capture")
-        print("OK", window["graphics"], window["frames"], "frames")
+        run("--sets", sets, "--set", "harbor", "--ticks", "180", "--capture", work / "bridge.bmp")
+        check_bridge(work / "bridge.bmp")
+        print("OK", window["graphics"], window["frames"], "frames, bridge visible")
         results["harbor"]["frames"] = window["frames"]
     run("--sets", sets, "--set", "harbor", "--overlay", "parcel", "--check-set", "--set-settings", cfg)
     layer = json.loads(run("--sets", sets, "--set-settings", cfg, "--headless"))

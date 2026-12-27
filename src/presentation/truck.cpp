@@ -309,12 +309,14 @@ void water(Scene& scene) {
 
 } // namespace
 
-TruckRig append_truck(Scene& scene,float radius,bool open,PanelUnits units) {
+TruckRig append_truck(Scene& scene,float radius,bool open,PanelUnits units,TruckRoute route) {
     TruckRig rig{};
     rig.radius = radius;
     rig.speed=units.speed;
-    Painter p(scene);
-    water(scene);
+    Painter p(scene,route.font);
+    // Only the historical bridge viewer needs its own sea plane at world Z=0.
+    if (route.road) rig.route_metres=static_cast<float>(route.road->length())/1000.f;
+    else water(scene);
     if (!open) for (const auto& gate : {west_gate,east_gate}) {
         p.mesh();
         const auto& a = gate[0];
@@ -369,13 +371,15 @@ TruckRig append_truck(Scene& scene,float radius,bool open,PanelUnits units) {
     rig.gears = scene.meshes.size();
     for (unsigned j=0;j<VehicleSpec{}.ratios.size();++j) {
         p.mesh();
-        if (j<11) p.glyph(j==0 ? 'R' : j==1 ? 'N' : static_cast<int>('0'+j-1),210,25,5,sun);
+        if (route.road && j==2) p.glyph('D',210,25,5,sun);
+        else if (j<11) p.glyph(j==0 ? 'R' : j==1 ? 'N' : static_cast<int>('0'+j-1),210,25,5,sun);
         else p.text(std::to_string(j-1),199,28,4,sun,250);
     }
     rig.region = scene.meshes.size();
-    for (auto text : {"BE09","BF00"}) {
+    for (bool finish : {false,true}) {
         p.mesh();
-        for (int j=0;j<4;++j) p.glyph(text[j],134+12.f*static_cast<float>(j),54,2,mint);
+        const auto place=route.road ? (finish ? route.road->to : route.road->from) : (finish ? "BF00" : "BE09");
+        p.text(place,134,54,2,mint,191);
     }
     rig.progress = p.mesh();
     p.rect(15,9,6,8,sun,-.03f);
@@ -578,7 +582,12 @@ TruckFrame follow(const Scene& scene, const TruckRig& rig, const TripState& prev
     auto modal=pose(0,0,-.96f);
     modal[0]=panel[0]; modal[5]=panel[5];
     matrices.at(rig.pause)=matrices.at(rig.restart)=modal;
-    const auto progress = std::clamp((x+380)/300,0.f,1.f);
+    const bool guided = rig.route_metres>0;
+    const auto distance = mix(previous.drive.position_m,state.drive.position_m);
+    const auto progress = std::clamp(guided ? distance/rig.route_metres : (x+380)/300,0.f,1.f);
+    const auto region = guided ? unsigned(progress>=.5f) : state.region;
+    // The route follower has no manual gear selection. Indicate motion without inventing a gear ratio.
+    const auto gear = guided ? (state.drive.speed_m_s>0 ? 2u : 1u) : state.drive.gear;
     matrices.at(rig.progress) = chain(panel,pose(164*progress,0,0));
     const auto reading=std::min(999u,speed_reading(state.drive.speed_m_s,rig.speed));
     using Visual=model::VisualModel;
@@ -609,9 +618,9 @@ TruckFrame follow(const Scene& scene, const TruckRig& rig, const TripState& prev
             const auto divisor = group==0 ? 100u : group==1 ? 10u : 1u;
             return (divisor > 1 && reading < divisor) || (i-rig.digits)%10 != reading/divisor%10;
         }
-        if (i >= rig.gears && i < rig.region) return i != rig.gears+state.drive.gear;
+        if (i >= rig.gears && i < rig.region) return i != rig.gears+gear;
         if (state.free_drive && i>=rig.region && i<=rig.progress) return true;
-        if (i >= rig.region && i < rig.progress) return i != rig.region+state.region;
+        if (i >= rig.region && i < rig.progress) return i != rig.region+region;
         return false;
     }),commands.end());
     for (auto& command:commands) {

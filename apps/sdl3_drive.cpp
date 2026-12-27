@@ -113,7 +113,11 @@ void window(Run& run) {
     auto loaded = stream->load(run.contract.road.legs.at(0).room,{});
     if (auto* problem = std::get_if<base::Diagnostic>(&loaded)) throw *problem;
     auto& scene = std::get<assets::WorldFrame>(loaded).view;
-    auto rig = presentation::append_truck(scene, run.truck.wheel_radius_m, true);
+    const auto& ui = run.provider.ui;
+    const auto speed = ui.mph.value_or(false) ? presentation::SpeedUnit::mph : presentation::SpeedUnit::kmh;
+    auto rig = presentation::append_truck(scene, run.truck.wheel_radius_m, true,
+                                          {speed,ui.english.value_or(true),false},
+                                          {&run.contract.road,ui.font ? &*ui.font : nullptr});
     auto look = run.provider.vehicle(run.truck, 0, {});
     presentation::install_vehicle(scene, rig, std::move(look.exterior), std::move(look.cabin));
     adapters::Gles2 device(1,scene);
