@@ -223,6 +223,7 @@ class PublicTests(unittest.TestCase):
             with self.assertRaises(ValueError, msg=name):
                 public.check(name, b"example")
         for name in ("sets/archive/harbor/sky.tsv", "sets/harbor/set.json", "site/packs/SET.TSV",
+                     "engine/tools/harness/truck.ini", "apps/KMJIN.INI",
                      "tests/parcel/price.tsv", "tools/Harbor/text.tsv", "apps/objects/aa.json", "docs/item.rpk"):
             with self.assertRaisesRegex(ValueError, "вне Git"):
                 public.check(name, b"example")

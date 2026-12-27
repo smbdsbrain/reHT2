@@ -226,7 +226,7 @@ def test(exe, work, options):
         run(*request, "--headless", "--set", edition)
         folder, = (profile / "headless").glob(key + "-*")
         ini = folder / "truck.ini"
-        controls = runpy.run_path(str(HARNESS / "run.py"))["patch_ini"]((HARNESS / "truck.ini").read_bytes())
+        controls = runpy.run_path(str(HARNESS / "run.py"))["test_controls"]()
         if compiled:
             defaults = runpy.run_path(str(ROOT / "tools/resource_codec.py"))["settings"](controls)
             (folder / "truck.settings.json").write_text(json.dumps(defaults), encoding="utf8")

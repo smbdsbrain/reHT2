@@ -1,8 +1,8 @@
 """Один прогон харнесса из папки игры.
 
-Папка игры только читается: игра берёт truck.ini из папки прогона - копию
-зафиксированного tools/harness/truck.ini (переменная KING_HARNESS_INI), настройки - из каталога
-config папки прогона (переменная KING_HARNESS_CONFIG): config/settings.json собирается из
+Папка игры только читается. Стенд создаёт настройки тестового водителя в папке прогона
+(KING_HARNESS_INI) и принимает локальный файл через --ini. Отдельный каталог настроек
+задаётся через KING_HARNESS_CONFIG. Файл config/settings.json собирается из
 tools/harness/settings.json и ключей прогона, config/dev - из файлов --dev и ключей прогона
 раздела render (config/dev/render.json); журналы (king_debug.log, warn.log, load_times.log,
 render_commands.log и другие) пишет в папку прогона.
@@ -22,10 +22,20 @@ REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
 DEFAULT_EXE = os.path.join(REPO, 'build-harness', 'Release', 'king_harness.exe')
 DEFAULT_RUNS = os.path.join(REPO, 'build-harness', 'runs')
 DEFAULT_GAME = os.environ.get('KING_GAME_DIR')
-DEFAULT_INI = os.path.join(HERE, 'truck.ini')
 DEFAULT_SETTINGS = os.path.join(HERE, 'settings.json')
 RENDER_KEYS = ('fps',)
 RUN_FILES = ('harness.log', 'stderr.txt', 'FAILED', 'truck.ini', 'debug_ui.ini', 'w', 'view.key')
+
+
+def test_controls():
+    """Параметры контрольной поездки. Без пользовательских каталогов, имён и настроек драйверов."""
+    # The legacy tech loader needs its entry point even when the table comes from a set.
+    # Explicit mode flags prevent hardware-dependent probing before the first world frame.
+    modes = ''.join(f'{key}=0\n' for key in ('vpas', 'vpam', 'vpal', 'vpasl'))
+    # Use the same indexed-colour menu in the v2 and v3 tests.
+    return ('[ENV]\ncres=1\n[CAR]\ntch_file=truck2.tch\n[RENDER]\nfps=off\n'
+            '[EFFECTS]\narcad=1\nautgb=on\ntrafs=100\ntrafm=100\ncartruck=1\nlastp=1\n'
+            '[DRV1]\n' + modes).encode('ascii')
 
 
 def patch_ini(data):
@@ -114,13 +124,15 @@ def run(args):
     if not args.game_dir:
         raise SystemExit('game folder: set KING_GAME_DIR or pass --game-dir')
     game = os.path.abspath(args.game_dir)
-    for path in (script, exe, game, args.ini, args.settings) + ((args.dev,) if args.dev else ()):
-        if not os.path.exists(path):
+    for path in (script, exe, game, args.settings, args.ini, args.dev):
+        if path is not None and not os.path.exists(path):
             raise SystemExit('not found: ' + path)
+    if args.ini is None:
+        ini = test_controls()
+    else:
+        with open(args.ini, 'rb') as f:
+            ini = patch_ini(f.read())
     clean_run_dir(out)
-
-    with open(args.ini, 'rb') as f:
-        ini = patch_ini(f.read())
     ini_path = os.path.join(out, 'truck.ini')
     with open(ini_path, 'wb') as f:
         f.write(ini)
@@ -211,7 +223,7 @@ def make_parser():
     p.add_argument('--exe', default=DEFAULT_EXE)
     p.add_argument('--game-dir', default=DEFAULT_GAME)
     p.add_argument('--set-id', help='выбор reHT2 по ID, --game-dir указывает на корень наборов')
-    p.add_argument('--ini', default=DEFAULT_INI, help='truck.ini, от которого строится ini прогона; по умолчанию - зафиксированный tools/harness/truck.ini, чтобы эталон не зависел от настроек игры')
+    p.add_argument('--ini', help='локальный файл для прогона вместо синтетических настроек')
     p.add_argument('--settings', default=DEFAULT_SETTINGS, help='settings.json, от которого строятся настройки прогона; по умолчанию - зафиксированный tools/harness/settings.json')
     p.add_argument('--dev', help='папка с файлами config/dev/*.json прогона (headlights.json, weather.json, shadows.json и т.п.); без неё - умолчания игры')
     p.add_argument('--runs-dir', default=DEFAULT_RUNS)

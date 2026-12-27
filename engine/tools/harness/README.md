@@ -87,9 +87,10 @@ python tools/harness/run.py --name ui_menus --script tools/harness/scenarios/men
 Папка игры только читается. Файлы без каталога, которые игра пишет в рабочий каталог
 (`king_debug.log`, `warn.log`, `load_times.log`, `w`, `aimsg.log`, `err.log`, с `--cmdlog` -
 `render_commands.log`, `debug_ui.ini`), в прогоне ложатся в папку прогона, поэтому одновременные
-прогоны не пишут в общие файлы. `run.py` кладёт в папку прогона копию зафиксированного
-`tools/harness/truck.ini` (другой файл - `--ini`) с единственной правкой `fps=off` и каталог
-`config`: `config/settings.json` собирается из зафиксированного `tools/harness/settings.json`
+прогоны не пишут в общие файлы. `run.py` создаёт в папке прогона синтетические настройки с полной
+плотностью движения. Для повтора с собственным `truck.ini` передайте `--ini ПУТЬ`.
+Стенд выключит счётчик кадров в локальной копии. В каталоге `config`
+файл `config/settings.json` собирается из `tools/harness/settings.json`
 (другой файл - `--settings`) и ключей прогона `graphics.display.showDialog=false` и
 `graphics.quality.lighting`; `--dev DIR` копирует
 `DIR/*.json` в `config/dev` прогона (`suite.py` передаёт ключ дальше), поверх в

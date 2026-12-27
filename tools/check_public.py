@@ -37,7 +37,7 @@ BAD = re.compile(
 
 # Библиотеки, готовые шейдеры, конфигурации и документация импорта 022f5929.
 # Учитываются имена и содержимое. Эти файлы не входят в публичный архив.
-ENGINE_INPUTS = "281497d4306aa9acda85c7f920ebd22fbd04f7caa169022642233e115a846d82"
+ENGINE_INPUTS = "9776c0e23ead9fc462c299cac66340437c1344733d511e4d3ea31794865a7aeb"
 
 
 def local_source(name):
@@ -51,7 +51,7 @@ def local_source(name):
 
 def check_resource_path(name):
     path = PurePosixPath(name.casefold())
-    if (path.name in {"set.json", "set.tsv"} or path.suffix == ".rpk"
+    if (path.name in {"set.json", "set.tsv", "truck.ini", "kmjin.ini"} or path.suffix == ".rpk"
             or {"sets", "objects", "harbor", "parcel"}.intersection(path.parts[:-1])):
         raise ValueError(f"игровые ресурсы хранятся вне Git — {name}")
 
@@ -87,7 +87,7 @@ def check(name, data, *, private=False):
 
 def check_history():
     # A removed package would still be reachable by cloning the branch.
-    patterns = ("sets/**", "harbor/**", "parcel/**", "objects/**", "set.json", "set.tsv", "*.rpk")
+    patterns = ("sets/**", "harbor/**", "parcel/**", "objects/**", "set.json", "set.tsv", "truck.ini", "kmjin.ini", "*.rpk")
     revision = subprocess.check_output(
         ["git", "rev-list", "--full-history", "-1", "HEAD", "--",
          *(":(icase,glob)**/" + pattern for pattern in patterns)], cwd=ROOT, text=True).strip()
