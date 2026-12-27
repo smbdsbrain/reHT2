@@ -6,7 +6,7 @@
 
 ## Быстрый старт
 
-Для игры нужна одна цель CMake, `reht2`. Код Enhanced, SDL3, FreeType, ENet, шейдеры и JSON уже находятся в этом дереве. Игра и тесты не требуют установленного king_enhanced. Для полных наборов v3 выберите готовый пакет или один раз импортируйте свои данные.
+Сборка создаёт две программы. **`reht2_launcher`** открывает окно выбора ресурсов и настроек, **`reht2`** запускает игру. Держите их в одной папке. Код Enhanced, SDL3, FreeType, ENet, шейдеры и JSON уже находятся в этом дереве. Отдельная установка king_enhanced не нужна.
 
 Установите CMake 3.21 или новее, компиляторы C и C++17 и Python 3.9+ для импорта и тестов. Выполняйте команды в корне репозитория.
 
@@ -18,8 +18,7 @@
 cmake --preset enhanced-x64
 cmake --build --preset enhanced-x64 --parallel 8
 ctest --preset enhanced-x64 --output-on-failure
-$game = ".\build\Windows\enhanced-x64\Release\reht2.exe"
-& $game --help
+& .\build\Windows\enhanced-x64\Release\reht2_launcher.exe --sets sets --sets .local\sets
 ```
 
 ### Linux
@@ -30,9 +29,14 @@ $game = ".\build\Windows\enhanced-x64\Release\reht2.exe"
 cmake --preset enhanced
 cmake --build --preset enhanced --parallel 8
 ctest --preset enhanced --output-on-failure
-game=./build/Linux/enhanced/reht2
-"$game" --help
+./build/Linux/enhanced/reht2_launcher --sets sets --sets .local/sets
 ```
+
+### Окно запуска
+
+Слева выберите комплект ресурсов. Справа настройте графику, геймплей и интерфейс. У каждого набора свой профиль. Кнопка **«Играть»** сохраняет выбор и запускает игру. **«Выход»** закрывает окно без записи. При первом запуске без ресурсов импортируйте набор по инструкции ниже и обновите список кнопкой со стрелкой.
+
+Для запуска двойным щелчком поместите папку `sets` рядом с лаунчером или рядом с каталогом `bin`. Если наборы находятся в разных местах, их можно указать в [`reht2_launcher.json`](docs/ENHANCED.md#окно-запуска). Для возврата к настройкам после включения пропуска окна вызовите `reht2_launcher --choose-set`. В Windows также можно удерживать Shift при старте.
 
 ## Полная игра
 
@@ -50,12 +54,12 @@ python tools/play.py steam --data .local/sets/steam
 
 Импортёр находит программу из стандартных каталогов сборки. Другой путь можно указать через `--engine ПУТЬ`. Для старых измерений доступны `--v2` и `--legacy`. Перенос в v3 выполняйте в новый каталог из полной установки или полного импорта v1. Для самостоятельного набора полной игры используйте `provider` со значением `compiled` и [описание привязок](docs/COMPILED_SETS.md#свой-набор).
 
-В следующих командах `reht2` означает путь к собранной программе. Первая команда показывает наборы, вторая открывает выбор и сохраняет его, третья восстанавливает выбор. При следующем запуске можно снова вызвать `--choose-set` или явно задать `--set`.
+Подставьте пути к собранным программам. Первая команда показывает установленные наборы. Вторая открывает лаунчер, третья запускает последний выбранный набор. Последняя проверяет игру без окна.
 
 ```sh
 reht2 --sets sets --sets .local/sets --list-sets
-reht2 --sets sets --sets .local/sets --choose-set --set-settings .local/active.cfg
-reht2 --sets sets --sets .local/sets --set-settings .local/active.cfg
+reht2_launcher --sets sets --sets .local/sets --choose-set --set-settings .local/active.cfg
+reht2_launcher --sets sets --sets .local/sets --resume --set-settings .local/active.cfg
 reht2 --sets .local/sets --set steam --headless --ticks 80 --profile .local/profiles
 ```
 

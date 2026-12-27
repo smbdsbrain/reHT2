@@ -15,7 +15,7 @@ python tools/import_game.py steam --out .local/sets/steam --verify
 reht2 --sets sets --list-sets
 reht2 --sets sets --set steam --check-set --profile profiles
 reht2 --sets sets --set steam --headless --ticks 80 --profile profiles
-reht2 --sets sets --choose-set --set-settings active.cfg --profile profiles
+reht2_launcher --sets sets --choose-set --set-settings active.cfg --profile profiles
 ```
 
 В этих командах `sets` — родительский каталог перенесённой папки. Для игры достаточно программы и пакета. Исходная установка, конвертер, Python и таблицы форматов на целевом устройстве не нужны. При ошибке исходного объекта импорт прерывается до публикации каталога. Неполное издание можно исследовать отдельно. Если при проверке CD не найдено управление или меню, используйте полный установленный источник. Импортёр не подмешивает данные соседних изданий.

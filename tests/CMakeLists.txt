@@ -13,6 +13,10 @@ if(REHT2_ENHANCED)
         add_test(NAME enhanced.selection COMMAND "${Python3_EXECUTABLE}"
             "${CMAKE_CURRENT_SOURCE_DIR}/enhanced.py" "$<TARGET_FILE:reht2>"
             --emulator ${CMAKE_CROSSCOMPILING_EMULATOR})
+        if(TARGET reht2_launcher AND NOT CMAKE_CROSSCOMPILING)
+            add_test(NAME enhanced.launcher COMMAND "${Python3_EXECUTABLE}"
+                "${CMAKE_CURRENT_SOURCE_DIR}/launcher.py" "$<TARGET_FILE:reht2_launcher>")
+        endif()
     endif()
     return()
 endif()

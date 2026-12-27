@@ -21,6 +21,29 @@ class LaunchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             play.game_command(args)
 
+    def test_graphical_default_starts_the_launcher(self):
+        root = self.data.parent
+        binary = (root / "build/Windows/enhanced-x64/Release/reht2.exe" if play.os.name == "nt"
+                  else root / "build/Linux/enhanced/reht2")
+        launcher = binary.with_name("reht2_launcher" + binary.suffix)
+        binary.parent.mkdir(parents=True)
+        binary.touch()
+        launcher.touch()
+        (root / "sets").mkdir()
+        (self.data / "set.json").write_text('{"id":"steam"}')
+        args = argparse.Namespace(program=None, data=self.data, edition="steam", profile=self.profile,
+                                  check=False, headless=False)
+        with patch.object(play, "ROOT", root):
+            command = play.game_command(args)
+            self.assertEqual(command[0], launcher)
+            self.assertEqual([command[i+1] for i, flag in enumerate(command) if flag == "--sets"],
+                             [root, root / "sets"])
+            self.assertEqual(command[command.index("--set")+1], "steam")
+            for mode in ("check", "headless"):
+                setattr(args, mode, True)
+                self.assertEqual(play.game_command(args)[0], binary)
+                setattr(args, mode, False)
+
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)

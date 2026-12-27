@@ -15,7 +15,8 @@ ASSETS = {
 }
 SPECIAL = {".gitignore", ".gitattributes", "LICENSE", "research/reference/Containerfile",
            "CMakeLists.txt", "tests/CMakeLists.txt", "examples/flat.drive", "coverage/dashboard.html.in",
-           "packaging/NOTICE.txt", "packaging/README.txt", "packaging/SOURCE.txt", "site/assets/OFL.txt",
+           "packaging/NOTICE.txt", "packaging/PLAY.txt", "packaging/README.txt", "packaging/SOURCE.txt",
+           "site/assets/OFL.txt",
            "research/results/probe-gcc.txt", "research/results/probe-objects.txt",
            "research/results/probe-x64.txt", "research/results/probe-x86.txt"}
 SPECIAL.update("sets/archive/harbor/" + name + ".tsv" for name in
