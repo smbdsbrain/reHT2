@@ -2,6 +2,7 @@ package com.king.enhanced;
 
 import android.app.AlertDialog;
 import android.content.pm.ActivityInfo;
+import android.hardware.input.InputManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.system.ErrnoException;
@@ -15,11 +16,12 @@ import java.io.File;
 
 import org.libsdl.app.SDLActivity;
 
-public class MainActivity extends SDLActivity implements TitanKeyboard.Output {
+public class MainActivity extends SDLActivity implements TitanKeyboard.Output, InputManager.InputDeviceListener {
     private static final boolean TITAN = "Unihertz".equalsIgnoreCase(Build.MANUFACTURER)
             && "Titan 2".equalsIgnoreCase(Build.MODEL);
     private TitanKeyboard keyboard;
     private TitanPointer pointer;
+    private InputManager devices;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,6 +38,23 @@ public class MainActivity extends SDLActivity implements TitanKeyboard.Output {
         }
         super.onCreate(savedInstanceState);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        if (!mBrokenLibraries) {
+            devices = (InputManager) getSystemService(INPUT_SERVICE);
+            devices.registerInputDeviceListener(this, null);
+        }
+    }
+
+    // Список SDL обновляет сам игровой поток. В частности, не ждём
+    // следующего периодического опроса после отключения с нажатым газом.
+    private static native void inputDevicesChanged();
+    @Override public void onInputDeviceAdded(int id) { inputDevicesChanged(); }
+    @Override public void onInputDeviceRemoved(int id) { inputDevicesChanged(); }
+    @Override public void onInputDeviceChanged(int id) { }
+
+    @Override
+    protected void onDestroy() {
+        if (devices != null) devices.unregisterInputDeviceListener(this);
+        super.onDestroy();
     }
 
     // Загрузка профиля и выбор раскладки происходят в потоке SDL.
@@ -54,7 +73,7 @@ public class MainActivity extends SDLActivity implements TitanKeyboard.Output {
             InputDevice device = event.getDevice();
             // На Titan внешняя клавиатура остаётся обычной. На других
             // телефонах компактную раскладку можно явно выбрать для QWERTY.
-            if (event.getDeviceId() == -1 || (device != null &&
+            if (event.getDeviceId() == -1 || (device != null && !device.supportsSource(InputDevice.SOURCE_GAMEPAD) &&
                     (TITAN ? "TitanKey".equals(device.getName())
                            : device.getKeyboardType() == InputDevice.KEYBOARD_TYPE_ALPHABETIC))) {
                 boolean down = event.getAction() == KeyEvent.ACTION_DOWN;

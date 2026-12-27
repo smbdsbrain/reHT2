@@ -7,6 +7,19 @@
 #include <cstdio>
 #include <cstring>
 
+#ifdef __ANDROID__
+#include <atomic>
+#include <jni.h>
+
+// Встроенная SDL3 вызывает эту же функцию раз в три секунды из
+// ANDROID_JoystickDetect. По уведомлению Android делаем опрос сразу.
+extern "C" void Android_JNI_PollInputDevices();
+static std::atomic<bool> sInputDevicesChanged {false};
+extern "C" JNIEXPORT void JNICALL Java_com_king_enhanced_MainActivity_inputDevicesChanged(JNIEnv*, jclass) {
+    sInputDevicesChanged.store(true);
+}
+#endif
+
 namespace platform {
 
 static_assert(kPadAxisCount == SDL_GAMEPAD_AXIS_COUNT);
@@ -31,6 +44,11 @@ int32 sDeviceCount = 0;
 int32 sSelected          = -1;
 SDL_Joystick* sJoystick  = nullptr;
 SDL_Gamepad* sGamepad    = nullptr;
+#ifdef __ANDROID__
+int32 sMobileSlot = -1;
+SDL_Gamepad* sMobilePad = nullptr;
+uint64 sNextScan = 0;
+#endif
 SDL_Haptic* sHaptic      = nullptr;
 uint32 sHapticGeneration = 0;
 JoystickSelectParams sParams {};
@@ -55,7 +73,11 @@ void CopyName(char* dest, const char* source) {
 // force feedback. HIDAPI-драйвер рулей Logitech на Windows SDL сам держит
 // выключенным: hid.dll не шлёт их короткие отчёты и FFB ломается.
 void SetJoystickHints() {
+#ifdef __ANDROID__
+    SDL_SetHint(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, "0");
+#else
     SDL_SetHint(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, "1");
+#endif
 }
 
 JoyDeviceKind KindFromSdlType(SDL_JoystickType type) {
@@ -159,21 +181,21 @@ const char* KindName(JoyDeviceKind kind) {
     }
 }
 
-void AddVirtualDevice() {
-    if (!sVirtualEnabled || sDeviceCount >= kJoyMaxDevices) {
+void AddPadSlot(const char* name, bool isVirtual) {
+    if (sDeviceCount >= kJoyMaxDevices) {
         return;
     }
     SdlDevice& device  = sDevices[sDeviceCount];
     device             = SdlDevice {};
-    device.mVirtual    = true;
+    device.mVirtual    = isVirtual;
     JoystickInfo& info = device.mInfo;
     info.mKind         = JoyDeviceKind::Gamepad;
-    CopyName(info.mProductName, kVirtualPadName);
-    CopyName(info.mInstanceName, kVirtualPadName);
+    CopyName(info.mProductName, name);
+    CopyName(info.mInstanceName, name);
     info.mNumAxes    = static_cast<uint16>(kPadAxisCount);
     info.mNumButtons = static_cast<uint16>(kPadButtonCount);
     char text[200];
-    std::snprintf(text, sizeof(text), "\nJOYSTICK(SDL): #%d \"%s\" virtual gamepad", sDeviceCount, info.mInstanceName);
+    std::snprintf(text, sizeof(text), "\nJOYSTICK(SDL): #%d \"%s\" gamepad slot", sDeviceCount, info.mInstanceName);
     WriteLogLine(text);
     ++sDeviceCount;
 }
@@ -210,6 +232,9 @@ void CloseSelected() {
 
 bool OpenSelected(int32 index) {
     const SdlDevice& device = sDevices[index];
+#ifdef __ANDROID__
+    if (index == sMobileSlot) return true;
+#endif
     if (device.mVirtual) {
         return true;
     }
@@ -295,15 +320,15 @@ uint32 HatToPov(uint8 hat) {
     }
 }
 
-void PollGamepad(JoystickState* state) {
+void PollGamepad(SDL_Gamepad* pad, JoystickState* state) {
     for (int32 i = 0; i < kJoyPovCount; ++i) {
         state->mPov[i] = 0xFFFFFFFF;
     }
     for (int32 axis = 0; axis < kPadAxisCount; ++axis) {
-        state->mPadAxis[axis] = ScaleGamepadAxis(SDL_GetGamepadAxis(sGamepad, static_cast<SDL_GamepadAxis>(axis)), sParams.mAxisRange);
+        state->mPadAxis[axis] = ScaleGamepadAxis(SDL_GetGamepadAxis(pad, static_cast<SDL_GamepadAxis>(axis)), sParams.mAxisRange);
     }
     for (int32 button = 0; button < kPadButtonCount; ++button) {
-        state->mPadButtons[button] = SDL_GetGamepadButton(sGamepad, static_cast<SDL_GamepadButton>(button)) ? JoystickState::kButtonDown : 0;
+        state->mPadButtons[button] = SDL_GetGamepadButton(pad, static_cast<SDL_GamepadButton>(button)) ? JoystickState::kButtonDown : 0;
     }
 }
 
@@ -358,6 +383,55 @@ JoyResultKind ClassifyJoystickResult(int32 result) {
     }
 }
 
+#ifdef __ANDROID__
+bool IsMobileGamepad(int32 index) {
+    return index >= 0 && index == sMobileSlot;
+}
+
+uint32 MobileGamepadId() {
+    return sMobilePad ? SDL_GetGamepadID(sMobilePad) : 0;
+}
+
+const char* MobileGamepadName() {
+    return sMobilePad ? SDL_GetGamepadName(sMobilePad) : nullptr;
+}
+
+void RefreshMobileGamepad() {
+    if (!sInitialized) return;
+    const bool changed = sInputDevicesChanged.exchange(false);
+    if (changed) Android_JNI_PollInputDevices();
+    SDL_UpdateJoysticks();
+    if (sMobilePad) {
+        if (SDL_GamepadConnected(sMobilePad)) return;
+        SDL_Log("Android gamepad disconnected");
+        SDL_CloseGamepad(sMobilePad);
+        sMobilePad = nullptr;
+        sNextScan = 0;
+    }
+    const uint64 now = SDL_GetTicks();
+    if (!changed && now < sNextScan) return;
+    sNextScan = now + 500;
+    int count = 0;
+    SDL_JoystickID* pads = SDL_GetGamepads(&count);
+    for (int i = 0; pads && i < count; ++i) {
+        if (!OpensAsGamepad(pads[i])) continue;
+        SDL_Gamepad* pad = SDL_OpenGamepad(pads[i]);
+        if (!pad) continue;
+        // Пульты Android TV с одной крестовиной не должны убирать руль.
+        if (!SDL_GamepadHasAxis(pad, SDL_GAMEPAD_AXIS_LEFTX) || !SDL_GamepadHasButton(pad, SDL_GAMEPAD_BUTTON_SOUTH)) {
+            SDL_CloseGamepad(pad);
+            continue;
+        }
+        sMobilePad = pad;
+        SDL_Log("Android gamepad connected: %s (%04x:%04x) LT=%d RT=%d", SDL_GetGamepadName(pad),
+                SDL_GetGamepadVendor(pad), SDL_GetGamepadProduct(pad),
+                SDL_GamepadHasAxis(pad, SDL_GAMEPAD_AXIS_LEFT_TRIGGER), SDL_GamepadHasAxis(pad, SDL_GAMEPAD_AXIS_RIGHT_TRIGGER));
+        break;
+    }
+    SDL_free(pads);
+}
+#endif
+
 int32 JoystickInit() {
     JoystickShutdown();
 
@@ -372,16 +446,26 @@ int32 JoystickInit() {
     // никто не разбирает, очередь SDL ими не забивается
     SDL_SetJoystickEventsEnabled(false);
     SDL_SetGamepadEventsEnabled(false);
+#ifdef __ANDROID__
+    // Не терять короткие нажатия между двумя игровыми кадрами.
+    SDL_SetEventEnabled(SDL_EVENT_JOYSTICK_BUTTON_DOWN, true);
+    SDL_SetEventEnabled(SDL_EVENT_JOYSTICK_BUTTON_UP, true);
+    SDL_SetEventEnabled(SDL_EVENT_JOYSTICK_HAT_MOTION, true);
+    SDL_SetEventEnabled(SDL_EVENT_GAMEPAD_BUTTON_DOWN, true);
+    RefreshMobileGamepad();
+#endif
     WriteLogLine("OK");
 
     int32 count               = 0;
     SDL_JoystickID* const ids = SDL_GetJoysticks(&count);
     if (!ids) {
         LogSdlError("SDL_GetJoysticks");
-        AddVirtualDevice();
-        return kJoyResultOk;
+        count = 0;
     }
     for (int32 i = 0; i < count && sDeviceCount < kJoyMaxDevices; ++i) {
+#ifdef __ANDROID__
+        if (OpensAsGamepad(ids[i]) || sDeviceCount >= kJoyMaxDevices - 2) continue;
+#endif
         SdlDevice& device = sDevices[sDeviceCount];
         device.mId        = ids[i];
         device.mVirtual   = false;
@@ -408,12 +492,22 @@ int32 JoystickInit() {
         ++sDeviceCount;
     }
     SDL_free(ids);
-    AddVirtualDevice();
+    if (sVirtualEnabled) AddPadSlot(kVirtualPadName, true);
+#ifdef __ANDROID__
+    sMobileSlot = sDeviceCount;
+    AddPadSlot("Android Gamepad", false);
+#endif
     return kJoyResultOk;
 }
 
 void JoystickShutdown() {
     CloseSelected();
+#ifdef __ANDROID__
+    if (sMobilePad) SDL_CloseGamepad(sMobilePad);
+    sMobilePad = nullptr;
+    sMobileSlot = -1;
+    sNextScan = 0;
+#endif
     sDeviceCount = 0;
     if (sInitialized) {
         SDL_QuitSubSystem(SDL_INIT_GAMEPAD | SDL_INIT_HAPTIC);
@@ -480,12 +574,19 @@ int32 JoystickPoll(JoystickState* state) {
         PollVirtual(state);
         return kJoyResultOk;
     }
+#ifdef __ANDROID__
+    if (sSelected == sMobileSlot) {
+        if (sMobilePad) PollGamepad(sMobilePad, state);
+        else *state = {};
+        return kJoyResultOk;
+    }
+#endif
     SDL_UpdateJoysticks();
     if (!SDL_JoystickConnected(sJoystick)) {
         return kJoyResultFail;
     }
     if (sGamepad) {
-        PollGamepad(state);
+        PollGamepad(sGamepad, state);
     } else {
         PollJoystick(state);
     }

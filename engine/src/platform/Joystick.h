@@ -3,7 +3,7 @@
 #include "core/IntTypes.h"
 
 // Джойстик, руль или геймпад: перечисление подключённых устройств при старте
-// (горячего подключения нет), одно выбранное устройство и его опрос раз в кадр.
+// (на Android геймпад можно подключать на ходу), одно выбранное устройство и его опрос раз в кадр.
 // Имя экземпляра служит ключом профиля водителя ($dev_NNN) и секции kmjin.ini,
 // индекс в порядке перечисления хранит truck.ini [EFFECTS] control.
 namespace platform {
@@ -172,6 +172,14 @@ int32 JoystickRumble(float low, float high, uint32 durationMs);
 constexpr char kVirtualPadName[] = "Touch Controls";
 void VirtualPadEnable(bool enable);
 bool JoystickIsVirtual(int32 index);
+#ifdef __ANDROID__
+// Один постоянный слот для стандартной раскладки SDL. Имя устройства
+// на экране может меняться без смены ключа профиля водителя.
+bool IsMobileGamepad(int32 index);
+void RefreshMobileGamepad();
+const char* MobileGamepadName();
+uint32 MobileGamepadId();
+#endif
 // Стики -1..1, курки 0..1
 void VirtualPadSetAxis(GamepadAxis axis, float value);
 void VirtualPadSetButton(GamepadButton button, bool down);
