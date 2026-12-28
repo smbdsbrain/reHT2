@@ -34,7 +34,7 @@ ctest --preset enhanced --output-on-failure
 
 ### Android
 
-Для [сборки и установки на Android](docs/ANDROID.md) нужны Python, JDK, Gradle и Android SDK с NDK и CMake. По умолчанию собирается ARM64.
+**APK собирайте локально.** В GitHub Releases мы его не публикуем. Для [сборки и установки на Android](docs/ANDROID.md) нужны Python, JDK, Gradle и Android SDK с NDK и CMake. По умолчанию собирается ARM64.
 
 В главном меню или на паузе откройте **«Управление»**. Там можно выбрать [сенсорный руль, стрелки или гироскоп](docs/ANDROID.md#сенсорное-управление), настроить экранные кнопки или убрать их. Для внешней клавиатуры выберите «Обычная». На Unihertz Titan 2 по умолчанию включена [отдельная раскладка](docs/ANDROID.md#управление-titan-2). **Shift + Enter** показывает памятку, **Shift + M** включает указатель.
 
