@@ -376,7 +376,9 @@ def package(entries, stage, edition, compiler=None, *, build=None):
 def verify_object(file, codec):
     if file.suffix == ".rpk":
         with file.open("rb") as stream:
-            magic, n = struct.unpack("<4sI", stream.read(8))
+            header = stream.read(8)
+            require(len(header) == 8, "Неполный заголовок RPK")
+            magic, n = struct.unpack("<4sI", header)
             require(magic == b"RHP3" and 0 < n <= 32*1024**2, "Неверный заголовок RPK")
             index = stream.read(n)
             require(len(index) == n, "Неполный индекс RPK")

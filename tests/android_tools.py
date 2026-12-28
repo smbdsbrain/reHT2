@@ -1,6 +1,7 @@
 """Автономные проверки переноса данных. Android SDK и телефон не требуются."""
 import hashlib
 import io
+import json
 from pathlib import Path
 import sys
 import tarfile
@@ -12,6 +13,8 @@ import zipfile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from android import apk_notices, check_apk
 from android_device import Device, Pack
+import import_game as game
+from resource_codec import Bundle
 
 
 class AndroidTools(unittest.TestCase):
@@ -27,6 +30,38 @@ class AndroidTools(unittest.TestCase):
             with self.subTest(data=data), self.assertRaises(ValueError):
                 (self.root / "set.json").write_text(data, encoding="utf-8")
                 Pack(self.root)
+
+    def test_only_compiled_objects(self):
+        # Minimal schema headers are sufficient to test the transfer boundary.
+        folder = self.root / "objects"
+        folder.mkdir()
+        rows = {}
+        for alias in game.REQUIRED | {game.source_alias(key) for key in game.missing_startup_roles({})}:
+            codec = game.FORMATS[Path(alias).suffix]
+            row = dict(codec=codec, category=game.category(alias, compiled=True))
+            if game.extension(row) == ".rpk":
+                data = Bundle(codec).pack()
+            else:
+                data = json.dumps(dict(schema=codec)).encode()
+            row.update(sha256=hashlib.sha256(data).hexdigest(), size=len(data))
+            (folder / (row["sha256"] + game.extension(row))).write_bytes(data)
+            rows[game.logical_id(alias)] = row
+        doc = dict(schema="reht2.set/3", api=1, id="river", provider="compiled", version="1", objects=rows)
+        manifest = self.root / "set.json"
+        manifest.write_text(json.dumps(doc), encoding="utf-8")
+        self.assertEqual(Pack(self.root).key, "river@1")
+
+        # A renamed source file must fail even with matching size and SHA-256.
+        row = rows["scenes/common/trucks"]
+        for raw in (b"B3D", b"B3D\0synthetic", Bundle("reht2.heightfield/1").pack()):
+            with self.subTest(raw=raw):
+                row.update(sha256=hashlib.sha256(raw).hexdigest(), size=len(raw))
+                file = folder / (row["sha256"] + ".rpk")
+                file.write_bytes(raw)
+                manifest.write_text(json.dumps(doc), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "RPK|схема"):
+                    Pack(self.root)
+                file.unlink()
 
     def test_only_declared_files(self):
         pack = object.__new__(Pack)
