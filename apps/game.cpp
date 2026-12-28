@@ -52,8 +52,7 @@ GameFiles project(const adapters::Mounted& pack, const adapters::Installation& s
     GameFiles files;
     files.profile = profile_for(pack, source, parent);
     prepare_profile(files.profile);
-    files.compiled = source.objects.count("truck.ini") &&
-                     source.objects.at("truck.ini").codec=="reht2.settings/1";
+    files.compiled = source.compiled;
     for (const auto& pair : source.objects)
         if (pair.second.vehicles) files.vehicles=pack.root / pair.second.path();
     for (const auto& pair : names) {
@@ -159,6 +158,8 @@ int launch(std::vector<std::string> args) {
         [&](const auto& pair) { return pair.second.manifest.key() == choice.id; });
     if (pinned == registry.installed.end())
         throw std::invalid_argument("Набор недоступен или повреждён: " + choice.id);
+    if (!pinned->second.compiled)
+        throw std::invalid_argument("Для Android нужен набор reHT2 v3. Повторите импорт на ПК.");
     choice.id = pinned->first;
     SDL_Log("reHT2: %s", pinned->second.manifest.key().c_str());
 #endif

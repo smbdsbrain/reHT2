@@ -101,6 +101,7 @@ Installation read_package(const std::filesystem::path& directory) {
         }
     }
     Installation result{directory,assets::manifest_fields(std::move(fields)),{}};
+    result.compiled = compiled;
     if (doc.contains("steam")) {
         const auto& steam=doc.at("steam");
         const auto& version=result.manifest.version;

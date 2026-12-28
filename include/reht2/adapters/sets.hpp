@@ -17,6 +17,7 @@ struct Installation {
     std::map<std::string,Object> objects;
     // Old imports have no provenance. Never infer their build from the current installation.
     bool steam_build = false;
+    bool compiled = false;  // reht2.set/3, independent of provider and game version
     std::string selection_id() const { return steam_build ? manifest.key() : manifest.id; }
 };
 [[nodiscard]] Installation read_package(const std::filesystem::path& directory);
