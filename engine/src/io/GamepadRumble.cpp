@@ -23,7 +23,8 @@ struct MotorMix {
 // Увод ниже порога - обычное прохождение поворота, вибрирует только занос
 constexpr float kSlipThreshold = 0.35f;
 constexpr MotorMix kSlipMix {0.5f, 0.15f};
-constexpr MotorMix kRoughnessMix {0.15f, 0.3f};
+constexpr MotorMix kBumpMix {0.15f, 0.3f};
+constexpr double kBumpMs = 80.0;
 // Амплитуда offRoad 0..0.5 - вклад удваивается
 constexpr MotorMix kOffRoadMix {1.2f, 2.0f};
 constexpr MotorMix kImpactMix {1.0f, 0.6f};
@@ -50,11 +51,24 @@ void GamepadRumble::Impact(float force, float durationSec) {
     mImpactEndMs = std::max(mImpactEndMs, now + durationSec * 1000.0);
 }
 
+void GamepadRumble::SuspensionHit(int32 left, int32 right, float mass) {
+    if ((!left && !right) || !(mass > 0.0f) || mPaused) return;
+    // Нормируем импульс по массе машины. Одинаковое изменение скорости
+    // даёт одинаковую отдачу у легковой и гружёной машины. Максимум при 1 м/с.
+    const float deltaV = (std::fabs(static_cast<float>(left)) + std::fabs(static_cast<float>(right))) / mass;
+    if (deltaV < 0.1f) return;
+    const double now = GameTimeMs();
+    const float level = std::min(deltaV, 1.0f);
+    mBump = now < mBumpEndMs ? std::max(mBump, level) : level;
+    mBumpEndMs = now + kBumpMs;
+}
+
 void GamepadRumble::SetPaused(bool paused) {
     if (paused == mPaused) {
         return;
     }
     mPaused = paused;
+    if (paused) mBumpEndMs = 0;
     if (paused && IsAvailable()) {
         Send(0.0f, 0.0f);
     }
@@ -65,18 +79,24 @@ void GamepadRumble::Update(int32 active) {
     float high = 0.0f;
     if (active && !mPaused) {
         const float slip = std::max(std::fabs(mSlip) - kSlipThreshold, 0.0f) / (1.0f - kSlipThreshold);
-        low += slip * kSlipMix.mLow + mRoughness * kRoughnessMix.mLow + mOffRoad * kOffRoadMix.mLow;
-        high += slip * kSlipMix.mHigh + mRoughness * kRoughnessMix.mHigh + mOffRoad * kOffRoadMix.mHigh;
-        if (GameTimeMs() < mImpactEndMs) {
+        low += slip * kSlipMix.mLow + mOffRoad * kOffRoadMix.mLow;
+        high += slip * kSlipMix.mHigh + mOffRoad * kOffRoadMix.mHigh;
+        const double now = GameTimeMs();
+        if (now < mBumpEndMs) {
+            low += mBump * kBumpMix.mLow;
+            high += mBump * kBumpMix.mHigh;
+        }
+        if (now < mImpactEndMs) {
             low += mImpact * kImpactMix.mLow;
             high += mImpact * kImpactMix.mHigh;
         }
         low  = std::min(low * kMasterGain, 1.0f);
         high = std::min(high * kMasterGain, 1.0f);
+    } else {
+        mBumpEndMs = 0;
     }
-    mSlip      = 0.0f;
-    mRoughness = 0.0f;
-    mOffRoad   = 0.0f;
+    mSlip    = 0.0f;
+    mOffRoad = 0.0f;
 
     if (!IsAvailable()) {
         return;

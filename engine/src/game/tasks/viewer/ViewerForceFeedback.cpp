@@ -29,9 +29,6 @@ static float gOffRoadFfbFrequency = 1.0f;
 
 namespace {
 
-// Скорость, с которой кочки вибрируют геймпадом в полную силу
-constexpr float kRumbleRoughSpeed = 15.0f;
-
 void LogFfb(const char* format, double a) {
     if (gPrintJoy) {
         char buf[0x100];
@@ -207,6 +204,13 @@ void Viewer::UpdateSteeringFfb(Vehicle* veh, CarVBase* car, int32 ffbGate, float
             steer = -1.0f;
         }
 
+        if (rumble) {
+            // Материал 1 встречается и на ровной дороге. О пробое подвески
+            // судим по импульсам решателя. Увод берём до поправки руля на пробой.
+            gGamepadRumble.SetSlip(steer);
+            gGamepadRumble.SuspensionHit(car->mWheelImpulseLog[0], car->mWheelImpulseLog[1], car->mCurrentMass);
+        }
+
         float overtravel = 0.0f;
         if (car->mSuspOvertravelLog) {
             overtravel = (float)car->mSuspOvertravelLog;
@@ -220,25 +224,16 @@ void Viewer::UpdateSteeringFfb(Vehicle* veh, CarVBase* car, int32 ffbGate, float
         }
         steer = (float)(filtered + steer);
 
-        int32 bumpyWheels = 0;
-        for (int32 i = 0; i < 2; ++i) {
-            const WheelContact& wheel = car->mCurrentWheels[i];
-            const ShapeParams* hit    = wheel.mStoredHit.mHitShapeParams;
-            if (wheel.mHasContact && hit && hit->mFlags == 1 && hit->mParam == 1 && !car->mCurrentWheelAtLimit[i]) {
-                ++bumpyWheels;
-            }
-        }
-        if (rumble) {
-            const float speedShare = std::min(std::fabs(car->mCurrentPlanarSpeed) / kRumbleRoughSpeed, 1.0f);
-            gGamepadRumble.SetSlip(steer);
-            gGamepadRumble.SetRoughness(static_cast<float>(bumpyWheels) * 0.5f * speedShare);
-        }
-
         // Шум увода на кочках (материал 1 под передним колесом): толчок
         // случайного знака, когда пробег колеса превысил случайный порог.
         if (gFfbDriftage) {
             float noise = 0.0f;
-            if (bumpyWheels) {
+            auto bumpy = [&](int32 i) {
+                const WheelContact& wheel = car->mCurrentWheels[i];
+                const ShapeParams* hit    = wheel.mStoredHit.mHitShapeParams;
+                return wheel.mHasContact && hit && hit->mFlags == 1 && hit->mParam == 1 && !car->mCurrentWheelAtLimit[i];
+            };
+            if (bumpy(0) || bumpy(1)) {
                 const double dt = mGameInstance->mGlobalRate;
                 for (int32 k = 0; k < 4; ++k) {
                     mDriftNoiseTravel[k] = (float)(dt * car->mCurrentPlanarSpeed + mDriftNoiseTravel[k]);

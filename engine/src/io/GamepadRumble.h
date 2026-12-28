@@ -2,8 +2,8 @@
 #include "core/common.h"
 
 // Вибрация геймпада по тем же сигналам, из которых Viewer строит force
-// feedback руля. Сигналы задаются заново каждый кадр Viewer и гаснут, если их
-// не задали; Update смешивает их в два мотора и отправляет устройству.
+// feedback руля. Увод и покрытие задаются заново каждый кадр Viewer,
+// удары действуют ограниченное время. Update смешивает их в два мотора.
 class GamepadRumble {
 public:
     // Выбрано устройство-геймпад с вибрацией
@@ -11,8 +11,8 @@ public:
 
     // Увод руля от бокового проскальзывания колёс, -1..1
     void SetSlip(float force) { mSlip = force; }
-    // Кочки под передними колёсами, 0..1
-    void SetRoughness(float level) { mRoughness = level; }
+    // Импульсы при пробое подвески передних колёс, Н·с. Масса в кг.
+    void SuspensionHit(int32 left, int32 right, float mass);
     // Гравий и бездорожье: амплитуда вибрации offRoad, 0..0.5
     void SetOffRoad(float magnitude) { mOffRoad = magnitude; }
     // Удар: сила 0..1 на durationSec секунд
@@ -27,7 +27,8 @@ private:
     void Send(float low, float high);
 
     float mSlip         = 0.0f;
-    float mRoughness    = 0.0f;
+    float mBump         = 0.0f;
+    double mBumpEndMs   = 0.0;
     float mOffRoad      = 0.0f;
     float mImpact       = 0.0f;
     double mImpactEndMs = 0.0;
