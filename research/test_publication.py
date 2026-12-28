@@ -232,11 +232,22 @@ class PublicTests(unittest.TestCase):
             git("commit", "-m", "removed")
             copy = Path(outside) / "other.name"
             with patch.object(public, "ROOT", Path(repo)):
+                public.check_history()
                 copy.write_bytes(b"synthetic\0fixturE")
                 self.assertEqual(public.check_content([Path(outside)]), (1, 1, 1))
                 copy.write_bytes(b"synthetic\0fixture")
                 with self.assertRaisesRegex(ValueError, "В истории есть копия"):
                     public.check_content([Path(outside)])
+                # The path alone must also fail when the original is unavailable.
+                asset = Path(repo) / "nested" / "sample.B3D"
+                asset.parent.mkdir()
+                asset.write_bytes(b"synthetic")
+                git("add", "-f", "nested/sample.B3D")
+                git("commit", "-m", "temporary path")
+                git("rm", "nested/sample.B3D")
+                git("commit", "-m", "removed path")
+                with self.assertRaisesRegex(ValueError, "в истории ветки"):
+                    public.check_history()
 
     def test_not_publishable(self):
         for name in ("site/game.iso", "apps/truck.b3d", "tests/profile.pl1", ".local/file.json",
@@ -246,6 +257,8 @@ class PublicTests(unittest.TestCase):
                 public.check(name, b"example")
         for name in ("sets/archive/harbor/sky.tsv", "sets/harbor/set.json", "site/packs/SET.TSV",
                      "engine/tools/harness/truck.ini", "apps/KMJIN.INI",
+                     "engine/android/vehicle.TECH", "site/folder/load.RES", "docs/TEST.RAW",
+                     "docs/mess.txt", "site/sample.APK", "apps/test.pl1", "tools/dump.settings.json",
                      "tests/parcel/price.tsv", "tools/Harbor/text.tsv", "apps/objects/aa.json", "docs/item.rpk"):
             with self.assertRaisesRegex(ValueError, "вне Git"):
                 public.check(name, b"example")

@@ -1,11 +1,17 @@
 """Проверка содержимого Git и локальный снимок для просмотра перед публикацией."""
 import argparse
 from collections import defaultdict
+from fnmatch import fnmatchcase
 from hashlib import sha256
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+if __package__:
+    from .import_game import REGISTRY
+else:
+    from import_game import REGISTRY
 
 ROOT = Path(__file__).resolve().parents[1]
 # Only these assets have a recorded origin in PROVENANCE.md.
@@ -55,10 +61,20 @@ def local_source(name):
     )
 
 
+RESOURCE_DIRS = ("sets", "harbor", "parcel", "objects")
+# Keep the tree and Git history checks in sync with the v3 import registry.
+# The only .txt input is the game's message table.
+RESOURCE_FILES = ("set.json", "set.tsv", "reht2-local.json", "mess.txt", "*.rpk", "*.bin",
+                  "*.scq", "*.pl[0-9]", "*.sav", "*.settings.json", "*.iso", "*.apk", "*.aab",
+                  "*.keystore", "*.jks", *("*" + ext for ext in REGISTRY if ext != ".txt"))
+# FreeType's autoconf template is text. Its contents are pinned by ENGINE_INPUTS.
+FREETYPE_CONFIG = "engine/src/third_party/freetype/builds/unix/configure.raw"
+
+
 def check_resource_path(name):
     path = PurePosixPath(name.casefold())
-    if (path.name in {"set.json", "set.tsv", "truck.ini", "kmjin.ini"} or path.suffix == ".rpk"
-            or {"sets", "objects", "harbor", "parcel"}.intersection(path.parts[:-1])):
+    if name != FREETYPE_CONFIG and (any(d in RESOURCE_DIRS for d in path.parts[:-1])
+                                    or any(fnmatchcase(path.name, p) for p in RESOURCE_FILES)):
         raise ValueError(f"игровые ресурсы хранятся вне Git — {name}")
 
 
@@ -93,10 +109,15 @@ def check(name, data, *, private=False):
 
 def check_history():
     # A removed package would still be reachable by cloning the branch.
-    patterns = ("sets/**", "harbor/**", "parcel/**", "objects/**", "set.json", "set.tsv", "truck.ini", "kmjin.ini", "*.rpk")
+    if not REGISTRY:
+        raise ValueError("Нет реестра форматов для проверки истории")
+    if subprocess.check_output(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT).strip() != b"false":
+        raise ValueError("Для проверки публикации нужна полная история ветки")
+    patterns = (*RESOURCE_FILES, *(d + "/**" for d in RESOURCE_DIRS))
     revision = subprocess.check_output(
         ["git", "rev-list", "--full-history", "-1", "HEAD", "--",
-         *(":(icase,glob)**/" + pattern for pattern in patterns)], cwd=ROOT, text=True).strip()
+         *(":(icase,glob)**/" + pattern for pattern in patterns),
+         ":(exclude,literal)" + FREETYPE_CONFIG], cwd=ROOT, text=True).strip()
     if revision:
         raise ValueError(f"в истории ветки обнаружены игровые ресурсы — {revision}")
 
