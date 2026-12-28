@@ -10,7 +10,7 @@ from unittest.mock import Mock
 import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from android import check_apk
+from android import apk_notices, check_apk
 from android_device import Device, Pack
 
 
@@ -74,15 +74,28 @@ class AndroidTools(unittest.TestCase):
 
     def test_package_boundary(self):
         path = self.root / "app.apk"
-        with zipfile.ZipFile(path, "w") as apk:
-            for name in ("AndroidManifest.xml", "assets/licenses/engine/LICENSE", "lib/arm64-v8a/libmain.so"):
-                apk.writestr(name, b"")
+        files = {name: b"" for name in ("AndroidManifest.xml", "classes.dex", "classes2.dex",
+                                        "resources.arsc", "res/drawable/reht2.xml", "lib/arm64-v8a/libmain.so")}
+        files.update({name: source.read_bytes() for name, source in apk_notices().items()})
+
+        def write(entries):
+            with zipfile.ZipFile(path, "w") as apk:
+                for name, data in entries.items():
+                    apk.writestr(name, data)
+
+        write(files)
         check_apk(path, "arm64-v8a")
         with self.assertRaises(ValueError):
             check_apk(path, "x86")
-        with zipfile.ZipFile(path, "a") as apk:
-            apk.writestr("assets/extra", b"")
-        with self.assertRaises(ValueError):
+        for name in ("assets/extra", "assets/licenses/extra", "assets/licenses/engine/LICENSE",
+                     "res/raw/level", "sets/test/set.json", "objects/x.rpk", "COMMON/TRUCKS.B3D",
+                     "vehicle.tech", "lib/x86/libmain.so", "classes.dex/extra", "META-INF/music.mp3"):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                write({**files, name: b"synthetic"})
+                check_apk(path, "arm64-v8a")
+        del files["assets/licenses/oswald/OFL.txt"]
+        write(files)
+        with self.assertRaisesRegex(ValueError, "oswald"):
             check_apk(path, "arm64-v8a")
 
 

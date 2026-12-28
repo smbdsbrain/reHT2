@@ -80,17 +80,34 @@ def check_keys(jdk, sdk):
                    check=True)
 
 
+def apk_notices():
+    # Match the actual bytes of the notices copied by copyNotices in app/build.gradle.
+    paths = ["LICENSE", "packaging/NOTICE.txt", "engine/LICENSE", "engine/THIRD_PARTY.md", "engine/README.md"]
+    paths.extend("engine/src/third_party/" + name for name in (
+        "SDL3/LICENSE.txt", "freetype/LICENSE.TXT", "freetype/docs/FTL.TXT", "enet/LICENSE",
+        "imgui/LICENSE.txt", "miniaudio/LICENSE", "nlohmann/LICENSE.MIT", "simpleini/LICENCE.txt", "fonts/OFL.txt"))
+    notices = {"assets/licenses/" + name: ROOT / name for name in paths}
+    notices["assets/licenses/oswald/OFL.txt"] = ROOT / "site/assets/OFL.txt"
+    return notices
+
+
 def check_apk(path, abi):
+    notices = apk_notices()
+    required = {"AndroidManifest.xml", f"lib/{abi}/libmain.so", "classes.dex",
+                "resources.arsc", "res/drawable/reht2.xml", *notices}
     with zipfile.ZipFile(path) as apk:
         names = set(apk.namelist())
-        if "AndroidManifest.xml" not in names or f"lib/{abi}/libmain.so" not in names:
-            raise ValueError(f"В APK нет манифеста или libmain.so для {abi}")
-        if "assets/licenses/engine/LICENSE" not in names:
-            raise ValueError("В APK отсутствуют лицензии")
-        for name in names:
-            if (name.startswith("assets/") and not name.startswith("assets/licenses/")) or \
-                    name.endswith(("set.json", ".rpk", ".pl1", "truck.ini")):
+        if len(names) != len(apk.infolist()):
+            raise ValueError("Повторяющиеся имена в APK")
+        if required - names:
+            raise ValueError("В APK отсутствуют обязательные файлы — " + ", ".join(sorted(required - names)))
+        for name in names - required:
+            if name != "META-INF/com/android/build/gradle/app-metadata.properties" and not re.fullmatch(
+                    r"classes[1-9][0-9]*\.dex", name):
                 raise ValueError(f"Посторонние данные в APK — {name}")
+        for name, source in notices.items():
+            if apk.getinfo(name).file_size != source.stat().st_size or apk.read(name) != source.read_bytes():
+                raise ValueError(f"Содержимое лицензии в APK изменилось — {name}")
 
 
 def apk_path(abi):
