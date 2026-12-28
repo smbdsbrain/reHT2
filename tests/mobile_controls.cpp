@@ -314,7 +314,10 @@ static void checkAllAssignments() {
     }
 }
 
+void checkGamepadRumble();
+
 int main() {
+    checkGamepadRumble();
     checkAllAssignments();
     checkBindings();
     checkPad();
