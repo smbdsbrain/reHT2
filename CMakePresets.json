@@ -121,11 +121,11 @@
     }
   ],
   "buildPresets": [
-    { "name": "enhanced", "configurePreset": "enhanced", "configuration": "Release", "targets": ["reht2", "reht2_launcher"] },
-    { "name": "enhanced-x64", "configurePreset": "enhanced-x64", "configuration": "Release", "targets": ["reht2", "reht2_launcher"] },
-    { "name": "enhanced-x86", "configurePreset": "enhanced-x86", "configuration": "Release", "targets": ["reht2", "reht2_launcher"] },
-    { "name": "enhanced-armhf", "configurePreset": "enhanced-armhf", "configuration": "Release", "targets": ["reht2", "reht2_launcher"] },
-    { "name": "enhanced-arm64", "configurePreset": "enhanced-arm64", "configuration": "Release", "targets": ["reht2", "reht2_launcher"] },
+    { "name": "enhanced", "configurePreset": "enhanced", "configuration": "Release" },
+    { "name": "enhanced-x64", "configurePreset": "enhanced-x64", "configuration": "Release" },
+    { "name": "enhanced-x86", "configurePreset": "enhanced-x86", "configuration": "Release" },
+    { "name": "enhanced-armhf", "configurePreset": "enhanced-armhf", "configuration": "Release" },
+    { "name": "enhanced-arm64", "configurePreset": "enhanced-arm64", "configuration": "Release" },
     { "name": "cli-x64", "configurePreset": "cli-x64", "configuration": "Release", "targets": ["PACKAGE"] },
     { "name": "cli-x86", "configurePreset": "cli-x86", "configuration": "Release", "targets": ["PACKAGE"] },
     { "name": "cli-linux", "configurePreset": "cli-linux", "configuration": "Release", "targets": ["package"] },
